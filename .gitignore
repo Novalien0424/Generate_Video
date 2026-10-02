@@ -1,0 +1,23 @@
+# Python env (1.4 GB, rebuilt by setup.sh)
+.venv*/
+__pycache__/
+
+# Per-video bulky outputs; scripts, briefs and storyboards stay tracked
+videos/*/work/
+videos/*/renders/
+videos/*/node_modules/
+videos/*/.hyperframes/
+videos/_*/
+
+# Media files (songs, stems, renders)
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.aiff
+*.mp4
+*.mov
+*.webm
+*.mkv
+
+.DS_Store
