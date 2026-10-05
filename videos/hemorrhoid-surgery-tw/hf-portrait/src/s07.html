@@ -1,0 +1,162 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template id="s07-template">
+      <!--@STYLE-->
+      <style>
+        .s07-ph { position: absolute; inset: 0; }
+        .s07-hl { position: absolute; left: 64px; top: 372px; font-size: 100px; white-space: nowrap; }
+        #s07-dr { left: 64px; top: 520px; width: 500px; height: 800px; border-radius: 250px 250px 44px 44px; }
+        #s07-dr img { object-position: 50% 10%; }
+        #s07-name { position: absolute; left: 604px; top: 540px; font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 66px; color: #230c33; letter-spacing: 0.04em; white-space: nowrap; }
+        #s07-name small { font-size: 44px; color: #5b4a66; margin-left: 8px; }
+        .s07-stat { position: absolute; left: 604px; width: 412px; }
+        .s07-stat .big { font-family: "Noto Serif CJK TC", serif; font-weight: 700; color: #d55c62; line-height: 1; white-space: nowrap; }
+        .s07-stat .big small { font-size: 52px; color: #230c33; margin-left: 6px; }
+        .s07-stat .lab { margin-top: 34px; font-family: "Noto Sans CJK TC", sans-serif; font-weight: 700; font-size: 50px; color: #230c33; letter-spacing: 0.04em; white-space: nowrap; }
+        #s07-st1 { top: 690px; } #s07-st2 { top: 1040px; }
+        #s07-st1 .big { font-size: 200px; } #s07-st2 .big { font-size: 128px; }
+        #s07-rule { position: absolute; left: 604px; top: 1006px; width: 380px; height: 6px; border-radius: 3px; background: #ebc9cc; transform-origin: 0 50%; }
+        #s07-team { left: 64px; top: 520px; width: 952px; height: 668px; }
+        #s07-team img { object-position: 50% 40%; }
+        #s07-tc { position: absolute; left: 0; right: 0; top: 1220px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+        #s07-tc .chip { font-size: 56px; padding: 16px 42px 20px; }
+        .s07-room { width: 600px; height: 240px; }
+        .s07-room .chip { position: absolute; left: 22px; bottom: 18px; font-size: 44px; padding: 8px 26px 12px; }
+        #s07-r1 { left: 64px; top: 520px; } #s07-r2 { left: 416px; top: 820px; } #s07-r3 { left: 64px; top: 1120px; }
+        #s07-path { position: absolute; left: 0; top: 0; }
+        #s07-walker { position: absolute; left: 0; top: 0; }
+        .s07-ht { position: absolute; }
+        #s07-big { position: absolute; left: 64px; top: 560px; font-size: 150px; line-height: 1.15; }
+        #s07-e2 { position: absolute; left: 64px; top: 960px; font-size: 56px; white-space: nowrap; }
+        #s07-e3 { position: absolute; left: 64px; top: 1046px; font-size: 56px; white-space: nowrap; }
+        #s07-e2, #s07-e3 { color: #230c33; font-weight: 700; }
+        #s07-e3 em { font-style: normal; color: #c2414a; }
+        #s07-me { position: absolute; left: 720px; top: 1150px; }
+        #s07-mr { position: absolute; left: 1100px; top: 1150px; }
+        #s07-m1 { position: absolute; left: 64px; top: 950px; font-size: 72px; }
+        #s07-m2 { position: absolute; left: 64px; top: 1046px; font-size: 80px; white-space: nowrap; }
+        #s07-hi { position: absolute; left: 790px; top: 1100px; font-size: 52px; }
+      </style>
+
+      <div id="s07-root" class="scene" data-composition-id="s07" data-width="1080" data-height="1920" data-duration="{{DUR}}">
+        <div class="chapter" id="s07-chap"><b>07</b>交給我們</div>
+
+        <div class="s07-ph" id="s07-A">
+          <div class="hl s07-hl" id="s07-hA">交給<em>我們</em></div>
+          <div class="photo" id="s07-dr"><img src="assets/img/dr-zhong.jpg" alt="" /></div>
+          <div id="s07-name" style="opacity:0">鍾雲霓<small>醫師</small></div>
+          <div class="s07-stat" id="s07-st1" style="opacity:0"><div class="big"><span id="s07-num">15</span><small>年以上</small></div><div class="lab">外科經驗</div></div>
+          <div id="s07-rule"></div>
+          <div class="s07-stat" id="s07-st2" style="opacity:0"><div class="big">近萬例</div><div class="lab">微創痔瘡手術</div></div>
+        </div>
+
+        <div class="s07-ph" id="s07-B" style="opacity:0">
+          <div class="hl s07-hl">全程<em>有人照顧</em></div>
+          <div class="photo" id="s07-team"><img src="assets/img/dr-hemor-02.jpg" alt="" /></div>
+          <div id="s07-tc">
+            <div class="chip coral" id="s07-t1" style="opacity:0">全女性醫護團隊</div>
+            <div class="chip teal" id="s07-t2" style="opacity:0">＋ 麻醉專科醫師</div>
+          </div>
+        </div>
+
+        <div class="s07-ph" id="s07-C" style="opacity:0">
+          <div class="hl s07-hl" id="s07-hC1" style="font-size:90px">從術前準備<em>到恢復室</em></div>
+          <div class="hl s07-hl" id="s07-hC2" style="opacity:0">每一步<em>都陪著你</em></div>
+          <svg id="s07-path" width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true">
+            <path d="M840 700 C 860 820, 260 780, 230 940 C 200 1080, 820 1060, 840 1240" fill="none" stroke="#eb666c" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 18" />
+          </svg>
+          <div class="photo s07-room" id="s07-r1"><img src="assets/img/about-hemor-05.jpg" alt="" /><div class="chip">術前準備</div></div>
+          <div class="photo s07-room" id="s07-r2"><img src="assets/img/about-hemor-06.jpg" alt="" /><div class="chip">手術室</div></div>
+          <div class="photo s07-room" id="s07-r3"><img src="assets/img/about-hemor-07.jpg" alt="" /><div class="chip">恢復室</div></div>
+          <div id="s07-walker"><!--@ peach("s07-pw", w=150, eyes="happy", mouth="smile") --></div>
+          <div class="s07-ht" id="s07-h1" style="left:930px; top:640px; opacity:0"><!--@ heart("s07-hh1", w=70) --></div>
+          <div class="s07-ht" id="s07-h2" style="left:96px; top:880px; opacity:0"><!--@ heart("s07-hh2", w=56, color="#f7a7ab") --></div>
+          <div class="s07-ht" id="s07-h3" style="left:930px; top:1200px; opacity:0"><!--@ heart("s07-hh3", w=64) --></div>
+        </div>
+
+        <div class="s07-ph" id="s07-D" style="opacity:0">
+          <div class="hl" id="s07-big">痔瘡，<br /><em>不用再忍</em></div>
+          <div class="sub" id="s07-e2" style="opacity:0">先來門診，讓我們看看</div>
+          <div class="sub" id="s07-e3" style="opacity:0">再一起決定<em>適合你的治療方式</em></div>
+          <div class="fun" id="s07-m1" style="opacity:0">然後記得——</div>
+          <div class="fun coral" id="s07-m2" style="opacity:0">我們也看男病人哦！</div>
+          <div id="s07-me"><!--@ peach("s07-p", w=260, eyes="normal", mouth="smile") --></div>
+          <div id="s07-mr"><!--@ peach("s07-pm", w=260, eyes="wink", mouth="smile", acc=("mustache", "bowtie"), tone=3) --></div>
+          <div class="bubble" id="s07-hi" style="opacity:0">嗨！</div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          /*@CUE*/
+          /*@HELPERS*/
+          const tl = gsap.timeline({ paused: true });
+
+          // ---- A: Dr. 鍾, 15+ years, nearly 10,000 operations ----
+          tl.fromTo("#s07-chap", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 0.45);
+          H.rise(tl, "#s07-hA", 0.45, 26, 0.55);
+          tl.fromTo("#s07-dr", { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.5);
+          tl.fromTo("#s07-dr img", { scale: 1.08 }, { scale: 1, duration: 6.4, ease: "power1.out" }, 0.5);
+          tl.fromTo("#s07-name", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, CUE.a);
+          tl.fromTo("#s07-st1", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, CUE.count - 0.5);
+          const cnt = { v: 0 }, numEl = document.getElementById("s07-num");
+          tl.fromTo(cnt, { v: 0 }, { v: 15, duration: 0.9, ease: "power2.out", onUpdate: () => { numEl.textContent = String(Math.round(cnt.v)); } }, CUE.count - 0.45);
+          tl.fromTo("#s07-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, CUE.st2 - 0.3);
+          tl.fromTo("#s07-st2", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, CUE.st2);
+          tl.fromTo("#s07-st2 .big", { scale: 0.8, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.5, ease: "back.out(2)" }, CUE.st2);
+
+          // ---- B: the team ----
+          tl.to("#s07-A", { opacity: 0, y: -60, duration: 0.4, ease: "power2.in" }, CUE.team - 0.4);
+          tl.fromTo("#s07-B", { opacity: 0 }, { opacity: 1, duration: 0.3 }, CUE.team - 0.05);
+          H.rise(tl, "#s07-B .s07-hl", CUE.team, 24, 0.5);
+          tl.fromTo("#s07-team", { opacity: 0, y: 80, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, CUE.team);
+          tl.fromTo("#s07-team img", { scale: 1.0 }, { scale: 1.06, duration: 4.2, ease: "none" }, CUE.team);
+          H.pop(tl, "#s07-t1", CUE.team + 0.4, { y: 20 }, 0.42);
+          H.pop(tl, "#s07-t2", CUE.c2, { y: 20 }, 0.42);
+
+          // ---- C: three rooms, one path, 小桃 walks it ----
+          tl.to("#s07-B", { opacity: 0, y: -60, duration: 0.4, ease: "power2.in" }, CUE.rooms - 0.4);
+          tl.fromTo("#s07-C", { opacity: 0 }, { opacity: 1, duration: 0.3 }, CUE.rooms - 0.05);
+          H.rise(tl, "#s07-hC1", CUE.rooms, 24, 0.5);
+          tl.fromTo(".s07-room", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.08, ease: "power3.out" }, CUE.rooms);
+          H.draw(tl, "#s07-path path", CUE.rooms + 0.3, 1.8, "power1.inOut");
+          tl.fromTo("#s07-walker", { x: 765, y: 520, opacity: 0 }, { x: 765, y: 520, opacity: 1, duration: 0.3 }, CUE.rooms + 0.2);
+          tl.to("#s07-walker", { keyframes: [{ x: 520, y: 640, duration: 0.45 }, { x: 150, y: 790, duration: 0.55 }, { x: 330, y: 960, duration: 0.45 }, { x: 765, y: 1090, duration: 0.6 }], ease: "sine.inOut" }, CUE.rooms + 0.55);
+          tl.fromTo("#s07-pw", { rotation: -6 }, { rotation: 6, transformOrigin: "50% 100%", duration: 0.2, ease: "sine.inOut", yoyo: true, repeat: 9, immediateRender: false }, CUE.rooms + 0.55);
+          tl.to("#s07-hC1", { opacity: 0, y: -16, duration: 0.25 }, CUE.with - 0.2);
+          H.rise(tl, "#s07-hC2", CUE.with, 20, 0.45);
+          ["#s07-h1", "#s07-h2", "#s07-h3"].forEach((s, i) => H.pop(tl, s, CUE.with + 0.15 + i * 0.18, { rotation: 20 }, 0.4));
+          tl.fromTo(".s07-ht", { y: 0 }, { y: -20, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, CUE.with + 0.8);
+
+          // ---- D: the held line, then the invitation ----
+          tl.to("#s07-C", { opacity: 0, duration: 0.45, ease: "power2.in" }, CUE.end - 0.5);
+          tl.to("#s07-chap", { opacity: 0, duration: 0.4 }, CUE.end - 0.5);
+          tl.fromTo("#s07-D", { opacity: 0 }, { opacity: 1, duration: 0.01 }, CUE.end - 0.08);
+          tl.fromTo("#s07-big", { opacity: 0, y: 30, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "power3.out" }, CUE.end - 0.08);
+          tl.fromTo("#s07-me", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.6, ease: "back.out(1.6)" }, CUE.e2 - 0.1);
+          tl.fromTo("#s07-e2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, CUE.e2);
+          tl.fromTo("#s07-e3", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, CUE.e3);
+          H.bob(tl, "#s07-p", CUE.e2 + 0.6, CUE.men, 6, 0.6);
+          H.mood(tl, "#s07-p", CUE.e3 + 0.2, "happy", "smile");
+          // E: men welcome too
+          tl.to(["#s07-e2", "#s07-e3"], { opacity: 0, y: -12, duration: 0.3 }, CUE.men - 0.3);
+          H.pop(tl, "#s07-m1", CUE.men, { x: -30 }, 0.4);
+          H.mood(tl, "#s07-p", CUE.men, "normal", "o");
+          tl.to("#s07-me", { x: -470, duration: 0.6, ease: "power2.inOut" }, CUE.men + 0.2);
+          tl.fromTo("#s07-mr", { x: 0 }, { x: -510, duration: 0.6, ease: "back.out(1.4)", immediateRender: true }, CUE.menB - 0.3);
+          H.pop(tl, "#s07-hi", CUE.menB + 0.2, { y: 20 }, 0.35);
+          H.wave(tl, "#s07-pm .arm-r", CUE.menB + 0.3, 4, "224 186", 34);
+          H.pop(tl, "#s07-m2", CUE.menB, { y: 24 }, 0.45);
+          H.mood(tl, "#s07-p", CUE.menB + 0.2, "happy", "grin");
+          H.bob(tl, "#s07-pm", CUE.menB + 0.4, CUE.dur, 7, 0.45);
+
+          window.__timelines["s07"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

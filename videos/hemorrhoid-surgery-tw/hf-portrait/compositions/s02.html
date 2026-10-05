@@ -1,0 +1,356 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template id="s02-template">
+      <style>
+@font-face { font-family: "Noto Sans CJK TC"; font-weight: 400; src: url("assets/fonts/sans-400.woff2") format("woff2"); }
+@font-face { font-family: "Noto Sans CJK TC"; font-weight: 500; src: url("assets/fonts/sans-500.woff2") format("woff2"); }
+@font-face { font-family: "Noto Sans CJK TC"; font-weight: 700; src: url("assets/fonts/sans-700.woff2") format("woff2"); }
+@font-face { font-family: "Noto Serif CJK TC"; font-weight: 600; src: url("assets/fonts/serif-600.woff2") format("woff2"); }
+@font-face { font-family: "Noto Serif CJK TC"; font-weight: 700; src: url("assets/fonts/serif-700.woff2") format("woff2"); }
+@font-face { font-family: "Huninn"; font-weight: 400; src: url("assets/fonts/huninn-400.woff2") format("woff2"); }
+.stk { display: block; overflow: visible; }
+.abs { position: absolute; }
+.hl { font-family: "Noto Serif CJK TC", serif; font-weight: 700; color: #230c33; letter-spacing: 0.03em; line-height: 1.22; }
+.hl em { font-style: normal; color: #d55c62; }
+.lbl { font-family: "Noto Sans CJK TC", sans-serif; font-weight: 700; color: #230c33; letter-spacing: 0.04em; line-height: 1.3; }
+.sub { font-family: "Noto Sans CJK TC", sans-serif; font-weight: 500; color: #5b4a66; letter-spacing: 0.04em; line-height: 1.4; }
+.fun { font-family: "Huninn", sans-serif; font-weight: 400; color: #230c33; letter-spacing: 0.02em; line-height: 1.1;
+  -webkit-text-stroke: 12px #fcfaf9; paint-order: stroke fill; }
+.fun.coral { color: #e05a61; } .fun.teal { color: #096b72; }
+.chapter { position: absolute; left: 64px; top: 278px; display: flex; align-items: center; gap: 14px; padding: 10px 26px 12px 14px;
+  border-radius: 999px; background: #fffdfc; border: 3px solid #ebc9cc; box-shadow: 0 12px 30px rgba(35,12,51,0.08);
+  font-family: "Noto Sans CJK TC", sans-serif; font-weight: 700; font-size: 34px; letter-spacing: 0.08em; color: #096b72; }
+.chapter b { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%;
+  background: #eb666c; color: #fff; font-family: "Noto Serif CJK TC", serif; font-size: 28px; letter-spacing: 0; }
+.card { position: absolute; border-radius: 40px; background: #fffdfc; border: 3px solid #ebc9cc;
+  box-shadow: 0 30px 70px rgba(35,12,51,0.10); }
+.chip { display: inline-flex; align-items: center; gap: 12px; padding: 14px 30px 16px; border-radius: 999px; background: #fffdfc;
+  border: 3px solid #ebc9cc; box-shadow: 0 14px 34px rgba(35,12,51,0.08); font-family: "Noto Sans CJK TC", sans-serif;
+  font-weight: 700; font-size: 48px; letter-spacing: 0.04em; color: #230c33; white-space: nowrap; }
+.chip.teal { background: #096b72; border-color: #096b72; color: #fff; }
+.chip.coral { background: #eb666c; border-color: #eb666c; color: #fff; }
+.chip.mint { background: #ddf1ec; border-color: #92d1c3; color: #0b5c62; }
+.bubble { position: absolute; padding: 18px 34px 22px; border-radius: 48px; background: #fffdfc; border: 4px solid #230c33;
+  font-family: "Huninn", sans-serif; font-size: 58px; color: #230c33; white-space: nowrap; box-shadow: 0 14px 30px rgba(35,12,51,0.10); }
+.photo { position: absolute; overflow: hidden; border-radius: 44px; border: 8px solid #fffdfc; box-shadow: 0 30px 70px rgba(35,12,51,0.16); background: #fbefF0; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.ul-draw { position: absolute; display: block; }
+
+#s02-root { position: absolute; inset: 0; overflow: hidden; color: #230c33; font-family: "Noto Sans CJK TC", sans-serif; }
+</style>
+      <style>
+        #s02-A, #s02-B { position: absolute; inset: 0; }
+        #s02-hl-a { position: absolute; left: 64px; top: 372px; font-size: 104px; }
+        #s02-call { position: absolute; left: 64px; top: 540px; width: 952px; height: 132px; display: flex; align-items: center; gap: 22px; padding: 0 40px; }
+        #s02-call .k { font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 66px; color: #d55c62; letter-spacing: 0.04em; }
+        #s02-call .v { font-family: "Noto Sans CJK TC", sans-serif; font-weight: 700; font-size: 56px; color: #230c33; letter-spacing: 0.04em; }
+        #s02-call2 { position: absolute; left: 64px; top: 540px; width: 952px; height: 132px; display: flex; align-items: center; justify-content: center; gap: 18px; }
+        #s02-call2 .v { font-family: "Noto Sans CJK TC", sans-serif; font-weight: 700; font-size: 56px; color: #230c33; letter-spacing: 0.04em; }
+        #s02-call2 .v em { font-style: normal; color: #c2414a; }
+        #s02-canal { position: absolute; left: 90px; top: 718px; }
+        #s02-lead { position: absolute; left: 0; top: 0; }
+        #s02-kb { position: absolute; left: 650px; top: 1146px; }
+        #s02-plate { position: absolute; left: 650px; top: 1078px; width: 300px; height: 70px; border-radius: 18px; background: #7a6b85;
+          border: 5px solid #230c33; display: flex; align-items: center; justify-content: center; font-family: "Noto Sans CJK TC", sans-serif;
+          font-weight: 700; font-size: 44px; color: #fff; letter-spacing: 0.06em; }
+        #s02-cake { position: absolute; left: 680px; top: 852px; }
+        #s02-age { position: absolute; left: 560px; top: 820px; font-size: 64px; }
+        #s02-phew { position: absolute; left: 330px; top: 1060px; font-size: 64px; }
+
+        #s02-hl-b { position: absolute; left: 64px; top: 372px; font-size: 100px; white-space: nowrap; }
+        #s02-pips { position: absolute; left: 64px; top: 534px; width: 952px; display: flex; gap: 16px; }
+        .s02-pip { flex: 1; height: 112px; border-radius: 30px; background: #fffdfc; border: 4px solid #ebc9cc; display: flex; align-items: center;
+          gap: 12px; padding: 0 16px; box-shadow: 0 12px 28px rgba(35,12,51,0.07); }
+        .s02-pip b { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 60px; height: 60px; border-radius: 50%;
+          background: #f3d3d6; color: #fff; font-family: "Noto Serif CJK TC", serif; font-size: 38px; }
+        .s02-pip span { font-family: "Noto Sans CJK TC", sans-serif; font-weight: 700; font-size: 40px; color: #5b4a66; letter-spacing: 0.02em; white-space: nowrap; }
+        #s02-stage { position: absolute; left: 64px; top: 680px; width: 952px; height: 628px; border-radius: 56px; overflow: hidden;
+          background: #fffaf7; border: 4px solid #ebc9cc; box-shadow: 0 30px 70px rgba(35,12,51,0.10); }
+        .s02-wall { position: absolute; top: -10px; height: 340px; background: #f4c6ca; border: 5px solid #230c33; }
+        #s02-wl { left: -10px; width: 346px; border-radius: 0 0 60px 0; }
+        #s02-wr { right: -10px; width: 346px; border-radius: 0 0 0 60px; }
+        .s02-wall::after { content: ""; position: absolute; inset: 22px; border-radius: inherit; background-image: radial-gradient(rgba(235,102,108,0.22) 6px, transparent 7px); background-size: 46px 46px; }
+        #s02-line { position: absolute; left: 0; right: 0; top: 326px; height: 0; border-top: 6px dashed #5b4a66; }
+        #s02-linelbl { position: absolute; left: 34px; top: 350px; font-family: "Noto Sans CJK TC", sans-serif; font-weight: 700; font-size: 44px; color: #5b4a66; }
+        #s02-lv { position: absolute; left: 40px; top: 18px; display: flex; align-items: baseline; gap: 4px; font-family: "Noto Serif CJK TC", serif; font-weight: 700; color: #230c33; z-index: 2; }
+        #s02-lv .w { font-size: 60px; }
+        #s02-lv .n { position: relative; display: inline-block; width: 96px; height: 160px; }
+        #s02-lv .n i { position: absolute; left: 0; top: 0; width: 96px; text-align: center; font-style: normal; font-size: 150px; line-height: 160px; color: #d55c62; }
+        #s02-perf { position: absolute; left: 376px; top: 70px; }
+        #s02-glove { position: absolute; left: 600px; top: 430px; }
+        #s02-in { position: absolute; left: 610px; top: 70px; font-size: 48px; }
+        .s02-sfx { position: absolute; font-size: 72px; }
+        #s02-desc { position: absolute; left: 0; right: 0; top: 1334px; display: flex; justify-content: center; }
+        #s02-desc .chip { position: absolute; font-size: 54px; padding: 16px 40px 20px; }
+      </style>
+
+      <div id="s02-root" data-composition-id="s02" data-width="1080" data-height="1920" data-duration="24.141">
+        <div class="chapter" id="s02-chap"><b>02</b>認識痔瘡</div>
+
+        <!-- ===== A: what a hemorrhoid is ===== -->
+        <div id="s02-A">
+          <div class="hl" id="s02-hl-a">痔瘡是什麼？</div>
+          <div class="card" id="s02-call" style="opacity:0"><span class="k">肛門墊</span><span class="v">＝ 血管＋軟組織</span></div>
+          <div class="card" id="s02-call2" style="opacity:0"><span class="v">慢慢鬆弛 → <em>形成痔瘡</em></span></div>
+          <svg id="s02-canal" width="500" height="770" viewBox="0 0 500 770" aria-hidden="true" overflow="visible">
+            <path d="M20 0 L182 0 L182 600 Q182 660 130 676 L20 676 Z" fill="#f4c6ca" stroke="#230c33" stroke-width="5" stroke-linejoin="round" />
+            <path d="M480 0 L318 0 L318 600 Q318 660 370 676 L480 676 Z" fill="#f4c6ca" stroke="#230c33" stroke-width="5" stroke-linejoin="round" />
+            <path d="M250 150 L250 52 M232 72 L250 50 L268 72" fill="none" stroke="#096b72" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+            <text x="250" y="200" text-anchor="middle" font-family="Noto Sans CJK TC" font-weight="700" font-size="44" fill="#096b72">往直腸</text>
+            <path d="M0 700 L500 700" stroke="#5b4a66" stroke-width="6" stroke-dasharray="16 14" />
+            <text x="16" y="756" font-family="Noto Sans CJK TC" font-weight="700" font-size="48" fill="#5b4a66">肛門口</text>
+            <g id="s02-cush">
+              <g id="s02-cl">
+                <ellipse cx="184" cy="500" rx="52" ry="82" fill="#ef7f86" stroke="#230c33" stroke-width="5" />
+                <ellipse cx="184" cy="500" rx="36" ry="64" fill="none" stroke="#fff" stroke-width="3.5" stroke-dasharray="8 9" opacity="0.8" />
+                <ellipse cx="170" cy="462" rx="10" ry="16" fill="#fff" opacity="0.5" />
+              </g>
+              <g id="s02-cr">
+                <ellipse cx="316" cy="450" rx="52" ry="82" fill="#ef7f86" stroke="#230c33" stroke-width="5" />
+                <ellipse cx="316" cy="450" rx="36" ry="64" fill="none" stroke="#fff" stroke-width="3.5" stroke-dasharray="8 9" opacity="0.8" />
+                <ellipse cx="302" cy="412" rx="10" ry="16" fill="#fff" opacity="0.5" />
+              </g>
+              <g class="cf-happy">
+                <circle cx="174" cy="506" r="5.5" fill="#230c33" /><circle cx="196" cy="506" r="5.5" fill="#230c33" />
+                <path d="M178 522 Q185 529 192 522" fill="none" stroke="#230c33" stroke-width="4" stroke-linecap="round" />
+                <circle cx="306" cy="456" r="5.5" fill="#230c33" /><circle cx="328" cy="456" r="5.5" fill="#230c33" />
+                <path d="M310 472 Q317 479 324 472" fill="none" stroke="#230c33" stroke-width="4" stroke-linecap="round" />
+              </g>
+              <g class="cf-squeeze" opacity="0">
+                <path d="M166 500 L178 506 L166 512 M204 500 L192 506 L204 512 M298 450 L310 456 L298 462 M336 450 L324 456 L336 462" fill="none" stroke="#230c33" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M178 524 L192 524 M310 474 L324 474" stroke="#230c33" stroke-width="4" stroke-linecap="round" />
+              </g>
+              <g class="cf-tired" opacity="0">
+                <path d="M166 508 Q174 503 182 508 M188 508 Q196 503 204 508 M298 458 Q306 453 314 458 M320 458 Q328 453 336 458" fill="none" stroke="#230c33" stroke-width="4" stroke-linecap="round" />
+                <path d="M178 528 Q185 522 192 528 M310 478 Q317 472 324 478" fill="none" stroke="#230c33" stroke-width="4" stroke-linecap="round" />
+                <path d="M212 470 C206 482 206 489 212 492 C218 489 218 482 212 470 Z" fill="#9bd3e8" stroke="#230c33" stroke-width="2.5" />
+              </g>
+            </g>
+          </svg>
+          <svg id="s02-lead" width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true" style="pointer-events:none">
+            <path d="M352 676 Q360 930 318 1168" fill="none" stroke="#230c33" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 14" />
+            <circle id="s02-lead-dot" cx="316" cy="1176" r="10" fill="#230c33" opacity="0" />
+          </svg>
+          <div id="s02-kb" style="opacity:0"><svg id="s02-kbell" class="stk prop" viewBox="0 0 200 170" width="300" height="255.0" aria-hidden="true" overflow="visible"><path d="M64 52 Q64 14 100 14 Q136 14 136 52" fill="none" stroke="#230c33" stroke-width="16" stroke-linecap="round"/><path d="M64 52 Q64 14 100 14 Q136 14 136 52" fill="none" stroke="#7a6b85" stroke-width="7" stroke-linecap="round"/><path d="M30 70 Q30 46 56 46 L144 46 Q170 46 170 70 L182 150 Q184 164 168 164 L32 164 Q16 164 18 150 Z" fill="#5b4a66" stroke="#230c33" stroke-width="5" stroke-linejoin="round"/><path d="M44 66 L40 120" stroke="#8a7a95" stroke-width="7" stroke-linecap="round"/><text x="100" y="124" text-anchor="middle" font-family="Noto Sans CJK TC" font-weight="700" font-size="30" fill="#fff">排便用力</text></svg></div>
+          <div id="s02-plate" style="opacity:0">懷孕生產</div>
+          <div id="s02-cake" style="opacity:0"><svg id="s02-cakey" class="stk prop" viewBox="0 0 220 210" width="240" height="229.1" aria-hidden="true" overflow="visible"><rect x="40" y="46" width="9" height="40" rx="3" fill="#7fb8e6" stroke="#230c33" stroke-width="2.5"/><path class="flame" d="M44 40 C37 28 44 18 45 14 C47 22 53 28 44 40 Z" fill="#f2b04b" stroke="#230c33" stroke-width="2"/><rect x="58" y="38" width="9" height="48" rx="3" fill="#92d1c3" stroke="#230c33" stroke-width="2.5"/><path class="flame" d="M62 32 C55 20 62 10 63 6 C65 14 71 20 62 32 Z" fill="#f2b04b" stroke="#230c33" stroke-width="2"/><rect x="76" y="30" width="9" height="56" rx="3" fill="#eb666c" stroke="#230c33" stroke-width="2.5"/><path class="flame" d="M80 24 C73 12 80 2 81 -2 C83 6 89 12 80 24 Z" fill="#f2b04b" stroke="#230c33" stroke-width="2"/><rect x="94" y="46" width="9" height="40" rx="3" fill="#7fb8e6" stroke="#230c33" stroke-width="2.5"/><path class="flame" d="M98 40 C91 28 98 18 99 14 C101 22 107 28 98 40 Z" fill="#f2b04b" stroke="#230c33" stroke-width="2"/><rect x="112" y="38" width="9" height="48" rx="3" fill="#92d1c3" stroke="#230c33" stroke-width="2.5"/><path class="flame" d="M116 32 C109 20 116 10 117 6 C119 14 125 20 116 32 Z" fill="#f2b04b" stroke="#230c33" stroke-width="2"/><rect x="130" y="30" width="9" height="56" rx="3" fill="#eb666c" stroke="#230c33" stroke-width="2.5"/><path class="flame" d="M134 24 C127 12 134 2 135 -2 C137 6 143 12 134 24 Z" fill="#f2b04b" stroke="#230c33" stroke-width="2"/><rect x="148" y="46" width="9" height="40" rx="3" fill="#7fb8e6" stroke="#230c33" stroke-width="2.5"/><path class="flame" d="M152 40 C145 28 152 18 153 14 C155 22 161 28 152 40 Z" fill="#f2b04b" stroke="#230c33" stroke-width="2"/><rect x="166" y="38" width="9" height="48" rx="3" fill="#92d1c3" stroke="#230c33" stroke-width="2.5"/><path class="flame" d="M170 32 C163 20 170 10 171 6 C173 14 179 20 170 32 Z" fill="#f2b04b" stroke="#230c33" stroke-width="2"/><rect x="28" y="84" width="164" height="54" rx="14" fill="#fbe2e3" stroke="#230c33" stroke-width="5"/><path d="M30 100 Q46 116 60 100 Q76 116 92 100 Q108 116 124 100 Q140 116 156 100 Q172 116 190 100" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><rect x="14" y="134" width="192" height="62" rx="16" fill="#f7b9bd" stroke="#230c33" stroke-width="5"/><path d="M16 152 Q34 168 52 152 Q70 168 88 152 Q106 168 124 152 Q142 168 160 152 Q178 168 204 152" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg></div>
+          <div class="fun coral" id="s02-age" style="opacity:0">年紀</div>
+          <div class="fun" id="s02-phew" style="opacity:0">呼～</div>
+        </div>
+
+        <!-- ===== B: the four grades on one stage ===== -->
+        <div id="s02-B" style="opacity:0">
+          <div class="hl" id="s02-hl-b">依脫出程度分<em>四級</em></div>
+          <div id="s02-pips">
+            <div class="s02-pip" id="s02-p1"><b>1</b><span>不脫出</span></div>
+            <div class="s02-pip" id="s02-p2"><b>2</b><span>會縮回</span></div>
+            <div class="s02-pip" id="s02-p3"><b>3</b><span>手推回</span></div>
+            <div class="s02-pip" id="s02-p4"><b>4</b><span>推不回</span></div>
+          </div>
+          <div id="s02-stage">
+            <div class="s02-wall" id="s02-wl"></div>
+            <div class="s02-wall" id="s02-wr"></div>
+            <div id="s02-line"></div>
+            <div id="s02-linelbl">肛門口</div>
+            <div id="s02-lv"><span class="w">第</span><span class="n"><i id="s02-n1">1</i><i id="s02-n2" style="opacity:0">2</i><i id="s02-n3" style="opacity:0">3</i><i id="s02-n4" style="opacity:0">4</i></span><span class="w">級</span></div>
+            <div id="s02-perf"><svg id="s02-bb" class="stk blob" viewBox="0 0 190 160" width="200" height="168.4" aria-hidden="true" overflow="visible"><defs><radialGradient id="s02-bb-fill" cx="0.36" cy="0.3" r="0.8"><stop offset="0" stop-color="#fbb0b4"/><stop offset="0.55" stop-color="#eb666c"/><stop offset="1" stop-color="#d4505a"/></radialGradient></defs><g class="bob"><g class="arm-l"><ellipse cx="25" cy="100" rx="10" ry="16" transform="rotate(38 25 100)" fill="#e75c64" stroke="#230c33" stroke-width="3.5"/></g><g class="arm-r"><ellipse cx="145" cy="100" rx="10" ry="16" transform="rotate(-38 145 100)" fill="#e75c64" stroke="#230c33" stroke-width="3.5"/></g><path class="body" d="M85 20 C125 16 152 50 148 88 C144 126 114 144 84 142 C50 140 20 120 22 84 C24 46 48 22 85 20 Z" fill="url(#s02-bb-fill)" stroke="#230c33" stroke-width="4.5" stroke-linejoin="round"/><ellipse cx="57" cy="50" rx="15" ry="9" transform="rotate(-35 57 50)" fill="#fff" opacity="0.55"/><g class="blush"><ellipse cx="52" cy="97" rx="11" ry="6" fill="#ffc8cb" opacity="0.85"/><ellipse cx="118" cy="97" rx="11" ry="6" fill="#ffc8cb" opacity="0.85"/></g><g class="eyes eyes-normal" opacity="0"><circle cx="66" cy="80" r="7" fill="#230c33"/><circle cx="104" cy="80" r="7" fill="#230c33"/><circle cx="68.5" cy="77" r="2.4" fill="#fff"/><circle cx="106.5" cy="77" r="2.4" fill="#fff"/></g><g class="eyes eyes-happy"><path d="M57 83 Q66 71 75 83 M95 83 Q104 71 113 83" fill="none" stroke="#230c33" stroke-width="4.5" stroke-linecap="round"/></g><g class="eyes eyes-smug" opacity="0"><path d="M56 80 Q66 74 76 80 M94 80 Q104 74 114 80" fill="none" stroke="#230c33" stroke-width="4.5" stroke-linecap="round"/><circle cx="68" cy="83" r="4" fill="#230c33"/><circle cx="106" cy="83" r="4" fill="#230c33"/></g><g class="eyes eyes-shock" opacity="0"><circle cx="66" cy="78" r="12" fill="#fff" stroke="#230c33" stroke-width="3.5"/><circle cx="104" cy="78" r="12" fill="#fff" stroke="#230c33" stroke-width="3.5"/><circle cx="66" cy="80" r="3.6" fill="#230c33"/><circle cx="104" cy="80" r="3.6" fill="#230c33"/></g><g class="eyes eyes-cry" opacity="0"><path d="M57 81 Q66 74 75 81 M95 81 Q104 74 113 81" fill="none" stroke="#230c33" stroke-width="4.5" stroke-linecap="round"/><path d="M64 88 C60 99 60 105 64 108 C68 105 68 99 64 88 Z" fill="#9bd3e8" stroke="#230c33" stroke-width="2.2"/><path d="M106 88 C102 99 102 105 106 108 C110 105 110 99 106 88 Z" fill="#9bd3e8" stroke="#230c33" stroke-width="2.2"/></g><g class="eyes eyes-squeeze" opacity="0"><path d="M57 72 L73 80 L57 88 M113 72 L97 80 L113 88" fill="none" stroke="#230c33" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mouth mouth-smirk" opacity="0"><path d="M70 100 Q88 112 102 98" fill="none" stroke="#230c33" stroke-width="4.5" stroke-linecap="round"/></g><g class="mouth mouth-grin"><path d="M70 97 Q85 121 100 97 Z" fill="#230c33" stroke="#230c33" stroke-width="3" stroke-linejoin="round"/></g><g class="mouth mouth-o" opacity="0"><ellipse cx="85" cy="104" rx="6.5" ry="8.5" fill="#230c33"/></g><g class="mouth mouth-wavy" opacity="0"><path d="M69 104 Q74 98 79 104 Q84 110 89 104 Q94 98 101 104" fill="none" stroke="#230c33" stroke-width="4" stroke-linecap="round"/></g><g class="mouth mouth-flat" opacity="0"><path d="M74 103 L96 103" stroke="#230c33" stroke-width="4.5" stroke-linecap="round"/></g><g class="acc acc-suitcase" opacity="0"><g><path d="M150 112 Q160 98 170 112" fill="none" stroke="#230c33" stroke-width="4" stroke-linecap="round"/><rect x="136" y="110" width="48" height="36" rx="7" fill="#f2b04b" stroke="#230c33" stroke-width="4"/><path d="M136 124 L184 124" stroke="#230c33" stroke-width="3"/><rect x="154" y="119" width="12" height="9" rx="2" fill="#096b72"/></g></g><g class="acc acc-sweat" opacity="0"><path d="M140 40 C134 52 134 59 140 62 C146 59 146 52 140 40 Z" fill="#9bd3e8" stroke="#230c33" stroke-width="2.6"/></g><g class="acc acc-hat" opacity="0"><path d="M50 34 Q85 8 120 34 Z" fill="#f2b04b" stroke="#230c33" stroke-width="3.5" stroke-linejoin="round"/><path d="M36 36 Q85 26 134 36" fill="none" stroke="#230c33" stroke-width="5" stroke-linecap="round"/></g></g></svg></div>
+            <div id="s02-glove" style="opacity:0"><svg id="s02-gl" class="stk prop" viewBox="0 0 160 200" width="170" height="212.5" aria-hidden="true" overflow="visible"><rect x="44" y="140" width="72" height="52" rx="12" fill="#096b72" stroke="#230c33" stroke-width="5"/><path d="M40 142 L36 80 Q34 60 50 58 Q62 58 64 74 L64 40 Q64 22 80 22 Q96 22 96 40 L96 30 Q96 14 110 16 Q124 18 124 34 L124 80 Q140 70 148 80 Q154 90 142 104 L120 142 Z" fill="#fff" stroke="#230c33" stroke-width="5" stroke-linejoin="round"/><path d="M64 74 L64 104 M96 40 L96 100" stroke="#230c33" stroke-width="4" stroke-linecap="round"/><path d="M52 126 Q80 134 116 124" fill="none" stroke="#e8dfe6" stroke-width="6" stroke-linecap="round"/></svg></div>
+            <div class="bubble" id="s02-in" style="opacity:0">我在裡面～</div>
+            <div class="fun teal s02-sfx" id="s02-whoosh" style="left:640px; top:410px; opacity:0">咻～</div>
+            <div class="fun teal s02-sfx" id="s02-back" style="left:640px; top:120px; opacity:0">縮！</div>
+            <div class="fun coral s02-sfx" id="s02-push" style="left:640px; top:430px; opacity:0">推～</div>
+            <div class="fun coral s02-sfx" id="s02-nope" style="left:36px; top:450px; font-size:66px; opacity:0">推不回去！</div>
+          </div>
+          <div id="s02-desc">
+            <div class="chip teal" id="s02-d1" style="opacity:0">不會脫出</div>
+            <div class="chip teal" id="s02-d2" style="opacity:0">排便時會掉出來</div>
+            <div class="chip teal" id="s02-d2b" style="opacity:0">但會自己縮回去</div>
+            <div class="chip coral" id="s02-d3" style="opacity:0">要用手才推得回去</div>
+            <div class="chip coral" id="s02-d4" style="opacity:0">一直卡在外面</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const CUE = {"a": 0.425, "cause1": 5.046, "cause2": 5.506, "cause3": 6.426, "sag": 7.167, "b": 9.481, "g1": 11.682, "g2": 13.002, "back": 15.023, "g3": 16.703, "g4": 19.024, "g4b": 20.365, "lines": [[0.425, 4.736], [4.786, 8.477], [9.481, 11.632], [11.682, 12.952], [13.002, 14.973], [15.023, 16.653], [16.703, 18.974], [19.024, 23.716]], "speechEnd": 23.716, "dur": 24.141, "xue": 2.645, "soft": 3.125};
+          
+      // ---- shared sticker helpers (all seek-safe: everything is placed on the paused timeline) ----
+      const H = {
+        mood(tl, sel, t, eyes, mouth) {
+          if (eyes) { tl.set(sel + " .eyes", { opacity: 0 }, t); tl.set(sel + " .eyes-" + eyes, { opacity: 1 }, t); }
+          if (mouth) { tl.set(sel + " .mouth", { opacity: 0 }, t); tl.set(sel + " .mouth-" + mouth, { opacity: 1 }, t); }
+        },
+        acc(tl, sel, t, name, on, d) {
+          if (d) tl.to(sel + " .acc-" + name, { opacity: on ? 1 : 0, duration: d, ease: "power1.inOut" }, t);
+          else tl.set(sel + " .acc-" + name, { opacity: on ? 1 : 0 }, t);
+        },
+        blink(tl, sel, t, origin) {
+          tl.fromTo(sel + " .eyes-normal, " + sel + " .eyes-worried", { scaleY: 1 }, { scaleY: 0.1, svgOrigin: origin || "130 168", duration: 0.07, yoyo: true, repeat: 1, ease: "power1.inOut", immediateRender: false }, t);
+        },
+        bob(tl, sel, t0, t1, amp, per) {
+          amp = amp || 7; per = per || 0.85;
+          let n = Math.floor((t1 - t0) / per);
+          if (n % 2) n -= 1;
+          if (n < 2) return;
+          tl.fromTo(sel + " .bob", { y: 0 }, { y: -amp, duration: per, ease: "sine.inOut", yoyo: true, repeat: n - 1, immediateRender: false }, t0);
+        },
+        squash(tl, sel, t, k) {
+          k = k || 0.12;
+          tl.fromTo(sel, { scaleX: 1, scaleY: 1 }, { keyframes: [
+            { scaleX: 1 + k, scaleY: 1 - k, duration: 0.09, ease: "power2.out" },
+            { scaleX: 1 - k * 0.6, scaleY: 1 + k * 0.6, duration: 0.12, ease: "power2.inOut" },
+            { scaleX: 1, scaleY: 1, duration: 0.22, ease: "back.out(2)" } ], transformOrigin: "50% 100%", immediateRender: false }, t);
+        },
+        pop(tl, sel, t, from, d, ease) {
+          tl.fromTo(sel, Object.assign({ opacity: 0, scale: 0.3 }, from || {}),
+            { opacity: 1, scale: 1, x: 0, y: 0, rotation: (from && from.toRot) || 0, duration: d || 0.55, ease: ease || "back.out(2.2)", immediateRender: true }, t);
+        },
+        rise(tl, sel, t, dy, d) {
+          tl.fromTo(sel, { opacity: 0, y: dy == null ? 40 : dy }, { opacity: 1, y: 0, duration: d || 0.7, ease: "power3.out" }, t);
+        },
+        fade(tl, sel, t, to, d) {
+          tl.to(sel, { opacity: to, duration: d || 0.4, ease: "power1.inOut" }, t);
+        },
+        shake(tl, sel, t, dur, amp) {
+          amp = amp || 8; const steps = Math.max(2, Math.round((dur || 0.5) / 0.05));
+          const kf = []; for (let i = 0; i < steps; i++) kf.push({ x: (i % 2 ? -1 : 1) * amp * (1 - i / steps), duration: 0.05, ease: "none" });
+          kf.push({ x: 0, duration: 0.05 });
+          tl.to(sel, { keyframes: kf, immediateRender: false }, t);
+        },
+        wave(tl, sel, t, n, origin, ang) {
+          n = n || 2; ang = ang || 28;
+          tl.fromTo(sel, { rotation: 0 }, { rotation: -ang, svgOrigin: origin, duration: 0.18, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1, immediateRender: false }, t);
+        },
+        draw(tl, sel, t, d, ease) {
+          document.querySelectorAll(sel).forEach((p) => { const L = p.getTotalLength() + 2; p.style.strokeDasharray = L + " " + L; p.style.strokeDashoffset = L; });
+          tl.to(sel, { strokeDashoffset: 0, duration: d || 0.6, ease: ease || "power2.out" }, t);
+        },
+        drift(tl, sel, t0, t1, dx, dy, rot) {
+          tl.fromTo(sel, { x: 0, y: 0, rotation: 0 }, { x: dx || 0, y: dy || 0, rotation: rot || 0, duration: Math.max(0.1, t1 - t0), ease: "sine.inOut", immediateRender: false }, t0);
+        },
+      };
+
+          const tl = gsap.timeline({ paused: true });
+          const face = (t, k) => { tl.set("#s02-cush .cf-happy, #s02-cush .cf-squeeze, #s02-cush .cf-tired", { opacity: 0 }, t); tl.set("#s02-cush .cf-" + k, { opacity: 1 }, t); };
+
+          // ---- A ----
+          tl.fromTo("#s02-chap", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 0.45);
+          H.rise(tl, "#s02-hl-a", 0.42, 30, 0.6);
+          tl.fromTo("#s02-canal", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.5);
+          tl.fromTo("#s02-cush", { scale: 0.4, opacity: 0, svgOrigin: "250 480" }, { scale: 1, opacity: 1, svgOrigin: "250 480", duration: 0.7, ease: "back.out(1.8)" }, 1.2);
+          // cushions breathe + blink while the anatomy is explained
+          tl.fromTo("#s02-cush", { scale: 1 }, { scale: 1.04, svgOrigin: "250 480", duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 3, immediateRender: false }, 2.0);
+          tl.fromTo("#s02-cush .cf-happy circle", { scaleY: 1 }, { scaleY: 0.1, transformOrigin: "50% 50%", duration: 0.07, yoyo: true, repeat: 1, immediateRender: false }, 3.9);
+          // 血管 → callout + leader
+          tl.fromTo("#s02-call", { opacity: 0, y: -20, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, CUE.xue - 0.05);
+          H.draw(tl, "#s02-lead path", CUE.xue + 0.2, 0.55);
+          tl.to("#s02-lead-dot", { opacity: 1, duration: 0.15 }, CUE.xue + 0.65);
+          tl.fromTo("#s02-cush", { filter: "drop-shadow(0 0 0 rgba(235,102,108,0))" }, { filter: "drop-shadow(0 0 22px rgba(235,102,108,0.85))", duration: 0.4, yoyo: true, repeat: 1, immediateRender: false }, CUE.soft);
+          tl.to(["#s02-lead", "#s02-lead-dot"], { opacity: 0, duration: 0.3 }, CUE.cause1 - 0.4);
+          // causes: one weight, plates stack on it; each landing squashes the cushions
+          const land = (sel, t, from) => {
+            tl.fromTo(sel, { opacity: 1, y: from }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.in", immediateRender: false }, t - 0.28);
+            tl.set(sel, { opacity: 1 }, t - 0.28);
+            H.squash(tl, sel, t, 0.08);
+            tl.fromTo("#s02-cush", { scaleY: 1 }, { keyframes: [{ scaleY: 0.9, duration: 0.08 }, { scaleY: 1.03, duration: 0.14 }, { scaleY: 1, duration: 0.18 }], svgOrigin: "250 620", immediateRender: false }, t);
+            face(t, "squeeze"); face(t + 0.36, "happy");
+          };
+          land("#s02-kb", CUE.cause1, -700);
+          land("#s02-plate", CUE.cause2, -700);
+          land("#s02-cake", CUE.cause3, -760);
+          H.pop(tl, "#s02-age", CUE.cause3 + 0.05, { rotation: -12 }, 0.4);
+          tl.fromTo("#s02-cakey .flame", { scaleY: 1, transformOrigin: "50% 100%" }, { scaleY: 1.25, duration: 0.16, ease: "sine.inOut", yoyo: true, repeat: 11, stagger: 0.03, immediateRender: false }, CUE.cause3 + 0.3);
+          // sag: cushions stretch and droop, tired faces
+          tl.to("#s02-cush", { y: 46, scaleY: 1.14, svgOrigin: "250 400", duration: 1.3, ease: "sine.inOut" }, CUE.sag);
+          face(CUE.sag + 0.35, "tired");
+          tl.to("#s02-call", { opacity: 0, y: -14, duration: 0.3 }, CUE.sag + 0.2);
+          tl.fromTo("#s02-call2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, CUE.sag + 0.45);
+          H.pop(tl, "#s02-phew", CUE.sag + 0.7, { x: -20 }, 0.45);
+          tl.to("#s02-phew", { x: 30, opacity: 0, duration: 0.9, ease: "power1.in" }, CUE.sag + 1.5);
+
+          // ---- A → B ----
+          tl.to("#s02-A", { opacity: 0, y: -60, duration: 0.45, ease: "power2.in" }, CUE.b - 0.4);
+          tl.fromTo("#s02-B", { opacity: 0 }, { opacity: 1, duration: 0.3 }, CUE.b - 0.05);
+          H.rise(tl, "#s02-hl-b", CUE.b, 26, 0.55);
+          tl.fromTo(".s02-pip", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.08, ease: "power3.out" }, CUE.b + 0.25);
+          tl.fromTo("#s02-stage", { opacity: 0, y: 60, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power3.out" }, CUE.b + 0.15);
+          tl.fromTo("#s02-perf", { y: -140, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "back.out(1.6)" }, CUE.b + 0.8);
+          H.bob(tl, "#s02-bb", CUE.b + 1.4, CUE.g2 - 0.1, 6, 0.45);
+
+          const lit = (n, t) => {
+            tl.to("#s02-p" + n, { borderColor: "#eb666c", scale: 1.06, duration: 0.3, ease: "back.out(2)" }, t);
+            tl.to("#s02-p" + n + " b", { backgroundColor: "#eb666c", duration: 0.3 }, t);
+            tl.to("#s02-p" + n + " span", { color: "#230c33", duration: 0.3 }, t);
+            tl.to("#s02-p" + n, { scale: 1, duration: 0.3, ease: "power2.out" }, t + 0.5);
+          };
+          const num = (n, t) => {
+            if (n > 1) tl.to("#s02-n" + (n - 1), { opacity: 0, y: -60, duration: 0.25, ease: "power2.in" }, t - 0.05);
+            tl.fromTo("#s02-n" + n, { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)", immediateRender: n > 1 }, t + 0.1);
+          };
+          const desc = (sel, t, prev) => {
+            if (prev) tl.to(prev, { opacity: 0, y: -16, duration: 0.2 }, t - 0.1);
+            tl.fromTo(sel, { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(2)" }, t + 0.05);
+          };
+          // g1: stays inside
+          lit(1, CUE.g1); num(1, CUE.g1);
+          H.wave(tl, "#s02-bb .arm-r", CUE.g1 + 0.1, 3, "140 92", 30);
+          H.pop(tl, "#s02-in", CUE.g1 + 0.15, { y: 16 }, 0.4);
+          desc("#s02-d1", CUE.g1, null);
+          // g2: slides out during 排便, springs back by itself
+          tl.to("#s02-in", { opacity: 0, duration: 0.2 }, CUE.g2 - 0.1);
+          lit(2, CUE.g2); num(2, CUE.g2);
+          H.mood(tl, "#s02-bb", CUE.g2 + 0.2, "shock", "o");
+          tl.to("#s02-perf", { y: 300, duration: 0.5, ease: "power3.in" }, CUE.g2 + 0.35);
+          H.squash(tl, "#s02-perf", CUE.g2 + 0.85, 0.14);
+          H.pop(tl, "#s02-whoosh", CUE.g2 + 0.6, { x: -30 }, 0.35);
+          desc("#s02-d2", CUE.g2, "#s02-d1");
+          tl.to("#s02-whoosh", { opacity: 0, duration: 0.25 }, CUE.back - 0.3);
+          tl.to("#s02-perf", { y: 0, duration: 0.55, ease: "back.out(2.2)" }, CUE.back);
+          H.mood(tl, "#s02-bb", CUE.back + 0.1, "happy", "grin");
+          H.pop(tl, "#s02-back", CUE.back + 0.1, { y: 30 }, 0.35);
+          desc("#s02-d2b", CUE.back, "#s02-d2");
+          tl.to("#s02-back", { opacity: 0, duration: 0.25 }, CUE.g3 - 0.3);
+          // g3: out and stuck; the glove pushes it back
+          lit(3, CUE.g3); num(3, CUE.g3);
+          H.mood(tl, "#s02-bb", CUE.g3 + 0.15, "squeeze", "wavy");
+          H.acc(tl, "#s02-bb", CUE.g3 + 0.4, "sweat", true, 0.2);
+          tl.to("#s02-perf", { y: 300, scale: 1.1, duration: 0.5, ease: "power3.in" }, CUE.g3 + 0.25);
+          H.squash(tl, "#s02-perf", CUE.g3 + 0.75, 0.12);
+          desc("#s02-d3", CUE.g3, "#s02-d2b");
+          tl.fromTo("#s02-glove", { opacity: 0, y: 260 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, CUE.g3 + 0.8);
+          tl.to("#s02-glove", { x: -180, y: -10, duration: 0.35, ease: "power2.inOut" }, CUE.g3 + 1.3);
+          H.pop(tl, "#s02-push", CUE.g3 + 1.3, { x: 30 }, 0.35);
+          tl.to("#s02-glove", { y: -250, duration: 0.45, ease: "power2.inOut" }, CUE.g3 + 1.7);
+          tl.to("#s02-perf", { y: 0, scale: 1.1, duration: 0.45, ease: "power2.inOut" }, CUE.g3 + 1.72);
+          tl.to("#s02-glove", { opacity: 0, y: 300, x: 0, duration: 0.3, ease: "power2.in" }, CUE.g4 - 0.14);
+          tl.to("#s02-push", { opacity: 0, duration: 0.2 }, CUE.g4 - 0.4);
+          H.acc(tl, "#s02-bb", CUE.g4 - 0.3, "sweat", false, 0.2);
+          // g4: stays out; the glove pushes, it boings back out, crying
+          lit(4, CUE.g4); num(4, CUE.g4);
+          H.mood(tl, "#s02-bb", CUE.g4 + 0.15, "cry", "wavy");
+          tl.to("#s02-perf", { y: 310, scale: 1.28, duration: 0.5, ease: "power3.in" }, CUE.g4 + 0.25);
+          H.squash(tl, "#s02-perf", CUE.g4 + 0.75, 0.14);
+          desc("#s02-d4", CUE.g4, "#s02-d3");
+          tl.fromTo("#s02-glove", { opacity: 0, y: 260, x: -180 }, { opacity: 1, y: 40, x: -180, duration: 0.4, ease: "power3.out", immediateRender: false }, CUE.g4b - 0.45);
+          tl.to("#s02-glove", { y: -60, duration: 0.3, ease: "power2.in" }, CUE.g4b);
+          tl.to("#s02-perf", { y: 200, duration: 0.3, ease: "power2.in" }, CUE.g4b + 0.02);
+          tl.to("#s02-perf", { y: 310, duration: 0.45, ease: "elastic.out(1.1, 0.35)" }, CUE.g4b + 0.36);
+          tl.to("#s02-glove", { y: 90, duration: 0.45, ease: "power3.out" }, CUE.g4b + 0.36);
+          H.shake(tl, "#s02-glove", CUE.g4b + 0.85, 0.6, 10);
+          H.pop(tl, "#s02-nope", CUE.g4b + 0.4, { rotation: 8 }, 0.4);
+          H.shake(tl, "#s02-nope", CUE.g4b + 0.8, 0.5, 6);
+          tl.to("#s02-glove", { opacity: 0, y: 320, duration: 0.45, ease: "power2.in" }, CUE.g4b + 1.7);
+          // recap shimmer over the four pips
+          tl.fromTo(".s02-pip", { y: 0 }, { y: -12, duration: 0.22, ease: "sine.out", yoyo: true, repeat: 1, stagger: 0.12, immediateRender: false }, CUE.speechEnd - 1.4);
+
+          window.__timelines["s02"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

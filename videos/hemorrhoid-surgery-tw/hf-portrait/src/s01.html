@@ -1,0 +1,189 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template id="s01-template">
+      <!--@STYLE-->
+      <style>
+        #s01-bath { position: absolute; inset: 0; }
+        #s01-room { position: absolute; left: 64px; top: 650px; width: 952px; height: 880px; border-radius: 56px;
+          background-color: #eaf5f2; border: 4px solid #cfe8e1;
+          background-image: linear-gradient(rgba(9,107,114,0.07) 3px, transparent 3px), linear-gradient(90deg, rgba(9,107,114,0.07) 3px, transparent 3px);
+          background-size: 96px 96px; background-position: -4px -4px; overflow: hidden; }
+        #s01-room::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 150px; background: #d6ede7; border-top: 4px solid #c3e2da; }
+        #s01-hl-a, #s01-hl-b, #s01-hl-c { position: absolute; left: 64px; top: 372px; width: 952px; font-size: 104px; }
+        #s01-roll { position: absolute; left: 96px; top: 690px; }
+        #s01-tag-red { position: absolute; left: 92px; top: 1040px; font-size: 64px; }
+        #s01-toilet { position: absolute; left: 260px; top: 880px; width: 560px; height: 626px; }
+        #s01-toilet > svg { position: absolute; left: 0; top: 0; }
+        #s01-peach { position: absolute; left: 110px; top: 9px; }
+        #s01-blobwin { position: absolute; left: 390px; top: 60px; width: 230px; height: 290px; overflow: hidden; }
+        #s01-blob { position: absolute; left: 40px; top: 160px; }
+        #s01-strain { position: absolute; left: 0; top: 0; }
+        #s01-shake { position: absolute; left: 676px; top: 820px; font-size: 76px; }
+        #s01-hi { position: absolute; left: 744px; top: 930px; font-size: 56px; padding: 12px 28px 16px; }
+        #s01-tag-lump { position: absolute; left: 708px; top: 1232px; font-size: 60px; }
+        #s01-cal { position: absolute; left: 96px; top: 690px; }
+        .s01-bub { font-size: 54px; }
+        .s01-tail { position: absolute; border-radius: 50%; background: #fffdfc; border: 4px solid #230c33; }
+        #s01-b1 { left: 96px; top: 700px; } #s01-b2 { left: 316px; top: 652px; } #s01-b3 { left: 566px; top: 748px; font-size: 52px; }
+        #s01-crowd { position: absolute; inset: 0; }
+        #s01-crowd .stk { position: absolute; }
+        #s01-you { position: absolute; left: 470px; top: 900px; padding: 6px 22px 10px; border-radius: 999px; background: #eb666c; color: #fff;
+          font-family: "Huninn", sans-serif; font-size: 48px; }
+        #s01-you::after { content: ""; position: absolute; left: 50%; bottom: -14px; margin-left: -12px; border: 12px solid transparent; border-top-color: #eb666c; border-bottom: 0; }
+        .s01-plus { font-size: 46px; padding: 10px 24px 14px; }
+        #s01-ul { position: absolute; left: 60px; top: 616px; }
+        #s01-hp { position: absolute; left: 340px; top: 790px; }
+        #s01-heart1 { position: absolute; left: 720px; top: 790px; } #s01-heart2 { position: absolute; left: 286px; top: 880px; }
+        #s01-banner { position: absolute; left: 0; right: 0; top: 1268px; display: flex; justify-content: center; }
+        #s01-banner .chip { font-size: 54px; padding: 18px 40px 22px; }
+      </style>
+
+      <div id="s01-root" class="scene" data-composition-id="s01" data-width="1080" data-height="1920" data-duration="{{DUR}}">
+        <div class="chapter" id="s01-chap"><b>01</b>不用再忍</div>
+
+        <div class="hl" id="s01-hl-a">每次上廁所，<br />都<em>提心吊膽</em>？</div>
+        <div class="hl" id="s01-hl-b" style="opacity:0">就這樣，<br />忍了<em>好幾年</em></div>
+        <div class="hl" id="s01-hl-c" style="opacity:0">痔瘡，是肛門<br /><em>最常見</em>的毛病</div>
+        <svg id="s01-ul" width="340" height="40" viewBox="0 0 340 40" aria-hidden="true" style="opacity:0">
+          <path d="M8 26 Q90 8 170 22 T332 16" fill="none" stroke="#eb666c" stroke-width="10" stroke-linecap="round" />
+        </svg>
+
+        <div id="s01-bath">
+          <div id="s01-room"></div>
+          <div id="s01-roll"><!--@ paper_roll("s01-paper", w=170) --></div>
+          <div class="fun coral" id="s01-tag-red" style="opacity:0">見紅！</div>
+          <div id="s01-cal" style="opacity:0"><!--@ calendar("s01-calendar", w=236) --></div>
+          <div id="s01-toilet">
+            <!--@ toilet_back("s01-tback", w=560) -->
+            <div id="s01-blobwin"><div id="s01-blob"><!--@ blob("s01-blobby", w=170, eyes="happy", mouth="grin", shadow=False) --></div></div>
+            <div id="s01-peach"><!--@ peach("s01-p", w=340, eyes="worried", mouth="wavy", acc=("sweat",)) --></div>
+            <!--@ toilet_front("s01-tfront", w=560) -->
+          </div>
+          <div class="fun" id="s01-shake" style="opacity:0">抖抖抖</div>
+          <div class="bubble" id="s01-hi" style="opacity:0">嗨～</div>
+          <div class="fun coral" id="s01-tag-lump" style="opacity:0">腫一團</div>
+          <div class="bubble s01-bub" id="s01-b1" style="opacity:0">怕痛</div>
+          <div class="bubble s01-bub" id="s01-b2" style="opacity:0">怕開刀</div>
+          <div class="bubble s01-bub" id="s01-b3" style="opacity:0">不好意思開口</div>
+          <div class="s01-tail" id="s01-t1" style="left:470px; top:846px; width:22px; height:22px; opacity:0"></div>
+          <div class="s01-tail" id="s01-t2" style="left:500px; top:808px; width:16px; height:16px; opacity:0"></div>
+        </div>
+
+        <div id="s01-crowd">
+          <!--@ mini_peach("s01-m0", w=150, tone=1) --><!--@ mini_peach("s01-m1", w=150, tone=2, blush=True) --><!--@ mini_peach("s01-m2", w=150, tone=0, arm_up=True) -->
+          <!--@ mini_peach("s01-m3", w=150, tone=3) --><!--@ mini_peach("s01-m4", w=150, tone=1, arm_up=True) --><!--@ mini_peach("s01-m5", w=150, tone=0) -->
+          <!--@ mini_peach("s01-m6", w=150, tone=3, arm_up=True) --><!--@ mini_peach("s01-m7", w=150, tone=0) --><!--@ mini_peach("s01-m8", w=150, tone=2, arm_up=True) -->
+          <!--@ mini_peach("s01-m9", w=150, tone=1, blush=True) --><!--@ mini_peach("s01-m10", w=150, tone=2) --><!--@ mini_peach("s01-m11", w=150, tone=3, blush=True) -->
+          <!--@ mini_peach("s01-m12", w=150, tone=0, arm_up=True) --><!--@ mini_peach("s01-m13", w=150, tone=1) --><!--@ mini_peach("s01-m14", w=150, tone=2, arm_up=True) -->
+          <div id="s01-you" style="opacity:0">你</div>
+          <div class="bubble s01-plus" id="s01-c1" style="left:70px; top:730px; opacity:0">我也是</div>
+          <div class="bubble s01-plus" id="s01-c2" style="left:800px; top:920px; opacity:0">+1</div>
+          <div class="bubble s01-plus" id="s01-c3" style="left:612px; top:1128px; opacity:0">我也是</div>
+          <div class="bubble s01-plus" id="s01-c4" style="left:236px; top:1126px; opacity:0">+1</div>
+        </div>
+
+        <div id="s01-hp" style="opacity:0"><!--@ peach("s01-hap", w=380, eyes="happy", mouth="grin") --></div>
+        <div id="s01-heart1" style="opacity:0"><!--@ heart("s01-h1", w=78) --></div>
+        <div id="s01-heart2" style="opacity:0"><!--@ heart("s01-h2", w=56, color="#f7a7ab") --></div>
+        <div id="s01-banner" style="opacity:0"><div class="chip coral">來看醫生，不需要難為情</div></div>
+      </div>
+
+      <script>
+        (function () {
+          /*@CUE*/
+          /*@HELPERS*/
+          const tl = gsap.timeline({ paused: true });
+          const P = "#s01-p";
+
+          // crowd grid (5 x 3); slot 7 is "you"
+          const XS = [90, 270, 450, 630, 810], YS = [740, 950, 1160];
+          for (let i = 0; i < 15; i++) {
+            const el = document.getElementById("s01-m" + i);
+            el.style.left = XS[i % 5] + "px"; el.style.top = YS[Math.floor(i / 5)] + "px"; el.style.opacity = 0;
+          }
+
+          // ---- A: the toilet (frame 0 is already a picture) ----
+          // frame 0 is a finished picture (feed autoplay); only a small settle moves it
+          tl.fromTo("#s01-chap", { x: -14 }, { x: 0, duration: 0.5, ease: "power3.out" }, 0);
+          tl.fromTo("#s01-hl-a", { y: 10 }, { y: 0, duration: 0.6, ease: "power3.out" }, 0);
+          tl.fromTo("#s01-toilet", { y: 14 }, { y: 0, duration: 0.6, ease: "back.out(2)" }, 0);
+          // eyes dart left-right before the first word
+          tl.fromTo(P + " .eyes-worried", { x: 0 }, { keyframes: [{ x: -7, duration: 0.18 }, { x: -7, duration: 0.35 }, { x: 7, duration: 0.2 }, { x: 7, duration: 0.4 }, { x: 0, duration: 0.2 }], ease: "power1.inOut", immediateRender: false }, 0.5);
+          H.bob(tl, P, 0.2, 2.2, 4, 0.5);
+          // chip1 提心吊膽: trembling + sweat flies + 抖抖抖
+          H.pop(tl, "#s01-shake", CUE.chip1 - 0.05, { rotation: -10 }, 0.4);
+          H.shake(tl, "#s01-shake", CUE.chip1 + 0.3, 0.6, 6);
+          H.shake(tl, "#s01-peach", CUE.chip1, 0.9, 5);
+          tl.fromTo(P + " .acc-sweat", { y: 0 }, { y: 18, duration: 0.5, ease: "power2.in", yoyo: true, repeat: 1, immediateRender: false }, CUE.chip1 + 0.1);
+          H.fade(tl, "#s01-shake", CUE.chip2 - 0.15, 0, 0.25);
+          // chip2 衛生紙又是血: the roll unrolls, a single coral drop, 小桃 goes pale
+          tl.fromTo("#s01-paper .sheet", { scaleY: 0.12, svgOrigin: "110 80" }, { scaleY: 1, svgOrigin: "110 80", duration: 0.55, ease: "power2.out", immediateRender: true }, CUE.chip2 - 0.1);
+          tl.fromTo("#s01-paper .drop", { opacity: 0, scale: 0.2, svgOrigin: "110 312" }, { opacity: 1, scale: 1, svgOrigin: "110 312", duration: 0.35, ease: "back.out(3)" }, CUE.blood + 0.1);
+          H.pop(tl, "#s01-tag-red", CUE.blood + 0.15, { y: 20 }, 0.4);
+          H.mood(tl, P, CUE.blood + 0.15, "shock", "o");
+          H.acc(tl, P, CUE.blood + 0.15, "tint", true, 0.3);
+          H.squash(tl, "#s01-peach", CUE.blood + 0.15, 0.1);
+          // chip3 腫一團: 痔痔 pops up behind the seat, waving
+          tl.fromTo("#s01-blob", { y: 160 }, { y: 0, duration: 0.5, ease: "back.out(1.8)", immediateRender: true }, CUE.chip3);
+          H.wave(tl, "#s01-blobby .arm-r", CUE.chip3 + 0.45, 3, "140 92", 30);
+          H.pop(tl, "#s01-hi", CUE.chip3 + 0.25, { y: 16 }, 0.4);
+          H.pop(tl, "#s01-tag-lump", CUE.chip3 + 0.6, { y: 16 }, 0.4);
+          H.mood(tl, P, CUE.chip3 + 0.3, "squeeze", "wavy");
+          H.acc(tl, P, CUE.chip3 + 0.5, "tint", false, 0.5);
+          H.shake(tl, "#s01-peach", CUE.chip3 + 0.3, 0.4, 4);
+
+          // ---- B: 忍了好幾年 ----
+          tl.to(["#s01-hl-a"], { opacity: 0, y: -16, duration: 0.3, ease: "power1.in" }, CUE.b - 0.3);
+          tl.fromTo("#s01-hl-b", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, CUE.b);
+          tl.to(["#s01-roll", "#s01-tag-red"], { opacity: 0, x: -40, duration: 0.35, ease: "power2.in" }, CUE.b - 0.35);
+          tl.to(["#s01-hi", "#s01-tag-lump"], { opacity: 0, duration: 0.3 }, CUE.b - 0.3);
+          tl.to("#s01-blob", { y: 160, duration: 0.4, ease: "power2.in" }, CUE.b - 0.2);
+          H.pop(tl, "#s01-cal", CUE.b, { rotation: -8, y: -20 }, 0.5);
+          for (let k = 0; k < 7; k++) {
+            const t = CUE.b + 0.55 + k * 0.2;
+            tl.to("#s01-calendar .page-" + k, { rotation: (k % 2 ? 28 : -24), x: (k % 2 ? 90 : -60), y: 320, opacity: 0, svgOrigin: "125 40", duration: 0.55, ease: "power2.in" }, t);
+          }
+          H.mood(tl, P, CUE.b + 0.1, "squeeze", "flat");
+          H.shake(tl, "#s01-peach", CUE.b + 0.5, 1.4, 3);
+          tl.to("#s01-cal", { opacity: 0, y: -30, duration: 0.35, ease: "power2.in" }, CUE.w1 - 0.4);
+          // worry bubbles stack up around the head
+          H.mood(tl, P, CUE.w1, "worried", "wavy");
+          [["#s01-b1", CUE.w1], ["#s01-b2", CUE.w2], ["#s01-b3", CUE.w3]].forEach(([s, t]) => H.pop(tl, s, t, { y: 26 }, 0.42));
+          tl.fromTo(["#s01-t2", "#s01-t1"], { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.25, stagger: 0.08, ease: "back.out(3)" }, CUE.w1 + 0.1);
+          H.acc(tl, P, CUE.w3 + 0.1, "blushbig", true, 0.25);
+          H.mood(tl, P, CUE.w3 + 0.45, "worried", "zip");
+          H.squash(tl, "#s01-peach", CUE.w3 + 0.45, 0.08);
+
+          // ---- C: most common → a crowd ----
+          tl.to("#s01-hl-b", { opacity: 0, y: -16, duration: 0.3, ease: "power1.in" }, CUE.c - 0.3);
+          tl.fromTo("#s01-hl-c", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, CUE.c);
+          tl.to("#s01-bath", { scale: 0.28, opacity: 0, transformOrigin: "540px 1080px", duration: 0.7, ease: "power3.inOut" }, CUE.c - 0.1);
+          const order = [7, 2, 12, 6, 8, 1, 13, 5, 9, 0, 11, 3, 14, 4, 10];
+          order.forEach((i, k) => tl.fromTo("#s01-m" + i, { opacity: 0, scale: 0.2, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(2)", immediateRender: true }, CUE.c + 0.25 + k * 0.06));
+          H.pop(tl, "#s01-you", CUE.c + 0.5, { y: -20 }, 0.4);
+          // mini peaches bounce a little while the line plays
+          for (let i = 0; i < 15; i++) tl.fromTo("#s01-m" + i + " .bob", { y: 0 }, { y: -10, duration: 0.42 + (i % 3) * 0.06, ease: "sine.inOut", yoyo: true, repeat: 5, immediateRender: false }, CUE.c + 1.3 + (i % 4) * 0.12);
+          tl.fromTo("#s01-ul", { opacity: 0 }, { opacity: 1, duration: 0.01 }, CUE.ul - 0.02);
+          H.draw(tl, "#s01-ul path", CUE.ul, 0.45);
+          [["#s01-c1", 0], ["#s01-c2", 0.22], ["#s01-c3", 0.44], ["#s01-c4", 0.66]].forEach(([s, d]) => H.pop(tl, s, CUE.ul + 0.2 + d, { y: 20 }, 0.38));
+
+          // ---- D: 不需要難為情 — the crowd steps back, 小桃 smiles ----
+          tl.to(["#s01-crowd"], { opacity: 0, scale: 0.9, transformOrigin: "540px 1000px", duration: 0.45, ease: "power2.in" }, CUE.sub - 0.2);
+          tl.fromTo("#s01-hp", { opacity: 0, y: 120, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "back.out(1.6)" }, CUE.sub + 0.15);
+          H.bob(tl, "#s01-hap", CUE.sub + 0.8, CUE.dur, 8, 0.55);
+          H.wave(tl, "#s01-hap .arm-r", CUE.sub + 0.7, 3, "224 186", 34);
+          H.pop(tl, "#s01-heart1", CUE.sub + 0.6, { rotation: 20 }, 0.45);
+          H.pop(tl, "#s01-heart2", CUE.sub + 0.8, { rotation: -20 }, 0.45);
+          tl.fromTo(["#s01-heart1", "#s01-heart2"], { y: 0 }, { y: -26, duration: 0.7, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, CUE.sub + 1.1);
+          tl.fromTo("#s01-banner", { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, CUE.sub + 0.35);
+
+          window.__timelines["s01"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

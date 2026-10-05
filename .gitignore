@@ -60,3 +60,6 @@ videos/*/blender/tests/*.blend
 .env
 .env.*
 !.env.example
+
+# HyperFrames snapshot sheets (regenerable)
+snapshots/

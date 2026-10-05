@@ -1,0 +1,231 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template id="s05-template">
+      <!--@STYLE-->
+      <style>
+        #s05-view { position: absolute; left: 0; right: 0; top: 340px; bottom: 0; overflow: hidden;
+          -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 30px); mask-image: linear-gradient(to bottom, transparent 0, #000 30px); }
+        #s05-world { position: absolute; left: 0; top: -340px; width: 1080px; height: 3500px; }
+        .s05-h { position: absolute; left: 64px; font-size: 104px; white-space: nowrap; }
+        #s05-rail { position: absolute; left: 112px; top: 560px; width: 8px; height: 640px; border-radius: 4px; background: #ebc9cc; transform-origin: 50% 0; }
+        .s05-dot { position: absolute; left: 98px; width: 36px; height: 36px; border-radius: 50%; background: #eb666c; border: 6px solid #fcfaf9; box-shadow: 0 0 0 4px #eb666c; }
+        .s05-node { left: 176px; width: 840px; }
+        .s05-tag { position: absolute; left: 34px; top: 26px; padding: 6px 22px 10px; border-radius: 999px; background: #096b72; color: #fff;
+          font-family: "Noto Sans CJK TC", sans-serif; font-weight: 700; font-size: 40px; letter-spacing: 0.06em; }
+        .s05-tt { position: absolute; left: 34px; font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 66px; color: #230c33; letter-spacing: 0.04em; white-space: nowrap; }
+        .s05-ss { position: absolute; left: 34px; font-family: "Noto Sans CJK TC", sans-serif; font-weight: 500; font-size: 46px; color: #5b4a66; letter-spacing: 0.04em; white-space: nowrap; }
+        .s05-o { position: absolute; }
+        #s05-or { left: 64px; top: 1510px; width: 952px; height: 280px; }
+        #s05-or img { object-position: 50% 62%; }
+        .s05-row { position: absolute; left: 584px; width: 432px; height: 128px; border-radius: 34px; background: #fffdfc; border: 3px solid #ebc9cc;
+          box-shadow: 0 14px 34px rgba(35,12,51,0.08); padding: 14px 26px; display: flex; flex-direction: column; justify-content: center; }
+        .s05-row .a { font-family: "Noto Sans CJK TC", sans-serif; font-weight: 700; font-size: 52px; color: #230c33; letter-spacing: 0.04em; white-space: nowrap; line-height: 1.2; }
+        .s05-row .b { font-family: "Noto Sans CJK TC", sans-serif; font-weight: 500; font-size: 38px; color: #096b72; letter-spacing: 0.04em; white-space: nowrap; line-height: 1.25; }
+        #s05-ring { position: absolute; left: 300px; top: 2490px; }
+        #s05-rc { position: absolute; left: 300px; top: 2490px; width: 480px; height: 480px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        #s05-rc .k { font-family: "Noto Sans CJK TC", sans-serif; font-weight: 700; font-size: 44px; color: #5b4a66; letter-spacing: 0.06em; }
+        #s05-rc .v { position: relative; width: 360px; height: 120px; }
+        #s05-rc .v span { position: absolute; left: 0; right: 0; top: 0; text-align: center; font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 80px; color: #230c33; line-height: 120px; white-space: nowrap; }
+        #s05-chip { position: absolute; left: 0; width: 1080px; top: 3010px; height: 100px; }
+        #s05-chip .chip { position: absolute; left: 50%; top: 0; transform: translateX(-50%); font-size: 52px; padding: 16px 38px 20px; }
+        #s05-rec { left: 560px; top: 3136px; width: 440px; height: 290px; transform: rotate(3deg); }
+        #s05-house { left: 640px; top: 3120px; }
+        #s05-badge { position: absolute; left: 740px; top: 2470px; width: 250px; height: 250px; border-radius: 50%; background: #096b72; border: 6px solid #230c33;
+          box-shadow: 0 0 0 10px #fcfaf9, 0 20px 40px rgba(35,12,51,0.18); display: flex; align-items: center; justify-content: center;
+          font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 66px; color: #fff; letter-spacing: 0.04em; }
+        .s05-conf { position: absolute; width: 18px; height: 30px; border-radius: 6px; }
+        .s05-sfx { position: absolute; }
+        .s05-z { position: absolute; font-family: "Huninn", sans-serif; color: #096b72; -webkit-text-stroke: 10px #fcfaf9; paint-order: stroke fill; }
+      </style>
+
+      <div id="s05-root" class="scene" data-composition-id="s05" data-width="1080" data-height="1920" data-duration="{{DUR}}">
+        <div class="chapter" id="s05-chap"><b>05</b>手術這天</div>
+        <div id="s05-view"><div id="s05-world">
+          <!-- ===== 手術前 (world y 0-1300) ===== -->
+          <div class="hl s05-h" id="s05-h1" style="top:372px">手術<em>前</em></div>
+          <div id="s05-rail"></div>
+          <div class="s05-dot" id="s05-d1" style="top:556px"></div>
+          <div class="s05-dot" id="s05-d2" style="top:876px"></div>
+          <div class="s05-dot" id="s05-d3" style="top:1106px"></div>
+          <div class="card s05-node" id="s05-n1" style="top:520px; height:290px">
+            <div class="s05-tag">術前2天</div>
+            <div class="s05-tt" style="top:100px">低渣飲食</div>
+            <div class="s05-ss" style="top:200px">清蒸水煮・少纖維・暫停奶類</div>
+          </div>
+          <div class="s05-o" id="s05-br" style="left:690px; top:540px"><!--@ broccoli("s05-b", w=112, eyes="happy", mouth="smile", acc=("sunglasses", "suitcase")) --></div>
+          <div class="s05-o" id="s05-mk" style="left:820px; top:560px"><!--@ milk("s05-m", w=84, eyes="happy", acc=("sunglasses",)) --></div>
+          <div class="bubble" id="s05-hol" style="left:548px; top:432px; font-size:50px; opacity:0">先去度假～</div>
+          <div class="card s05-node" id="s05-n2" style="top:840px; height:200px">
+            <div class="s05-tag">前一晚</div>
+            <div class="s05-tt" style="top:96px">喝清腸藥</div>
+          </div>
+          <div class="s05-o" id="s05-moon" style="left:520px; top:860px"><!--@ moon("s05-mo", w=86) --></div>
+          <div class="s05-o" id="s05-run" style="left:700px; top:850px"><!--@ peach("s05-pr", w=160, eyes="squeeze", mouth="open") --></div>
+          <svg class="s05-o" id="s05-speed" style="left:600px; top:880px" width="110" height="110" viewBox="0 0 110 110" aria-hidden="true">
+            <path d="M10 30 L90 30 M30 56 L100 56 M14 82 L84 82" stroke="#230c33" stroke-width="7" stroke-linecap="round" />
+          </svg>
+          <div class="fun teal s05-sfx" id="s05-dash" style="left:560px; top:960px; font-size:64px; opacity:0">衝～</div>
+          <div class="card s05-node" id="s05-n3" style="top:1070px; height:200px">
+            <div class="s05-tag">術前8小時</div>
+            <div class="s05-tt" style="top:96px">記得空腹</div>
+          </div>
+          <div class="s05-o" id="s05-hun" style="left:800px; top:1066px"><!--@ peach("s05-ph", w=160, eyes="worried", mouth="wavy") --></div>
+          <div class="fun coral s05-sfx" id="s05-gulu" style="left:520px; top:1160px; font-size:62px; opacity:0">咕嚕～</div>
+
+          <!-- ===== 手術當天 (world y 1372-2300; scroll 1000) ===== -->
+          <div class="hl s05-h" id="s05-h2" style="top:1372px; opacity:0">手術<em>當天</em></div>
+          <div class="photo s05-o" id="s05-or"><img src="assets/img/about-hemor-06.jpg" alt="" /></div>
+          <div class="s05-o" id="s05-bedb" style="left:50px; top:1990px"><!--@ bed("s05-bed", w=500) --></div>
+          <div class="s05-o" id="s05-sleeper" style="left:120px; top:1846px"><!--@ peach("s05-ps", w=240, eyes="normal", mouth="smile", acc=()) --></div>
+          <div class="s05-o" id="s05-blk" style="left:50px; top:1990px"><!--@ blanket("s05-bl", w=500) --></div>
+          <div class="s05-o" id="s05-iv" style="left:410px; top:1820px"><!--@ iv_bag("s05-ivb", w=104) --></div>
+          <div class="s05-z" id="s05-z1" style="left:330px; top:1830px; font-size:56px; opacity:0">Z</div>
+          <div class="s05-z" id="s05-z2" style="left:370px; top:1780px; font-size:72px; opacity:0">Z</div>
+          <div class="s05-z" id="s05-z3" style="left:420px; top:1720px; font-size:90px; opacity:0">Z</div>
+          <div class="s05-row" id="s05-r1" style="top:1836px; opacity:0"><span class="b">麻醉專科醫師</span><span class="a">打點滴</span></div>
+          <div class="s05-row" id="s05-r2" style="top:1984px; opacity:0"><span class="a">舒服地睡一覺</span><span class="b">像做腸胃鏡一樣</span></div>
+          <div class="s05-row" id="s05-r3" style="top:2132px; opacity:0"><span class="b">鍾醫師再加上</span><span class="a">局部麻醉</span></div>
+
+          <!-- ===== 回家 (world y 2322-3400; scroll 1950) ===== -->
+          <div class="hl s05-h" id="s05-h3" style="top:2322px; opacity:0">從到院<em>到回家</em></div>
+          <svg id="s05-ring" width="480" height="480" viewBox="0 0 480 480" aria-hidden="true">
+            <circle cx="240" cy="240" r="200" fill="#fffdfc" stroke="#f6dfe1" stroke-width="44" />
+            <circle id="s05-arc2" cx="240" cy="240" r="200" fill="none" stroke="#92d1c3" stroke-width="44" stroke-linecap="round" transform="rotate(-90 240 240)" />
+            <circle id="s05-arc1" cx="240" cy="240" r="200" fill="none" stroke="#eb666c" stroke-width="44" stroke-linecap="round" transform="rotate(-90 240 240)" />
+            <circle cx="240" cy="240" r="226" fill="none" stroke="#230c33" stroke-width="5" />
+            <circle cx="240" cy="240" r="174" fill="none" stroke="#230c33" stroke-width="5" />
+          </svg>
+          <div id="s05-rc"><span class="k" id="s05-rk1">手術</span><div class="v"><span id="s05-v1">約1小時</span><span id="s05-v3" style="opacity:0">約3小時</span></div></div>
+          <div id="s05-chip">
+            <div class="chip coral" id="s05-c1" style="opacity:0">手術 約1小時</div>
+            <div class="chip mint" id="s05-c2" style="opacity:0">醒來就能走動・吃東西</div>
+            <div class="chip teal" id="s05-c3" style="opacity:0">到院 → 回家 約3小時</div>
+          </div>
+          <div class="s05-o" id="s05-eat" style="left:100px; top:3150px; opacity:0"><!--@ peach("s05-pe", w=250, eyes="happy", mouth="chew") --></div>
+          <div class="s05-o" id="s05-bun" style="left:290px; top:3290px; opacity:0"><!--@ bun("s05-bn", w=100) --></div>
+          <div class="photo s05-o" id="s05-rec" style="opacity:0"><img src="assets/img/about-hemor-07.jpg" alt="" /></div>
+          <div class="s05-o" id="s05-house" style="opacity:0"><!--@ house("s05-ho", w=320) --></div>
+          <div id="s05-badge" style="opacity:0">免住院</div>
+          <div id="s05-confetti"></div>
+        </div></div>
+      </div>
+
+      <script>
+        (function () {
+          /*@CUE*/
+          /*@HELPERS*/
+          const tl = gsap.timeline({ paused: true });
+          const W = "#s05-world";
+
+          // deterministic confetti around the badge
+          const cf = document.getElementById("s05-confetti");
+          const CC = ["#eb666c", "#92d1c3", "#f2b04b", "#096b72", "#f7a7ab"];
+          const CF = [];
+          for (let i = 0; i < 16; i++) {
+            const d = document.createElement("div");
+            d.className = "s05-conf"; d.id = "s05-cf" + i;
+            d.style.left = "860px"; d.style.top = "2590px"; d.style.background = CC[i % 5]; d.style.opacity = 0;
+            cf.appendChild(d);
+            const a = (i / 16) * Math.PI * 2 + 0.3;
+            CF.push([Math.cos(a) * (170 + (i % 3) * 50), Math.sin(a) * (150 + (i % 4) * 40), (i % 2 ? 1 : -1) * (120 + i * 13)]);
+          }
+          // ring arcs (circumference of r=200)
+          const C = 2 * Math.PI * 200;
+          ["#s05-arc1", "#s05-arc2"].forEach((s) => { const e = document.querySelector(s); e.style.strokeDasharray = C + " " + C; e.style.strokeDashoffset = C; });
+
+          // ---- 手術前 ----
+          tl.fromTo("#s05-chap", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 0.45);
+          tl.fromTo("#s05-rail", { scaleY: 0 }, { scaleY: 1, duration: 4.2, ease: "power1.inOut" }, 0.6);
+          const node = (n, t) => {
+            tl.fromTo("#s05-d" + n, { scale: 0 }, { scale: 1, duration: 0.35, ease: "back.out(3)" }, t - 0.1);
+            tl.fromTo("#s05-n" + n, { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, t - 0.05);
+          };
+          H.rise(tl, "#s05-h1", 0.4, 26, 0.55);
+          node(1, CUE.p1); node(2, CUE.p2); node(3, CUE.p3);
+          // broccoli + milk go on holiday
+          tl.fromTo(["#s05-br", "#s05-mk"], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.45, stagger: 0.1, ease: "back.out(2)" }, CUE.p1 + 0.3);
+          H.pop(tl, "#s05-hol", CUE.p1 + 0.8, { y: 18 }, 0.4);
+          H.bob(tl, "#s05-b", CUE.p1 + 0.8, CUE.p1 + 2.4, 8, 0.25);
+          H.bob(tl, "#s05-m", CUE.p1 + 0.9, CUE.p1 + 2.4, 8, 0.25);
+          tl.to(["#s05-br", "#s05-mk"], { x: 420, duration: 1.0, ease: "power2.in", stagger: 0.12 }, CUE.p1 + 1.9);
+          tl.to("#s05-hol", { opacity: 0, duration: 0.3 }, CUE.p1 + 2.3);
+          // the night before: 小桃 dashes off
+          H.pop(tl, "#s05-moon", CUE.p2, { rotation: -30 }, 0.45);
+          tl.fromTo("#s05-run", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, CUE.p2 + 0.2);
+          tl.fromTo("#s05-speed", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.25 }, CUE.p2 + 0.7);
+          H.pop(tl, "#s05-dash", CUE.p2 + 0.7, { x: -30 }, 0.3);
+          tl.to(["#s05-run", "#s05-speed"], { x: 520, duration: 0.55, ease: "power3.in" }, CUE.p2 + 1.1);
+          tl.to("#s05-dash", { opacity: 0, duration: 0.3 }, CUE.p2 + 1.5);
+          // 8 hours fasting: tummy rumbles
+          tl.fromTo("#s05-hun", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, CUE.p3 + 0.2);
+          H.pop(tl, "#s05-gulu", CUE.kong + 0.1, { rotation: -8 }, 0.35);
+          H.shake(tl, "#s05-hun", CUE.kong + 0.2, 0.6, 5);
+          H.shake(tl, "#s05-gulu", CUE.kong + 0.5, 0.5, 4);
+
+          // ---- scroll to 手術當天 ----
+          tl.to(W, { y: -1000, duration: 0.75, ease: "power2.inOut" }, CUE.day - 0.75);
+          tl.fromTo("#s05-h2", { opacity: 0 }, { opacity: 1, duration: 0.4 }, CUE.day - 0.6);
+          tl.fromTo("#s05-or", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, CUE.day - 0.3);
+          tl.fromTo("#s05-or img", { scale: 1.1 }, { scale: 1, duration: 8, ease: "power1.out" }, CUE.day - 0.3);
+          tl.fromTo(["#s05-bedb", "#s05-sleeper", "#s05-blk"], { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, CUE.day);
+          tl.fromTo("#s05-iv", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(2)" }, CUE.st1);
+          tl.fromTo("#s05-r1", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, CUE.st1);
+          tl.fromTo("#s05-ivb .drop", { y: 0, opacity: 1 }, { y: 18, opacity: 0.2, duration: 0.6, ease: "power1.in", repeat: 9, immediateRender: false }, CUE.st1 + 0.5);
+          // st2: tucked in with a sleep mask, Zs
+          tl.fromTo("#s05-r2", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, CUE.st2);
+          H.mood(tl, "#s05-ps", CUE.st2 + 0.5, "sleep", "smile");
+          H.acc(tl, "#s05-ps", CUE.st2 + 0.6, "mask", true, 0.3);
+          tl.to("#s05-sleeper", { y: 22, rotation: -6, transformOrigin: "50% 100%", duration: 0.8, ease: "sine.inOut" }, CUE.st2 + 0.5);
+          ["#s05-z1", "#s05-z2", "#s05-z3"].forEach((s, i) => {
+            tl.fromTo(s, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, CUE.zzz + i * 0.3);
+            tl.fromTo(s, { x: 0 }, { x: 12, duration: 0.7, ease: "sine.inOut", yoyo: true, repeat: 3, immediateRender: false }, CUE.zzz + 0.4 + i * 0.3);
+          });
+          tl.fromTo("#s05-sleeper .bob", { scale: 1 }, { scale: 1.03, svgOrigin: "130 260", duration: 0.9, ease: "sine.inOut", yoyo: true, repeat: 5, immediateRender: false }, CUE.st2 + 1.4);
+          tl.fromTo("#s05-r3", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, CUE.st3);
+
+          // ---- scroll to 回家 ----
+          tl.to(W, { y: -1950, duration: 0.6, ease: "power2.inOut" }, CUE.op - 0.65);
+          tl.fromTo("#s05-h3", { opacity: 0 }, { opacity: 1, duration: 0.35 }, CUE.op - 0.5);
+          tl.fromTo("#s05-ring", { opacity: 0, scale: 0.7, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }, CUE.op - 0.15);
+          tl.fromTo("#s05-rc", { opacity: 0 }, { opacity: 1, duration: 0.3 }, CUE.op);
+          tl.to("#s05-arc1", { strokeDashoffset: C * (1 - 1 / 3), duration: 0.6, ease: "power2.out" }, CUE.op + 0.1);
+          tl.fromTo("#s05-c1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, CUE.op + 0.1);
+          // wake: walks and eats
+          tl.to("#s05-c1", { opacity: 0, y: -14, duration: 0.2 }, CUE.wake - 0.1);
+          tl.fromTo("#s05-c2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, CUE.wake + 0.05);
+          tl.to("#s05-arc2", { strokeDashoffset: C * (1 - 0.86), duration: 2.6, ease: "power1.inOut" }, CUE.wake);
+          tl.fromTo("#s05-eat", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.8)" }, CUE.wake + 0.1);
+          tl.fromTo("#s05-bun", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(3)" }, CUE.wake + 0.5);
+          tl.fromTo("#s05-pe .bob", { y: 0 }, { y: -12, duration: 0.24, ease: "sine.inOut", yoyo: true, repeat: 7, immediateRender: false }, CUE.wake + 0.7);
+          tl.fromTo("#s05-rec", { opacity: 0, y: 60, rotation: 8 }, { opacity: 1, y: 0, rotation: 3, duration: 0.55, ease: "back.out(1.6)" }, CUE.wake + 0.3);
+          // total: the ring closes at 3 hours
+          tl.to("#s05-arc2", { strokeDashoffset: 0, duration: 0.6, ease: "power2.out" }, CUE.total);
+          tl.to("#s05-rk1", { opacity: 0, duration: 0.2 }, CUE.total);
+          tl.to("#s05-v1", { opacity: 0, y: -40, duration: 0.25 }, CUE.total);
+          tl.fromTo("#s05-v3", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, CUE.total + 0.15);
+          tl.to("#s05-c2", { opacity: 0, y: -14, duration: 0.2 }, CUE.total - 0.1);
+          tl.fromTo("#s05-c3", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, CUE.total + 0.05);
+          // badge: no hospital stay — sticker, confetti, home
+          tl.fromTo("#s05-badge", { opacity: 0, scale: 1.8, rotation: 20 }, { opacity: 1, scale: 1, rotation: 8, duration: 0.32, ease: "power3.in" }, CUE.badge - 0.1);
+          H.squash(tl, "#s05-badge", CUE.badge + 0.22, 0.1);
+          CF.forEach(([dx, dy, r], i) => {
+            tl.fromTo("#s05-cf" + i, { opacity: 1, x: 0, y: 0, rotation: 0 }, { x: dx, y: dy + 120, rotation: r, opacity: 0, duration: 1.3, ease: "power2.out", immediateRender: false }, CUE.badge + 0.22);
+          });
+          tl.to("#s05-rec", { opacity: 0, y: 40, duration: 0.3 }, CUE.badge - 0.2);
+          tl.fromTo("#s05-house", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.8)" }, CUE.badge);
+          tl.to("#s05-bun", { opacity: 0, duration: 0.2 }, CUE.badge);
+          H.mood(tl, "#s05-pe", CUE.badge, "happy", "grin");
+          tl.to("#s05-eat", { x: 270, duration: 0.8, ease: "power2.inOut" }, CUE.badge + 0.3);
+          tl.to("#s05-ho .door", { scaleX: 0.15, svgOrigin: "138 192", duration: 0.4, ease: "power2.out" }, CUE.badge + 0.6);
+          H.wave(tl, "#s05-pe .arm-r", CUE.badge + 1.1, 3, "224 186", 34);
+
+          window.__timelines["s05"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

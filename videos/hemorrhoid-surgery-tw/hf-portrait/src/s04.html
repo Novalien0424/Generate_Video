@@ -1,0 +1,168 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template id="s04-template">
+      <!--@STYLE-->
+      <style>
+        #s04-hl1 { position: absolute; left: 64px; top: 372px; font-size: 64px; }
+        #s04-hl2 { position: absolute; left: 64px; top: 452px; font-size: 104px; white-space: nowrap; }
+        #s04-photo { position: absolute; left: 724px; top: 362px; width: 292px; height: 250px; border-radius: 40px; }
+        #s04-photo img { position: absolute; left: -414px; top: -16px; width: 791px; height: 555px; object-fit: fill; transform-origin: 62% 30%; }
+        #s04-card { left: 64px; top: 660px; width: 952px; height: 790px; overflow: hidden; }
+        #s04-dia { position: absolute; left: 0; top: 0; }
+        .s04-ov { position: absolute; }
+        .s04-tag { position: absolute; font-family: "Noto Sans CJK TC", sans-serif; font-weight: 700; font-size: 44px; color: #230c33; letter-spacing: 0.04em; }
+        #s04-inner { left: 380px; top: 150px; } #s04-outer { left: 400px; top: 470px; }
+        #s04-me { left: 760px; top: 404px; }
+        #s04-shield { left: 770px; top: 150px; }
+        #s04-bye { left: 30px; top: 60px; font-size: 52px; }
+        #s04-cut { left: 26px; top: 196px; font-size: 56px; }
+        .s04-sp { position: absolute; }
+        #s04-chips { position: absolute; left: 0; top: 612px; width: 952px; height: 130px; }
+        #s04-chips .chip { position: absolute; left: 50%; top: 18px; transform: translateX(-50%); font-size: 50px; padding: 16px 36px 20px; }
+        #s04-final { position: absolute; left: 0; top: 608px; width: 952px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+        #s04-final .chip { font-size: 46px; padding: 10px 32px 14px; }
+      </style>
+
+      <div id="s04-root" class="scene" data-composition-id="s04" data-width="1080" data-height="1920" data-duration="{{DUR}}">
+        <div class="chapter" id="s04-chap"><b>04</b>我們的手術</div>
+        <div class="hl" id="s04-hl1">我們的</div>
+        <div class="hl" id="s04-hl2"><em>微創</em>痔瘡手術</div>
+        <div class="photo" id="s04-photo"><img src="assets/img/hemorrhoid-surgery-001.jpg" alt="" /></div>
+
+        <div class="card" id="s04-card">
+          <svg id="s04-dia" width="952" height="600" viewBox="0 0 952 600" aria-hidden="true">
+            <rect x="0" y="0" width="952" height="630" fill="#fffaf7" />
+            <rect x="740" y="0" width="212" height="630" fill="#fdf1e7" />
+            <rect x="330" y="0" width="280" height="630" fill="#fbe4e6" />
+            <g id="s04-sph">
+              <rect x="610" y="-10" width="130" height="650" fill="#62b6b2" stroke="#230c33" stroke-width="5" />
+              <path d="M622 120 L728 120 M622 160 L728 160 M622 200 L728 200 M622 240 L728 240 M622 280 L728 280 M622 320 L728 320 M622 360 L728 360 M622 440 L728 440 M622 480 L728 480 M622 520 L728 520 M622 560 L728 560 M622 600 L728 600" stroke="#4c9e9a" stroke-width="5" stroke-linecap="round" />
+              <rect x="636" y="296" width="78" height="62" rx="22" fill="#62b6b2" />
+              <circle cx="660" cy="318" r="6.5" fill="#230c33" /><circle cx="690" cy="318" r="6.5" fill="#230c33" />
+              <path d="M664 334 Q675 344 686 334" fill="none" stroke="#230c33" stroke-width="4.5" stroke-linecap="round" />
+              <ellipse cx="648" cy="332" rx="8" ry="5" fill="#f57f87" opacity="0.55" /><ellipse cx="702" cy="332" rx="8" ry="5" fill="#f57f87" opacity="0.55" />
+            </g>
+            <path id="s04-muc-w" d="M250 -10 Q228 30 250 70 Q272 110 250 150 Q228 190 250 230 Q272 270 250 310 Q228 350 250 390 Q272 430 250 470 Q228 510 250 550 Q272 590 250 640 L330 640 L330 -10 Z" fill="#f4b9bf" stroke="#230c33" stroke-width="5" stroke-linejoin="round" />
+            <path id="s04-muc-f" d="M252 -10 L252 640 L330 640 L330 -10 Z" fill="#f4b9bf" stroke="#230c33" stroke-width="5" opacity="0" />
+            <path id="s04-incision" opacity="0" d="M236 222 L336 222" fill="none" stroke="#c2414a" stroke-width="6" stroke-linecap="round" stroke-dasharray="4 12" />
+            <ellipse id="s04-trace" opacity="0" cx="465" cy="222" rx="104" ry="86" fill="none" stroke="#096b72" stroke-width="5" stroke-dasharray="6 12" />
+            <path d="M0 410 L952 410" stroke="#5b4a66" stroke-width="5" stroke-dasharray="16 12" />
+            <text x="22" y="458" font-family="Noto Sans CJK TC" font-weight="700" font-size="44" fill="#5b4a66">肛門口</text>
+            <rect x="248" y="18" width="86" height="56" rx="14" fill="#fffdfc" stroke="#230c33" stroke-width="3.5" />
+            <text x="291" y="58" text-anchor="middle" font-family="Noto Sans CJK TC" font-weight="700" font-size="34" fill="#230c33">黏膜</text>
+            <rect x="606" y="18" width="138" height="56" rx="14" fill="#fffdfc" stroke="#230c33" stroke-width="3.5" />
+            <text x="675" y="58" text-anchor="middle" font-family="Noto Sans CJK TC" font-weight="700" font-size="34" fill="#096b72">括約肌</text>
+            <g id="s04-laser" opacity="0">
+              <path d="M40 -20 L466 520" stroke="#f2b04b" stroke-width="16" stroke-linecap="round" opacity="0.4" />
+              <path d="M40 -20 L466 520" stroke="#fff6d8" stroke-width="5" stroke-linecap="round" stroke-dasharray="6 14" />
+            </g>
+          </svg>
+          <div class="s04-tag" id="s04-tin" style="left:412px; top:98px">內痔</div>
+          <div class="s04-tag" id="s04-tout" style="left:420px; top:424px">外痔</div>
+          <div class="s04-ov" id="s04-inner"><!--@ blob("s04-in", w=170, eyes="normal", mouth="smirk", shadow=False) --></div>
+          <div class="s04-ov" id="s04-outer"><!--@ blob("s04-out", w=140, eyes="normal", mouth="smirk", shadow=False) --></div>
+          <div class="s04-ov" id="s04-me"><!--@ peach("s04-p", w=170, eyes="normal", mouth="smile") --></div>
+          <div class="s04-ov" id="s04-shield" style="opacity:0"><!--@ shield("s04-sh", w=120) --></div>
+          <div class="bubble" id="s04-bye" style="opacity:0">掰掰～</div>
+          <div class="fun coral" id="s04-cut" style="opacity:0">小傷口</div>
+          <div class="s04-sp" id="s04-sp1" style="left:236px; top:120px; opacity:0"><!--@ sparkle("s04-k1", w=54) --></div>
+          <div class="s04-sp" id="s04-sp2" style="left:282px; top:300px; opacity:0"><!--@ sparkle("s04-k2", w=40, color="#fffdfc") --></div>
+          <div class="s04-sp" id="s04-sp3" style="left:220px; top:500px; opacity:0"><!--@ sparkle("s04-k3", w=48) --></div>
+          <div class="s04-sp" id="s04-sp4" style="left:436px; top:490px; opacity:0"><!--@ sparkle("s04-k4", w=60) --></div>
+          <div id="s04-chips">
+            <div class="chip" id="s04-c1" style="opacity:0">細細分離痔瘡組織</div>
+            <div class="chip teal" id="s04-c2" style="opacity:0">避免傷害括約肌</div>
+            <div class="chip" id="s04-c3" style="opacity:0">保留正常黏膜</div>
+            <div class="chip" id="s04-c4" style="opacity:0">平整貼回</div>
+          </div>
+          <div id="s04-final">
+            <div class="chip coral" id="s04-f1" style="opacity:0">內痔・外痔 一次處理</div>
+            <div class="chip mint" id="s04-f2" style="opacity:0">必要時 搭配雷射消融</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          /*@CUE*/
+          /*@HELPERS*/
+          const tl = gsap.timeline({ paused: true });
+          const chip = (sel, t, prev) => {
+            if (prev) tl.to(prev, { opacity: 0, y: -14, duration: 0.2 }, t - 0.12);
+            tl.fromTo(sel, { opacity: 0, y: 22, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "back.out(2)" }, t);
+          };
+
+          tl.fromTo("#s04-chap", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 0.45);
+          H.rise(tl, "#s04-hl1", 0.45, 24, 0.5);
+          H.rise(tl, "#s04-hl2", CUE.h, 30, 0.6);
+          tl.fromTo("#s04-photo", { opacity: 0, scale: 0.85, rotation: 4 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.6, ease: "back.out(1.6)" }, 0.6);
+          tl.fromTo("#s04-photo img", { scale: 1 }, { scale: 1.07, duration: 8, ease: "none" }, 0.6);
+          tl.fromTo("#s04-card", { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, CUE.h + 0.2);
+          tl.fromTo(["#s04-inner", "#s04-outer"], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.5, stagger: 0.15, ease: "back.out(2)" }, CUE.h + 0.8);
+          tl.fromTo(["#s04-tin", "#s04-tout"], { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.15 }, CUE.h + 1.0);
+          tl.fromTo("#s04-me", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(2)" }, CUE.h + 1.2);
+          H.bob(tl, "#s04-in", CUE.h + 1.4, CUE.lift, 5, 0.5);
+          H.bob(tl, "#s04-out", CUE.h + 1.6, CUE.p1, 4, 0.55);
+          H.bob(tl, "#s04-p", CUE.h + 1.8, CUE.dur, 5, 0.6);
+
+          // cut: a tiny dotted cut through the mucosa
+          tl.fromTo("#s04-incision", { opacity: 0, scaleX: 0, svgOrigin: "236 222" }, { opacity: 1, scaleX: 1, svgOrigin: "236 222", duration: 0.45, ease: "power2.out" }, CUE.cut);
+          H.pop(tl, "#s04-cut", CUE.cut + 0.1, { x: -20 }, 0.4);
+          H.pop(tl, "#s04-sp1", CUE.cut + 0.3, { rotation: -40 }, 0.35);
+          H.mood(tl, "#s04-in", CUE.cut + 0.2, "shock", "o");
+          // lift: trace it, then it packs up and leaves into the canal
+          tl.fromTo("#s04-trace", { opacity: 0, rotation: -70, scale: 0.75, svgOrigin: "465 222" }, { opacity: 1, rotation: 0, scale: 1, svgOrigin: "465 222", duration: 0.55, ease: "power2.out" }, CUE.lift);
+          tl.fromTo("#s04-trace", { strokeDashoffset: 0 }, { strokeDashoffset: -90, duration: 0.8, ease: "none", immediateRender: false }, CUE.lift);
+          chip("#s04-c1", CUE.lift + 0.1, null);
+          tl.to("#s04-cut", { opacity: 0, duration: 0.25 }, CUE.lift);
+          H.mood(tl, "#s04-in", CUE.lift + 0.5, "happy", "grin");
+          H.acc(tl, "#s04-in", CUE.lift + 0.55, "suitcase", true, 0.15);
+          tl.to("#s04-trace", { opacity: 0, duration: 0.3 }, CUE.lift + 0.6);
+          tl.to("#s04-inner", { x: -330, y: -60, duration: 0.7, ease: "power2.inOut" }, CUE.lift + 0.5);
+          tl.to("#s04-tin", { opacity: 0, duration: 0.3 }, CUE.lift + 0.7);
+          H.wave(tl, "#s04-in .arm-l", CUE.lift + 1.1, 5, "30 92", -30);
+          H.pop(tl, "#s04-bye", CUE.lift + 1.0, { y: 16 }, 0.38);
+          H.wave(tl, "#s04-p .arm-l", CUE.lift + 1.2, 4, "36 186", -30);
+          tl.to(["#s04-inner", "#s04-bye"], { y: -320, opacity: 0, duration: 0.6, ease: "power2.in" }, CUE.safe + 0.9);
+          // safe: the sphincter is kept safe (shield, no tick)
+          chip("#s04-c2", CUE.safe, "#s04-c1");
+          H.pop(tl, "#s04-shield", CUE.safe + 0.1, { rotation: -20 }, 0.45);
+          tl.fromTo("#s04-sph", { filter: "drop-shadow(0 0 0 rgba(9,107,114,0))" }, { filter: "drop-shadow(0 0 18px rgba(9,107,114,0.8))", duration: 0.4, yoyo: true, repeat: 3, immediateRender: false }, CUE.safe + 0.1);
+          tl.fromTo("#s04-shield", { y: 0 }, { y: -10, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 3, immediateRender: false }, CUE.safe + 0.7);
+          // keep + flat: mucosa kept, then smoothed back flat
+          chip("#s04-c3", CUE.keep, "#s04-c2");
+          tl.fromTo("#s04-muc-w", { filter: "drop-shadow(0 0 0 rgba(235,102,108,0))" }, { filter: "drop-shadow(0 0 16px rgba(235,102,108,0.9))", duration: 0.45, yoyo: true, repeat: 1, immediateRender: false }, CUE.keep2 - 0.1);
+          tl.to("#s04-incision", { opacity: 0, duration: 0.3 }, CUE.flat - 0.1);
+          tl.to("#s04-muc-w", { opacity: 0, duration: 0.6, ease: "power1.inOut" }, CUE.flat);
+          tl.to("#s04-muc-f", { opacity: 1, duration: 0.6, ease: "power1.inOut" }, CUE.flat);
+          chip("#s04-c4", CUE.flat, "#s04-c3");
+          ["#s04-sp1", "#s04-sp2", "#s04-sp3"].forEach((s, i) => H.pop(tl, s, CUE.flat + 0.2 + i * 0.15, { rotation: 60 }, 0.35));
+          tl.to(["#s04-sp1", "#s04-sp2", "#s04-sp3"], { opacity: 0, duration: 0.3 }, CUE.p1 - 0.2);
+          H.mood(tl, "#s04-p", CUE.flat + 0.3, "happy", "grin");
+          // p1: the outer one leaves too; p2: laser when needed
+          tl.to("#s04-c4", { opacity: 0, duration: 0.2 }, CUE.p1 - 0.12);
+          tl.fromTo("#s04-f1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.42, ease: "back.out(2)" }, CUE.p1);
+          H.mood(tl, "#s04-out", CUE.p1 + 0.2, "happy", "grin");
+          H.acc(tl, "#s04-out", CUE.p1 + 0.25, "suitcase", true, 0.15);
+          tl.to("#s04-tout", { opacity: 0, duration: 0.3 }, CUE.p1 + 0.3);
+          tl.to("#s04-outer", { x: -340, y: 40, duration: 0.8, ease: "power2.inOut" }, CUE.p1 + 0.4);
+          H.wave(tl, "#s04-out .arm-l", CUE.p1 + 1.1, 2, "30 92", -30);
+          tl.to("#s04-outer", { y: 340, opacity: 0, duration: 0.6, ease: "power2.in" }, CUE.p1 + 1.9);
+          H.mood(tl, "#s04-p", CUE.p1 + 0.3, "wink", "smile");
+          tl.fromTo("#s04-f2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.42, ease: "back.out(2)" }, CUE.p2);
+          tl.fromTo("#s04-laser", { opacity: 0 }, { opacity: 1, duration: 0.25 }, CUE.p2 + 0.2);
+          tl.fromTo("#s04-laser path", { strokeDashoffset: 0 }, { strokeDashoffset: -120, duration: 1.4, ease: "none", immediateRender: false }, CUE.p2 + 0.2);
+          H.pop(tl, "#s04-sp4", CUE.p2 + 0.5, { rotation: 90 }, 0.4);
+          tl.to("#s04-laser", { opacity: 0, duration: 0.4 }, CUE.p2 + 1.6);
+          tl.fromTo("#s04-sp4", { rotation: 0 }, { rotation: 180, duration: 1.6, ease: "none", immediateRender: false }, CUE.p2 + 0.9);
+
+          window.__timelines["s04"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>
