@@ -1,0 +1,191 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template id="s06-template">
+      <style>
+        @font-face { font-family: "Noto Sans CJK TC"; font-weight: 400; src: url("assets/fonts/sans-400.woff2") format("woff2"), local("Noto Sans CJK TC"); }
+        @font-face { font-family: "Noto Sans CJK TC"; font-weight: 500; src: url("assets/fonts/sans-500.woff2") format("woff2"), local("Noto Sans CJK TC Medium"); }
+        @font-face { font-family: "Noto Sans CJK TC"; font-weight: 700; src: url("assets/fonts/sans-700.woff2") format("woff2"), local("Noto Sans CJK TC Bold"); }
+        @font-face { font-family: "Noto Serif CJK TC"; font-weight: 600; src: url("assets/fonts/serif-600.woff2") format("woff2"), local("Noto Serif CJK TC SemiBold"); }
+        @font-face { font-family: "Noto Serif CJK TC"; font-weight: 700; src: url("assets/fonts/serif-700.woff2") format("woff2"), local("Noto Serif CJK TC Bold"); }
+        #s06-root { position: absolute; inset: 0; overflow: hidden; color: #230c33; font-family: "Noto Sans CJK TC", sans-serif; }
+        #s06-root .phase { position: absolute; inset: 0; }
+        .s06-chapter { position: absolute; left: 120px; top: 62px; font-size: 28px; font-weight: 500; letter-spacing: 0.16em; color: #096b72; }
+        .s06-chapter b { font-family: "Noto Serif CJK TC", serif; font-weight: 700; color: #c2414a; margin-right: 14px; }
+        #s06-h { position: absolute; left: 120px; top: 118px; font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 80px; letter-spacing: 0.05em; }
+        #s06-h em { font-style: normal; color: #d55c62; }
+        .s06-card { position: absolute; border-radius: 34px; background: #fffdfc; border: 3px solid #f0d6d8; box-shadow: 0 22px 56px rgba(35,12,51,0.08); padding: 34px 40px; }
+        #s06-a { left: 120px; top: 258px; width: 780px; height: 232px; }
+        #s06-b { left: 120px; top: 514px; width: 780px; height: 350px; }
+        #s06-c { left: 940px; top: 258px; width: 860px; height: 232px; }
+        #s06-d { left: 940px; top: 514px; width: 860px; height: 350px; }
+        .s06-t { font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 46px; letter-spacing: 0.04em; }
+        .s06-s { margin-top: 4px; font-size: 30px; font-weight: 500; color: #5b4a66; letter-spacing: 0.04em; }
+        .s06-pills { margin-top: 26px; display: flex; gap: 14px; }
+        .s06-pill { flex: none; white-space: nowrap; display: flex; align-items: center; gap: 10px; padding: 12px 24px 12px 14px; border-radius: 999px; background: #e6f4f0; border: 2px solid #a9dccf;
+          font-size: 34px; font-weight: 700; color: #096b72; letter-spacing: 0.06em; }
+        .s06-pill svg { width: 34px; height: 34px; }
+        #s06-days { margin-top: 22px; display: flex; gap: 14px; }
+        .s06-day { position: relative; width: 66px; height: 66px; border-radius: 50%; border: 3px solid #ebc9cc; background: #fbe2e3; }
+        .s06-day svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+        .s06-day .num { position: absolute; left: 50%; top: -30px; width: 40px; margin-left: -20px; text-align: center; font-size: 22px; font-weight: 700; color: #8a3c48; }
+        #s06-meds { margin-top: 30px; display: flex; align-items: center; gap: 18px; font-size: 32px; font-weight: 500; letter-spacing: 0.04em; }
+        #s06-meds .m1 { padding: 10px 24px; border-radius: 999px; background: #fbeff0; border: 2px solid #ebc9cc; color: #230c33; font-weight: 700; }
+        #s06-meds svg { width: 46px; height: 22px; }
+        #s06-meds .m2 { color: #096b72; font-weight: 700; }
+        .s06-row { display: flex; align-items: center; gap: 22px; }
+        .s06-ic { flex: none; width: 92px; height: 92px; border-radius: 26px; background: #fbeff0; display: flex; align-items: center; justify-content: center; }
+        .s06-ic svg { width: 60px; height: 60px; overflow: visible; }
+        #s06-badges { margin-top: 18px; display: flex; gap: 14px; }
+        .s06-badge { display: flex; align-items: center; gap: 10px; padding: 10px 24px; border-radius: 999px; background: #096b72; color: #fffdfc;
+          font-size: 32px; font-weight: 700; letter-spacing: 0.06em; box-shadow: 0 14px 30px rgba(9,107,114,0.28); }
+        #s06-d .s06-row + .s06-row { margin-top: 34px; }
+        #s06-note { position: absolute; left: 50%; top: 320px; width: 1240px; margin-left: -620px; padding: 56px 64px; border-radius: 40px; background: #fffdfc;
+          border: 3px solid #a9dccf; box-shadow: 0 36px 90px rgba(35,12,51,0.16); display: flex; align-items: center; gap: 50px; }
+        #s06-note svg { width: 170px; height: 170px; flex: none; overflow: visible; }
+        #s06-note .n1 { font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 66px; letter-spacing: 0.04em; }
+        #s06-note .n1 em { font-style: normal; color: #096b72; }
+        #s06-note .n2 { margin-top: 16px; font-size: 40px; font-weight: 500; color: #5b4a66; letter-spacing: 0.04em; }
+        .s06-spark { position: absolute; width: 40px; height: 40px; }
+      </style>
+
+      <div id="s06-root" data-composition-id="s06" data-width="1920" data-height="1080" data-duration="28.53">
+        <div class="phase" id="s06-main" data-layout-allow-overlap data-layout-allow-occlusion>
+          <div class="s06-chapter"><b>05</b>術後恢復</div>
+          <div id="s06-h">回家以後，<em>這樣照顧</em></div>
+
+          <div class="s06-card" id="s06-a">
+            <div class="s06-t">日常活動都可以照常</div>
+            <div class="s06-pills">
+              <div class="s06-pill" id="s06-q1"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#096b72" /><path d="M9.5 17.5 L15 23 L25 12" fill="none" stroke="#fffdfc" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" /></svg>坐</div>
+              <div class="s06-pill" id="s06-q2"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#096b72" /><path d="M9.5 17.5 L15 23 L25 12" fill="none" stroke="#fffdfc" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" /></svg>站</div>
+              <div class="s06-pill" id="s06-q3"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#096b72" /><path d="M9.5 17.5 L15 23 L25 12" fill="none" stroke="#fffdfc" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" /></svg>走路</div>
+              <div class="s06-pill" id="s06-q4"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#096b72" /><path d="M9.5 17.5 L15 23 L25 12" fill="none" stroke="#fffdfc" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" /></svg>正常排便</div>
+            </div>
+          </div>
+
+          <div class="s06-card" id="s06-b">
+            <div class="s06-t">頭一週左右</div>
+            <div class="s06-s">排便時會比較不舒服</div>
+            <div id="s06-days"></div>
+            <div id="s06-meds"><span class="m1">止痛藥＋軟便劑</span><svg viewBox="0 0 46 22"><path d="M2 11 L40 11 M30 3 L42 11 L30 19" fill="none" stroke="#096b72" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="m2">多半就能緩解</span></div>
+          </div>
+
+          <div class="s06-card" id="s06-c">
+            <div class="s06-row">
+              <div class="s06-ic"><svg viewBox="0 0 60 60"><path id="s06-water" d="M22 8 C 14 20, 10 27, 10 34 A 12 12 0 0 0 34 34 C 34 27, 30 20, 22 8 Z" fill="#92d1c3" /><rect x="34" y="28" width="20" height="12" rx="4" fill="#eb666c" /><rect x="48" y="30" width="8" height="8" rx="2" fill="#c2414a" /></svg></div>
+              <div><div class="s06-t">溫水沖洗、擦藥膏就好</div>
+                <div id="s06-badges">
+                  <div class="s06-badge" id="s06-nochange"><svg viewBox="0 0 34 34" width="32" height="32"><circle cx="17" cy="17" r="16" fill="#fffdfc" /><path d="M9.5 17.5 L15 23 L25 12" fill="none" stroke="#096b72" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" /></svg>不用換藥</div>
+                  <div class="s06-badge" id="s06-nositz"><svg viewBox="0 0 34 34" width="32" height="32"><circle cx="17" cy="17" r="16" fill="#fffdfc" /><path d="M9.5 17.5 L15 23 L25 12" fill="none" stroke="#096b72" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" /></svg>不用坐浴</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="s06-card" id="s06-d">
+            <div class="s06-row" id="s06-d1">
+              <div class="s06-ic"><svg viewBox="0 0 60 60"><rect x="8" y="12" width="44" height="40" rx="8" fill="#fffdfc" stroke="#eb666c" stroke-width="4" /><path d="M8 24 H52" stroke="#eb666c" stroke-width="4" /><path d="M20 6 V16 M40 6 V16" stroke="#c2414a" stroke-width="4" stroke-linecap="round" /><circle cx="22" cy="36" r="4" fill="#eb666c" /><circle cx="34" cy="36" r="4" fill="#eb666c" /></svg></div>
+              <div><div class="s06-t">休息兩三天，再上班</div><div class="s06-s">給傷口一點時間</div></div>
+            </div>
+            <div class="s06-row" id="s06-d2">
+              <div class="s06-ic"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="22" fill="#fffdfc" stroke="#c2414a" stroke-width="4" /><rect x="22" y="20" width="5" height="20" rx="2" fill="#c2414a" /><rect x="33" y="20" width="5" height="20" rx="2" fill="#c2414a" /></svg></div>
+              <div><div class="s06-t">兩週內避免激烈運動</div><div class="s06-s">也避免蹲舉重物</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="phase" id="s06-n" style="opacity:0" data-layout-allow-overlap data-layout-allow-occlusion>
+          <div id="s06-note">
+            <svg viewBox="0 0 170 170"><circle cx="85" cy="85" r="82" fill="#ddf1ec" />
+              <g id="s06-leaf"><path d="M48 112 C 48 70, 80 46, 124 44 C 124 90, 100 120, 60 120 Z" fill="#92d1c3" /><path d="M54 118 C 72 96, 92 78, 116 54" fill="none" stroke="#096b72" stroke-width="5" stroke-linecap="round" /></g>
+            </svg>
+            <div>
+              <div class="n1" data-layout-allow-overlap data-layout-allow-occlusion>保持<em data-layout-allow-overlap data-layout-allow-occlusion>排便順暢</em></div>
+              <div class="n2" data-layout-allow-overlap data-layout-allow-occlusion>就能降低痔瘡復發的機會</div>
+            </div>
+          </div>
+          <svg class="s06-spark" id="s06-sp1" style="left:420px; top:300px" viewBox="-12 -12 24 24"><path d="M0 -11 L2.6 -2.6 L11 0 L2.6 2.6 L0 11 L-2.6 2.6 L-11 0 L-2.6 -2.6 Z" fill="#f2b04b" /></svg>
+          <svg class="s06-spark" id="s06-sp2" style="left:1460px; top:330px; width:30px; height:30px" viewBox="-12 -12 24 24"><path d="M0 -11 L2.6 -2.6 L11 0 L2.6 2.6 L0 11 L-2.6 2.6 L-11 0 L-2.6 -2.6 Z" fill="#92d1c3" /></svg>
+          <svg class="s06-spark" id="s06-sp3" style="left:1440px; top:600px; width:26px; height:26px" viewBox="-12 -12 24 24"><path d="M0 -11 L2.6 -2.6 L11 0 L2.6 2.6 L0 11 L-2.6 2.6 L-11 0 L-2.6 -2.6 Z" fill="#eb666c" /></svg>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const CUE = /*CUE*/{"a": 1.086, "q1": 1.646, "q2": 1.966, "q3": 2.226, "q4": 4.747, "b": 6.725, "meds": 9.386, "relief": 10.907, "c": 13.668, "ointment": 15.248, "nochange": 16.829, "nositz": 17.909, "d1": 18.91, "d2": 20.971, "note": 23.572, "lines": [[1.086, 3.996], [4.447, 6.137], [6.725, 9.336], [9.386, 12.577], [13.668, 16.239], [16.829, 18.86], [18.91, 20.821], [20.971, 23.141], [23.572, 26.943]], "speechEnd": 26.943, "dur": 28.53}/*END-CUE*/;
+          const tl = gsap.timeline({ paused: true });
+
+          // seven little day-faces: frown → smile as the week goes by
+          const daysEl = document.getElementById("s06-days");
+          for (let i = 0; i < 7; i++) {
+            const d = document.createElement("div");
+            d.className = "s06-day";
+            d.id = "s06-day" + i;
+            d.innerHTML =
+              '<svg viewBox="0 0 66 66"><circle cx="24" cy="29" r="3.4" fill="#230c33"/><circle cx="42" cy="29" r="3.4" fill="#230c33"/>' +
+              '<path class="frown" d="M24 45 Q33 38 42 45" fill="none" stroke="#230c33" stroke-width="3" stroke-linecap="round"/>' +
+              '<path class="smile" d="M24 40 Q33 48 42 40" fill="none" stroke="#230c33" stroke-width="3" stroke-linecap="round" opacity="0"/></svg>';
+            daysEl.appendChild(d);
+          }
+
+          tl.fromTo(".s06-chapter", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.45);
+          tl.fromTo("#s06-h", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.5);
+
+          // card A: everyday activity
+          tl.fromTo("#s06-a", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, CUE.a - 0.2);
+          [["#s06-q1", CUE.q1], ["#s06-q2", CUE.q2], ["#s06-q3", CUE.q3], ["#s06-q4", CUE.q4]].forEach(([s, t]) =>
+            tl.fromTo(s, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2.2)" }, t));
+
+          // card B: the first week
+          tl.fromTo("#s06-b", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, CUE.b - 0.2);
+          for (let i = 0; i < 7; i++) tl.fromTo("#s06-day" + i, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, CUE.b + 0.3 + i * 0.07);
+          tl.fromTo("#s06-meds .m1", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.55, ease: "back.out(1.6)" }, CUE.meds);
+          tl.fromTo(["#s06-meds svg", "#s06-meds .m2"], { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, CUE.relief);
+          const mint = ["#f7c9cc", "#f1d0cf", "#e3dcd3", "#d4e5da", "#c3e6dc", "#b2e0d4", "#a3dccf"];
+          const borders = ["#ebc9cc", "#e7cdcd", "#d8d8cf", "#c3dcd2", "#b0dacf", "#9fd6c9", "#92d1c3"];
+          for (let i = 0; i < 7; i++) {
+            const t = CUE.relief + 0.1 + i * 0.13;
+            tl.to("#s06-day" + i, { backgroundColor: mint[i], borderColor: borders[i], duration: 0.4, ease: "power1.out" }, t);
+            tl.to("#s06-day" + i + " .frown", { opacity: 0, duration: 0.25 }, t + 0.1);
+            tl.to("#s06-day" + i + " .smile", { opacity: 1, duration: 0.25 }, t + 0.1);
+            tl.to("#s06-day" + i, { y: -10, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1 }, t + 0.1);
+          }
+
+          // card C: simple care
+          tl.fromTo("#s06-c", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, CUE.c - 0.2);
+          tl.fromTo("#s06-water", { y: -8 }, { y: 4, duration: 0.4, ease: "bounce.out", yoyo: true, repeat: 3 }, CUE.c + 0.4);
+          // the care icon bobs gently until the badges arrive
+          const BOB = 0.45, bobN = Math.max(1, Math.floor((CUE.nositz + 0.6 - CUE.c - 0.4) / BOB));
+          tl.fromTo("#s06-c .s06-ic", { y: 0 }, { y: -7, duration: BOB, ease: "sine.inOut", yoyo: true, repeat: bobN % 2 ? bobN : bobN - 1, immediateRender: false }, CUE.c + 0.4);
+          tl.fromTo("#s06-nochange", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2.2)" }, CUE.nochange);
+          tl.fromTo("#s06-nositz", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2.2)" }, CUE.nositz);
+
+          // card D: rest + no strenuous exercise
+          tl.fromTo("#s06-d", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, CUE.d1 - 0.2);
+          tl.fromTo("#s06-d1", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, CUE.d1);
+          tl.fromTo("#s06-d2", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, CUE.d2);
+          tl.fromTo("#s06-d2 .s06-ic", { rotation: -10 }, { rotation: 10, duration: 0.15, ease: "sine.inOut", yoyo: true, repeat: 5 }, CUE.d2 + 0.4);
+
+          // closing note (the grid recedes)
+          tl.to("#s06-main", { opacity: 0.2, filter: "blur(8px)", duration: 0.7, ease: "sine.inOut" }, CUE.note - 0.25);
+          tl.fromTo("#s06-n", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "sine.out" }, CUE.note - 0.15);
+          tl.fromTo("#s06-note", { y: 60, scale: 0.96 }, { y: 0, scale: 1, duration: 0.8, ease: "back.out(1.4)" }, CUE.note - 0.15);
+          tl.fromTo("#s06-note .n2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, CUE.note + 1.3);
+          const LEAF = 0.9, leafN = Math.max(3, Math.floor((CUE.dur - CUE.note - 0.3) / LEAF));
+          tl.fromTo("#s06-leaf", { rotation: -8, svgOrigin: "60 118" }, { rotation: 8, svgOrigin: "60 118", duration: LEAF, ease: "sine.inOut", yoyo: true, repeat: leafN % 2 ? leafN : leafN - 1 }, CUE.note + 0.3);
+          tl.fromTo("#s06-note", { scale: 1 }, { scale: 1.035, duration: CUE.dur - CUE.note - 0.7, ease: "none", immediateRender: false }, CUE.note + 0.7);
+          [["#s06-sp1", 0], ["#s06-sp2", 0.3], ["#s06-sp3", 0.6]].forEach(([s, d], i) => {
+            tl.fromTo(s, { opacity: 0, scale: 0, rotation: -45 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.5, ease: "back.out(2.4)" }, CUE.note + 0.5 + d);
+            tl.to(s, { scale: 0.6, opacity: 0.5, duration: 0.6 + i * 0.1, ease: "sine.inOut", yoyo: true, repeat: 2 }, CUE.note + 1.0 + d);
+          });
+
+          window.__timelines["s06"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

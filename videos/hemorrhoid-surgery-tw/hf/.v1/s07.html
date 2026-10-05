@@ -1,0 +1,164 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template id="s07-template">
+      <style>
+        @font-face { font-family: "Noto Sans CJK TC"; font-weight: 400; src: url("assets/fonts/sans-400.woff2") format("woff2"), local("Noto Sans CJK TC"); }
+        @font-face { font-family: "Noto Sans CJK TC"; font-weight: 500; src: url("assets/fonts/sans-500.woff2") format("woff2"), local("Noto Sans CJK TC Medium"); }
+        @font-face { font-family: "Noto Sans CJK TC"; font-weight: 700; src: url("assets/fonts/sans-700.woff2") format("woff2"), local("Noto Sans CJK TC Bold"); }
+        @font-face { font-family: "Noto Serif CJK TC"; font-weight: 600; src: url("assets/fonts/serif-600.woff2") format("woff2"), local("Noto Serif CJK TC SemiBold"); }
+        @font-face { font-family: "Noto Serif CJK TC"; font-weight: 700; src: url("assets/fonts/serif-700.woff2") format("woff2"), local("Noto Serif CJK TC Bold"); }
+        #s07-root { position: absolute; inset: 0; overflow: hidden; color: #230c33; font-family: "Noto Sans CJK TC", sans-serif; }
+        #s07-root .phase { position: absolute; inset: 0; }
+        .s07-chapter { position: absolute; left: 120px; top: 62px; font-size: 28px; font-weight: 500; letter-spacing: 0.16em; color: #096b72; }
+        .s07-chapter b { font-family: "Noto Serif CJK TC", serif; font-weight: 700; color: #d55c62; margin-right: 14px; }
+        /* A: the doctor */
+        #s07-portrait { position: absolute; left: 120px; top: 140px; width: 560px; height: 720px; border-radius: 280px 280px 40px 40px; overflow: hidden;
+          background: #fbe2e3; border: 4px solid #fffdfc; box-shadow: 0 36px 90px rgba(35,12,51,0.16); }
+        #s07-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 6%; transform-origin: 50% 30%; }
+        #s07-bio { position: absolute; left: 790px; top: 190px; width: 1010px; }
+        #s07-name { font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 108px; letter-spacing: 0.06em; }
+        #s07-name small { font-size: 56px; color: #5b4a66; margin-left: 18px; }
+        #s07-roles { margin-top: 14px; font-size: 32px; font-weight: 500; line-height: 1.6; color: #5b4a66; letter-spacing: 0.04em; }
+        #s07-stats { margin-top: 48px; display: flex; gap: 32px; }
+        .s07-stat { flex: 1; padding: 34px 40px; border-radius: 34px; background: #fffdfc; border: 3px solid #f0d6d8; box-shadow: 0 22px 56px rgba(35,12,51,0.08); }
+        .s07-stat .v { font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 96px; line-height: 1.05; color: #c2414a; letter-spacing: 0.02em; }
+        .s07-stat .v .num { display: inline-block; min-width: 1.15em; font-variant-numeric: tabular-nums; }
+        .s07-stat .v small { font-size: 46px; margin-left: 6px; }
+        .s07-stat .l { margin-top: 10px; font-size: 34px; font-weight: 500; letter-spacing: 0.06em; color: #230c33; }
+        /* B: the team */
+        #s07-team { position: absolute; left: 120px; top: 150px; width: 900px; height: 631px; border-radius: 36px; overflow: hidden;
+          border: 4px solid #fffdfc; box-shadow: 0 36px 90px rgba(35,12,51,0.16); }
+        #s07-team img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 40%; }
+        #s07-with { position: absolute; left: 160px; top: 728px; padding: 14px 36px; border-radius: 999px; background: #eb666c; color: #fffdfc;
+          font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 44px; letter-spacing: 0.08em; box-shadow: 0 18px 40px rgba(194,65,74,0.32); }
+        #s07-right { position: absolute; left: 1080px; top: 150px; width: 720px; }
+        #s07-bh { font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 96px; letter-spacing: 0.06em; }
+        #s07-bh em { font-style: normal; color: #d55c62; }
+        .s07-chip { margin-top: 22px; display: flex; align-items: center; gap: 16px; font-size: 40px; font-weight: 700; letter-spacing: 0.05em; }
+        .s07-chip .ic { width: 64px; height: 64px; border-radius: 20px; background: #e6f4f0; display: flex; align-items: center; justify-content: center; }
+        .s07-chip svg { width: 40px; height: 40px; }
+        #s07-rooms-l { margin-top: 44px; font-size: 30px; font-weight: 500; letter-spacing: 0.1em; color: #096b72; }
+        #s07-rooms { margin-top: 16px; display: flex; gap: 18px; }
+        .s07-room { width: 228px; }
+        .s07-room .ph { width: 228px; height: 168px; border-radius: 22px; overflow: hidden; border: 3px solid #fffdfc; box-shadow: 0 14px 34px rgba(35,12,51,0.12); }
+        .s07-room img { width: 100%; height: 100%; object-fit: cover; }
+        .s07-room .lb { margin-top: 10px; text-align: center; font-size: 30px; font-weight: 700; letter-spacing: 0.08em; }
+        /* C: end card */
+        #s07-end-l { position: absolute; left: 120px; top: 170px; width: 940px; }
+        #s07-mark { display: flex; align-items: center; gap: 14px; font-family: "Noto Serif CJK TC", serif; font-weight: 600; font-size: 34px; letter-spacing: 0.1em; }
+        #s07-mark .dot { width: 16px; height: 16px; border-radius: 50%; background: #eb666c; }
+        #s07-e1 { margin-top: 40px; font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 128px; letter-spacing: 0.05em; line-height: 1.15; }
+        #s07-e2 { margin-top: 26px; font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 60px; letter-spacing: 0.05em; color: #c2414a; }
+        #s07-e3 { margin-top: 22px; font-size: 40px; font-weight: 500; letter-spacing: 0.06em; color: #5b4a66; }
+        #s07-info { position: absolute; left: 1100px; top: 170px; width: 700px; padding: 46px 44px; border-radius: 40px; background: #fffdfc; border: 3px solid #ebc9cc;
+          box-shadow: 0 36px 90px rgba(35,12,51,0.14); }
+        .s07-ir { display: flex; align-items: flex-start; gap: 18px; font-size: 30px; font-weight: 500; line-height: 1.45; letter-spacing: 0.03em; }
+        .s07-ir + .s07-ir { margin-top: 24px; }
+        .s07-ir svg { flex: none; width: 44px; height: 44px; margin-top: 2px; }
+        .s07-ir .big { font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 46px; letter-spacing: 0.04em; color: #230c33; }
+        #s07-cta { margin-top: 34px; display: flex; align-items: center; justify-content: center; gap: 14px; padding: 22px 0; border-radius: 999px; background: #eb666c;
+          color: #fffdfc; font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 44px; letter-spacing: 0.12em; box-shadow: 0 18px 40px rgba(194,65,74,0.30); }
+        #s07-note { position: absolute; left: 0; right: 0; bottom: 70px; text-align: center; font-size: 26px; font-weight: 500; letter-spacing: 0.06em; color: #5b4a66; }
+      </style>
+
+      <div id="s07-root" data-composition-id="s07" data-width="1920" data-height="1080" data-duration="24.728">
+        <div class="phase" id="s07-a">
+          <div class="s07-chapter" data-layout-allow-overlap><b data-layout-allow-overlap>06</b>交給我們</div>
+          <div id="s07-portrait"><img src="assets/img/dr-zhong.jpg" alt="鍾雲霓醫師" /></div>
+          <div id="s07-bio">
+            <div id="s07-name">鍾雲霓<small>醫師</small></div>
+            <div id="s07-roles">鍾雲霓外科診所院長　｜　日本大腸肛門醫學會會員<br />專注微創痔瘡手術</div>
+            <div id="s07-stats">
+              <div class="s07-stat" id="s07-st1"><div class="v"><span class="num" id="s07-count">0</span><small>年以上</small></div><div class="l">外科經驗</div></div>
+              <div class="s07-stat" id="s07-st2"><div class="v">近萬例</div><div class="l">微創痔瘡手術</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="phase" id="s07-b" style="opacity:0">
+          <div class="s07-chapter" data-layout-allow-overlap><b data-layout-allow-overlap>06</b>交給我們</div>
+          <div id="s07-team"><img src="assets/img/dr-hemor-02.jpg" alt="鍾雲霓醫療團隊" /></div>
+          <div id="s07-with">每一步，都陪著你</div>
+          <div id="s07-right">
+            <div id="s07-bh">交給<em>我們</em></div>
+            <div class="s07-chip" id="s07-c1"><span class="ic"><svg viewBox="0 0 40 40"><circle cx="14" cy="13" r="6" fill="#096b72" /><circle cx="27" cy="13" r="6" fill="#92d1c3" /><path d="M3 34 C 3 25, 9 21, 14 21 C 19 21, 25 25, 25 34 Z" fill="#096b72" /><path d="M18 34 C 18 26, 22 21, 27 21 C 32 21, 37 25, 37 34 Z" fill="#92d1c3" /></svg></span>全女性醫護團隊</div>
+            <div class="s07-chip" id="s07-c2"><span class="ic"><svg viewBox="0 0 40 40"><path d="M20 4 L33 9 V19 C33 28 27 34 20 36 C13 34 7 28 7 19 V9 Z" fill="#096b72" /><path d="M20 12 V26 M13 19 H27" stroke="#fffdfc" stroke-width="4" stroke-linecap="round" /></svg></span>麻醉專科醫師把關</div>
+            <div id="s07-rooms-l">從術前準備到恢復室</div>
+            <div id="s07-rooms">
+              <div class="s07-room" id="s07-r1"><div class="ph"><img src="assets/img/about-hemor-05.jpg" alt="" /></div><div class="lb">術前準備</div></div>
+              <div class="s07-room" id="s07-r2"><div class="ph"><img src="assets/img/about-hemor-06.jpg" alt="" /></div><div class="lb">手術</div></div>
+              <div class="s07-room" id="s07-r3"><div class="ph"><img src="assets/img/about-hemor-07.jpg" alt="" /></div><div class="lb">恢復室</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="phase" id="s07-c" style="opacity:0">
+          <div id="s07-end-l">
+            <div id="s07-mark"><span class="dot"></span>鍾雲霓微創痔瘡診所</div>
+            <div id="s07-e1">痔瘡，<br />不用再忍</div>
+            <div id="s07-e2">先來門診，讓我們幫你看看</div>
+            <div id="s07-e3">再一起決定適合你的治療方式</div>
+          </div>
+          <div id="s07-info">
+            <div class="s07-ir"><svg viewBox="0 0 44 44"><path d="M22 4 C 13 4, 8 11, 8 18 C 8 28, 22 40, 22 40 C 22 40, 36 28, 36 18 C 36 11, 31 4, 22 4 Z" fill="#eb666c" /><circle cx="22" cy="18" r="5.5" fill="#fffdfc" /></svg><div>台北市大安區信義路三段149號10樓<br />（如一診所｜信義農會大樓）</div></div>
+            <div class="s07-ir"><svg viewBox="0 0 44 44"><rect x="9" y="5" width="26" height="28" rx="8" fill="#096b72" /><rect x="14" y="11" width="16" height="9" rx="2" fill="#ddf1ec" /><circle cx="16" cy="26" r="2.4" fill="#ddf1ec" /><circle cx="28" cy="26" r="2.4" fill="#ddf1ec" /><path d="M13 39 L17 33 M31 39 L27 33" stroke="#096b72" stroke-width="3" stroke-linecap="round" /></svg><div>捷運大安站 1 號出口</div></div>
+            <div class="s07-ir"><svg viewBox="0 0 44 44"><path d="M12 5 L18 5 L21 14 L16 18 C 18 24, 21 27, 27 29 L31 24 L40 27 L40 33 C 40 37, 37 40, 33 40 C 18 39, 5 26, 4 11 C 4 7, 7 5, 12 5 Z" fill="#eb666c" /></svg><div class="big">(02) 2755-0077</div></div>
+            <div class="s07-ir"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="17" fill="none" stroke="#096b72" stroke-width="3.5" /><path d="M5 22 H39 M22 5 C 14 13, 14 31, 22 39 M22 5 C 30 13, 30 31, 22 39" fill="none" stroke="#096b72" stroke-width="3" /></svg><div>www.hemordr.com</div></div>
+            <div id="s07-cta">預約門診諮詢</div>
+          </div>
+          <div id="s07-note">本影片為衛教說明，實際治療方式請依醫師評估。</div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          const countEl = document.getElementById("s07-count");
+          const count = { v: 0 };
+
+          // ---- A: Dr. 鍾 ----
+          tl.fromTo("#s07-a .s07-chapter", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.45);
+          tl.fromTo("#s07-portrait", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 1.0, ease: "power3.out" }, 0.4);
+          tl.fromTo("#s07-portrait img", { scale: 1.1 }, { scale: 1.0, duration: 7, ease: "sine.out" }, 0.4);
+          tl.fromTo("#s07-name", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.75);
+          tl.fromTo("#s07-roles", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 1.2);
+          tl.fromTo("#s07-st1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 1.75);
+          tl.to(count, { v: 15, duration: 1.4, ease: "power2.out", onUpdate: () => { countEl.textContent = String(Math.round(count.v)); } }, 1.9);
+          tl.fromTo("#s07-count", { scale: 0.7 }, { scale: 1, duration: 1.4, ease: "power2.out" }, 1.9);
+          tl.fromTo("#s07-st2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 4.12);
+
+          // ---- A -> B: the team ----
+          tl.to("#s07-a", { opacity: 0, filter: "blur(16px)", duration: 0.7, ease: "sine.inOut" }, 6.85);
+          tl.fromTo("#s07-b", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out" }, 6.95);
+          tl.fromTo("#s07-team", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.9, ease: "power3.out" }, 7.0);
+          tl.fromTo("#s07-team img", { scale: 1.0 }, { scale: 1.08, duration: 8, ease: "none" }, 7.0);
+          tl.fromTo("#s07-bh", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 7.15);
+          tl.fromTo("#s07-c1", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 7.47);
+          tl.fromTo("#s07-c2", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 9.04);
+          tl.fromTo("#s07-rooms-l", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.out" }, 10.8);
+          [["#s07-r1", 10.95], ["#s07-r2", 11.45], ["#s07-r3", 12.0]].forEach(([s, t]) =>
+            tl.fromTo(s, { opacity: 0, y: 30, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, t));
+          tl.fromTo("#s07-with", { opacity: 0, y: 20, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power3.out" }, 13.2);
+
+          // ---- B -> C: end card ----
+          tl.to("#s07-b", { opacity: 0, filter: "blur(16px)", duration: 0.7, ease: "sine.inOut" }, 14.7);
+          tl.fromTo("#s07-c", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out" }, 14.8);
+          tl.fromTo("#s07-mark", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 14.85);
+          tl.fromTo("#s07-e1", { opacity: 0, y: 46 }, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" }, 15.0);
+          tl.fromTo("#s07-e2", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 16.35);
+          tl.fromTo("#s07-e3", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 18.28);
+          tl.fromTo("#s07-info", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.9, ease: "power3.out" }, 16.9);
+          tl.fromTo(".s07-ir", { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out", stagger: 0.12 }, 17.3);
+          tl.fromTo("#s07-cta", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power3.out" }, 18.6);
+          tl.fromTo("#s07-note", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, 21.0);
+
+          window.__timelines["s07"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

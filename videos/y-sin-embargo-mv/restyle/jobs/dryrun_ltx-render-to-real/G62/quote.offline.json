@@ -1,0 +1,65 @@
+{
+  "endpoint": "fal-ai/ltx-2.3-quality/render-to-real",
+  "input": {
+    "video_url": "https://placeholder.invalid/guide.mp4",
+    "prompt": "3DREAL. From outside, the fourth-floor window is now open, the mother leaning on the iron grille looking out at the morning. Live-action feature film, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9, no text.",
+    "intensity": "strong-v2",
+    "num_frames": 225,
+    "frames_per_second": 24,
+    "resolution": "480p",
+    "generate_audio": false,
+    "seed": 4242
+  },
+  "line_items": [
+    {
+      "label": "ltx-render-to-real 480p, 225 frames, 0 reference images",
+      "usd": 0.2215,
+      "formula": "per_megapixel",
+      "source": {
+        "date": "2026-10-04",
+        "source": "restyle/research/MODELS_2026-10-04.md and PROMPTING_SEGMENTATION_2026-10-04.md (captured 2026-10-04 14:17-14:37 UTC); OpenAPI schema saved in restyle/schemas",
+        "unverified": [
+          "every num_frames value honoured exactly",
+          "identity quality of strong-v2"
+        ]
+      }
+    }
+  ],
+  "estimate_usd": 0.2215,
+  "currency": "USD",
+  "live_price": null,
+  "offline": true,
+  "context": {
+    "plan": "/Users/novalien0424/Projects/Generate_Video/videos/y-sin-embargo-mv/restyle/plans/ltx-render-to-real.json",
+    "segment": "G62",
+    "model": "ltx-render-to-real",
+    "resolution": "480p",
+    "guide_sha256": "cd66e4d1b45c012e02edfc72409e2e911597b21074fb3b0d1e4c817596c4c89c",
+    "prompt_pack": "G62",
+    "n_refs": 0,
+    "seconds": 9.375,
+    "frames": 225,
+    "shots": [
+      "S50"
+    ],
+    "segment_layout": {
+      "frames": 225,
+      "pre_roll": 6,
+      "post_roll": 11,
+      "hold_pad": 0,
+      "ledger": [
+        {
+          "id": "S50",
+          "guide_a": 6,
+          "guide_b": 214,
+          "song_a": 4946,
+          "song_b": 5154,
+          "render_first": 13
+        }
+      ]
+    },
+    "dry_run": true,
+    "lint_errors": []
+  },
+  "quoted_at": "2026-10-04T15:24:14+00:00"
+}

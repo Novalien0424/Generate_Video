@@ -1,0 +1,25 @@
+{
+  "segment": "G47",
+  "model": "ltx-render-to-real",
+  "created": "2026-10-04T15:29:21+00:00",
+  "refs": [],
+  "timeline": [
+    {
+      "shot": "N18",
+      "t0": 0.25,
+      "t1": 2.25,
+      "beat": "Her profile in silhouette against hazy beams raking from behind, a gold rim of light on her; a fast push in from medium to close on her profile: the open mouth, the throat, the lashes.",
+      "proxies": "",
+      "events": [],
+      "camera": "medium, 85 mm, dolly in",
+      "lighting": "Strong backlight through haze; gold rim; the face mostly dark with a warm edge.",
+      "sing": "full"
+    }
+  ],
+  "text": "3DREAL. Her profile in silhouette against hazy beams raking from behind, a gold rim of light on her. Live-action feature film, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9, no text.",
+  "override": false,
+  "lint": [
+    "ERROR LTX needs the segment's approved photoreal first frame (lookdev anchors --frame first)"
+  ],
+  "chars": 416
+}

@@ -1,0 +1,10 @@
+{
+  "status": "draft",
+  "endpoint": "fal-ai/wan/v2.7/edit-video",
+  "log": [
+    {
+      "at": "2026-10-04T15:24:15+00:00",
+      "event": "draft"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+      @font-face { font-family: "Noto Sans CJK TC"; font-weight: 400; src: url("assets/fonts/sans-400.woff2") format("woff2"), local("Noto Sans CJK TC"); }
+      @font-face { font-family: "Noto Sans CJK TC"; font-weight: 500; src: url("assets/fonts/sans-500.woff2") format("woff2"), local("Noto Sans CJK TC Medium"); }
+      @font-face { font-family: "Noto Sans CJK TC"; font-weight: 700; src: url("assets/fonts/sans-700.woff2") format("woff2"), local("Noto Sans CJK TC Bold"); }
+      @font-face { font-family: "Noto Serif CJK TC"; font-weight: 600; src: url("assets/fonts/serif-600.woff2") format("woff2"), local("Noto Serif CJK TC SemiBold"); }
+      @font-face { font-family: "Noto Serif CJK TC"; font-weight: 700; src: url("assets/fonts/serif-700.woff2") format("woff2"), local("Noto Serif CJK TC Bold"); }

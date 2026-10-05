@@ -1,0 +1,2527 @@
+{
+  "created": "2026-10-04T15:24:14+00:00",
+  "model": "wan-2.7-edit",
+  "endpoint": "fal-ai/wan/v2.7/edit-video",
+  "fps": 24,
+  "resolution_limit": "1080p",
+  "profile_checked": {
+    "date": "2026-10-04",
+    "source": "restyle/research/MODELS_2026-10-04.md and PROMPTING_SEGMENTATION_2026-10-04.md (captured 2026-10-04 14:17-14:37 UTC); OpenAPI schema saved in restyle/schemas",
+    "unverified": [
+      "output fps and exact frame count",
+      "cut handling in multi-shot input"
+    ]
+  },
+  "cut_penalty_usd": 0.05,
+  "shots": 62,
+  "segments": [
+    {
+      "shots": [
+        "S01"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 146,
+      "seconds": 6.0833,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "S01",
+          "guide_a": 6,
+          "guide_b": 140,
+          "song_a": 0,
+          "song_b": 134,
+          "render_first": 13
+        }
+      ],
+      "id": "G01",
+      "location": "street",
+      "looks": {},
+      "flags": [],
+      "sing": [],
+      "est_usd": {
+        "720p": 0.6083,
+        "1080p": 0.9125
+      }
+    },
+    {
+      "shots": [
+        "S02"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 143,
+      "seconds": 5.9583,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "S02",
+          "guide_a": 6,
+          "guide_b": 137,
+          "song_a": 134,
+          "song_b": 265,
+          "render_first": 13
+        }
+      ],
+      "id": "G02",
+      "location": "apartment",
+      "looks": {
+        "hsiaoyun": [
+          "hy17"
+        ],
+        "mother": [
+          "mother"
+        ]
+      },
+      "flags": [],
+      "sing": [],
+      "est_usd": {
+        "720p": 0.5958,
+        "1080p": 0.8937
+      }
+    },
+    {
+      "shots": [
+        "S03"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 71,
+      "seconds": 2.9583,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "S03",
+          "guide_a": 6,
+          "guide_b": 65,
+          "song_a": 265,
+          "song_b": 324,
+          "render_first": 13
+        }
+      ],
+      "id": "G03",
+      "location": "apartment",
+      "looks": {
+        "hsiaoyun": [
+          "hy17"
+        ],
+        "father": [
+          "father"
+        ]
+      },
+      "flags": [],
+      "sing": [],
+      "est_usd": {
+        "720p": 0.2958,
+        "1080p": 0.4438
+      }
+    },
+    {
+      "shots": [
+        "S04"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 70,
+      "seconds": 2.9167,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "S04",
+          "guide_a": 6,
+          "guide_b": 64,
+          "song_a": 324,
+          "song_b": 382,
+          "render_first": 13
+        }
+      ],
+      "id": "G04",
+      "location": "apartment",
+      "looks": {
+        "father": [
+          "father"
+        ],
+        "mother": [
+          "mother"
+        ]
+      },
+      "flags": [],
+      "sing": [],
+      "est_usd": {
+        "720p": 0.2917,
+        "1080p": 0.4375
+      }
+    },
+    {
+      "shots": [
+        "S05"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 82,
+      "seconds": 3.4167,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "S05",
+          "guide_a": 6,
+          "guide_b": 76,
+          "song_a": 382,
+          "song_b": 452,
+          "render_first": 13
+        }
+      ],
+      "id": "G05",
+      "location": "cram",
+      "looks": {
+        "hsiaoyun": [
+          "hy17"
+        ]
+      },
+      "flags": [],
+      "sing": [],
+      "est_usd": {
+        "720p": 0.3417,
+        "1080p": 0.5125
+      }
+    },
+    {
+      "shots": [
+        "S06"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 100,
+      "seconds": 4.1667,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "S06",
+          "guide_a": 6,
+          "guide_b": 94,
+          "song_a": 452,
+          "song_b": 540,
+          "render_first": 13
+        }
+      ],
+      "id": "G06",
+      "location": "street",
+      "looks": {
+        "hsiaoyun": [
+          "hy17"
+        ]
+      },
+      "flags": [],
+      "sing": [],
+      "est_usd": {
+        "720p": 0.4167,
+        "1080p": 0.625
+      }
+    },
+    {
+      "shots": [
+        "S07"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 138,
+      "seconds": 5.75,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "S07",
+          "guide_a": 6,
+          "guide_b": 132,
+          "song_a": 540,
+          "song_b": 666,
+          "render_first": 13
+        }
+      ],
+      "id": "G07",
+      "location": "apartment",
+      "looks": {
+        "hsiaoyun": [
+          "hy17"
+        ]
+      },
+      "flags": [],
+      "sing": [
+        "S07"
+      ],
+      "est_usd": {
+        "720p": 0.575,
+        "1080p": 0.8625
+      }
+    },
+    {
+      "shots": [
+        "S08"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 72,
+      "seconds": 3.0,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "S08",
+          "guide_a": 6,
+          "guide_b": 66,
+          "song_a": 666,
+          "song_b": 726,
+          "render_first": 13
+        }
+      ],
+      "id": "G08",
+      "location": "apartment",
+      "looks": {
+        "mother": [
+          "mother"
+        ]
+      },
+      "flags": [],
+      "sing": [],
+      "est_usd": {
+        "720p": 0.3,
+        "1080p": 0.45
+      }
+    },
+    {
+      "shots": [
+        "S09"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 132,
+      "seconds": 5.5,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "S09",
+          "guide_a": 6,
+          "guide_b": 126,
+          "song_a": 726,
+          "song_b": 846,
+          "render_first": 13
+        }
+      ],
+      "id": "G09",
+      "location": "apartment",
+      "looks": {
+        "hsiaoyun": [
+          "hy17"
+        ],
+        "mother": [
+          "mother"
+        ]
+      },
+      "flags": [],
+      "sing": [
+        "S09"
+      ],
+      "est_usd": {
+        "720p": 0.55,
+        "1080p": 0.825
+      }
+    },
+    {
+      "shots": [
+        "S10"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 189,
+      "seconds": 7.875,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "S10",
+          "guide_a": 6,
+          "guide_b": 183,
+          "song_a": 846,
+          "song_b": 1023,
+          "render_first": 13
+        }
+      ],
+      "id": "G10",
+      "location": "underpass",
+      "looks": {
+        "hsiaoyun": [
+          "hy17"
+        ],
+        "hai": [
+          "hai"
+        ]
+      },
+      "flags": [],
+      "sing": [
+        "S10"
+      ],
+      "est_usd": {
+        "720p": 0.7875,
+        "1080p": 1.1812
+      }
+    },
+    {
+      "shots": [
+        "S11"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 72,
+      "seconds": 3.0,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "S11",
+          "guide_a": 6,
+          "guide_b": 66,
+          "song_a": 1023,
+          "song_b": 1083,
+          "render_first": 13
+        }
+      ],
+      "id": "G11",
+      "location": "underpass",
+      "looks": {
+        "hai": [
+          "hai"
+        ]
+      },
+      "flags": [],
+      "sing": [],
+      "est_usd": {
+        "720p": 0.3,
+        "1080p": 0.45
+      }
+    },
+    {
+      "shots": [
+        "S12"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 82,
+      "seconds": 3.4167,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "S12",
+          "guide_a": 6,
+          "guide_b": 76,
+          "song_a": 1083,
+          "song_b": 1153,
+          "render_first": 13
+        }
+      ],
+      "id": "G12",
+      "location": "underpass",
+      "looks": {
+        "hsiaoyun": [
+          "hy17"
+        ]
+      },
+      "flags": [],
+      "sing": [
+        "S12"
+      ],
+      "est_usd": {
+        "720p": 0.3417,
+        "1080p": 0.5125
+      }
+    },
+    {
+      "shots": [
+        "S13"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 71,
+      "seconds": 2.9583,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "S13",
+          "guide_a": 6,
+          "guide_b": 65,
+          "song_a": 1153,
+          "song_b": 1212,
+          "render_first": 13
+        }
+      ],
+      "id": "G13",
+      "location": "underpass",
+      "looks": {
+        "hsiaoyun": [
+          "hy17"
+        ]
+      },
+      "flags": [],
+      "sing": [
+        "S13"
+      ],
+      "est_usd": {
+        "720p": 0.2958,
+        "1080p": 0.4438
+      }
+    },
+    {
+      "shots": [
+        "S14"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 104,
+      "seconds": 4.3333,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "S14",
+          "guide_a": 6,
+          "guide_b": 98,
+          "song_a": 1212,
+          "song_b": 1304,
+          "render_first": 13
+        }
+      ],
+      "id": "G14",
+      "location": "underpass",
+      "looks": {
+        "hsiaoyun": [
+          "hy17"
+        ],
+        "hai": [
+          "hai"
+        ]
+      },
+      "flags": [],
+      "sing": [],
+      "est_usd": {
+        "720p": 0.4333,
+        "1080p": 0.65
+      }
+    },
+    {
+      "shots": [
+        "S15"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 110,
+      "seconds": 4.5833,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "S15",
+          "guide_a": 6,
+          "guide_b": 104,
+          "song_a": 1304,
+          "song_b": 1402,
+          "render_first": 13
+        }
+      ],
+      "id": "G15",
+      "location": "apartment",
+      "looks": {
+        "hsiaoyun": [
+          "hy17"
+        ]
+      },
+      "flags": [],
+      "sing": [],
+      "est_usd": {
+        "720p": 0.4583,
+        "1080p": 0.6875
+      }
+    },
+    {
+      "shots": [
+        "S16"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 121,
+      "seconds": 5.0417,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "S16",
+          "guide_a": 6,
+          "guide_b": 115,
+          "song_a": 1402,
+          "song_b": 1511,
+          "render_first": 13
+        }
+      ],
+      "id": "G16",
+      "location": "apartment",
+      "looks": {
+        "mother": [
+          "mother"
+        ],
+        "hsiaoyun": [
+          "hy17"
+        ]
+      },
+      "flags": [],
+      "sing": [],
+      "est_usd": {
+        "720p": 0.5042,
+        "1080p": 0.7562
+      }
+    },
+    {
+      "shots": [
+        "S17"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 119,
+      "seconds": 4.9583,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "S17",
+          "guide_a": 6,
+          "guide_b": 113,
+          "song_a": 1511,
+          "song_b": 1618,
+          "render_first": 13
+        }
+      ],
+      "id": "G17",
+      "location": "apartment",
+      "looks": {
+        "hsiaoyun": [
+          "hy17"
+        ],
+        "father": [
+          "father"
+        ]
+      },
+      "flags": [],
+      "sing": [],
+      "est_usd": {
+        "720p": 0.4958,
+        "1080p": 0.7437
+      }
+    },
+    {
+      "shots": [
+        "S18"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 108,
+      "seconds": 4.5,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "S18",
+          "guide_a": 6,
+          "guide_b": 102,
+          "song_a": 1618,
+          "song_b": 1714,
+          "render_first": 13
+        }
+      ],
+      "id": "G18",
+      "location": "apartment",
+      "looks": {
+        "hsiaoyun": [
+          "hy17"
+        ]
+      },
+      "flags": [],
+      "sing": [],
+      "est_usd": {
+        "720p": 0.45,
+        "1080p": 0.675
+      }
+    },
+    {
+      "shots": [
+        "S19"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 83,
+      "seconds": 3.4583,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "S19",
+          "guide_a": 6,
+          "guide_b": 77,
+          "song_a": 1714,
+          "song_b": 1785,
+          "render_first": 13
+        }
+      ],
+      "id": "G19",
+      "location": "street",
+      "looks": {
+        "hsiaoyun": [
+          "hy17"
+        ]
+      },
+      "flags": [],
+      "sing": [],
+      "est_usd": {
+        "720p": 0.3458,
+        "1080p": 0.5188
+      }
+    },
+    {
+      "shots": [
+        "S20"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 107,
+      "seconds": 4.4583,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "S20",
+          "guide_a": 6,
+          "guide_b": 101,
+          "song_a": 1785,
+          "song_b": 1880,
+          "render_first": 13
+        }
+      ],
+      "id": "G20",
+      "location": "livehouse",
+      "looks": {},
+      "flags": [],
+      "sing": [],
+      "est_usd": {
+        "720p": 0.4458,
+        "1080p": 0.6687
+      }
+    },
+    {
+      "shots": [
+        "S21"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 105,
+      "seconds": 4.375,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "S21",
+          "guide_a": 6,
+          "guide_b": 99,
+          "song_a": 1880,
+          "song_b": 1973,
+          "render_first": 13
+        }
+      ],
+      "id": "G21",
+      "location": "livehouse",
+      "looks": {
+        "hsiaoyun": [
+          "hy17club"
+        ]
+      },
+      "flags": [],
+      "sing": [],
+      "est_usd": {
+        "720p": 0.4375,
+        "1080p": 0.6562
+      }
+    },
+    {
+      "shots": [
+        "S22"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 127,
+      "seconds": 5.2917,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "S22",
+          "guide_a": 6,
+          "guide_b": 121,
+          "song_a": 1973,
+          "song_b": 2088,
+          "render_first": 13
+        }
+      ],
+      "id": "G22",
+      "location": "livehouse",
+      "looks": {
+        "hsiaoyun": [
+          "hy17club"
+        ]
+      },
+      "flags": [],
+      "sing": [],
+      "est_usd": {
+        "720p": 0.5292,
+        "1080p": 0.7938
+      }
+    },
+    {
+      "shots": [
+        "S23"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 86,
+      "seconds": 3.5833,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "S23",
+          "guide_a": 6,
+          "guide_b": 80,
+          "song_a": 2088,
+          "song_b": 2162,
+          "render_first": 13
+        }
+      ],
+      "id": "G23",
+      "location": "livehouse",
+      "looks": {
+        "hsiaoyun": [
+          "hy17club"
+        ]
+      },
+      "flags": [],
+      "sing": [
+        "S23"
+      ],
+      "est_usd": {
+        "720p": 0.3583,
+        "1080p": 0.5375
+      }
+    },
+    {
+      "shots": [
+        "S24"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 125,
+      "seconds": 5.2083,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "S24",
+          "guide_a": 6,
+          "guide_b": 119,
+          "song_a": 2162,
+          "song_b": 2275,
+          "render_first": 13
+        }
+      ],
+      "id": "G24",
+      "location": "livehouse",
+      "looks": {},
+      "flags": [],
+      "sing": [],
+      "est_usd": {
+        "720p": 0.5208,
+        "1080p": 0.7812
+      }
+    },
+    {
+      "shots": [
+        "S25"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 123,
+      "seconds": 5.125,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "S25",
+          "guide_a": 6,
+          "guide_b": 117,
+          "song_a": 2275,
+          "song_b": 2386,
+          "render_first": 13
+        }
+      ],
+      "id": "G25",
+      "location": "livehouse",
+      "looks": {
+        "hsiaoyun": [
+          "hy17club"
+        ]
+      },
+      "flags": [],
+      "sing": [
+        "S25"
+      ],
+      "est_usd": {
+        "720p": 0.5125,
+        "1080p": 0.7687
+      }
+    },
+    {
+      "shots": [
+        "S26"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 123,
+      "seconds": 5.125,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "S26",
+          "guide_a": 6,
+          "guide_b": 117,
+          "song_a": 2386,
+          "song_b": 2497,
+          "render_first": 13
+        }
+      ],
+      "id": "G26",
+      "location": "livehouse",
+      "looks": {
+        "hsiaoyun": [
+          "hy17club"
+        ]
+      },
+      "flags": [],
+      "sing": [
+        "S26"
+      ],
+      "est_usd": {
+        "720p": 0.5125,
+        "1080p": 0.7687
+      }
+    },
+    {
+      "shots": [
+        "S27"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 132,
+      "seconds": 5.5,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "S27",
+          "guide_a": 6,
+          "guide_b": 126,
+          "song_a": 2497,
+          "song_b": 2617,
+          "render_first": 13
+        }
+      ],
+      "id": "G27",
+      "location": "livehouse",
+      "looks": {
+        "hsiaoyun": [
+          "hy17club"
+        ]
+      },
+      "flags": [],
+      "sing": [
+        "S27"
+      ],
+      "est_usd": {
+        "720p": 0.55,
+        "1080p": 0.825
+      }
+    },
+    {
+      "shots": [
+        "S28"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 133,
+      "seconds": 5.5417,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "S28",
+          "guide_a": 6,
+          "guide_b": 127,
+          "song_a": 2617,
+          "song_b": 2738,
+          "render_first": 13
+        }
+      ],
+      "id": "G28",
+      "location": "livehouse",
+      "looks": {
+        "hsiaoyun": [
+          "hy17club"
+        ]
+      },
+      "flags": [],
+      "sing": [
+        "S28"
+      ],
+      "est_usd": {
+        "720p": 0.5542,
+        "1080p": 0.8313
+      }
+    },
+    {
+      "shots": [
+        "S29"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 106,
+      "seconds": 4.4167,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "S29",
+          "guide_a": 6,
+          "guide_b": 100,
+          "song_a": 2738,
+          "song_b": 2832,
+          "render_first": 13
+        }
+      ],
+      "id": "G29",
+      "location": "livehouse",
+      "looks": {
+        "hsiaoyun": [
+          "hy17club"
+        ]
+      },
+      "flags": [],
+      "sing": [
+        "S29"
+      ],
+      "est_usd": {
+        "720p": 0.4417,
+        "1080p": 0.6625
+      }
+    },
+    {
+      "shots": [
+        "N01"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 54,
+      "seconds": 2.25,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "N01",
+          "guide_a": 6,
+          "guide_b": 48,
+          "song_a": 2832,
+          "song_b": 2874,
+          "render_first": 13
+        }
+      ],
+      "id": "G30",
+      "location": "livehouse",
+      "looks": {
+        "hsiaoyun": [
+          "hy17club"
+        ]
+      },
+      "flags": [],
+      "sing": [],
+      "est_usd": {
+        "720p": 0.225,
+        "1080p": 0.3375
+      }
+    },
+    {
+      "shots": [
+        "N02"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 86,
+      "seconds": 3.5833,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "N02",
+          "guide_a": 6,
+          "guide_b": 80,
+          "song_a": 2874,
+          "song_b": 2948,
+          "render_first": 13
+        }
+      ],
+      "id": "G31",
+      "location": "livehouse",
+      "looks": {
+        "hsiaoyun": [
+          "hy17club"
+        ]
+      },
+      "flags": [],
+      "sing": [],
+      "est_usd": {
+        "720p": 0.3583,
+        "1080p": 0.5375
+      }
+    },
+    {
+      "shots": [
+        "N03"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 175,
+      "seconds": 7.2917,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "N03",
+          "guide_a": 6,
+          "guide_b": 169,
+          "song_a": 2948,
+          "song_b": 3111,
+          "render_first": 13
+        }
+      ],
+      "id": "G32",
+      "location": "street",
+      "looks": {
+        "hsiaoyun": [
+          "hy17club"
+        ]
+      },
+      "flags": [],
+      "sing": [],
+      "est_usd": {
+        "720p": 0.7292,
+        "1080p": 1.0938
+      }
+    },
+    {
+      "shots": [
+        "N04"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 69,
+      "seconds": 2.875,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "N04",
+          "guide_a": 6,
+          "guide_b": 63,
+          "song_a": 3111,
+          "song_b": 3168,
+          "render_first": 13
+        }
+      ],
+      "id": "G33",
+      "location": "street",
+      "looks": {
+        "hsiaoyun": [
+          "hy17club"
+        ],
+        "hai": [
+          "hai"
+        ]
+      },
+      "flags": [],
+      "sing": [],
+      "est_usd": {
+        "720p": 0.2875,
+        "1080p": 0.4312
+      }
+    },
+    {
+      "shots": [
+        "N05"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 103,
+      "seconds": 4.2917,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "N05",
+          "guide_a": 6,
+          "guide_b": 97,
+          "song_a": 3168,
+          "song_b": 3259,
+          "render_first": 13
+        }
+      ],
+      "id": "G34",
+      "location": "street",
+      "looks": {
+        "hai": [
+          "hai"
+        ],
+        "hsiaoyun": [
+          "hy17club"
+        ]
+      },
+      "flags": [],
+      "sing": [],
+      "est_usd": {
+        "720p": 0.4292,
+        "1080p": 0.6438
+      }
+    },
+    {
+      "shots": [
+        "N06"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 69,
+      "seconds": 2.875,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "N06",
+          "guide_a": 6,
+          "guide_b": 63,
+          "song_a": 3259,
+          "song_b": 3316,
+          "render_first": 13
+        }
+      ],
+      "id": "G35",
+      "location": "street",
+      "looks": {
+        "hsiaoyun": [
+          "hy17club"
+        ]
+      },
+      "flags": [],
+      "sing": [],
+      "est_usd": {
+        "720p": 0.2875,
+        "1080p": 0.4312
+      }
+    },
+    {
+      "shots": [
+        "N07"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 59,
+      "seconds": 2.4583,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "N07",
+          "guide_a": 6,
+          "guide_b": 53,
+          "song_a": 3316,
+          "song_b": 3363,
+          "render_first": 13
+        }
+      ],
+      "id": "G36",
+      "location": "street",
+      "looks": {
+        "hai": [
+          "hai"
+        ]
+      },
+      "flags": [],
+      "sing": [],
+      "est_usd": {
+        "720p": 0.2458,
+        "1080p": 0.3688
+      }
+    },
+    {
+      "shots": [
+        "N08"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 58,
+      "seconds": 2.4167,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "N08",
+          "guide_a": 6,
+          "guide_b": 52,
+          "song_a": 3363,
+          "song_b": 3409,
+          "render_first": 13
+        }
+      ],
+      "id": "G37",
+      "location": "street",
+      "looks": {
+        "hsiaoyun": [
+          "hy17club"
+        ]
+      },
+      "flags": [],
+      "sing": [],
+      "est_usd": {
+        "720p": 0.2417,
+        "1080p": 0.3625
+      }
+    },
+    {
+      "shots": [
+        "N09"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 48,
+      "seconds": 2.0,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "N09",
+          "guide_a": 6,
+          "guide_b": 42,
+          "song_a": 3409,
+          "song_b": 3445,
+          "render_first": 13
+        }
+      ],
+      "id": "G38",
+      "location": "street",
+      "looks": {
+        "hai": [
+          "hai"
+        ],
+        "hsiaoyun": [
+          "hy17club"
+        ]
+      },
+      "flags": [],
+      "sing": [],
+      "est_usd": {
+        "720p": 0.2,
+        "1080p": 0.3
+      }
+    },
+    {
+      "shots": [
+        "N10"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 73,
+      "seconds": 3.0417,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "N10",
+          "guide_a": 6,
+          "guide_b": 67,
+          "song_a": 3445,
+          "song_b": 3506,
+          "render_first": 13
+        }
+      ],
+      "id": "G39",
+      "location": "street",
+      "looks": {
+        "hai": [
+          "hai"
+        ],
+        "hsiaoyun": [
+          "hy17club"
+        ]
+      },
+      "flags": [
+        "text"
+      ],
+      "sing": [],
+      "est_usd": {
+        "720p": 0.3042,
+        "1080p": 0.4562
+      }
+    },
+    {
+      "shots": [
+        "N11"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 60,
+      "seconds": 2.5,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "N11",
+          "guide_a": 6,
+          "guide_b": 54,
+          "song_a": 3506,
+          "song_b": 3554,
+          "render_first": 13
+        }
+      ],
+      "id": "G40",
+      "location": "street",
+      "looks": {
+        "hsiaoyun": [
+          "hy17club"
+        ]
+      },
+      "flags": [],
+      "sing": [],
+      "est_usd": {
+        "720p": 0.25,
+        "1080p": 0.375
+      }
+    },
+    {
+      "shots": [
+        "N12"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 61,
+      "seconds": 2.5417,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "N12",
+          "guide_a": 6,
+          "guide_b": 55,
+          "song_a": 3554,
+          "song_b": 3603,
+          "render_first": 13
+        }
+      ],
+      "id": "G41",
+      "location": "street",
+      "looks": {
+        "hsiaoyun": [
+          "hy17club",
+          "hy20"
+        ]
+      },
+      "flags": [
+        "transformation"
+      ],
+      "sing": [],
+      "est_usd": {
+        "720p": 0.2542,
+        "1080p": 0.3812
+      }
+    },
+    {
+      "shots": [
+        "N13"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 60,
+      "seconds": 2.5,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "N13",
+          "guide_a": 6,
+          "guide_b": 54,
+          "song_a": 3603,
+          "song_b": 3651,
+          "render_first": 13
+        }
+      ],
+      "id": "G42",
+      "location": "street",
+      "looks": {
+        "hsiaoyun": [
+          "hy20",
+          "hy23"
+        ]
+      },
+      "flags": [
+        "match_cut_out",
+        "transformation"
+      ],
+      "sing": [],
+      "est_usd": {
+        "720p": 0.25,
+        "1080p": 0.375
+      }
+    },
+    {
+      "shots": [
+        "N14"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 105,
+      "seconds": 4.375,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "N14",
+          "guide_a": 6,
+          "guide_b": 99,
+          "song_a": 3651,
+          "song_b": 3744,
+          "render_first": 13
+        }
+      ],
+      "id": "G43",
+      "location": "grand",
+      "looks": {
+        "hsiaoyun": [
+          "hy26"
+        ]
+      },
+      "flags": [
+        "match_cut_in"
+      ],
+      "sing": [],
+      "est_usd": {
+        "720p": 0.4375,
+        "1080p": 0.6562
+      }
+    },
+    {
+      "shots": [
+        "N15"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 50,
+      "seconds": 2.0833,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "N15",
+          "guide_a": 6,
+          "guide_b": 44,
+          "song_a": 3744,
+          "song_b": 3782,
+          "render_first": 13
+        }
+      ],
+      "id": "G44",
+      "location": "grand",
+      "looks": {
+        "hsiaoyun": [
+          "hy26"
+        ]
+      },
+      "flags": [],
+      "sing": [],
+      "est_usd": {
+        "720p": 0.2083,
+        "1080p": 0.3125
+      }
+    },
+    {
+      "shots": [
+        "N16"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 69,
+      "seconds": 2.875,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "N16",
+          "guide_a": 6,
+          "guide_b": 63,
+          "song_a": 3782,
+          "song_b": 3839,
+          "render_first": 13
+        }
+      ],
+      "id": "G45",
+      "location": "grand",
+      "looks": {
+        "hsiaoyun": [
+          "hy26"
+        ]
+      },
+      "flags": [],
+      "sing": [
+        "N16"
+      ],
+      "est_usd": {
+        "720p": 0.2875,
+        "1080p": 0.4312
+      }
+    },
+    {
+      "shots": [
+        "N17"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 49,
+      "seconds": 2.0417,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "N17",
+          "guide_a": 6,
+          "guide_b": 43,
+          "song_a": 3839,
+          "song_b": 3876,
+          "render_first": 13
+        }
+      ],
+      "id": "G46",
+      "location": "grand",
+      "looks": {
+        "hsiaoyun": [
+          "hy26"
+        ]
+      },
+      "flags": [],
+      "sing": [
+        "N17"
+      ],
+      "est_usd": {
+        "720p": 0.2042,
+        "1080p": 0.3062
+      }
+    },
+    {
+      "shots": [
+        "N18"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 60,
+      "seconds": 2.5,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "N18",
+          "guide_a": 6,
+          "guide_b": 54,
+          "song_a": 3876,
+          "song_b": 3924,
+          "render_first": 13
+        }
+      ],
+      "id": "G47",
+      "location": "grand",
+      "looks": {
+        "hsiaoyun": [
+          "hy26"
+        ]
+      },
+      "flags": [],
+      "sing": [
+        "N18"
+      ],
+      "est_usd": {
+        "720p": 0.25,
+        "1080p": 0.375
+      }
+    },
+    {
+      "shots": [
+        "N19"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 85,
+      "seconds": 3.5417,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "N19",
+          "guide_a": 6,
+          "guide_b": 79,
+          "song_a": 3924,
+          "song_b": 3997,
+          "render_first": 13
+        }
+      ],
+      "id": "G48",
+      "location": "grand",
+      "looks": {
+        "hsiaoyun": [
+          "hy26"
+        ]
+      },
+      "flags": [],
+      "sing": [
+        "N19"
+      ],
+      "est_usd": {
+        "720p": 0.3542,
+        "1080p": 0.5312
+      }
+    },
+    {
+      "shots": [
+        "N20"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 49,
+      "seconds": 2.0417,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "N20",
+          "guide_a": 6,
+          "guide_b": 43,
+          "song_a": 3997,
+          "song_b": 4034,
+          "render_first": 13
+        }
+      ],
+      "id": "G49",
+      "location": "grand",
+      "looks": {},
+      "flags": [],
+      "sing": [],
+      "est_usd": {
+        "720p": 0.2042,
+        "1080p": 0.3062
+      }
+    },
+    {
+      "shots": [
+        "N21"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 49,
+      "seconds": 2.0417,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "N21",
+          "guide_a": 6,
+          "guide_b": 43,
+          "song_a": 4034,
+          "song_b": 4071,
+          "render_first": 13
+        }
+      ],
+      "id": "G50",
+      "location": "grand",
+      "looks": {
+        "hsiaoyun": [
+          "hy26"
+        ]
+      },
+      "flags": [],
+      "sing": [
+        "N21"
+      ],
+      "est_usd": {
+        "720p": 0.2042,
+        "1080p": 0.3062
+      }
+    },
+    {
+      "shots": [
+        "N22"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 48,
+      "seconds": 2.0,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "N22",
+          "guide_a": 6,
+          "guide_b": 42,
+          "song_a": 4071,
+          "song_b": 4107,
+          "render_first": 13
+        }
+      ],
+      "id": "G51",
+      "location": "grand",
+      "looks": {
+        "hsiaoyun": [
+          "hy26"
+        ]
+      },
+      "flags": [],
+      "sing": [
+        "N22"
+      ],
+      "est_usd": {
+        "720p": 0.2,
+        "1080p": 0.3
+      }
+    },
+    {
+      "shots": [
+        "N23"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 1,
+      "frames": 48,
+      "seconds": 2.0,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "N23",
+          "guide_a": 6,
+          "guide_b": 41,
+          "song_a": 4107,
+          "song_b": 4142,
+          "render_first": 13
+        }
+      ],
+      "id": "G52",
+      "location": "grand",
+      "looks": {
+        "hsiaoyun": [
+          "hy26"
+        ]
+      },
+      "flags": [
+        "match_cut_in"
+      ],
+      "sing": [
+        "N23"
+      ],
+      "est_usd": {
+        "720p": 0.2,
+        "1080p": 0.3
+      }
+    },
+    {
+      "shots": [
+        "N24"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 49,
+      "seconds": 2.0417,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "N24",
+          "guide_a": 6,
+          "guide_b": 43,
+          "song_a": 4142,
+          "song_b": 4179,
+          "render_first": 13
+        }
+      ],
+      "id": "G53",
+      "location": "grand",
+      "looks": {
+        "hsiaoyun": [
+          "hy26"
+        ]
+      },
+      "flags": [],
+      "sing": [
+        "N24"
+      ],
+      "est_usd": {
+        "720p": 0.2042,
+        "1080p": 0.3062
+      }
+    },
+    {
+      "shots": [
+        "N25"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 105,
+      "seconds": 4.375,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "N25",
+          "guide_a": 6,
+          "guide_b": 99,
+          "song_a": 4179,
+          "song_b": 4272,
+          "render_first": 13
+        }
+      ],
+      "id": "G54",
+      "location": "grand",
+      "looks": {
+        "hsiaoyun": [
+          "hy26"
+        ]
+      },
+      "flags": [],
+      "sing": [
+        "N25"
+      ],
+      "est_usd": {
+        "720p": 0.4375,
+        "1080p": 0.6562
+      }
+    },
+    {
+      "shots": [
+        "S43"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 112,
+      "seconds": 4.6667,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "S43",
+          "guide_a": 6,
+          "guide_b": 106,
+          "song_a": 4272,
+          "song_b": 4372,
+          "render_first": 13
+        }
+      ],
+      "id": "G55",
+      "location": "apartment",
+      "looks": {
+        "mother": [
+          "mother_coda"
+        ]
+      },
+      "flags": [],
+      "sing": [
+        "S43"
+      ],
+      "est_usd": {
+        "720p": 0.4667,
+        "1080p": 0.7
+      }
+    },
+    {
+      "shots": [
+        "S44"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 128,
+      "seconds": 5.3333,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "S44",
+          "guide_a": 6,
+          "guide_b": 122,
+          "song_a": 4372,
+          "song_b": 4488,
+          "render_first": 13
+        }
+      ],
+      "id": "G56",
+      "location": "apartment",
+      "looks": {
+        "mother": [
+          "mother_coda"
+        ],
+        "father": [
+          "father_coda"
+        ]
+      },
+      "flags": [],
+      "sing": [],
+      "est_usd": {
+        "720p": 0.5333,
+        "1080p": 0.8
+      }
+    },
+    {
+      "shots": [
+        "S45"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 116,
+      "seconds": 4.8333,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "S45",
+          "guide_a": 6,
+          "guide_b": 110,
+          "song_a": 4488,
+          "song_b": 4592,
+          "render_first": 13
+        }
+      ],
+      "id": "G57",
+      "location": "grand",
+      "looks": {
+        "hsiaoyun": [
+          "hy26"
+        ]
+      },
+      "flags": [],
+      "sing": [
+        "S45"
+      ],
+      "est_usd": {
+        "720p": 0.4833,
+        "1080p": 0.725
+      }
+    },
+    {
+      "shots": [
+        "S46"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 100,
+      "seconds": 4.1667,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "S46",
+          "guide_a": 6,
+          "guide_b": 94,
+          "song_a": 4592,
+          "song_b": 4680,
+          "render_first": 13
+        }
+      ],
+      "id": "G58",
+      "location": "apartment",
+      "looks": {
+        "mother": [
+          "mother_coda"
+        ],
+        "father": [
+          "father_coda"
+        ]
+      },
+      "flags": [],
+      "sing": [],
+      "est_usd": {
+        "720p": 0.4167,
+        "1080p": 0.625
+      }
+    },
+    {
+      "shots": [
+        "S47"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 104,
+      "seconds": 4.3333,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "S47",
+          "guide_a": 6,
+          "guide_b": 98,
+          "song_a": 4680,
+          "song_b": 4772,
+          "render_first": 13
+        }
+      ],
+      "id": "G59",
+      "location": "apartment",
+      "looks": {
+        "mother": [
+          "mother_coda"
+        ],
+        "father": [
+          "father_coda"
+        ]
+      },
+      "flags": [],
+      "sing": [],
+      "est_usd": {
+        "720p": 0.4333,
+        "1080p": 0.65
+      }
+    },
+    {
+      "shots": [
+        "S48"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 102,
+      "seconds": 4.25,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "S48",
+          "guide_a": 6,
+          "guide_b": 96,
+          "song_a": 4772,
+          "song_b": 4862,
+          "render_first": 13
+        }
+      ],
+      "id": "G60",
+      "location": "street",
+      "looks": {
+        "hai": [
+          "hai"
+        ]
+      },
+      "flags": [],
+      "sing": [],
+      "est_usd": {
+        "720p": 0.425,
+        "1080p": 0.6375
+      }
+    },
+    {
+      "shots": [
+        "S49"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 96,
+      "seconds": 4.0,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "S49",
+          "guide_a": 6,
+          "guide_b": 90,
+          "song_a": 4862,
+          "song_b": 4946,
+          "render_first": 13
+        }
+      ],
+      "id": "G61",
+      "location": "grand",
+      "looks": {
+        "hsiaoyun": [
+          "hy26"
+        ]
+      },
+      "flags": [],
+      "sing": [
+        "S49"
+      ],
+      "est_usd": {
+        "720p": 0.4,
+        "1080p": 0.6
+      }
+    },
+    {
+      "shots": [
+        "S50"
+      ],
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "frames": 220,
+      "seconds": 9.1667,
+      "cuts": 0,
+      "ledger": [
+        {
+          "id": "S50",
+          "guide_a": 6,
+          "guide_b": 214,
+          "song_a": 4946,
+          "song_b": 5154,
+          "render_first": 13
+        }
+      ],
+      "id": "G62",
+      "location": "street",
+      "looks": {
+        "mother": [
+          "mother_coda"
+        ]
+      },
+      "flags": [],
+      "sing": [],
+      "est_usd": {
+        "720p": 0.9167,
+        "1080p": 1.375
+      }
+    }
+  ],
+  "breaks": [
+    {
+      "after": "S01",
+      "before": "S02",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "S02",
+      "before": "S03",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "S03",
+      "before": "S04",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "S04",
+      "before": "S05",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "S05",
+      "before": "S06",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "S06",
+      "before": "S07",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "S07",
+      "before": "S08",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "S08",
+      "before": "S09",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "S09",
+      "before": "S10",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "S10",
+      "before": "S11",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "S11",
+      "before": "S12",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "S12",
+      "before": "S13",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "S13",
+      "before": "S14",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "S14",
+      "before": "S15",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "S15",
+      "before": "S16",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "S16",
+      "before": "S17",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "S17",
+      "before": "S18",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "S18",
+      "before": "S19",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "S19",
+      "before": "S20",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "S20",
+      "before": "S21",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "S21",
+      "before": "S22",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "S22",
+      "before": "S23",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "S23",
+      "before": "S24",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "S24",
+      "before": "S25",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "S25",
+      "before": "S26",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "S26",
+      "before": "S27",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "S27",
+      "before": "S28",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "S28",
+      "before": "S29",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "S29",
+      "before": "N01",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "N01",
+      "before": "N02",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "N02",
+      "before": "N03",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "N03",
+      "before": "N04",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "N04",
+      "before": "N05",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "N05",
+      "before": "N06",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "N06",
+      "before": "N07",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "N07",
+      "before": "N08",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "N08",
+      "before": "N09",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "N09",
+      "before": "N10",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "N10",
+      "before": "N11",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "N11",
+      "before": "N12",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "N12",
+      "before": "N13",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "N13",
+      "before": "N14",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "N14",
+      "before": "N15",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "N15",
+      "before": "N16",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "N16",
+      "before": "N17",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "N17",
+      "before": "N18",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "N18",
+      "before": "N19",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "N19",
+      "before": "N20",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "N20",
+      "before": "N21",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "N21",
+      "before": "N22",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "N22",
+      "before": "N23",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "N23",
+      "before": "N24",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "N24",
+      "before": "N25",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "N25",
+      "before": "S43",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "S43",
+      "before": "S44",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "S44",
+      "before": "S45",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "S45",
+      "before": "S46",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "S46",
+      "before": "S47",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "S47",
+      "before": "S48",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "S48",
+      "before": "S49",
+      "why": "one shot per request (profile)"
+    },
+    {
+      "after": "S49",
+      "before": "S50",
+      "why": "one shot per request (profile)"
+    }
+  ],
+  "est_total_usd": {
+    "720p": 24.58,
+    "1080p": 36.87
+  },
+  "note": "Planning estimate from the profile's price table, not a quote. quote.py re-prices live."
+}

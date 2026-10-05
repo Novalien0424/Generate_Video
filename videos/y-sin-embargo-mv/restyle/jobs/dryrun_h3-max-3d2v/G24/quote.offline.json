@@ -1,0 +1,75 @@
+{
+  "endpoint": "minimax/h3-max/3d-to-video",
+  "input": {
+    "video_url": "https://placeholder.invalid/guide.mp4",
+    "prompt": "Live-action footage of a small old Taipei apartment: a dinner table under a cold fluorescent ring light, a rice cooker, a narrow hallway, a study desk with a white LED desk lamp and stacks of workbooks, an iron-grille window; a cramped kitchen with a steel sink and a range hood with one small warm bulb. Mrs. Lin nine years later, a small Taiwanese woman in her early sixties with a tired kind face, short permed hair gone grey, a plain pale-blue apron over a grey cardigan. Mr. Lin nine years later, a stocky Taiwanese man in his sixties, hair white at the temples, reading glasses pushed up on his forehead, a white singlet under an open plain olive shirt. 0.2-3.9 s: The mother's hand takes a tiny, soft, old folded flyer from her apron pocket and unfolds it on the table beside the phone, showing the microphone. The flyer has no legible text. 3.9-7.8 s: The whole table, the parents small and side by side, the phone, the fruit plate, the unfolded flyer, and her empty chair with her bowl covered by a. Look: 35 mm film, natural skin with pores, real fabric weave, practical light, soft haze in beams, shallow depth of field, fine grain. 2 shots, cut exactly where the video cuts.",
+    "resolution": "1080P",
+    "max_generated_reference_images": 2
+  },
+  "line_items": [
+    {
+      "label": "h3-max-3d2v 1080P, 192 frames, 0 reference images",
+      "usd": 3.3035,
+      "formula": "h3_per_shot",
+      "source": {
+        "date": "2026-10-04",
+        "source": "restyle/research/MODELS_2026-10-04.md and PROMPTING_SEGMENTATION_2026-10-04.md (captured 2026-10-04 14:17-14:37 UTC); OpenAPI schema saved in restyle/schemas",
+        "unverified": [
+          "1080P output pixel size",
+          "exact frame count at 768P/1080P (480P kept it in the 2026-09-30 test)",
+          "which of the two price texts on the model page is billed (budgets use the higher)",
+          "minimum input length",
+          "whether 'Image N' in the scene intent binds to reference order"
+        ]
+      }
+    }
+  ],
+  "estimate_usd": 3.3035,
+  "currency": "USD",
+  "live_price": null,
+  "offline": true,
+  "context": {
+    "plan": "/Users/novalien0424/Projects/Generate_Video/videos/y-sin-embargo-mv/restyle/plans/h3-max-3d2v.json",
+    "segment": "G24",
+    "model": "h3-max-3d2v",
+    "resolution": "1080P",
+    "guide_sha256": "7fa21422d2579f88cfd6206d5d5b74b784e6e6dc78d2674101b60eb12246b16e",
+    "prompt_pack": "G24",
+    "n_refs": 0,
+    "seconds": 8.0,
+    "frames": 192,
+    "shots": [
+      "S46",
+      "S47"
+    ],
+    "segment_layout": {
+      "frames": 192,
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "ledger": [
+        {
+          "id": "S46",
+          "guide_a": 6,
+          "guide_b": 94,
+          "song_a": 4592,
+          "song_b": 4680,
+          "render_first": 13
+        },
+        {
+          "id": "S47",
+          "guide_a": 94,
+          "guide_b": 186,
+          "song_a": 4680,
+          "song_b": 4772,
+          "render_first": 13
+        }
+      ]
+    },
+    "dry_run": true,
+    "lint_errors": [
+      "ERROR no approved photoreal face ref on disk for father_coda, mother_coda: run lookdev refs and approve (Blender renders pull the CG look into the video)"
+    ]
+  },
+  "quoted_at": "2026-10-04T15:24:10+00:00"
+}

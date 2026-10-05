@@ -1,0 +1,126 @@
+URL: https://fal.ai/models/bytedance/seedance-2.0/reference-to-video
+CAPTURED_UTC: 2026-10-04T14:27:22Z
+-----
+[newtab] Opened tab 31 → https://fal.ai/models/bytedance/seedance-2.0/reference-to-video
+
+[wait] Network idle
+
+[text] --- BEGIN UNTRUSTED EXTERNAL CONTENT (source: https://fal.ai/models/bytedance/seedance-2.0/reference-to-video) ---
+Try H3 Max DirectorLog-inSign-upHomeExplorebytedance/seedance-2.0/reference-to-videoContact SalesLog-inSign-upProductsDocumentationPricingEnterpriseResourcesbytedance/seedance-2.0/reference-to-video, details and endpointsSandboxOpen in SandboxByteDance's most advanced reference-to-video model. Generate video from up to 9 images, 3 videos, and 3 audio clips with native audio and cinematic camera control.Back to Gallerybytedance/seedance-2.0/reference-to-videoReference to VideoByteDance's most advanced reference-to-video model. Generate video from up to 9 images, 3 videos, and 3 audio clips with native audio and cinematic camera control.Learn more about Seedance 2InferenceCommercial usePartnerSchemaLLMsPlaygroundAPIExamplesSandboxOpen in SandboxInputResultInputFormPrompt*Style: Hybrid visual style — photorealistic, documentary-level environment combined with stylized 3D animated characters. The subject and the fan are fully 3D animated characters seamlessly composited into a live-action realistic world. Single continuous unbroken shot from a handheld camera within a dense crowd. Natural micro-shake, eye-level perspective.
+Character Style: The subject from @Image1 is rendered as a polished 3D animated character with stylized proportions, soft subsurface skin shading, expressive features, and clean rim lighting — while maintaining a perfectly consistent face and the exact outfit from the reference image. The fan they interact with is also a 3D animated character in the same rendering style. Both characters retain cinematic CG quality with realistic interaction with the surrounding light (flash bounces, streetlight highlights, shadow casting on real ground).
+Lighting & Environment: Fully photorealistic. Nighttime at an upscale event in New York City. Illuminated by real streetlights and camera flashes. Mixed reflections on polished surfaces (phones, cars), soft realistic shadows, and a slight atmospheric haze for depth. The crowd, barricades, hotel facade, SUVs, and street are all live-action realistic — only the two main characters are stylized 3D.
+Subject: The 3D animated subject maintains a calm, controlled presence with a subtle, confident smile, perfectly matching the face and outfit from @Image1.
+Action Sequence: The shot begins completely immersed in a restless, chaotic realistic crowd behind barricades. The view is partially obscured by real people raising smartphones to record. As the camera lifts slightly above shoulder level, the 3D animated subject exits a luxury hotel in the background. Bright media flashes erupt, illuminating the CG character against the realistic environment. Real security personnel step into frame, pushing the crowd back, causing the camera to shake naturally. Through shifting gaps in the crowd, the animated subject walks forward clearly into center frame. The subject pauses to interact with a 3D animated fan, leaning in briefly for a selfie while giving a calm, controlled wave. The camera pans to follow as a luxury convoy of three premium black SUVs (photorealistic) pulls up. A real security guard opens the back door of the middle SUV. The animated subject steps inside, rolls down the window to wave one last time, and the vehicles begin to pull away as the realistic crowd jumps to capture the moment.
+Audio: Loud, chaotic crowd cheering and whistling. Overlapping voices shouting the subject's name. A barrage of rapid camera shutter clicks. Distant New York City sirens and traffic. The rustling of heavy fabric and footsteps. The deep, heavy bass of an SUV engine idling and pulling away.Style: Hybrid visual style — photorealistic, documentary-level environment combined with stylized 3D animated characters. The subject and the fan are fully 3D animated characters seamlessly composited into a live-action realistic world. Single continuous unbroken shot from a handheld camera within a dense crowd. Natural micro-shake, eye-level perspective.
+Character Style: The subject from @Image1 is rendered as a polished 3D animated character with stylized proportions, soft subsurface skin shading, expressive features, and clean rim lighting — while maintaining a perfectly consistent face and the exact outfit from the reference image. The fan they interact with is also a 3D animated character in the same rendering style. Both characters retain cinematic CG quality with realistic interaction with the surrounding light (flash bounces, streetlight highlights, shadow casting on real ground).
+Lighting & Environment: Fully photorealistic. Nighttime at an upscale event in New York City. Illuminated by real streetlights and camera flashes. Mixed reflections on polished surfaces (phones, cars), soft realistic shadows, and a slight atmospheric haze for depth. The crowd, barricades, hotel facade, SUVs, and street are all live-action realistic — only the two main characters are stylized 3D.
+Subject: The 3D animated subject maintains a calm, controlled presence with a subtle, confident smile, perfectly matching the face and outfit from @Image1.
+Action Sequence: The shot begins completely immersed in a restless, chaotic realistic crowd behind barricades. The view is partially obscured by real people raising smartphones to record. As the camera lifts slightly above shoulder level, the 3D animated subject exits a luxury hotel in the background. Bright media flashes erupt, illuminating the CG character against the realistic environment. Real security personnel step into frame, pushing the crowd back, causing the camera to shake naturally. Through shifting gaps in the crowd, the animated subject walks forward clearly into center frame. The subject pauses to interact with a 3D animated fan, leaning in briefly for a selfie while giving a calm, controlled wave. The camera pans to follow as a luxury convoy of three premium black SUVs (photorealistic) pulls up. A real security guard opens the back door of the middle SUV. The animated subject steps inside, rolls down the window to wave one last time, and the vehicles begin to pull away as the realistic crowd jumps to capture the moment.
+Audio: Loud, chaotic crowd cheering and whistling. Overlapping voices shouting the subject's name. A barrage of rapid camera shutter clicks. Distant New York City sirens and traffic. The rustling of heavy fabric and footsteps. The deep, heavy bass of an SUV engine idling and pulling away.Type # to reference inputs.Image UrlsAdd ImageAdd URLHint: Drag and drop files from your computer, images from web pages, paste from clipboard (Ctrl/Cmd+V), or provide a URL.Image 11024x10241 image addedVideo UrlsAdd VideoAdd URLHint: Drag and drop files from your computer, videos from web pages, paste from clipboard (Ctrl/Cmd+V), or provide a URL.Audio UrlsAdd AudioAdd URLHint: Drag and drop files from your computer, audio from web pages, paste from clipboard (Ctrl/Cmd+V), or provide a URL.Resolution720pDurationautoGenerate AudioEnd User IdAdditional SettingsMoreCustomize your input with more control.For every second of 720p video you generated, you will be charged $0.3034/second and for 1080p you will be charged $0.682/second. Your request will cost $0.014 per 1000 tokens for 480p, 720p and 1080p. Your request will cost $0.008 per 1000 tokens for 4k. The number of tokens is given by (height of output video * width of output video * (input video duration + output video duration) * 24) / 1024.  If video inputs are provided the price is multiplied by 0.6. With video inputs and 720p resolution the price is $0.1814 per second.ResetSign in to runResultIdlePreviewJSONWhat would you like to do next?Download{
+"seed": 1007268844,
+"video": {
+"url": "https://v3b.fal.media/files/b/0a9971d4/VMcsqDpXJqPIkvX2gVN4__video.mp4",
+"file_name": "video.mp4",
+"file_size": 7052934,
+"content_type": "video/mp4"
+}
+}For every second of 720p video you generated, you will be charged $0.3034/second and for 1080p you will be charged $0.682/second. Your request will cost $0.014 per 1000 tokens for 480p, 720p and 1080p. Your request will cost $0.008 per 1000 tokens for 4k. The number of tokens is given by (height of output video * width of output video * (input video duration + output video duration) * 24) / 1024.  If video inputs are provided the price is multiplied by 0.6. With video inputs and 720p resolution the price is $0.1814 per second.Run Seedance 2.0 AI Reference To Video API on fal
+ByteDance's most advanced reference-to-video model, available on fal as bytedance/seedance-2.0/reference-to-video.
+Overview
+The most flexible Seedance 2.0 endpoint: provide a text prompt alongside up to 12 reference files spanning images, videos, and audio clips, and the model weaves them into a single cinematic output. Reference assets in your prompt using @Image1, @Video1, @Audio1, etc.
+Key capabilities:
+Native audio generation: music, SFX, and lip-synced dialogue, all in a single pass at no extra cost
+Director-level camera control via prompt: dolly zooms, tracking shots, POV switches, handheld movement
+Realistic physics: fluid dynamics, cloth, character motion
+Multi-shot editing: natural cuts within a single generation, up to 15 seconds
+Output up to 1080p
+Inputs
+ModalityLimitFormatsConstraintsImagesUp to 9JPEG, PNG, WebPMax 30 MB eachVideosUp to 3MP4, MOVCombined duration 2–15 s, total under 50 MB, 480p–720p resolution per videoAudioUp to 3MP3, WAVCombined duration ≤ 15 s, max 15 MB each; requires at least one image or video
+Total files across all modalities must not exceed 12.
+Parameters
+ParameterTypeDefaultOptionspromptstring—Text description; reference assets as @Image1, @Video1, @Audio1, etc.image_urlslist<string>—Reference image URLsvideo_urlslist<string>—Reference video URLsaudio_urlslist<string>—Reference audio URLsresolutionenum720p480p, 720p, 1080pdurationenumautoauto or any integer from 4 to 15 secondsaspect_ratioenumautoauto, 21:9, 16:9, 4:3, 1:1, 3:4, 9:16generate_audiobooleantrueSynchronized audio: SFX, ambient sound, lip-synced speech. Same price either way.seedinteger—Fix for reproducibility (minor variation may still occur)end_user_idstring—Optional identifier for the end user
+Pricing
+Billed per second of generated 720p output:
+ConditionRate10-sec clipStandard, no video input$0.3024 / sec~$3.02Standard, with video input$0.1814 / sec (0.6× discount)~$1.81Fast tier, no video input$0.2419 / sec~$2.42Fast tier, with video input$0.1452 / sec (0.6× discount)~$1.45Token-based billing$0.014 / 1,000 tokens—
+Token formula (note: includes both input and output duration):
+tokens = (height × width × (input_duration + output_duration) × 24) / 1024
+Audio generation is included at no extra cost regardless of the generate_audio setting.
+Quick Start
+Python
+bashpip install fal-client
+export FAL_KEY="YOUR_API_KEY"
+pythonimport fal_client
+result = fal_client.subscribe(
+"bytedance/seedance-2.0/reference-to-video",
+arguments={
+"prompt": "@Image1 shows a product on a marble surface. Slow dolly in with dramatic side lighting, dust particles floating in the air.",
+"image_urls": ["https://your-host.com/product.jpg"],
+"resolution": "1080p",
+"duration": "8",
+"aspect_ratio": "16:9",
+"generate_audio": True,
+},
+with_logs=True,
+on_queue_update=lambda u: [print(l["message"]) for l in u.logs]
+if isinstance(u, fal_client.InProgress) else None,
+)
+print(result["video"]["url"])
+Multi-modal example with images, video, and audio:
+pythonresult = fal_client.subscribe(
+"bytedance/seedance-2.0/reference-to-video",
+arguments={
+"prompt": "Recreate the scene from @Video1 but replace the background with the environment from @Image1. Use @Audio1 as the soundtrack.",
+"image_urls": ["https://your-host.com/background.jpg"],
+"video_urls": ["https://your-host.com/scene.mp4"],
+"audio_urls": ["https://your-host.com/soundtrack.mp3"],
+"resolution": "720p",
+"duration": "auto",
+"aspect_ratio": "auto",
+},
+)
+JavaScript / Node.js
+bashnpm install @fal-ai/client
+export FAL_KEY="YOUR_API_KEY"
+jsimport { fal } from "@fal-ai/client";
+const result = await fal.subscribe("bytedance/seedance-2.0/reference-to-video", {
+input: {
+prompt: "@Image1 shows a product on a marble surface. Slow dolly in with dramatic side lighting, dust particles floating in the air.",
+image_urls: ["https://your-host.com/product.jpg"],
+resolution: "1080p",
+duration: "8",
+aspect_ratio: "16:9",
+generate_audio: true,
+},
+logs: true,
+onQueueUpdate: (update) => {
+if (update.status === "IN_PROGRESS") {
+update.logs.map((log) => log.message).forEach(console.log);
+}
+},
+});
+console.log(result.data.video.url);
+Output
+json{
+"video": {
+"url": "https://...",
+"content_type": "video/mp4",
+"file_name": "output.mp4",
+"file_size": 4823041
+},
+"seed": 42
+}
+Async / Queue Usage
+pythonhandler = fal_client.submit(
+"bytedance/seedance-2.0/reference-to-video",
+arguments={...},
+webhook_url="https://your-server.com/webhook",
+)
+request_id = handler.request_id
+status = fal_client.status("bytedance/seedance-2.0/reference-to-video", request_id, with_logs=True)
+result = fal_client.result("bytedance/seedance-2.0/reference-to-video", request_id)
+Standard vs. Fast Tier
+The only functional difference between the two tiers is resolution support and cost. Use fast unless you need 1080p.
+StandardFastEndpointbytedance/seedance-2.0/reference-to-videobytedance/seedance-2.0/fast/reference-to-videoMax resolution1080p720pCost (10 sec, 720p, no video input)~$3.02~$2.42Cost (10 sec, 720p, with video input)~$1.81~$1.45LatencyHigherLowerSchemaIdenticalIdenticalReady to transform your enterprise with AI?Contact SalesLearn moreStatusAbout UsDocumentationTrust & SafetyVerify fal-Generated ContentCareersPricingBlogEnterpriseGet in touchReport ContentGrantsEventsLegalSite DirectoryPressYour Privacy ChoicesLearnGen Media Report Vol. 2Image ModelsSeedream 5.0GPT Image 2.5GPT Image 2Flux 2Nano Banana 2Ideogram 4Krea 2Nano Banana ProQwen Image 3Explore MoreVideo ModelsAI Video GeneratorText to VideoSeedance 2.5Seedance 2.0Gemini OmniMiniMax H3Kling 3.0Veo 3.1Grok Imagine 1.5Happy Horse 1.1Happy OysterWan 3.0LTX 2.3PixVerse V6LabsBlack Forest LabsGoogleOpenAIxAIAlibabaKlingByteDanceElevenLabsPlaygroundsfal AgentSandboxWorkflowsTrainingFree ToolsBackground RemoverImage UpscalerImage ExtenderImage ResizerSocialsDiscordGitHubRedditTwitterLinkedInYouTubeInstagramTikTokFeatures and Labels, 2026. All Rights Reserved. Terms of Service and Privacy Policy.Seedance 2 Reference to Video (Image to Video) API on fal
+--- END UNTRUSTED EXTERNAL CONTENT ---
+
+[closetab] Closed tab

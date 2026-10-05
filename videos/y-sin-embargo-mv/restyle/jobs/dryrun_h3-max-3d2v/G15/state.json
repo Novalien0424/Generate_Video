@@ -1,0 +1,10 @@
+{
+  "status": "draft",
+  "endpoint": "minimax/h3-max/3d-to-video",
+  "log": [
+    {
+      "at": "2026-10-04T15:24:10+00:00",
+      "event": "draft"
+    }
+  ]
+}

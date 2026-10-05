@@ -1,0 +1,551 @@
+{
+  "created": "2026-10-04T15:08:28+00:00",
+  "plan_segment": {
+    "shots": [
+      "S05"
+    ],
+    "pre_roll": 6,
+    "post_roll": 6,
+    "hold_pad": 0,
+    "frames": 82,
+    "seconds": 3.4167,
+    "cuts": 0,
+    "ledger": [
+      {
+        "id": "S05",
+        "guide_a": 6,
+        "guide_b": 76,
+        "song_a": 382,
+        "song_b": 452,
+        "render_first": 13
+      }
+    ],
+    "id": "G03",
+    "location": "cram",
+    "looks": {
+      "hsiaoyun": [
+        "hy17"
+      ]
+    },
+    "flags": [],
+    "sing": [],
+    "est_usd": {
+      "480P": 0.9813,
+      "768P": 1.3963,
+      "1080P": 1.7963
+    }
+  },
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 24,
+  "file": "/Users/novalien0424/Projects/Generate_Video/videos/y-sin-embargo-mv/restyle/guides/h3-max-3d2v/G03/guide.mp4",
+  "sha256": "55032c2be69370c0da6c97c867b381f33e25595a0f52cf7fda9fbb2018636cc1",
+  "probe": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 24.0,
+    "fps_str": "24/1",
+    "frames": 82,
+    "duration": 3.416667,
+    "bytes": 1969903,
+    "codec": "h264",
+    "pix_fmt": "yuv420p",
+    "audio": false
+  },
+  "frames": [
+    {
+      "i": 0,
+      "shot": "S05",
+      "render_frame": 7,
+      "kind": "roll"
+    },
+    {
+      "i": 1,
+      "shot": "S05",
+      "render_frame": 8,
+      "kind": "roll"
+    },
+    {
+      "i": 2,
+      "shot": "S05",
+      "render_frame": 9,
+      "kind": "roll"
+    },
+    {
+      "i": 3,
+      "shot": "S05",
+      "render_frame": 10,
+      "kind": "roll"
+    },
+    {
+      "i": 4,
+      "shot": "S05",
+      "render_frame": 11,
+      "kind": "roll"
+    },
+    {
+      "i": 5,
+      "shot": "S05",
+      "render_frame": 12,
+      "kind": "roll"
+    },
+    {
+      "i": 6,
+      "shot": "S05",
+      "render_frame": 13,
+      "kind": "cut"
+    },
+    {
+      "i": 7,
+      "shot": "S05",
+      "render_frame": 14,
+      "kind": "cut"
+    },
+    {
+      "i": 8,
+      "shot": "S05",
+      "render_frame": 15,
+      "kind": "cut"
+    },
+    {
+      "i": 9,
+      "shot": "S05",
+      "render_frame": 16,
+      "kind": "cut"
+    },
+    {
+      "i": 10,
+      "shot": "S05",
+      "render_frame": 17,
+      "kind": "cut"
+    },
+    {
+      "i": 11,
+      "shot": "S05",
+      "render_frame": 18,
+      "kind": "cut"
+    },
+    {
+      "i": 12,
+      "shot": "S05",
+      "render_frame": 19,
+      "kind": "cut"
+    },
+    {
+      "i": 13,
+      "shot": "S05",
+      "render_frame": 20,
+      "kind": "cut"
+    },
+    {
+      "i": 14,
+      "shot": "S05",
+      "render_frame": 21,
+      "kind": "cut"
+    },
+    {
+      "i": 15,
+      "shot": "S05",
+      "render_frame": 22,
+      "kind": "cut"
+    },
+    {
+      "i": 16,
+      "shot": "S05",
+      "render_frame": 23,
+      "kind": "cut"
+    },
+    {
+      "i": 17,
+      "shot": "S05",
+      "render_frame": 24,
+      "kind": "cut"
+    },
+    {
+      "i": 18,
+      "shot": "S05",
+      "render_frame": 25,
+      "kind": "cut"
+    },
+    {
+      "i": 19,
+      "shot": "S05",
+      "render_frame": 26,
+      "kind": "cut"
+    },
+    {
+      "i": 20,
+      "shot": "S05",
+      "render_frame": 27,
+      "kind": "cut"
+    },
+    {
+      "i": 21,
+      "shot": "S05",
+      "render_frame": 28,
+      "kind": "cut"
+    },
+    {
+      "i": 22,
+      "shot": "S05",
+      "render_frame": 29,
+      "kind": "cut"
+    },
+    {
+      "i": 23,
+      "shot": "S05",
+      "render_frame": 30,
+      "kind": "cut"
+    },
+    {
+      "i": 24,
+      "shot": "S05",
+      "render_frame": 31,
+      "kind": "cut"
+    },
+    {
+      "i": 25,
+      "shot": "S05",
+      "render_frame": 32,
+      "kind": "cut"
+    },
+    {
+      "i": 26,
+      "shot": "S05",
+      "render_frame": 33,
+      "kind": "cut"
+    },
+    {
+      "i": 27,
+      "shot": "S05",
+      "render_frame": 34,
+      "kind": "cut"
+    },
+    {
+      "i": 28,
+      "shot": "S05",
+      "render_frame": 35,
+      "kind": "cut"
+    },
+    {
+      "i": 29,
+      "shot": "S05",
+      "render_frame": 36,
+      "kind": "cut"
+    },
+    {
+      "i": 30,
+      "shot": "S05",
+      "render_frame": 37,
+      "kind": "cut"
+    },
+    {
+      "i": 31,
+      "shot": "S05",
+      "render_frame": 38,
+      "kind": "cut"
+    },
+    {
+      "i": 32,
+      "shot": "S05",
+      "render_frame": 39,
+      "kind": "cut"
+    },
+    {
+      "i": 33,
+      "shot": "S05",
+      "render_frame": 40,
+      "kind": "cut"
+    },
+    {
+      "i": 34,
+      "shot": "S05",
+      "render_frame": 41,
+      "kind": "cut"
+    },
+    {
+      "i": 35,
+      "shot": "S05",
+      "render_frame": 42,
+      "kind": "cut"
+    },
+    {
+      "i": 36,
+      "shot": "S05",
+      "render_frame": 43,
+      "kind": "cut"
+    },
+    {
+      "i": 37,
+      "shot": "S05",
+      "render_frame": 44,
+      "kind": "cut"
+    },
+    {
+      "i": 38,
+      "shot": "S05",
+      "render_frame": 45,
+      "kind": "cut"
+    },
+    {
+      "i": 39,
+      "shot": "S05",
+      "render_frame": 46,
+      "kind": "cut"
+    },
+    {
+      "i": 40,
+      "shot": "S05",
+      "render_frame": 47,
+      "kind": "cut"
+    },
+    {
+      "i": 41,
+      "shot": "S05",
+      "render_frame": 48,
+      "kind": "cut"
+    },
+    {
+      "i": 42,
+      "shot": "S05",
+      "render_frame": 49,
+      "kind": "cut"
+    },
+    {
+      "i": 43,
+      "shot": "S05",
+      "render_frame": 50,
+      "kind": "cut"
+    },
+    {
+      "i": 44,
+      "shot": "S05",
+      "render_frame": 51,
+      "kind": "cut"
+    },
+    {
+      "i": 45,
+      "shot": "S05",
+      "render_frame": 52,
+      "kind": "cut"
+    },
+    {
+      "i": 46,
+      "shot": "S05",
+      "render_frame": 53,
+      "kind": "cut"
+    },
+    {
+      "i": 47,
+      "shot": "S05",
+      "render_frame": 54,
+      "kind": "cut"
+    },
+    {
+      "i": 48,
+      "shot": "S05",
+      "render_frame": 55,
+      "kind": "cut"
+    },
+    {
+      "i": 49,
+      "shot": "S05",
+      "render_frame": 56,
+      "kind": "cut"
+    },
+    {
+      "i": 50,
+      "shot": "S05",
+      "render_frame": 57,
+      "kind": "cut"
+    },
+    {
+      "i": 51,
+      "shot": "S05",
+      "render_frame": 58,
+      "kind": "cut"
+    },
+    {
+      "i": 52,
+      "shot": "S05",
+      "render_frame": 59,
+      "kind": "cut"
+    },
+    {
+      "i": 53,
+      "shot": "S05",
+      "render_frame": 60,
+      "kind": "cut"
+    },
+    {
+      "i": 54,
+      "shot": "S05",
+      "render_frame": 61,
+      "kind": "cut"
+    },
+    {
+      "i": 55,
+      "shot": "S05",
+      "render_frame": 62,
+      "kind": "cut"
+    },
+    {
+      "i": 56,
+      "shot": "S05",
+      "render_frame": 63,
+      "kind": "cut"
+    },
+    {
+      "i": 57,
+      "shot": "S05",
+      "render_frame": 64,
+      "kind": "cut"
+    },
+    {
+      "i": 58,
+      "shot": "S05",
+      "render_frame": 65,
+      "kind": "cut"
+    },
+    {
+      "i": 59,
+      "shot": "S05",
+      "render_frame": 66,
+      "kind": "cut"
+    },
+    {
+      "i": 60,
+      "shot": "S05",
+      "render_frame": 67,
+      "kind": "cut"
+    },
+    {
+      "i": 61,
+      "shot": "S05",
+      "render_frame": 68,
+      "kind": "cut"
+    },
+    {
+      "i": 62,
+      "shot": "S05",
+      "render_frame": 69,
+      "kind": "cut"
+    },
+    {
+      "i": 63,
+      "shot": "S05",
+      "render_frame": 70,
+      "kind": "cut"
+    },
+    {
+      "i": 64,
+      "shot": "S05",
+      "render_frame": 71,
+      "kind": "cut"
+    },
+    {
+      "i": 65,
+      "shot": "S05",
+      "render_frame": 72,
+      "kind": "cut"
+    },
+    {
+      "i": 66,
+      "shot": "S05",
+      "render_frame": 73,
+      "kind": "cut"
+    },
+    {
+      "i": 67,
+      "shot": "S05",
+      "render_frame": 74,
+      "kind": "cut"
+    },
+    {
+      "i": 68,
+      "shot": "S05",
+      "render_frame": 75,
+      "kind": "cut"
+    },
+    {
+      "i": 69,
+      "shot": "S05",
+      "render_frame": 76,
+      "kind": "cut"
+    },
+    {
+      "i": 70,
+      "shot": "S05",
+      "render_frame": 77,
+      "kind": "cut"
+    },
+    {
+      "i": 71,
+      "shot": "S05",
+      "render_frame": 78,
+      "kind": "cut"
+    },
+    {
+      "i": 72,
+      "shot": "S05",
+      "render_frame": 79,
+      "kind": "cut"
+    },
+    {
+      "i": 73,
+      "shot": "S05",
+      "render_frame": 80,
+      "kind": "cut"
+    },
+    {
+      "i": 74,
+      "shot": "S05",
+      "render_frame": 81,
+      "kind": "cut"
+    },
+    {
+      "i": 75,
+      "shot": "S05",
+      "render_frame": 82,
+      "kind": "cut"
+    },
+    {
+      "i": 76,
+      "shot": "S05",
+      "render_frame": 83,
+      "kind": "roll"
+    },
+    {
+      "i": 77,
+      "shot": "S05",
+      "render_frame": 84,
+      "kind": "roll"
+    },
+    {
+      "i": 78,
+      "shot": "S05",
+      "render_frame": 85,
+      "kind": "roll"
+    },
+    {
+      "i": 79,
+      "shot": "S05",
+      "render_frame": 86,
+      "kind": "roll"
+    },
+    {
+      "i": 80,
+      "shot": "S05",
+      "render_frame": 87,
+      "kind": "roll"
+    },
+    {
+      "i": 81,
+      "shot": "S05",
+      "render_frame": 88,
+      "kind": "roll"
+    }
+  ]
+}

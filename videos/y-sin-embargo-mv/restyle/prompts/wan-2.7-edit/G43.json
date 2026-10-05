@@ -1,0 +1,27 @@
+{
+  "segment": "G43",
+  "model": "wan-2.7-edit",
+  "created": "2026-10-04T15:29:22+00:00",
+  "refs": [],
+  "timeline": [
+    {
+      "shot": "N14",
+      "t0": 0.25,
+      "t1": 4.12,
+      "beat": "From behind her in the wing of a grand theatre she completes a turn, now 26, in the deep red dress with her hair up; full stage lights snap on through the curtain gap in a wall of gold; she walks out of the wing into the light as the camera cranes up behind her.",
+      "proxies": "",
+      "events": [
+        "at 0.2 s the stage lights snap on"
+      ],
+      "camera": "medium wide, 24 mm, crane up",
+      "lighting": "Full gold stage wash snapping on, red curtain lit, cyan backlight through haze, flares; the house lit warm.",
+      "sing": "none"
+    }
+  ],
+  "text": "Turn this video into live-action footage of a grand Buenos Aires opera house: a gilt horseshoe of six tiers, red velvet seats, a vast red curtain, a deep stage with a tango orchestra backlit in silhouette, haze in golden beams: real people, real materials, real light. Keep framing, camera, poses, mouth movement and timing exactly. From behind her in the wing of a grand theatre she completes a turn, now 26, in the deep red dress with her hair up. Live-action feature film, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9, no text.",
+  "override": false,
+  "lint": [
+    "ERROR no approved look plate (anchor) for this segment; it is this route's only reference"
+  ],
+  "chars": 765
+}

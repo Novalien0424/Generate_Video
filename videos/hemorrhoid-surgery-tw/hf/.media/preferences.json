@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "preferences": {
+    "aspect": {
+      "value": "1920x1080",
+      "confirmed_in": [
+        "hf"
+      ],
+      "updated_at": "2026-10-03T00:00:36.291Z"
+    },
+    "destination": {
+      "value": "website",
+      "confirmed_in": [
+        "hf"
+      ],
+      "updated_at": "2026-10-03T00:00:40.130Z"
+    },
+    "language": {
+      "value": "zh-TW",
+      "confirmed_in": [
+        "hf"
+      ],
+      "updated_at": "2026-10-03T00:00:40.191Z"
+    },
+    "flow": {
+      "value": "automation",
+      "confirmed_in": [
+        "hf"
+      ],
+      "updated_at": "2026-10-03T00:00:40.252Z"
+    },
+    "storyboard": {
+      "value": "no",
+      "confirmed_in": [
+        "hf"
+      ],
+      "updated_at": "2026-10-03T00:00:40.312Z"
+    }
+  },
+  "sightings": {}
+}

@@ -1,0 +1,14 @@
+{
+  "endpoint": "fal-ai/wan/v2.7/edit-video",
+  "input": {
+    "prompt": "Turn this video into live-action footage of a grand Buenos Aires opera house: a gilt horseshoe of six tiers, red velvet seats, a vast red curtain, a deep stage with a tango orchestra backlit in silhouette, haze in golden beams: real people, real materials, real light. Keep framing, camera, poses, mouth movement and timing exactly. She stops at the centre mark beside the microphone stand under full stage light, lifts her head to the house, breathes in, and her right hand opens outward from her sternum. Live-action feature film, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9, no text.",
+    "video_url": {
+      "$file": "/Users/novalien0424/Projects/Generate_Video/videos/y-sin-embargo-mv/restyle/guides/wan-2.7-edit/G44/guide.mp4"
+    },
+    "duration": 0,
+    "resolution": "1080p",
+    "aspect_ratio": "16:9",
+    "audio_setting": "origin",
+    "seed": 4242
+  }
+}

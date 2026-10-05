@@ -1,0 +1,54 @@
+{
+  "segment": "G15",
+  "model": "h3-max-3d2v",
+  "created": "2026-10-04T15:29:20+00:00",
+  "refs": [],
+  "timeline": [
+    {
+      "shot": "N03",
+      "t0": 0.25,
+      "t1": 7.04,
+      "beat": "The street door at the top of the basement stairs bursts open and she comes out into the rain under the arcade in the green dress; she stops for half a second with a hand on a pillar; her head lifts at a faint sound ahead through the rain; she runs on left to right and the camera trucks with her along the arcade past pillars, scooters and neon reflections in the wet, until she slows to a jog, looking ahead.",
+      "proxies": "",
+      "events": [
+        "at 2.2 s her head lifts",
+        "at 6.1 s she slows to a jog"
+      ],
+      "camera": "medium wide, 50 mm, truck",
+      "lighting": "Cold neon spill (teal, magenta) on wet tiles; a warm glow at the far corner grows as she nears.",
+      "sing": "none"
+    },
+    {
+      "shot": "N04",
+      "t0": 7.04,
+      "t1": 9.42,
+      "beat": "Low wide from the plaza where the arcade meets a side street: Uncle Hai stands under the streetlamp with his bandoneon strapped on, playing softly over a cassette recorder in his open case on a stool; a few people under umbrellas listen. He turns at the sound of running; she rounds the pillar at speed and slams into his shoulder; he staggers but keeps the bandoneon; the stool and case go over, the recorder tumbles onto the wet pavement, a postcard slides face up into a puddle, and she goes down on her knees. The listeners do not move.",
+      "proxies": "The umbrella figures are real passers-by at night in the rain.",
+      "events": [],
+      "camera": "wide, 35 mm, static",
+      "lighting": "One streetlamp as an amber pool in rain; the shop's illegible neon buzzes behind; cold neon beyond the pillar.",
+      "sing": "none"
+    },
+    {
+      "shot": "N05",
+      "t0": 9.42,
+      "t1": 13.21,
+      "beat": "Over her shoulder from behind, low: she kneels on the wet pavement; in front of her the postcard of a grand theatre lies face up in a puddle beside the fallen recorder; Uncle Hai crouches to her eye level, picks up the recorder and taps it once with a finger.",
+      "proxies": "",
+      "events": [
+        "at 10.9 s he taps the recorder once"
+      ],
+      "camera": "medium, 50 mm, static",
+      "lighting": "Streetlamp amber as key on both; cold neon rim from the arcade; rain lit from above.",
+      "sing": "none"
+    }
+  ],
+  "text": "Live-action footage of an old Taipei apartment block and its covered arcade: iron-grille balconies with air-conditioner boxes and hanging laundry, rooftop water tanks, parked scooters, tiled walls, wet pavement, illegible neon; Uncle Hai's corner is a small triangular plaza with one streetlamp, a shuttered shop and a wooden stool. Hsiao-yun at 17 on her first club night: long straight black hair worn down, a plain dark green sleeveless knee-length dress with a small keyhole neckline, black ballet flats; a small dark mole just below her left eye (on the right side of the image when she faces the lens), straight dark brows, large dark eyes with a slight downward tilt at the outer corners. Uncle Hai, a 73-year-old Taiwanese man, small and lean with a straight back, a deeply lined brown face, cropped white hair and sparse white stubble, heavy-lidded eyes, a thin pale scar across his throat half hidden by a dark red wool scarf, a worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes, and a battered black bandoneon with mother-of-pearl buttons. 0.2-7.0 s: The street door at the top of the basement stairs bursts open and she comes out into the rain under the arcade in the green dress. 7.0-9.4 s: Uncle Hai stands under the streetlamp with his bandoneon strapped on, playing softly over a cassette recorder in his open case on a stool. The umbrella figures are real passers-by at night in the rain. 9.4-13.2 s: She kneels on the wet pavement. Look: 35 mm film, natural skin with pores, real fabric weave, practical light, soft haze in beams, shallow depth of field, fine grain. 3 shots, cut exactly where the video cuts.",
+  "override": false,
+  "lint": [
+    "ERROR no approved photoreal face ref on disk for hai, hy17club: run lookdev refs and approve (Blender renders pull the CG look into the video)",
+    "WARN no approved look plate (anchor) for this segment; references may impose another room",
+    "WARN prompt is 1656 chars; this model works best under 1200"
+  ],
+  "chars": 1656
+}

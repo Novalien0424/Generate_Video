@@ -1,0 +1,20 @@
+URL: https://fal.ai/models/luma/agent/ray/v3.2/video-to-video
+CAPTURED_UTC: 2026-10-04T14:25:43Z
+-----
+[newtab] Opened tab 15 → https://fal.ai/models/luma/agent/ray/v3.2/video-to-video
+
+[wait] Network idle
+
+[text] --- BEGIN UNTRUSTED EXTERNAL CONTENT (source: https://fal.ai/models/luma/agent/ray/v3.2/video-to-video) ---
+Try H3 Max DirectorLog-inSign-upHomeExploreluma/agent/ray/v3.2/video-to-videoContact SalesLog-inSign-upProductsDocumentationPricingEnterpriseResourcesluma/agent/ray/v3.2/video-to-video, details and endpointsLuma Ray 3.2 re-renders an existing video into new cinematic motion guided by a text prompt, preserving the source's look and movement while controlling resolution, duration, and HDR.Back to Galleryluma/agent/ray/v3.2/video-to-videoVideo EditLuma Ray 3.2 re-renders an existing video into new cinematic motion guided by a text prompt, preserving the source's look and movement while controlling resolution, duration, and HDR.InferenceCommercial usePartnerSchemaLLMsPlaygroundAPIExamplesInputResultInputFormPrompt*Replace the ladies with animation charactersReplace the ladies with animation charactersType # to reference inputs.Video Url*Add VideoHint: Drag and drop video files from your computer, video from web pages, paste from clipboard (Ctrl/Cmd+V), or provide a URL. Accepted file types: mp4, mov, webm, m4v, gifAdditional SettingsMoreCustomize your input with more control.For 5s video your request will cost $0.72 for 540p, $1.08 for 720p and $2.16 for 1080p. For 10s, $1.44 at 540p, $2.16 at 720p and $4.32 at 1080p. HDR (720p/1080p only) costs $2.16/$4.32 at 5s and $4.32/$8.64 at 10s; HDR + EXR costs $3.24/$6.48 at 5s and $6.48/$12.96 at 10s (540p not available in HDR). For $1 you can run this model approximately 1 time (540p/5s).ResetSign in to runResultIdlePreviewJSONWhat would you like to do next?Download{
+"video": {
+"url": "https://v3b.fal.media/files/b/0a9ddc31/n6oehimmUcziciZXwP2Ez_output.mp4",
+"file_name": "output.mp4",
+"file_size": 11118342,
+"content_type": "video/mp4"
+},
+"exr_file": null
+}For 5s video your request will cost $0.72 for 540p, $1.08 for 720p and $2.16 for 1080p. For 10s, $1.44 at 540p, $2.16 at 720p and $4.32 at 1080p. HDR (720p/1080p only) costs $2.16/$4.32 at 5s and $4.32/$8.64 at 10s; HDR + EXR costs $3.24/$6.48 at 5s and $6.48/$12.96 at 10s (540p not available in HDR). For $1 you can run this model approximately 1 time (540p/5s).Ready to transform your enterprise with AI?Contact SalesLearn moreStatusAbout UsDocumentationTrust & SafetyVerify fal-Generated ContentCareersPricingBlogEnterpriseGet in touchReport ContentGrantsEventsLegalSite DirectoryPressYour Privacy ChoicesLearnGen Media Report Vol. 2Image ModelsSeedream 5.0GPT Image 2.5GPT Image 2Flux 2Nano Banana 2Ideogram 4Krea 2Nano Banana ProQwen Image 3Explore MoreVideo ModelsAI Video GeneratorText to VideoSeedance 2.5Seedance 2.0Gemini OmniMiniMax H3Kling 3.0Veo 3.1Grok Imagine 1.5Happy Horse 1.1Happy OysterWan 3.0LTX 2.3PixVerse V6LabsBlack Forest LabsGoogleOpenAIxAIAlibabaKlingByteDanceElevenLabsPlaygroundsfal AgentSandboxWorkflowsTrainingFree ToolsBackground RemoverImage UpscalerImage ExtenderImage ResizerSocialsDiscordGitHubRedditTwitterLinkedInYouTubeInstagramTikTokFeatures and Labels, 2026. All Rights Reserved. Terms of Service and Privacy Policy.Luma Ray 3.2 (Video to Video) API on fal
+--- END UNTRUSTED EXTERNAL CONTENT ---
+
+[closetab] Closed tab

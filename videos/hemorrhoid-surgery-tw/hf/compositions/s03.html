@@ -1,0 +1,177 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template id="s03-template">
+      <style>
+        @font-face { font-family: "Noto Sans CJK TC"; font-weight: 400; src: url("assets/fonts/sans-400.woff2") format("woff2"), local("Noto Sans CJK TC"); }
+        @font-face { font-family: "Noto Sans CJK TC"; font-weight: 500; src: url("assets/fonts/sans-500.woff2") format("woff2"), local("Noto Sans CJK TC Medium"); }
+        @font-face { font-family: "Noto Sans CJK TC"; font-weight: 700; src: url("assets/fonts/sans-700.woff2") format("woff2"), local("Noto Sans CJK TC Bold"); }
+        @font-face { font-family: "Noto Serif CJK TC"; font-weight: 600; src: url("assets/fonts/serif-600.woff2") format("woff2"), local("Noto Serif CJK TC SemiBold"); }
+        @font-face { font-family: "Noto Serif CJK TC"; font-weight: 700; src: url("assets/fonts/serif-700.woff2") format("woff2"), local("Noto Serif CJK TC Bold"); }
+        #s03-root { position: absolute; inset: 0; overflow: hidden; color: #230c33; font-family: "Noto Sans CJK TC", sans-serif; }
+        #s03-root .phase { position: absolute; inset: 0; }
+        .s03-chapter { position: absolute; left: 120px; top: 62px; font-size: 28px; font-weight: 500; letter-spacing: 0.16em; color: #096b72; }
+        .s03-chapter b { font-family: "Noto Serif CJK TC", serif; font-weight: 700; color: #c2414a; margin-right: 14px; }
+        #s03-h { position: absolute; left: 120px; top: 128px; font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 80px; letter-spacing: 0.04em; }
+        #s03-panels { position: absolute; left: 120px; right: 120px; top: 290px; height: 540px; display: flex; gap: 36px; }
+        .s03-panel { position: relative; border-radius: 36px; padding: 44px 48px; box-shadow: 0 24px 60px rgba(35,12,51,0.08); }
+        #s03-left { width: 620px; background: #e6f4f0; border: 3px solid #a9dccf; }
+        #s03-right { flex: 1; background: #fbeff0; border: 3px solid #ebc9cc; }
+        .s03-ph { font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 56px; letter-spacing: 0.05em; }
+        #s03-left .s03-ph { color: #096b72; }
+        #s03-right .s03-ph { color: #c2414a; }
+        .s03-ps { margin-top: 8px; font-size: 34px; font-weight: 500; color: #5b4a66; letter-spacing: 0.04em; }
+        .s03-cons { margin-top: 40px; display: flex; flex-direction: column; gap: 22px; }
+        .s03-con { display: flex; align-items: center; gap: 22px; font-size: 40px; font-weight: 500; letter-spacing: 0.05em; }
+        .s03-con .ic { width: 76px; height: 76px; flex: none; border-radius: 22px; background: #fffdfc; display: flex; align-items: center; justify-content: center; }
+        .s03-con svg { width: 52px; height: 52px; }
+        .s03-checks { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 30px; }
+        .s03-check { position: relative; display: flex; align-items: center; gap: 20px; padding: 22px 26px; border-radius: 26px; background: #fffdfc; border: 2px solid #f0d6d8;
+          font-size: 38px; font-weight: 500; letter-spacing: 0.04em; }
+        .s03-check svg.ck { width: 58px; height: 58px; flex: none; overflow: visible; }
+        .s03-check .ring { fill: none; stroke: #ebc9cc; stroke-width: 4; }
+        .s03-check .tick { fill: none; stroke: #096b72; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+        .s03-check .burst { stroke: #f2b04b; stroke-width: 4; stroke-linecap: round; opacity: 0; }
+        #s03-stamp { position: absolute; right: 44px; top: 44px; display: flex; align-items: center; gap: 12px; padding: 14px 30px; border-radius: 999px;
+          background: #c2414a; color: #fffdfc; font-size: 36px; font-weight: 700; letter-spacing: 0.08em; box-shadow: 0 14px 34px rgba(194,65,74,0.30); }
+        #s03-note { position: absolute; left: 50%; top: 300px; width: 1240px; margin-left: -620px; padding: 56px 64px; border-radius: 40px;
+          background: #fffdfc; border: 3px solid #ebc9cc; box-shadow: 0 36px 90px rgba(35,12,51,0.16); display: flex; align-items: center; gap: 50px; }
+        #s03-note svg { width: 170px; height: 170px; flex: none; }
+        #s03-note .n1 { font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 64px; letter-spacing: 0.04em; }
+        #s03-note .n1 em { font-style: normal; color: #c2414a; }
+        #s03-note .n2 { margin-top: 18px; font-size: 40px; font-weight: 500; color: #5b4a66; letter-spacing: 0.04em; }
+        #s03-note .n2 strong { color: #096b72; font-weight: 700; }
+        #s03-doc { position: absolute; left: 120px; top: 250px; width: 900px; }
+        #s03-doc .d0 { font-size: 32px; font-weight: 500; letter-spacing: 0.16em; color: #096b72; }
+        #s03-doc .d1 { margin-top: 18px; font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 96px; letter-spacing: 0.04em; }
+        #s03-doc .d2 { margin-top: 26px; font-family: "Noto Serif CJK TC", serif; font-weight: 600; font-size: 64px; line-height: 1.45; letter-spacing: 0.04em; }
+        #s03-doc .d2 em { position: relative; font-style: normal; color: #c2414a; }
+        #s03-arch { position: absolute; left: 1180px; top: 120px; width: 560px; height: 740px; border-radius: 280px 280px 40px 40px; overflow: hidden;
+          background: #fbe2e3; border: 4px solid #fffdfc; box-shadow: 0 36px 90px rgba(35,12,51,0.16); }
+        #s03-arch img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; transform-origin: 50% 30%; }
+        #s03-tag { position: absolute; left: 1250px; top: 800px; padding: 14px 34px; border-radius: 999px; background: #230c33; color: #fffdfc;
+          font-family: "Noto Serif CJK TC", serif; font-weight: 600; font-size: 36px; letter-spacing: 0.1em; box-shadow: 0 14px 34px rgba(35,12,51,0.25); }
+        .s03-heart { position: absolute; width: 50px; height: 46px; }
+      </style>
+
+      <div id="s03-root" data-composition-id="s03" data-width="1920" data-height="1080" data-duration="26.261">
+        <div class="phase" id="s03-a">
+          <div class="s03-chapter" data-layout-allow-overlap><b data-layout-allow-overlap>02</b>需要手術嗎</div>
+          <div id="s03-h">什麼時候該考慮手術？</div>
+          <div id="s03-panels">
+            <div class="s03-panel" id="s03-left">
+              <div class="s03-ph">第一、二級</div>
+              <div class="s03-ps">通常先從保守治療開始</div>
+              <div class="s03-cons">
+                <div class="s03-con" id="s03-con1"><span class="ic"><svg viewBox="0 0 52 52"><path d="M6 24 H46 C46 36 37 44 26 44 C15 44 6 36 6 24 Z" fill="#92d1c3" /><path d="M18 18 C 18 12, 24 12, 24 6 M28 18 C 28 12, 34 12, 34 6" fill="none" stroke="#096b72" stroke-width="3" stroke-linecap="round" /></svg></span>飲食調整</div>
+                <div class="s03-con" id="s03-con2"><span class="ic"><svg viewBox="0 0 52 52"><path d="M26 5 C 17 18, 12 25, 12 32 A 14 14 0 0 0 40 32 C 40 25, 35 18, 26 5 Z" fill="#92d1c3" /><path d="M20 33 A 7 7 0 0 0 27 40" fill="none" stroke="#fffdfc" stroke-width="3" stroke-linecap="round" /></svg></span>多喝水</div>
+                <div class="s03-con" id="s03-con3"><span class="ic"><svg viewBox="0 0 52 52"><rect x="8" y="17" width="30" height="18" rx="8" fill="#92d1c3" /><rect x="36" y="20" width="9" height="12" rx="3" fill="#096b72" /><path d="M14 26 H30" stroke="#fffdfc" stroke-width="3" stroke-linecap="round" /></svg></span>用藥</div>
+              </div>
+            </div>
+            <div class="s03-panel" id="s03-right">
+              <div class="s03-ph">第三、四級</div>
+              <div class="s03-ps">出現這些情況，就該評估手術</div>
+              <div class="s03-checks">
+                <div class="s03-check" id="s03-k1"><svg class="ck" viewBox="0 0 58 58"><circle class="ring" cx="29" cy="29" r="26" /><path class="tick" d="M17 30 L26 39 L42 21" /><path class="burst" d="M29 -6 V-14 M53 5 L59 -1 M5 5 L-1 -1 M64 29 H72" /></svg>常常出血</div>
+                <div class="s03-check" id="s03-k2"><svg class="ck" viewBox="0 0 58 58"><circle class="ring" cx="29" cy="29" r="26" /><path class="tick" d="M17 30 L26 39 L42 21" /><path class="burst" d="M29 -6 V-14 M53 5 L59 -1 M5 5 L-1 -1 M64 29 H72" /></svg>反覆脫出</div>
+                <div class="s03-check" id="s03-k3"><svg class="ck" viewBox="0 0 58 58"><circle class="ring" cx="29" cy="29" r="26" /><path class="tick" d="M17 30 L26 39 L42 21" /><path class="burst" d="M29 -6 V-14 M53 5 L59 -1 M5 5 L-1 -1 M64 29 H72" /></svg>腫痛影響生活</div>
+                <div class="s03-check" id="s03-k4"><svg class="ck" viewBox="0 0 58 58"><circle class="ring" cx="29" cy="29" r="26" /><path class="tick" d="M17 30 L26 39 L42 21" /><path class="burst" d="M29 -6 V-14 M53 5 L59 -1 M5 5 L-1 -1 M64 29 H72" /></svg>保守治療沒起色</div>
+              </div>
+              <div id="s03-stamp">評估手術</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="phase" id="s03-n" style="opacity:0">
+          <div id="s03-note">
+            <svg viewBox="0 0 170 170"><circle cx="85" cy="85" r="82" fill="#fbe2e3" />
+              <g id="s03-drop"><path d="M85 26 C 64 58, 52 76, 52 96 A 33 33 0 0 0 118 96 C 118 76, 106 58, 85 26 Z" fill="#eb666c" />
+                <circle cx="74" cy="96" r="4.5" fill="#230c33" /><circle cx="96" cy="96" r="4.5" fill="#230c33" />
+                <path d="M77 112 Q85 106 93 112" fill="none" stroke="#230c33" stroke-width="3.4" stroke-linecap="round" />
+                <ellipse cx="66" cy="106" rx="5" ry="3" fill="#f9b5ba" /><ellipse cx="104" cy="106" rx="5" ry="3" fill="#f9b5ba" /></g>
+            </svg>
+            <div>
+              <div class="n1" data-layout-allow-overlap data-layout-allow-occlusion>長期出血，可能造成<em data-layout-allow-overlap data-layout-allow-occlusion>貧血</em></div>
+              <div class="n2" data-layout-allow-overlap data-layout-allow-occlusion>也需要醫師幫你<strong data-layout-allow-overlap data-layout-allow-occlusion>排除其他腸道問題</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="phase" id="s03-d" style="opacity:0">
+          <div class="s03-chapter" data-layout-allow-overlap><b data-layout-allow-overlap>02</b>需要手術嗎</div>
+          <div id="s03-doc">
+            <div class="d0">別自己猜，也別硬撐</div>
+            <div class="d1">要不要開刀？</div>
+            <div class="d2">由醫師檢查後，<br />跟你<em>一起</em>做決定。</div>
+          </div>
+          <div id="s03-arch"><img src="assets/img/dr-zhong.jpg" alt="鍾雲霓醫師" /></div>
+          <div id="s03-tag">鍾雲霓 醫師</div>
+          <svg class="s03-heart" id="s03-h1" style="left:1130px; top:520px" viewBox="0 0 44 40"><path d="M22 38 C 6 27, 2 18, 6 11 C 10 4, 18 5, 22 12 C 26 5, 34 4, 38 11 C 42 18, 38 27, 22 38 Z" fill="#eb666c" /></svg>
+          <svg class="s03-heart" id="s03-h2" style="left:1730px; top:420px; width:38px; height:34px" viewBox="0 0 44 40"><path d="M22 38 C 6 27, 2 18, 6 11 C 10 4, 18 5, 22 12 C 26 5, 34 4, 38 11 C 42 18, 38 27, 22 38 Z" fill="#f4a3a8" /></svg>
+          <svg class="s03-heart" id="s03-h3" style="left:1700px; top:640px; width:30px; height:28px" viewBox="0 0 44 40"><path d="M22 38 C 6 27, 2 18, 6 11 C 10 4, 18 5, 22 12 C 26 5, 34 4, 38 11 C 42 18, 38 27, 22 38 Z" fill="#92d1c3" /></svg>
+          <svg class="s03-heart" id="s03-h4" style="left:1160px; top:300px; width:32px; height:30px" viewBox="0 0 44 40"><path d="M22 38 C 6 27, 2 18, 6 11 C 10 4, 18 5, 22 12 C 26 5, 34 4, 38 11 C 42 18, 38 27, 22 38 Z" fill="#f2b04b" /></svg>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const CUE = /*CUE*/{"a": 0.425, "con1": 2.125, "con2": 2.545, "con3": 3.266, "right": 5.263, "k1": 7.585, "k2": 8.366, "k3": 8.807, "k4": 11.049, "stamp": 13.231, "note": 15.033, "n2": 17.576, "doc": 21.16, "d2": 22.161, "together": 23.923, "lines": [[0.425, 4.176], [5.263, 7.535], [7.585, 10.999], [11.049, 14.983], [15.033, 17.526], [17.576, 21.11], [21.16, 22.111], [22.161, 25.134]], "speechEnd": 25.134, "dur": 26.261}/*END-CUE*/;
+          const tl = gsap.timeline({ paused: true });
+          document.querySelectorAll("#s03-root .tick").forEach((p) => {
+            const len = p.getTotalLength() * 1.05;
+            p.style.strokeDasharray = len;
+            p.style.strokeDashoffset = len;
+          });
+
+          // ---- Phase A ----
+          tl.fromTo("#s03-a .s03-chapter", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.45);
+          tl.fromTo("#s03-h", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.45);
+          tl.fromTo("#s03-left", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.9, ease: "power3.out" }, CUE.a + 0.2);
+          [["#s03-con1", CUE.con1], ["#s03-con2", CUE.con2], ["#s03-con3", CUE.con3]].forEach(([s, t]) => {
+            tl.fromTo(s, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, t);
+            tl.fromTo(s + " .ic", { scale: 0.5, rotation: -12 }, { scale: 1, rotation: 0, duration: 0.6, ease: "back.out(2)" }, t);
+          });
+          tl.fromTo("#s03-right", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.9, ease: "power3.out" }, CUE.right);
+          tl.to("#s03-left", { opacity: 0.55, duration: 0.6, ease: "power2.out" }, CUE.right + 0.2);
+          [["#s03-k1", CUE.k1], ["#s03-k2", CUE.k2], ["#s03-k3", CUE.k3], ["#s03-k4", CUE.k4]].forEach(([s, t]) => {
+            tl.fromTo(s, { opacity: 0, y: 24, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.7)" }, t);
+            tl.to(s + " .tick", { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, t + 0.2);
+            tl.to(s + " .ring", { stroke: "#096b72", duration: 0.3, ease: "power1.out" }, t + 0.2);
+            tl.fromTo(s + " .burst", { opacity: 0, scale: 0.6, svgOrigin: "29 29" }, { opacity: 1, scale: 1.15, svgOrigin: "29 29", duration: 0.25, ease: "power2.out" }, t + 0.45);
+            tl.to(s + " .burst", { opacity: 0, duration: 0.3, ease: "power1.in" }, t + 0.7);
+          });
+          tl.fromTo("#s03-stamp", { opacity: 0, scale: 1.8, rotation: -14 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.5, ease: "back.out(2.2)" }, CUE.stamp + 0.3);
+          tl.to("#s03-stamp", { scale: 1.08, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1 }, CUE.stamp + 0.85);
+
+          // ---- A -> note (the grid recedes) ----
+          tl.to("#s03-a", { opacity: 0.22, filter: "blur(8px)", duration: 0.7, ease: "sine.inOut" }, CUE.note - 0.2);
+          tl.fromTo("#s03-n", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "sine.out" }, CUE.note - 0.1);
+          tl.fromTo("#s03-note", { y: 60, scale: 0.96 }, { y: 0, scale: 1, duration: 0.8, ease: "back.out(1.4)" }, CUE.note - 0.1);
+          tl.fromTo("#s03-drop", { y: -30, scaleY: 1.15, svgOrigin: "85 120" }, { y: 0, scaleY: 1, svgOrigin: "85 120", duration: 0.7, ease: "bounce.out" }, CUE.note + 0.1);
+          tl.fromTo("#s03-note .n2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, CUE.n2);
+
+          // ---- note -> doctor ----
+          tl.to(["#s03-a", "#s03-n"], { opacity: 0, filter: "blur(16px)", duration: 0.7, ease: "sine.inOut" }, CUE.doc - 0.25);
+          tl.fromTo("#s03-d", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out" }, CUE.doc - 0.15);
+          tl.fromTo("#s03-arch", { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 1.0, ease: "power3.out" }, CUE.doc - 0.1);
+          tl.fromTo("#s03-arch img", { scale: 1.08 }, { scale: 1.0, duration: 5.6, ease: "sine.out" }, CUE.doc - 0.1);
+          tl.fromTo("#s03-tag", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "back.out(1.8)" }, CUE.doc + 0.6);
+          tl.fromTo("#s03-d .s03-chapter", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.out" }, CUE.doc);
+          tl.fromTo("#s03-doc .d0", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, CUE.doc);
+          tl.fromTo("#s03-doc .d1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, CUE.doc + 0.15);
+          tl.fromTo("#s03-doc .d2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, CUE.d2);
+          tl.fromTo("#s03-doc .d2 em", { scale: 1 }, { scale: 1.18, duration: 0.25, ease: "power2.out", yoyo: true, repeat: 1 }, CUE.together);
+          [["#s03-h1", 0], ["#s03-h2", 0.3], ["#s03-h3", 0.55], ["#s03-h4", 0.8]].forEach(([s, d], i) => {
+            tl.fromTo(s, { opacity: 0, scale: 0.3, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: "back.out(2)" }, CUE.together - 0.4 + d);
+            tl.to(s, { y: -40 - i * 8, opacity: 0, duration: 1.6, ease: "sine.in" }, CUE.together + 0.8 + d);
+          });
+
+          window.__timelines["s03"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

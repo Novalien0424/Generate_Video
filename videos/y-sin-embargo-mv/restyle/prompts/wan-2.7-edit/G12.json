@@ -1,0 +1,25 @@
+{
+  "segment": "G12",
+  "model": "wan-2.7-edit",
+  "created": "2026-10-04T15:29:21+00:00",
+  "refs": [],
+  "timeline": [
+    {
+      "shot": "S12",
+      "t0": 0.25,
+      "t1": 3.17,
+      "beat": "Profile medium close through the bars of the stair rail: the girl sings softly with her eyes closed; her right hand lifts a few centimetres off her sternum, fingers loosening, almost opening.",
+      "proxies": "",
+      "events": [],
+      "camera": "medium close, 85 mm, static",
+      "lighting": "Cold fluorescent key from above; a faint blue rim from the stairs.",
+      "sing": "soft"
+    }
+  ],
+  "text": "Turn this video into live-action footage of a Taipei pedestrian underpass at night: a long tiled corridor under fluorescent tubes, a wide staircase with rain running down the steps, a big ventilation fan grille, one corner with a wooden stool, an open instrument case and a small amber clip lamp: real people, real materials, real light. Keep framing, camera, poses, mouth movement and timing exactly. The girl sings softly with her eyes closed. Live-action feature film, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9, no text.",
+  "override": false,
+  "lint": [
+    "ERROR no approved look plate (anchor) for this segment; it is this route's only reference"
+  ],
+  "chars": 761
+}

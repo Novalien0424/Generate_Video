@@ -1,0 +1,86 @@
+{
+ "hy17club_face_front": {
+  "master": "master/hsiaoyun_MASTER.png",
+  "prompt": "Keep this exact woman's identity from the reference photo: the same face shape, eyes, eyebrows, nose, lips, skin tone and the small dark mole just below her left eye (right side of the image). She is 17 years old: slightly fuller youthful cheeks, natural untouched eyebrows, bare face. Head-and-shoulders photograph, facing the camera straight on, neutral relaxed expression, lips closed. Long straight black hair worn down past her shoulders; wearing plain dark green sleeveless knee-length dress with a small keyhole neckline. Plain mid-grey seamless studio background, soft even studio light, 85 mm lens, sharp focus on the eyes, real photograph with natural skin texture and pores.",
+  "seeds": [
+   1,
+   2
+  ],
+  "scores": {
+   "hy17club_face_front_seed_1.png": 0.887,
+   "hy17club_face_front_seed_2.png": 0.944
+  },
+  "chosen": "hy17club_face_front_seed_2.png",
+  "score": 0.944
+ },
+ "hy17club_face_34": {
+  "master": "master/hsiaoyun_MASTER.png",
+  "prompt": "Keep this exact woman's identity from the reference photo: the same face shape, eyes, eyebrows, nose, lips, skin tone and the small dark mole just below her left eye (right side of the image). She is 17 years old: slightly fuller youthful cheeks, natural untouched eyebrows, bare face. Head-and-shoulders photograph, head turned three-quarters to the left of the image, eyes following the turn, neutral expression, lips closed. Long straight black hair worn down past her shoulders; wearing plain dark green sleeveless knee-length dress with a small keyhole neckline. Plain mid-grey seamless studio background, soft even studio light, 85 mm lens, sharp focus on the eyes, real photograph with natural skin texture and pores.",
+  "seeds": [
+   1,
+   2
+  ],
+  "scores": {
+   "hy17club_face_34_seed_1.png": 0.736,
+   "hy17club_face_34_seed_2.png": 0.756
+  },
+  "chosen": "hy17club_face_34_seed_2.png",
+  "score": 0.756
+ },
+ "hy17club_sing": {
+  "master": "master/hsiaoyun_MASTER.png",
+  "prompt": "Keep this exact woman's identity from the reference photo: the same face shape, eyes, eyebrows, nose, lips, skin tone and the small dark mole just below her left eye (right side of the image). She is 17 years old: slightly fuller youthful cheeks, natural untouched eyebrows, bare face. Head-and-shoulders photograph, facing the camera, singing a long open vowel with her mouth wide open, eyebrows lifted, eyes open. Long straight black hair worn down past her shoulders; wearing plain dark green sleeveless knee-length dress with a small keyhole neckline. Plain mid-grey seamless studio background, soft even studio light, 85 mm lens, sharp focus on the eyes, real photograph with natural skin texture and pores.",
+  "seeds": [
+   1,
+   2
+  ],
+  "scores": {
+   "hy17club_sing_seed_1.png": 0.671,
+   "hy17club_sing_seed_2.png": 0.661
+  },
+  "chosen": "hy17club_sing_seed_1.png",
+  "score": 0.671
+ },
+ "hy17club_body": {
+  "master": "master/hsiaoyun_MASTER.png",
+  "prompt": "Keep this exact woman's identity from the reference photo: the same face shape, eyes, eyebrows, nose, lips, skin tone and the small dark mole just below her left eye (right side of the image). She is 17 years old: slightly fuller youthful cheeks, natural untouched eyebrows, bare face. Knees-up photograph, standing facing the camera, arms relaxed at the sides, showing the full outfit. Long straight black hair worn down past her shoulders; wearing plain dark green sleeveless knee-length dress with a small keyhole neckline and black ballet flats. Plain mid-grey seamless studio background, soft even studio light, 85 mm lens, sharp focus on the eyes, real photograph with natural skin texture and pores.",
+  "seeds": [
+   1,
+   2
+  ],
+  "scores": {
+   "hy17club_body_seed_1.png": 0.748,
+   "hy17club_body_seed_2.png": 0.724
+  },
+  "chosen": "hy17club_body_seed_1.png",
+  "score": 0.748
+ },
+ "hai_face_front": {
+  "master": "master/hai_MASTER.png",
+  "prompt": "Keep this exact man's identity from the reference photo: the same lined, weathered face, eyes, nose, light grey stubble and short grey-white hair, and the thin pale scar across his throat.  Head-and-shoulders photograph, facing the camera straight on, neutral relaxed expression, lips closed. Lean build with a straight back; wearing dark red wool scarf. Plain mid-grey seamless studio background, soft even studio light, 85 mm lens, sharp focus on the eyes, real photograph with natural skin texture and pores.",
+  "seeds": [
+   1,
+   2
+  ],
+  "scores": {
+   "hai_face_front_seed_1.png": 0.959,
+   "hai_face_front_seed_2.png": 0.958
+  },
+  "chosen": "hai_face_front_seed_1.png",
+  "score": 0.959
+ },
+ "hai_face_34": {
+  "master": "master/hai_MASTER.png",
+  "prompt": "Keep this exact man's identity from the reference photo: the same lined, weathered face, eyes, nose, light grey stubble and short grey-white hair, and the thin pale scar across his throat.  Head-and-shoulders photograph, head turned three-quarters to the left of the image, eyes following the turn, neutral expression, lips closed. Lean build with a straight back; wearing dark red wool scarf. Plain mid-grey seamless studio background, soft even studio light, 85 mm lens, sharp focus on the eyes, real photograph with natural skin texture and pores.",
+  "seeds": [
+   1,
+   2
+  ],
+  "scores": {
+   "hai_face_34_seed_1.png": 0.797,
+   "hai_face_34_seed_2.png": 0.793
+  },
+  "chosen": "hai_face_34_seed_1.png",
+  "score": 0.797
+ }
+}

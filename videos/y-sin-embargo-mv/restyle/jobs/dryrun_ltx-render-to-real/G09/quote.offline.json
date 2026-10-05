@@ -1,0 +1,65 @@
+{
+  "endpoint": "fal-ai/ltx-2.3-quality/render-to-real",
+  "input": {
+    "video_url": "https://placeholder.invalid/guide.mp4",
+    "prompt": "3DREAL. Sensing someone behind her, she turns the tap on full so the water roars, lowers her head and keeps humming under it, her back to the door. Live-action feature film, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9, no text.",
+    "intensity": "strong-v2",
+    "num_frames": 137,
+    "frames_per_second": 24,
+    "resolution": "480p",
+    "generate_audio": false,
+    "seed": 4242
+  },
+  "line_items": [
+    {
+      "label": "ltx-render-to-real 480p, 137 frames, 0 reference images",
+      "usd": 0.1348,
+      "formula": "per_megapixel",
+      "source": {
+        "date": "2026-10-04",
+        "source": "restyle/research/MODELS_2026-10-04.md and PROMPTING_SEGMENTATION_2026-10-04.md (captured 2026-10-04 14:17-14:37 UTC); OpenAPI schema saved in restyle/schemas",
+        "unverified": [
+          "every num_frames value honoured exactly",
+          "identity quality of strong-v2"
+        ]
+      }
+    }
+  ],
+  "estimate_usd": 0.1348,
+  "currency": "USD",
+  "live_price": null,
+  "offline": true,
+  "context": {
+    "plan": "/Users/novalien0424/Projects/Generate_Video/videos/y-sin-embargo-mv/restyle/plans/ltx-render-to-real.json",
+    "segment": "G09",
+    "model": "ltx-render-to-real",
+    "resolution": "480p",
+    "guide_sha256": "0c9794a10ed57c3454550a8b02032a02888cd00ce3527eefc96028adf15d7820",
+    "prompt_pack": "G09",
+    "n_refs": 0,
+    "seconds": 5.7083,
+    "frames": 137,
+    "shots": [
+      "S09"
+    ],
+    "segment_layout": {
+      "frames": 137,
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 5,
+      "ledger": [
+        {
+          "id": "S09",
+          "guide_a": 6,
+          "guide_b": 126,
+          "song_a": 726,
+          "song_b": 846,
+          "render_first": 13
+        }
+      ]
+    },
+    "dry_run": true,
+    "lint_errors": []
+  },
+  "quoted_at": "2026-10-04T15:24:14+00:00"
+}

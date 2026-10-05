@@ -1,0 +1,26 @@
+subject_definitions:
+<Subject 1> is Uncle Hai, a 62-year-old Taiwanese man. His face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): a lined, weathered brown face, short grey-white hair, light grey stubble, heavy-lidded eyes and a thin pale scar across his throat. His lean build with a straight back and his dark red wool scarf, worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes and the battered black bandoneon with mother-of-pearl buttons come from <Picture 3>.
+<Subject 2> is the location: a Taipei pedestrian underpass at night: a long tiled corridor under fluorescent tubes, a wide staircase with rain running down the steps, a big ventilation fan grille, one corner with a wooden stool, an open instrument case and a small amber clip lamp.
+
+summary:
+[reference generation] One continuous 3.04-second shot of a live-action film: <Subject 1> in <Subject 2>. Slow push in on Uncle Hai at the far end of the underpass corridor: his hands stop on the latches of his instrument case; he lifts his head, listening; his hand goes into the case and presses the red button of an old cassette recorder; the reels turn and a tiny red light comes on.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - his face from <Picture 1> and <Picture 2>, the thin pale scar across his throat, his lean build with a straight back and his dark red wool scarf, worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes are retained exactly.
+<Subject 2> (appears in [Shot 1]): weak_reference - the location as described.
+
+detailed_description:
+The target video is real live-action feature-film footage, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9.
+[Shot 1] A medium close shot, 85 mm lens, three-quarter on his hands and profile, camera at his seated eye level; camera move: slow dolly in. In this shot: <Subject 1>, the 62-year-old man with the face of <Picture 1>, the thin pale scar across his throat, his red wool scarf, navy windbreaker and battered black bandoneon. Slow push in on Uncle Hai at the far end of the underpass corridor: his hands stop on the latches of his instrument case; he lifts his head, listening; his hand goes into the case and presses the red button of an old cassette recorder; the reels turn and a tiny red light comes on.
+Time of day: night. Palette: amber, charcoal, one red point.
+Lighting: Amber clip lamp as his key; cold fluorescent behind; the recorder's red light.
+Atmosphere: haze.
+The action continues in one take to the last frame at 00:03.000.
+Everyone in the shot stays silent; lips rest closed, moving only with breath.
+Faces keep real skin texture with pores, fine hair and natural colour from the first frame to the last; every person keeps the same face, hair and clothes for the whole shot. Signs, neon and posters are soft and unreadable; the image is a clean film frame.
+
+overall_soundscape:
+The echo of a long tiled corridor, the drone of a big ventilation fan, rain running down the steps.
+
+non_diegetic_music:
+A slow Argentine tango: bandoneon, piano, double bass and strings with a wordless female vocalise, slow tempo with sudden swells.

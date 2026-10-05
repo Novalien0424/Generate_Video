@@ -1,0 +1,11 @@
+{
+  "endpoint": "minimax/h3-max/3d-to-video",
+  "input": {
+    "video_url": {
+      "$file": "/Users/novalien0424/Projects/Generate_Video/videos/y-sin-embargo-mv/restyle/guides/h3-max-3d2v/G05/guide.mp4"
+    },
+    "prompt": "Live-action footage of a small old Taipei apartment: a dinner table under a cold fluorescent ring light, a rice cooker, a narrow hallway, a study desk with a white LED desk lamp and stacks of workbooks, an iron-grille window; a cramped kitchen with a steel sink and a range hood with one small warm bulb. Hsiao-yun at 17: long straight black hair in a low ponytail, a white cotton school blouse with the sleeves pushed up, a navy box-pleat school skirt, flat black school shoes. Mrs. Lin, a small Taiwanese woman in her fifties with a tired kind face, short permed black hair, a plain pale-blue apron over a grey cardigan. 0.2-5.5 s: A dark kitchen lit only by the small warm bulb of a roaring range hood. She hums with closed lips. 5.5-8.0 s: The mother's slippered feet come toward the kitchen doorway and stop just. 8.0-13.0 s: Sensing someone behind her, she turns the tap on full so the water roars. She hums with closed lips. Look: 35 mm film, natural skin with pores, real fabric weave, practical light, soft haze in beams, shallow depth of field, fine grain. 3 shots, cut exactly where the video cuts.",
+    "resolution": "1080P",
+    "max_generated_reference_images": 2
+  }
+}

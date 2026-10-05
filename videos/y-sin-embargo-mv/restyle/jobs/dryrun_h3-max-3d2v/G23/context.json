@@ -1,0 +1,34 @@
+{
+  "plan": "/Users/novalien0424/Projects/Generate_Video/videos/y-sin-embargo-mv/restyle/plans/h3-max-3d2v.json",
+  "segment": "G23",
+  "model": "h3-max-3d2v",
+  "resolution": "1080P",
+  "guide_sha256": "104826d3a24055023a34c9e7a50220433c28b6a0292893ba036c5d41e84a8545",
+  "prompt_pack": "G23",
+  "n_refs": 0,
+  "seconds": 4.8333,
+  "frames": 116,
+  "shots": [
+    "S45"
+  ],
+  "segment_layout": {
+    "frames": 116,
+    "pre_roll": 6,
+    "post_roll": 6,
+    "hold_pad": 0,
+    "ledger": [
+      {
+        "id": "S45",
+        "guide_a": 6,
+        "guide_b": 110,
+        "song_a": 4488,
+        "song_b": 4592,
+        "render_first": 13
+      }
+    ]
+  },
+  "dry_run": true,
+  "lint_errors": [
+    "ERROR no approved photoreal face ref on disk for hy26: run lookdev refs and approve (Blender renders pull the CG look into the video)"
+  ]
+}

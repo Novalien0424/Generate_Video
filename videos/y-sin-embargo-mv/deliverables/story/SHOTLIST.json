@@ -1,0 +1,1870 @@
+{
+ "title": "Y sin embargo (And Yet)",
+ "fps": 24,
+ "duration": 214.76,
+ "characters": [
+  {
+   "id": "hsiaoyun",
+   "name": "Lin Hsiao-yun (林曉韻)",
+   "summary": "The singer. 17 in Taipei (ordinary world, secret singing, first small stage), 26 on the international stage in Buenos Aires. Misbelief: her voice only counts if someone approves of it.",
+   "look": "Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin. Taipei (17): long straight black hair in a low ponytail; white school blouse, navy school jacket, navy box-pleat skirt, black backpack, flat black shoes. Buenos Aires (26): black hair swept up loosely with strands at the temples; plain deep red fitted sleeveless dress. Signature: right hand pressed flat on the sternum (holding it in); fist in the skirt when afraid."
+  },
+  {
+   "id": "hai",
+   "name": "Chen Wen-hai, 'Uncle Hai' (海伯)",
+   "summary": "The wise man. A former nakashi bandoneon player from the Beitou hot-spring and Zhongshan dance-hall years who lost his singing voice; now plays tangos in a pedestrian underpass. Speaks only with his hands, his instrument, an old cassette recorder and a pencil.",
+   "look": "Uncle Hai, a 73-year-old Taiwanese man, small and lean with a straight back, a deeply lined brown face, cropped white hair and sparse white stubble, heavy-lidded eyes, a thin pale scar across his throat half hidden by a dark red wool scarf, wearing a worn navy windbreaker over a grey vest, loose grey trousers and black cloth shoes, with a battered black bandoneon with mother-of-pearl buttons. Signature: two fingers tapped twice on the sternum; a pencil stub behind the ear; a faded postcard of a grand theatre taped inside his case lid."
+  },
+  {
+   "id": "mother",
+   "name": "Mrs. Lin (林媽媽)",
+   "summary": "Hsiao-yun's mother. Loves in the language of food: cut fruit on the workbooks, a thermos of soup. Finds the flyer and keeps it. Ages from fifties to sixties.",
+   "look": "Mrs. Lin, Hsiao-yun's mother, a small Taiwanese woman in her fifties with a tired kind face, short permed black hair, a plain pale-blue apron over a grey cardigan. Later: Mrs. Lin, Hsiao-yun's mother, a small Taiwanese woman in her sixties with a tired kind face, short permed hair gone grey, a plain pale-blue apron over a grey cardigan."
+  },
+  {
+   "id": "father",
+   "name": "Mr. Lin (林爸爸)",
+   "summary": "Hsiao-yun's father. Taps the table twice: hurry, study. Counts tuition into an envelope; falls asleep over it. His phone takes his eyes in Act 1 and carries his daughter in the coda. Ages from fifties to sixties.",
+   "look": "Mr. Lin, Hsiao-yun's father, a stocky Taiwanese man in his fifties, thinning hair combed back, reading glasses pushed up on his forehead, a white singlet under an open plain olive shirt. Later: Mr. Lin, Hsiao-yun's father, a stocky Taiwanese man in his sixties, hair white at the temples, reading glasses pushed up on his forehead, a white singlet under an open plain olive shirt."
+  }
+ ],
+ "locations": [
+  {
+   "id": "street",
+   "name": "Taipei apartment block facade / arcade / rooftops",
+   "summary": "an old Taipei apartment block at night in the rain: a grid of iron-grille balconies with air-conditioner boxes and hanging laundry, rooftop water tanks, a covered arcade sidewalk with parked scooters, tiled walls, illegible neon and cram-school signs glowing in the wet. Also the mouth of the underpass stairs and the livehouse's basement entrance, and (new dressing) Uncle Hai's corner: the corner where the covered arcade of an old Taipei block meets a side street: a small triangular plaza with one streetlamp, a shuttered shop under an illegible buzzing neon sign, a wooden stool and an open instrument case, wet pavement reflecting the lights. States: night rain; morning grey; evening gold; morning after rain."
+  },
+  {
+   "id": "apartment",
+   "name": "The Lin apartment (dinner table, hallway, desk, front door, kitchen)",
+   "summary": "a small old Taipei apartment: a dinner table under a cold fluorescent ring light, a rice cooker, a narrow hallway, a study desk with a white LED desk lamp and stacks of workbooks, an iron-grille window onto the rainy city. Kitchen: a cramped Taipei apartment kitchen at night: a steel sink, a range hood with one small warm bulb, tiled walls, a doorway to a dark hallway. States: night fluorescent; morning gold."
+  },
+  {
+   "id": "cram",
+   "name": "Cram-school classroom",
+   "summary": "a cram-school classroom at night: rows of students as dark silhouettes at desks under fluorescent tubes, a rain-streaked window wall."
+  },
+  {
+   "id": "underpass",
+   "name": "Pedestrian underpass (Uncle Hai's corner)",
+   "summary": "a Taipei pedestrian underpass at night: a long tiled corridor under fluorescent tubes, a wide staircase with rain running down the steps, a big ventilation fan grille, commuters as dark silhouettes, and at the far end one corner with a wooden stool, an open instrument case and a small amber clip lamp. A faded postcard of a grand theatre is taped inside the case lid; an old cassette recorder lives in the case. States: night; morning rush."
+  },
+  {
+   "id": "livehouse",
+   "name": "The first small stage (basement livehouse) + its wing",
+   "summary": "a basement livehouse in Taipei: a tiny low-ceilinged stage with a microphone stand, a brick wall, string lights, one hard white spotlight, about twenty people as dark silhouettes at small tables with faces lit by phone screens, a silhouetted pianist and cellist at the stage edge. A crate in the wing where her folded school uniform lies; a short corridor and basement stairs up to the street door."
+  },
+  {
+   "id": "grand",
+   "name": "The international stage (grand theatre, Buenos Aires) + its wing",
+   "summary": "a grand Buenos Aires opera-house theatre: a gilt horseshoe of six tiers, red velvet seats, a vast red curtain, a deep stage with a tango orchestra as backlit silhouettes, haze in golden beams."
+  }
+ ],
+ "shots": [
+  {
+   "id": "S01",
+   "start": 0.0,
+   "end": 5.57,
+   "song_part": "Intro A (0.00-11.05) strings alone",
+   "location": "street",
+   "characters": [],
+   "time_of_day": "night, rain",
+   "action": "Fade up from black. One long eased CRANE DOWN: start high among rooftop water tanks and iron railings in the rain, descend past a wall of iron-grille windows, each dark or flickering blue with television, and settle on one fourth-floor window lit by a single cold-white desk lamp. Hold the last second. (Function: Isolation / ordinary world.)",
+   "acting": "No characters yet. The one cold window is her.",
+   "sing": "none",
+   "camera": {
+    "shot_size": "extreme wide",
+    "lens_mm": 28,
+    "angle": "high descending to frontal",
+    "height": "rooftop to fourth floor",
+    "move": "crane down",
+    "notes": "One move, eased 12+ frames each end, ~0.3 frame-widths/s max. S50 mirrors it as a crane up at morning."
+   },
+   "lighting": "Night; blue TV flicker in scattered windows; cold-white LED in hers; teal and magenta neon spill in the rain.",
+   "palette": "wet black, teal, magenta, one cold-white window",
+   "fx": "rain, wet reflections, neon bokeh, water-tank highlights",
+   "transition_in": "fade from black",
+   "music_cue": "Intro A: strings alone, suspended; the city holds still.",
+   "motif": "the window (first): one cold light among many",
+   "ai_prompt": "Slow eased crane down from rainy rooftop water tanks across a wall of iron-grille windows of an old Taipei apartment block at night in the rain: a grid of iron-grille balconies with air-conditioner boxes and hanging laundry, rooftop water tanks, a covered arcade sidewalk with parked scooters, tiled walls, illegible neon and cram-school signs glowing in the wet, settling on one fourth-floor window lit by a single cold-white desk lamp while other windows flicker blue with television. Lens 28mm. Mood: one small cold light among many. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "S02",
+   "start": 5.57,
+   "end": 11.05,
+   "song_part": "Intro A",
+   "location": "apartment",
+   "characters": [
+    "hsiaoyun",
+    "mother"
+   ],
+   "time_of_day": "night",
+   "action": "Inside: wide from the dark hallway through a half-open door (door frame-in-frame). Hsiao-yun (17, jacket off) small at the desk under the white LED lamp, workbooks stacked like a wall, the iron-grille window beside her. Her foot taps a private rhythm under the desk. The mother's slippers and hand enter the foreground: she sets a plate of cut fruit on top of the workbooks, touches the girl's shoulder once, and leaves. The foot stops tapping when the hand lands. (Function: Isolation; parents' love in their own language.)",
+   "acting": "Hsiao-yun: head down, the rhythm in the foot only; it dies under the touch. Mother: brisk, tender, wordless; the fruit is the sentence.",
+   "sing": "none",
+   "camera": {
+    "shot_size": "wide",
+    "lens_mm": 24,
+    "angle": "frontal through the door gap",
+    "height": "her seated eye level",
+    "move": "static",
+    "notes": "Isolation grammar: small figure, two-thirds dark negative space, door edges as frame. Keep her head off the door edge."
+   },
+   "lighting": "One cold-white desk lamp as the only key; dark hallway foreground; blue rain light through the grille.",
+   "palette": "cold white pool in dark, blue window",
+   "fx": "rain on the glass, lamp dust",
+   "transition_in": "cut",
+   "music_cue": "Intro A: the cello line under the hold.",
+   "motif": "cut fruit on the workbooks (plant, mother's love); the foot-tap (hidden music)",
+   "ai_prompt": "Wide shot from a dark hallway through a half-open door at Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 17, long straight black hair in a low ponytail, wearing a white school blouse with the sleeves pushed up and a navy box-pleat skirt, no jacket sitting small at a study desk in a small old Taipei apartment: a dinner table under a cold fluorescent ring light, a rice cooker, a narrow hallway, a study desk with a white LED desk lamp and stacks of workbooks, an iron-grille window onto the rainy city under a cold white desk lamp, her foot tapping under the desk, Mrs. Lin, Hsiao-yun's mother, a small Taiwanese woman in her fifties with a tired kind face, short permed black hair, a plain pale-blue apron over a grey cardigan entering from the foreground to set a plate of cut fruit on the workbooks and touch her shoulder, then leaving. Lens 24mm, static. Mood: loved and unheard. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "S03",
+   "start": 11.05,
+   "end": 13.49,
+   "song_part": "Intro B (11.05-18.83) first surge: pressure",
+   "location": "apartment",
+   "characters": [
+    "hsiaoyun",
+    "father"
+   ],
+   "time_of_day": "night",
+   "action": "Hard cut on the surge. Medium close, 85mm, slightly high (the father's height). Hsiao-yun at the dinner table, exam workbook open, tight headroom; the father's dark shoulder cropped in the foreground, his phone glowing in his other hand. On 11.54 and 12.03 his two fingers tap twice on the workbook beside her bowl: hurry, study. Her pencil moves again. (Function: Pressure / trapped.)",
+   "acting": "Father: never looks up from the phone; the taps are automatic. Hsiao-yun: a flinch under the eyes; obedience.",
+   "sing": "none",
+   "camera": {
+    "shot_size": "medium close",
+    "lens_mm": 85,
+    "angle": "three-quarter, slightly high",
+    "height": "father's eye level",
+    "move": "static",
+    "notes": "Tight headroom, father as dark FG shoulder, shelves behind her like bars. The phone is planted here; it carries her in S43."
+   },
+   "lighting": "Hard cold fluorescent top light, no fill; the phone's blue on his hand.",
+   "palette": "fluorescent green-white, blue phone glow",
+   "fx": "none",
+   "transition_in": "cut",
+   "music_cue": "First surge 11.05: full ensemble; taps on 11.54 and 12.03.",
+   "motif": "the two taps (first: hurry); the father's phone (plant)",
+   "ai_prompt": "Medium close slightly high shot of Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 17, long straight black hair in a low ponytail, wearing a white school blouse with the sleeves pushed up and a navy box-pleat skirt, no jacket at a dinner table in a small old Taipei apartment: a dinner table under a cold fluorescent ring light, a rice cooker, a narrow hallway, a study desk with a white LED desk lamp and stacks of workbooks, an iron-grille window onto the rainy city with an exam workbook, the dark foreground shoulder of Mr. Lin, Hsiao-yun's father, a stocky Taiwanese man in his fifties, thinning hair combed back, reading glasses pushed up on his forehead, a white singlet under an open plain olive shirt holding a glowing phone as his two fingers tap twice on the workbook beside her. Lens 85mm, static, hard cold top light. Mood: pressure. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "S04",
+   "start": 13.49,
+   "end": 15.93,
+   "song_part": "Intro B: pressure",
+   "location": "apartment",
+   "characters": [
+    "father",
+    "mother"
+   ],
+   "time_of_day": "night",
+   "action": "Insert, slightly top-down, 50mm: the father's tired hands counting banknotes into a tuition envelope on the dinner table; the mother's hands set a thermos of soup beside the envelope. The rice cooker's orange pilot light at the frame edge. (Function: stakes made physical.)",
+   "acting": "Hands only: slow, careful counting; the thermos placed like an apology.",
+   "sing": "none",
+   "camera": {
+    "shot_size": "close",
+    "lens_mm": 50,
+    "angle": "top-down three-quarter",
+    "height": "table height",
+    "move": "static",
+    "notes": "Hands only; no fine finger articulation needed beyond laying notes down."
+   },
+   "lighting": "Fluorescent top light; one orange pilot light.",
+   "palette": "green-white, paper, one orange point",
+   "fx": "steam from the thermos",
+   "transition_in": "cut",
+   "music_cue": "Intro B accents.",
+   "motif": "the tuition envelope (what the parents give up); the thermos (mother's love)",
+   "ai_prompt": "Top-down close insert of a man's tired hands counting banknotes into an envelope on a dinner table in a small old Taipei apartment: a dinner table under a cold fluorescent ring light, a rice cooker, a narrow hallway, a study desk with a white LED desk lamp and stacks of workbooks, an iron-grille window onto the rainy city, a woman's hands placing a steel thermos of soup beside it, cold fluorescent light. Lens 50mm, static. Mood: the cost of love. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "S05",
+   "start": 15.93,
+   "end": 18.83,
+   "song_part": "Intro B: pressure",
+   "location": "cram",
+   "characters": [
+    "hsiaoyun"
+   ],
+   "time_of_day": "night",
+   "action": "Wide from the back of the cram-school classroom: rows of students as dark silhouettes under fluorescent tubes; Hsiao-yun small among them, seen from behind, the only one whose shoulders move slightly off the beat of the room. Rain streaks the window wall. (Function: Isolation inside a crowd.)",
+   "acting": "Silhouettes: still. Hsiao-yun (from behind): a sway that is not studying.",
+   "sing": "none",
+   "camera": {
+    "shot_size": "wide",
+    "lens_mm": 35,
+    "angle": "from behind, centred",
+    "height": "seated eye level",
+    "move": "static",
+    "notes": "Silhouette crowd: no faces, backlit by the window wall."
+   },
+   "lighting": "Fluorescent tubes; rain-blue window wall as backlight.",
+   "palette": "green-white, blue, black",
+   "fx": "rain on glass",
+   "transition_in": "cut",
+   "music_cue": "End of Intro B.",
+   "motif": "from behind, small, one of many",
+   "ai_prompt": "Wide shot from the back of a cram-school classroom at night: rows of students as dark silhouettes at desks under fluorescent tubes, a rain-streaked window wall, Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 17, long straight black hair in a low ponytail, wearing a white school blouse, a navy school jacket and a navy box-pleat skirt seen from behind small among the silhouetted rows, her shoulders moving slightly to a rhythm the room does not have. Lens 35mm, static. Mood: alone in a crowd. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "S06",
+   "start": 18.83,
+   "end": 22.5,
+   "song_part": "Breath (18.83-22.50) near silence",
+   "location": "street",
+   "characters": [
+    "hsiaoyun"
+   ],
+   "time_of_day": "night, rain",
+   "action": "Hold. Medium, static: under the arcade at night Hsiao-yun walks home left to right past parked scooters and stops at a pillar where a stack of flyers sits under a stone (a halftone image of a microphone, no legible text). She takes one. Looks. Folds it in half, in half again, and pushes it deep into her jacket pocket. Walks on right. (Function: Call and Refusal in one object beat.)",
+   "acting": "Hsiao-yun: the take is quick, like theft; the folding is the refusal; the pocket is the hiding.",
+   "sing": "none",
+   "camera": {
+    "shot_size": "medium",
+    "lens_mm": 50,
+    "angle": "three-quarter",
+    "height": "eye level",
+    "move": "static",
+    "notes": "Screen direction: goal = right. The flyer is an image, not text; it must read as a microphone at a glance."
+   },
+   "lighting": "Cold neon spill on wet tiles; a single warm bulb over a closed shop shutter.",
+   "palette": "teal, magenta, wet grey, one warm bulb",
+   "fx": "rain beyond the arcade, dripping eaves",
+   "transition_in": "cut",
+   "music_cue": "The Breath 18.83-22.50: near silence; the fold lands in it.",
+   "motif": "the flyer (first): taken and hidden",
+   "ai_prompt": "Medium static shot of Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 17, long straight black hair in a low ponytail, wearing a white school blouse, a navy school jacket and a navy box-pleat skirt stopping at a pillar under the covered arcade of an old Taipei apartment block at night in the rain: a grid of iron-grille balconies with air-conditioner boxes and hanging laundry, rooftop water tanks, a covered arcade sidewalk with parked scooters, tiled walls, illegible neon and cram-school signs glowing in the wet, taking a flyer printed with a microphone image from a stack, folding it twice and hiding it deep in her jacket pocket, then walking on. Lens 50mm. Mood: a call taken and hidden. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "S07",
+   "start": 22.5,
+   "end": 27.75,
+   "song_part": "Vocal passage 1 (22.50-50.50) private humming",
+   "location": "apartment",
+   "characters": [
+    "hsiaoyun"
+   ],
+   "time_of_day": "night",
+   "action": "Kitchen. Medium, 50mm, slow lateral track right, from the side and slightly behind: Hsiao-yun (17, sleeves pushed up) washes the dinner bowls at the steel sink under the roaring range-hood fan; the hood's one small warm bulb is the only light, a pool in the dark kitchen. The hum begins at 22.50 with closed lips, half-hidden by the hood; her shoulders sway with the water. At the 24.68 surge she closes her eyes. (Function: Secret joy; she hums only under noise.)",
+   "acting": "Hsiao-yun: lips closed, humming (mouth driven by the track); eyes close on 24.68; the face soft, seen in profile, partly hidden.",
+   "sing": "hum",
+   "camera": {
+    "shot_size": "medium",
+    "lens_mm": 50,
+    "angle": "side, slightly behind",
+    "height": "her eye level",
+    "move": "truck",
+    "notes": "Lateral track ≤0.2 frame-widths/s. She is never frontal in passage 1."
+   },
+   "lighting": "Warm range-hood bulb as the only key, a pool in darkness; a sliver of cold fluorescent from the hallway door.",
+   "palette": "warm pool in black, one cold sliver",
+   "fx": "steam, water, fan blur",
+   "transition_in": "cut",
+   "music_cue": "Vocal passage 1 begins 22.50: private humming; surge 24.68 = eyes close.",
+   "motif": "humming under noise; warm pool (her first warm light, tiny)",
+   "ai_prompt": "Medium side shot with a slow lateral track of Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 17, long straight black hair in a low ponytail, wearing a white school blouse with the sleeves pushed up and a navy box-pleat skirt, no jacket washing bowls at a steel sink in a cramped Taipei apartment kitchen at night: a steel sink, a range hood with one small warm bulb, tiled walls, a doorway to a dark hallway, lit only by the range hood's small warm bulb, humming with closed lips and eyes closing, half hidden by the hood. Lens 50mm. Mood: secret joy under the noise of the fan. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "S08",
+   "start": 27.75,
+   "end": 30.26,
+   "song_part": "Vocal passage 1",
+   "location": "apartment",
+   "characters": [
+    "mother"
+   ],
+   "time_of_day": "night",
+   "action": "Low, 35mm, in the dark hallway: the mother's slippers come toward the kitchen doorway and stop just outside the slab of warm light. Hold. The humming continues from inside. (Function: Suspense: we know, she doesn't.)",
+   "acting": "Mother (feet and the hem of the apron only): the stop is a listening.",
+   "sing": "none",
+   "camera": {
+    "shot_size": "close",
+    "lens_mm": 35,
+    "angle": "low, along the hallway floor",
+    "height": "ankle height",
+    "move": "static",
+    "notes": "Feet and the lit doorway only. Suspense beat: the audience knows the slippers are there."
+   },
+   "lighting": "Warm slab from the kitchen door across the hallway floor; the rest black.",
+   "palette": "warm slab on black",
+   "fx": "none",
+   "transition_in": "cut",
+   "music_cue": "The hum continues; the slippers stop on 28.26.",
+   "motif": "the slippers at the door (near-miss, first)",
+   "ai_prompt": "Low shot along a dark hallway floor in a small old Taipei apartment: a dinner table under a cold fluorescent ring light, a rice cooker, a narrow hallway, a study desk with a white LED desk lamp and stacks of workbooks, an iron-grille window onto the rainy city of Mrs. Lin, Hsiao-yun's mother, a small Taiwanese woman in her fifties with a tired kind face, short permed black hair, a plain pale-blue apron over a grey cardigan's slippers stopping just outside a doorway's slab of warm kitchen light. Lens 35mm, static. Mood: someone is listening. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "S09",
+   "start": 30.26,
+   "end": 35.27,
+   "song_part": "Vocal passage 1",
+   "location": "apartment",
+   "characters": [
+    "hsiaoyun",
+    "mother"
+   ],
+   "time_of_day": "night",
+   "action": "Kitchen, medium from behind her shoulder toward the sink, the doorway a dark rectangle at frame right. Hsiao-yun senses the stillness behind her: without stopping the hum she turns the tap on full so the water roars, lowers her head and keeps humming under it, her back squarely to the door. In the doorway the slippers turn and walk away (31.74). She keeps the tap running long after. (Function: her misbelief as an action: hide the voice under noise.)",
+   "acting": "Hsiao-yun: the tap turned up is a reflex; the hum goes lower, private; a glance at the dark doorway in the window's reflection. Mother: leaves.",
+   "sing": "hum",
+   "camera": {
+    "shot_size": "medium",
+    "lens_mm": 50,
+    "angle": "from behind her shoulder",
+    "height": "her eye level",
+    "move": "static",
+    "notes": "Her face only in the dark window's reflection (broad, not detailed)."
+   },
+   "lighting": "Range-hood bulb; the dark doorway; her reflection in the black window.",
+   "palette": "warm pool, black",
+   "fx": "water roar, steam",
+   "transition_in": "cut",
+   "music_cue": "The hum settles low; the strings cushion it.",
+   "motif": "hiding under noise (misbelief as action); the mother almost hears",
+   "ai_prompt": "Medium shot from behind the shoulder of Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 17, long straight black hair in a low ponytail, wearing a white school blouse with the sleeves pushed up and a navy box-pleat skirt, no jacket at the sink in a cramped Taipei apartment kitchen at night: a steel sink, a range hood with one small warm bulb, tiled walls, a doorway to a dark hallway, turning the tap on full to cover her humming as a dark doorway at the frame edge shows Mrs. Lin, Hsiao-yun's mother, a small Taiwanese woman in her fifties with a tired kind face, short permed black hair, a plain pale-blue apron over a grey cardigan turning and walking away. Lens 50mm, static. Mood: hiding the voice under water. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "S10",
+   "start": 35.27,
+   "end": 42.63,
+   "song_part": "Vocal passage 1",
+   "location": "underpass",
+   "characters": [
+    "hsiaoyun",
+    "hai"
+   ],
+   "time_of_day": "night",
+   "action": "The underpass at night, nearly empty, the big ventilation fan grille turning in the foreground left. Wide, 35mm, from behind her: Hsiao-yun (17, jacket on, a trash bag set at her feet) stands on the mid-landing of the stairs half hidden behind the rail and sings softly down the long corridor (the track turns from hum to soft 'la'); the echo is her reward. Far at the end of the corridor, tiny: an old man on a stool packing a bandoneon into its case, his back turned, a small amber clip lamp on the case. (Function: Secret joy, bigger room; mentor planted, unseen by her.)",
+   "acting": "Hsiao-yun (from behind): spine lengthens; one hand on the rail, the other flat on her sternum. Uncle Hai (tiny, far): packing, back turned.",
+   "sing": "soft",
+   "camera": {
+    "shot_size": "wide",
+    "lens_mm": 35,
+    "angle": "from behind, centred on the corridor's vanishing point",
+    "height": "her eye level",
+    "move": "static",
+    "notes": "Vanishing point down the corridor; FG fan grille (slow), MG her, BG his amber dot. She is never frontal here."
+   },
+   "lighting": "Cold fluorescent tubes; a blue night slab down the stairs; one amber pool far at the end.",
+   "palette": "fluorescent white-green, blue, one far amber pool",
+   "fx": "fan grille shadows, rain running down the steps, haze",
+   "transition_in": "cut",
+   "music_cue": "Humming becomes soft 'la'; she tries the room's echo.",
+   "motif": "the corridor (secret stage, bigger); the mentor glimpsed (first)",
+   "ai_prompt": "Wide shot from behind Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 17, long straight black hair in a low ponytail, wearing a white school blouse, a navy school jacket and a navy box-pleat skirt standing half hidden behind the stair rail of a Taipei pedestrian underpass at night: a long tiled corridor under fluorescent tubes, a wide staircase with rain running down the steps, a big ventilation fan grille, commuters as dark silhouettes, and at the far end one corner with a wooden stool, an open instrument case and a small amber clip lamp, singing softly down the long empty corridor, a trash bag at her feet, and far at the end a tiny figure, Uncle Hai, a 73-year-old Taiwanese man, small and lean with a straight back, a deeply lined brown face, cropped white hair and sparse white stubble, heavy-lidded eyes, a thin pale scar across his throat half hidden by a dark red wool scarf, wearing a worn navy windbreaker over a grey vest, loose grey trousers and black cloth shoes, with a battered black bandoneon with mother-of-pearl buttons, packing his instrument into its case under an amber clip lamp with his back turned. Lens 35mm, static. Mood: a secret stage with an echo. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "S11",
+   "start": 42.63,
+   "end": 45.12,
+   "song_part": "Vocal passage 1 (surge 42.63)",
+   "location": "underpass",
+   "characters": [
+    "hai"
+   ],
+   "time_of_day": "night",
+   "action": "Surge 42.63, slow push in. Medium close, 85mm, the far end of the corridor: Uncle Hai's hands stop on the case latches mid-close. He lifts his head, listening up the corridor (her voice off-screen). His hand goes into the case and presses the red button of an old cassette recorder; the reels begin to turn; a tiny red light. Inside the case lid, taped: a faded postcard of a grand theatre. (Function: 2+2: proof is being made; she does not know.)",
+   "acting": "Uncle Hai: the stop is everything; then the decision to record, unhurried, as if he has done this for other voices.",
+   "sing": "none",
+   "camera": {
+    "shot_size": "medium close",
+    "lens_mm": 85,
+    "angle": "three-quarter on his hands and profile",
+    "height": "his seated eye level",
+    "move": "slow dolly in",
+    "notes": "Push ≤1.3x scale. The recorder and postcard are both planted here; keep them large and plain."
+   },
+   "lighting": "Amber clip lamp as his key; cold fluorescent behind; the recorder's red light.",
+   "palette": "amber, charcoal, one red point",
+   "fx": "haze",
+   "transition_in": "cut",
+   "music_cue": "Surge at 42.63 = his hands stop.",
+   "motif": "the recording (plant: 'you always had it'); the postcard (plant: the destination); two taps not yet",
+   "ai_prompt": "Medium close push-in on the hands of Uncle Hai, a 73-year-old Taiwanese man, small and lean with a straight back, a deeply lined brown face, cropped white hair and sparse white stubble, heavy-lidded eyes, a thin pale scar across his throat half hidden by a dark red wool scarf, wearing a worn navy windbreaker over a grey vest, loose grey trousers and black cloth shoes, with a battered black bandoneon with mother-of-pearl buttons stopping on the latches of his open instrument case in a Taipei pedestrian underpass at night: a long tiled corridor under fluorescent tubes, a wide staircase with rain running down the steps, a big ventilation fan grille, commuters as dark silhouettes, and at the far end one corner with a wooden stool, an open instrument case and a small amber clip lamp, then pressing the red button of an old cassette recorder inside the case, a faded postcard of a grand theatre taped inside the lid. Lens 85mm, slow push. Mood: someone is listening and keeping it. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "S12",
+   "start": 45.12,
+   "end": 48.04,
+   "song_part": "Vocal passage 1 (peak 46-49)",
+   "location": "underpass",
+   "characters": [
+    "hsiaoyun"
+   ],
+   "time_of_day": "night",
+   "action": "Peak. Medium close in profile, 85mm, half hidden by the stair rail's bars: Hsiao-yun sings softly, eyes closed; her right hand lifts a few centimetres off her sternum, the fingers loosening, almost opening. (Function: Secret joy at its most exposed. Not frontal.)",
+   "acting": "Hsiao-yun: eyes closed, face open, the hand hovering; the most she has ever given.",
+   "sing": "soft",
+   "camera": {
+    "shot_size": "medium close",
+    "lens_mm": 85,
+    "angle": "profile, through the rail",
+    "height": "her eye level",
+    "move": "static",
+    "notes": "Rail bars as FG; face ≥1/4 frame height."
+   },
+   "lighting": "Cold fluorescent key from above; a faint blue rim from the stairs.",
+   "palette": "white-green, blue, skin",
+   "fx": "haze, rail shadows",
+   "transition_in": "cut",
+   "music_cue": "Peak of passage 1 (46.09-49.02).",
+   "motif": "hand almost opening",
+   "ai_prompt": "Profile medium close shot through the bars of a stair rail of Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 17, long straight black hair in a low ponytail, wearing a white school blouse, a navy school jacket and a navy box-pleat skirt in a Taipei pedestrian underpass at night: a long tiled corridor under fluorescent tubes, a wide staircase with rain running down the steps, a big ventilation fan grille, commuters as dark silhouettes, and at the far end one corner with a wooden stool, an open instrument case and a small amber clip lamp, eyes closed, singing softly, her hand lifting slightly off her chest with the fingers loosening. Lens 85mm, static. Mood: almost open. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "S13",
+   "start": 48.04,
+   "end": 50.5,
+   "song_part": "Vocal passage 1 (end)",
+   "location": "underpass",
+   "characters": [
+    "hsiaoyun"
+   ],
+   "time_of_day": "night",
+   "action": "A commuter silhouette comes down the stairs behind her as a dark foreground wipe (right to left across frame). On its passing her mouth shuts (50.50) and her hand slaps flat to her sternum; she picks up the trash bag. (Function: misbelief as action: she stops when someone comes near.)",
+   "acting": "Hsiao-yun: the shut mouth, the slap of the hand, the bag lifted like a shield.",
+   "sing": "soft",
+   "camera": {
+    "shot_size": "medium",
+    "lens_mm": 50,
+    "angle": "three-quarter from the stairs above",
+    "height": "slightly high",
+    "move": "static",
+    "notes": "Dark FG silhouette wipe; her singing continues on the track until 50.50 exactly."
+   },
+   "lighting": "Fluorescent; the silhouette blocks the light for a beat.",
+   "palette": "white-green, black",
+   "fx": "haze",
+   "transition_in": "cut",
+   "music_cue": "Last phrase of passage 1; she stops at 50.50.",
+   "motif": "stopping when someone comes near; hand pressed flat",
+   "ai_prompt": "Medium shot from above on the stairs of Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 17, long straight black hair in a low ponytail, wearing a white school blouse, a navy school jacket and a navy box-pleat skirt in a Taipei pedestrian underpass at night: a long tiled corridor under fluorescent tubes, a wide staircase with rain running down the steps, a big ventilation fan grille, commuters as dark silhouettes, and at the far end one corner with a wooden stool, an open instrument case and a small amber clip lamp as a commuter's dark silhouette passes in the foreground, her mouth shutting and her hand slapping flat to her chest as she picks up a trash bag. Lens 50mm, static. Mood: caught. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "S14",
+   "start": 50.5,
+   "end": 54.34,
+   "song_part": "Instrumental verse (50.50-87.00)",
+   "location": "underpass",
+   "characters": [
+    "hsiaoyun",
+    "hai"
+   ],
+   "time_of_day": "night",
+   "action": "Wide from the corridor floor looking up the stairs: Hsiao-yun hurries up the stairs right to left with the trash bag and is gone. In the foreground, soft, Uncle Hai has turned on his stool and watches the empty stairs; his hand rests on the recorder. (Function: the mentor now knows her face; she does not know him.)",
+   "acting": "Hsiao-yun: retreat. Uncle Hai: a long look; then he closes the case latches.",
+   "sing": "none",
+   "camera": {
+    "shot_size": "wide",
+    "lens_mm": 35,
+    "angle": "low, from his corner up the stairs",
+    "height": "his seated eye level",
+    "move": "static",
+    "notes": "Retreat direction = left."
+   },
+   "lighting": "His amber lamp in FG; fluorescent corridor; blue stair slab.",
+   "palette": "amber FG, white-green, blue",
+   "fx": "haze",
+   "transition_in": "cut",
+   "music_cue": "Verse begins 50.50: restless strings.",
+   "motif": "retreat up the stairs; the mentor watches",
+   "ai_prompt": "Wide low shot from the corner of Uncle Hai, a 73-year-old Taiwanese man, small and lean with a straight back, a deeply lined brown face, cropped white hair and sparse white stubble, heavy-lidded eyes, a thin pale scar across his throat half hidden by a dark red wool scarf, wearing a worn navy windbreaker over a grey vest, loose grey trousers and black cloth shoes, with a battered black bandoneon with mother-of-pearl buttons in a Taipei pedestrian underpass at night: a long tiled corridor under fluorescent tubes, a wide staircase with rain running down the steps, a big ventilation fan grille, commuters as dark silhouettes, and at the far end one corner with a wooden stool, an open instrument case and a small amber clip lamp, his hand resting on a cassette recorder in his open case as he watches Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 17, long straight black hair in a low ponytail, wearing a white school blouse, a navy school jacket and a navy box-pleat skirt hurry away up the stairs with a trash bag. Lens 35mm, static. Mood: he knows her now. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "S15",
+   "start": 54.34,
+   "end": 58.4,
+   "song_part": "Instrumental verse",
+   "location": "apartment",
+   "characters": [
+    "hsiaoyun"
+   ],
+   "time_of_day": "night",
+   "action": "Her desk. Medium, 50mm, slightly high: Hsiao-yun takes the folded flyer from her pocket, unfolds it on the desk under the lamp, smooths it: the microphone image. She looks at it. Then slides it under the exam workbook and opens the book on top of it. (Function: the clock set; the call hidden again.)",
+   "acting": "Hsiao-yun: the smoothing is longing; the sliding-under is fear.",
+   "sing": "none",
+   "camera": {
+    "shot_size": "medium",
+    "lens_mm": 50,
+    "angle": "three-quarter, slightly high",
+    "height": "above her seated eye level",
+    "move": "static",
+    "notes": "Rack focus flyer → her face on 56.33."
+   },
+   "lighting": "Cold desk lamp key; blue rain window.",
+   "palette": "cold white, blue",
+   "fx": "rain on glass",
+   "transition_in": "cut",
+   "music_cue": "Strings press toward the 58.40 breakdown.",
+   "motif": "the flyer (second): looked at, hidden under the exam book",
+   "ai_prompt": "Medium shot of Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 17, long straight black hair in a low ponytail, wearing a white school blouse with the sleeves pushed up and a navy box-pleat skirt, no jacket at her study desk in a small old Taipei apartment: a dinner table under a cold fluorescent ring light, a rice cooker, a narrow hallway, a study desk with a white LED desk lamp and stacks of workbooks, an iron-grille window onto the rainy city unfolding a flyer printed with a microphone image under the cold desk lamp, smoothing it, then sliding it under an exam workbook. Lens 50mm, static, rack focus from flyer to face. Mood: longing hidden under duty. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "S16",
+   "start": 58.4,
+   "end": 62.95,
+   "song_part": "Instrumental verse (breakdown 58.40: HOLD)",
+   "location": "apartment",
+   "characters": [
+    "mother",
+    "hsiaoyun"
+   ],
+   "time_of_day": "night",
+   "action": "Breakdown 58.40, hold. Medium two-shot, 50mm, eye level, static: the mother comes in with a thermos of soup, sets it on the desk, and sees the flyer's corner under the workbook. She draws it out. Looks at it. Looks at her daughter. Hsiao-yun does not look up. The mother folds the flyer once more, smaller, puts it into her own apron pocket, and goes out, leaving the soup. (Function: 'no, and'; love against love.)",
+   "acting": "Mother: no anger; a flat practical face with fear under it; the fold is a decision made for her daughter's good. Hsiao-yun: frozen; the pencil stops; eyes on the book.",
+   "sing": "none",
+   "camera": {
+    "shot_size": "medium",
+    "lens_mm": 50,
+    "angle": "frontal two-shot",
+    "height": "eye level",
+    "move": "static",
+    "notes": "Plant: the flyer goes into the mother's apron pocket. It returns in S46."
+   },
+   "lighting": "Cold desk lamp; the thermos catches it; the mother half in darkness.",
+   "palette": "cold white, grey, steel",
+   "fx": "steam from the thermos",
+   "transition_in": "cut",
+   "music_cue": "Breakdown at 58.40: the air goes out of the music; hold the frame.",
+   "motif": "the flyer (third): taken by the mother, kept (plant); the thermos (love)",
+   "ai_prompt": "Medium static two-shot in a small old Taipei apartment: a dinner table under a cold fluorescent ring light, a rice cooker, a narrow hallway, a study desk with a white LED desk lamp and stacks of workbooks, an iron-grille window onto the rainy city of Mrs. Lin, Hsiao-yun's mother, a small Taiwanese woman in her fifties with a tired kind face, short permed black hair, a plain pale-blue apron over a grey cardigan setting a thermos on a study desk, finding a flyer with a microphone image under a workbook, looking at Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 17, long straight black hair in a low ponytail, wearing a white school blouse with the sleeves pushed up and a navy box-pleat skirt, no jacket who does not look up, folding the flyer smaller and putting it into her own apron pocket, then leaving the soup. Lens 50mm. Mood: love against love. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "S17",
+   "start": 62.95,
+   "end": 67.43,
+   "song_part": "Instrumental verse",
+   "location": "apartment",
+   "characters": [
+    "hsiaoyun",
+    "father"
+   ],
+   "time_of_day": "night",
+   "action": "Later. Medium wide, 35mm, from the hallway: the father asleep at the dinner table over the tuition envelope, glasses on his forehead, phone face-down. Hsiao-yun (jacket on, shoes in hand) comes along the hallway toward the door; she stops beside him, reaches up and switches off the fluorescent above him so he sleeps in the dark, then goes on to the door. (Function: costly choice; love shown by her.)",
+   "acting": "Hsiao-yun: a thief's care; the switch-off is tenderness. Father: asleep, mouth open, the envelope under his hand.",
+   "sing": "none",
+   "camera": {
+    "shot_size": "medium wide",
+    "lens_mm": 35,
+    "angle": "three-quarter along the hallway",
+    "height": "eye level",
+    "move": "static",
+    "notes": "In-shot light change: the fluorescent off over ≥8 frames (a switch, so it can be fast but not a single frame)."
+   },
+   "lighting": "Fluorescent ring over the table, then off; the hallway's cold spill; the rice-cooker pilot light stays.",
+   "palette": "green-white to near black, one orange point",
+   "fx": "none",
+   "transition_in": "cut",
+   "music_cue": "Verse inner line, quiet.",
+   "motif": "the father asleep over the envelope (the cost); the light switched off (her love)",
+   "ai_prompt": "Medium wide shot along the hallway of a small old Taipei apartment: a dinner table under a cold fluorescent ring light, a rice cooker, a narrow hallway, a study desk with a white LED desk lamp and stacks of workbooks, an iron-grille window onto the rainy city: Mr. Lin, Hsiao-yun's father, a stocky Taiwanese man in his fifties, thinning hair combed back, reading glasses pushed up on his forehead, a white singlet under an open plain olive shirt asleep at the dinner table over an envelope with his phone face down, Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 17, long straight black hair in a low ponytail, wearing a white school blouse, a navy school jacket and a navy box-pleat skirt passing with her shoes in her hand, switching off the fluorescent light above him and continuing to the door. Lens 35mm, static. Mood: leaving without permission, gently. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "S18",
+   "start": 67.43,
+   "end": 71.42,
+   "song_part": "Instrumental verse",
+   "location": "apartment",
+   "characters": [
+    "hsiaoyun"
+   ],
+   "time_of_day": "night",
+   "action": "Close, 85mm, low on the front door latch from inside: the parents' shoes in a row; her hand turns the latch slowly; the door opens a crack to the stairwell's fluorescent; her flat black shoes step over the threshold; the door closes without a sound. (Function: Crossing the threshold.)",
+   "acting": "Hands and feet only: the care of someone leaving without permission.",
+   "sing": "none",
+   "camera": {
+    "shot_size": "close",
+    "lens_mm": 85,
+    "angle": "low on the latch and shoes",
+    "height": "knee height",
+    "move": "static",
+    "notes": "Latch only; no fine finger work."
+   },
+   "lighting": "Stairwell fluorescent as a cold slab; the apartment dark.",
+   "palette": "cold white slab, black",
+   "fx": "none",
+   "transition_in": "cut",
+   "music_cue": "Build to 74.37; the latch clicks on 69.94.",
+   "motif": "the door (threshold)",
+   "ai_prompt": "Close low shot of an apartment front door from inside in a small old Taipei apartment: a dinner table under a cold fluorescent ring light, a rice cooker, a narrow hallway, a study desk with a white LED desk lamp and stacks of workbooks, an iron-grille window onto the rainy city, parents' shoes in a row, a girl's hand turning the latch, the door opening a crack onto cold stairwell light, flat black shoes stepping out, the door closing silently. Lens 85mm, static. Mood: threshold. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "S19",
+   "start": 71.42,
+   "end": 74.37,
+   "song_part": "Instrumental verse",
+   "location": "street",
+   "characters": [
+    "hsiaoyun"
+   ],
+   "time_of_day": "night, rain",
+   "action": "Medium wide, 35mm, slow truck right: Hsiao-yun runs left to right under the arcade in the rain past the scooters toward a basement doorway glowing warm-white at the bottom of a short stair, a microphone image on its door. She goes down. (Function: toward the goal, down a second staircase.)",
+   "acting": "Hsiao-yun: running, jacket clutched shut over the blouse; a stop at the top step, then down.",
+   "sing": "none",
+   "camera": {
+    "shot_size": "medium wide",
+    "lens_mm": 35,
+    "angle": "three-quarter tracking",
+    "height": "eye level",
+    "move": "truck",
+    "notes": "Second staircase down, rhyming with the underpass. Speed ≤0.3 frame-widths/s."
+   },
+   "lighting": "Cold neon in the rain; the basement door's cold-white spill.",
+   "palette": "teal, magenta, cold white",
+   "fx": "rain, puddles, scooter mirror glints",
+   "transition_in": "cut",
+   "music_cue": "Build to the 74.37 surge; she disappears down on 73.89.",
+   "motif": "down the stairs (second time)",
+   "ai_prompt": "Tracking medium wide shot of Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 17, long straight black hair in a low ponytail, wearing a white school blouse, a navy school jacket and a navy box-pleat skirt running under the covered arcade of an old Taipei apartment block at night in the rain: a grid of iron-grille balconies with air-conditioner boxes and hanging laundry, rooftop water tanks, a covered arcade sidewalk with parked scooters, tiled walls, illegible neon and cram-school signs glowing in the wet in the rain toward a basement doorway at the foot of a short stair and going down. Lens 35mm, truck. Mood: toward it. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "S20",
+   "start": 74.37,
+   "end": 78.32,
+   "song_part": "Instrumental verse (rebuild 74.37)",
+   "location": "livehouse",
+   "characters": [],
+   "time_of_day": "night",
+   "action": "Surge 74.37. From the wing of the tiny stage looking out across it: a host silhouette at the microphone steps back from it with a shrug; beyond, the low room: silhouettes at small tables, faces lit blue by phones, a couple talking, the silhouetted pianist and cellist at the stage edge. One hard WHITE spot waits as a cold circle on the empty centre mark. (Function: the small cold stage; audience as indifference.)",
+   "acting": "Silhouettes: self-absorbed. The host's shrug: who's next.",
+   "sing": "none",
+   "camera": {
+    "shot_size": "wide",
+    "lens_mm": 35,
+    "angle": "from the wing across the stage",
+    "height": "eye level",
+    "move": "slow dolly in",
+    "notes": "Her side of the footlights. Audience as silhouettes with phone glow only."
+   },
+   "lighting": "Flat cold white 5600K spot, hard edge, no haze; phone-blue faces; weak string lights.",
+   "palette": "white circle, phone blue, black",
+   "fx": "phone glow, no haze",
+   "transition_in": "cut",
+   "music_cue": "Rebuild at 74.37.",
+   "motif": "the white circle waiting (cold light); phones (the unseeing audience)",
+   "ai_prompt": "Wide shot from the wing across the tiny stage of a basement livehouse in Taipei: a tiny low-ceilinged stage with a microphone stand, a brick wall, string lights, one hard white spotlight, about twenty people as dark silhouettes at small tables with faces lit by phone screens, a silhouetted pianist and cellist at the stage edge, a host silhouette stepping back from the microphone, a hard white spotlight circle waiting on the empty centre of the stage, audience faces lit blue by phones. Lens 35mm, slow push. Mood: a small cold stage. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "S21",
+   "start": 78.32,
+   "end": 82.22,
+   "song_part": "Instrumental verse",
+   "location": "livehouse",
+   "characters": [
+    "hsiaoyun"
+   ],
+   "time_of_day": "night",
+   "action": "RHYME A (wing shot from behind). Over-the-shoulder from behind Hsiao-yun in the wing, 35mm, handheld micro-drift: the white circle ahead on the centre mark, the host's arm pointing at her from the right; on the crate beside her, her school blouse, skirt and jacket lie folded in a neat square; she is in the dark green dress, hair down for the first time, a dress a size too old for her; her right hand grips a fist of the green skirt. She steps toward the light. (Function: Fear; the first wing shot; N14 repeats this camera.)",
+   "acting": "Hsiao-yun: the fist in the skirt trembles; the folded uniform on the crate is the girl she left at the door.",
+   "sing": "none",
+   "camera": {
+    "shot_size": "medium wide",
+    "lens_mm": 35,
+    "angle": "over the shoulder from behind",
+    "height": "eye level",
+    "move": "handheld drift",
+    "notes": "Handheld noise ≤1 Hz, ≤0.5 degrees. Camera reused from behind in N14 (Buenos Aires), where the lights snap on."
+   },
+   "lighting": "The white spot ahead; she is a silhouette with a cold rim; no haze.",
+   "palette": "white, black, phone blue",
+   "fx": "none",
+   "transition_in": "cut",
+   "music_cue": "High at 1:22 approaching.",
+   "motif": "fist in the skirt (fear); the folded uniform on the crate (the girl left at the door); the wing from behind (rhyme A, first)",
+   "ai_prompt": "Over-the-shoulder shot from behind Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 17, long straight black hair worn down, wearing a plain dark green keyhole-neck knee-length dress and flat black shoes standing in the dark wing of the tiny stage of a basement livehouse in Taipei: a tiny low-ceilinged stage with a microphone stand, a brick wall, string lights, one hard white spotlight, about twenty people as dark silhouettes at small tables with faces lit by phone screens, a silhouetted pianist and cellist at the stage edge, the hard white spotlight circle waiting ahead, a host's arm pointing to her, her folded white school uniform on a crate beside her, her fist gripping her green skirt as she steps toward the light. Lens 35mm, slight handheld. Mood: dread. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "S22",
+   "start": 82.22,
+   "end": 87.0,
+   "song_part": "Instrumental verse (high 82-87)",
+   "location": "livehouse",
+   "characters": [
+    "hsiaoyun"
+   ],
+   "time_of_day": "night",
+   "action": "Wide profile from the stage's side, 35mm, the low ceiling pressing: Hsiao-yun walks left to right out of the dark into the hard white circle (it hits her at 84.15), takes the mic stand with both hands and closes her eyes. The brick wall close behind; the pianist silhouette in the foreground. (Function: into the cold light.)",
+   "acting": "Hsiao-yun: the walk of someone going to be judged; the grip; eyes shut before the first note.",
+   "sing": "none",
+   "camera": {
+    "shot_size": "wide",
+    "lens_mm": 35,
+    "angle": "profile",
+    "height": "eye level",
+    "move": "static",
+    "notes": "Low ceiling in frame; shallow space. Rhymes with N14's deep hall."
+   },
+   "lighting": "Flat white 5600K spot, hard-edged, high; no haze; phone-blue dots beyond.",
+   "palette": "white, black, blue dots",
+   "fx": "none",
+   "transition_in": "cut",
+   "music_cue": "1:22-1:27 high; the vocal enters at 87.00.",
+   "motif": "walking from dark into cold light",
+   "ai_prompt": "Wide profile shot of Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 17, long straight black hair worn down, wearing a plain dark green keyhole-neck knee-length dress and flat black shoes walking across the tiny low-ceilinged stage of a basement livehouse in Taipei: a tiny low-ceilinged stage with a microphone stand, a brick wall, string lights, one hard white spotlight, about twenty people as dark silhouettes at small tables with faces lit by phone screens, a silhouetted pianist and cellist at the stage edge from darkness into a hard flat white spotlight, taking the microphone stand with both hands and closing her eyes, a pianist silhouette in the foreground. Lens 35mm, static. Mood: into the cold light. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "S23",
+   "start": 87.0,
+   "end": 90.09,
+   "song_part": "Vocal passage 2 (87.00-118.00) first stage",
+   "location": "livehouse",
+   "characters": [
+    "hsiaoyun"
+   ],
+   "time_of_day": "night",
+   "action": "RHYME B (first-breath close-up). Close, 85mm, from the side, half hidden by the microphone, handheld micro-drift: eyes closed, she takes the breath and the first real singing comes, clean, open 'la' with the leaps (track). The flat white light leaves no shadow on her face. (Function: Fear held; it starts well.)",
+   "acting": "Hsiao-yun: eyes closed, singing well; the brow tight; the fist in the skirt below frame.",
+   "sing": "full",
+   "camera": {
+    "shot_size": "close",
+    "lens_mm": 85,
+    "angle": "side, half hidden by the mic",
+    "height": "eye level",
+    "move": "handheld drift",
+    "notes": "Not frontal. The frontal first-breath close-up is saved for N16."
+   },
+   "lighting": "Flat hard white key from high front; no fill, no haze.",
+   "palette": "white, black",
+   "fx": "none",
+   "transition_in": "cut",
+   "music_cue": "Vocal passage 2 begins 87.00: the first real performance voice.",
+   "motif": "first-breath close-up (rhyme B, cold version); eyes closed to sing",
+   "ai_prompt": "Side close-up half hidden by a microphone of Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 17, long straight black hair worn down, wearing a plain dark green keyhole-neck knee-length dress and flat black shoes on the tiny stage of a basement livehouse in Taipei: a tiny low-ceilinged stage with a microphone stand, a brick wall, string lights, one hard white spotlight, about twenty people as dark silhouettes at small tables with faces lit by phone screens, a silhouetted pianist and cellist at the stage edge, eyes closed, taking a breath and singing in flat hard white light. Lens 85mm, slight handheld. Mood: it starts well. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "S24",
+   "start": 90.09,
+   "end": 94.78,
+   "song_part": "Vocal passage 2 (breakdown 90.09)",
+   "location": "livehouse",
+   "characters": [],
+   "time_of_day": "night",
+   "action": "Breakdown 90.09: she opens her eyes. AUDIENCE POV ONE (oppress): her view through the glare: silhouettes at tables, faces down in phone glow, a couple talking, the host checking his watch, and at the very back by the door a small permed-hair silhouette in a cardigan. The mother? The spot flares in the lens. Slow handheld drift. (Function: she searches for approval.)",
+   "acting": "Silhouettes: not looking. The one shape at the back: still, ambiguous.",
+   "sing": "none",
+   "camera": {
+    "shot_size": "wide",
+    "lens_mm": 35,
+    "angle": "POV from the mic",
+    "height": "eye level",
+    "move": "handheld drift",
+    "notes": "First of only two audience-side shots. Keep the back silhouette ambiguous but distinct: small, permed hair, cardigan."
+   },
+   "lighting": "Lens flare from the spot; phone-blue faces; black.",
+   "palette": "black, blue dots, white flare",
+   "fx": "lens flare, phone glow",
+   "transition_in": "cut",
+   "music_cue": "Breakdown at 90.09: she looks.",
+   "motif": "searching the dark for her mother (misbelief)",
+   "ai_prompt": "Point-of-view shot from the microphone of a basement livehouse in Taipei: a tiny low-ceilinged stage with a microphone stand, a brick wall, string lights, one hard white spotlight, about twenty people as dark silhouettes at small tables with faces lit by phone screens, a silhouetted pianist and cellist at the stage edge through spotlight glare: silhouettes at tables looking at phones, a host checking his watch, and at the very back by the door a small permed-haired silhouette in a cardigan standing still. Lens 35mm, slight handheld. Mood: is that her? Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "S25",
+   "start": 94.78,
+   "end": 99.43,
+   "song_part": "Vocal passage 2",
+   "location": "livehouse",
+   "characters": [
+    "hsiaoyun"
+   ],
+   "time_of_day": "night",
+   "action": "RHYME C (centre mark). Medium wide from the stage's side-front, 35mm, static: she sings on, staring at the back of the room; her right hand leaves the mic stand and gathers the skirt into a fist; the spot's iris tightens one step at 97.36. (Function: the body contradicts the voice.)",
+   "acting": "Hsiao-yun: the voice continues (track) but the eyes are fixed on one point; the fist; the shoulders rising.",
+   "sing": "falter",
+   "camera": {
+    "shot_size": "medium wide",
+    "lens_mm": 35,
+    "angle": "three-quarter front, from the stage side",
+    "height": "eye level",
+    "move": "static",
+    "notes": "In-shot iris change ≥12 frames. N19 begins from this framing in warm light."
+   },
+   "lighting": "White spot, iris narrowing; black house.",
+   "palette": "white, black",
+   "fx": "none",
+   "transition_in": "cut",
+   "music_cue": "The leaps continue; the body falters first.",
+   "motif": "fist in the skirt; the shrinking circle (first step)",
+   "ai_prompt": "Medium wide shot of Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 17, long straight black hair worn down, wearing a plain dark green keyhole-neck knee-length dress and flat black shoes singing at the microphone on the tiny stage of a basement livehouse in Taipei: a tiny low-ceilinged stage with a microphone stand, a brick wall, string lights, one hard white spotlight, about twenty people as dark silhouettes at small tables with faces lit by phone screens, a silhouetted pianist and cellist at the stage edge, staring at one point at the back of the room, her hand leaving the stand to grip her skirt as the white spotlight tightens. Lens 35mm, static. Mood: holding on. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "S26",
+   "start": 99.43,
+   "end": 104.05,
+   "song_part": "Vocal passage 2",
+   "location": "livehouse",
+   "characters": [
+    "hsiaoyun"
+   ],
+   "time_of_day": "night",
+   "action": "From the stage past her dark shoulder, 135mm, to the back of the room: the small permed silhouette lifts a phone and its screen lights a stranger's face, not looking at the stage, then turns and goes out the door. (Function: 'no, and': not her mother, and not even listening.)",
+   "acting": "Hsiao-yun (dark shoulder, FG): rigid. The stranger: bored.",
+   "sing": "falter",
+   "camera": {
+    "shot_size": "medium",
+    "lens_mm": 135,
+    "angle": "from the stage over her shoulder",
+    "height": "eye level",
+    "move": "static",
+    "notes": "Her side of the footlights; long lens cuts her off from the room."
+   },
+   "lighting": "Phone glow on the stranger's face; black; the spot's edge on her shoulder.",
+   "palette": "black, blue, white edge",
+   "fx": "phone glow",
+   "transition_in": "cut",
+   "music_cue": "Mid-passage leaps; the answer is no.",
+   "motif": "the stranger's phone (no, and)",
+   "ai_prompt": "Long-lens shot past the dark shoulder of Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 17, long straight black hair worn down, wearing a plain dark green keyhole-neck knee-length dress and flat black shoes to the back of a basement livehouse in Taipei: a tiny low-ceilinged stage with a microphone stand, a brick wall, string lights, one hard white spotlight, about twenty people as dark silhouettes at small tables with faces lit by phone screens, a silhouetted pianist and cellist at the stage edge, where a small permed-haired silhouette lifts a phone that lights a stranger's bored face before turning and leaving through the door. Lens 135mm, static. Mood: not her. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "S27",
+   "start": 104.05,
+   "end": 109.04,
+   "song_part": "Vocal passage 2",
+   "location": "livehouse",
+   "characters": [
+    "hsiaoyun"
+   ],
+   "time_of_day": "night",
+   "action": "THE ONE DOLLY ZOOM. Medium close, 85mm to 35mm, slightly high, eased over the whole shot: the camera pulls back as the lens widens, so she stays the same size while the brick walls and the ceiling slide in and close on her; the voice wavers (track leaps); dark headroom pressing down. (Function: fear; the room warps.)",
+   "acting": "Hsiao-yun: eyes darting; the mouth shapes thinning; the fist white in the skirt; a tear glint.",
+   "sing": "falter",
+   "camera": {
+    "shot_size": "medium close",
+    "lens_mm": 85,
+    "angle": "frontal, slightly high",
+    "height": "above eye level",
+    "move": "dolly out with zoom in",
+    "notes": "Dolly zoom once, ≥3 s, Bezier eased; subject scale constant; walls move. Face ≥1/3 frame height."
+   },
+   "lighting": "Flat white spot; the iris one step tighter again at 107.00.",
+   "palette": "white, black",
+   "fx": "none",
+   "transition_in": "cut",
+   "music_cue": "The passage's second half; the voice wavers.",
+   "motif": "the room closes in",
+   "ai_prompt": "Slow dolly-zoom on Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 17, long straight black hair worn down, wearing a plain dark green keyhole-neck knee-length dress and flat black shoes singing at the microphone on the tiny stage of a basement livehouse in Taipei: a tiny low-ceilinged stage with a microphone stand, a brick wall, string lights, one hard white spotlight, about twenty people as dark silhouettes at small tables with faces lit by phone screens, a silhouetted pianist and cellist at the stage edge, her size constant while the brick walls and low ceiling slide inward around her, flat white spotlight, dark headroom. Lens 85mm to 35mm. Mood: the room closes in. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "S28",
+   "start": 109.04,
+   "end": 114.08,
+   "song_part": "Vocal passage 2",
+   "location": "livehouse",
+   "characters": [
+    "hsiaoyun"
+   ],
+   "time_of_day": "night",
+   "action": "Close, 85mm, high angle (shrinking her), static: her eyes go down; tears glint; the mouth shapes go small; the sound (track) begins to thin toward humming at 114. The fist in the skirt at the bottom of frame. (Function: collapse begins.)",
+   "acting": "Hsiao-yun: fear; tears; the mouth shrinking from 'ah' toward closed.",
+   "sing": "falter",
+   "camera": {
+    "shot_size": "close",
+    "lens_mm": 85,
+    "angle": "frontal, high",
+    "height": "above eye level",
+    "move": "static",
+    "notes": "High angle, dark headroom. Not the eye-level frontal of N16."
+   },
+   "lighting": "White spot now a tight disc; the edges of her face falling into black.",
+   "palette": "white, black",
+   "fx": "none",
+   "transition_in": "cut",
+   "music_cue": "The vocal thins (112-114) toward humming.",
+   "motif": "eyes down; the fist",
+   "ai_prompt": "High-angle close-up of Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 17, long straight black hair worn down, wearing a plain dark green keyhole-neck knee-length dress and flat black shoes at the microphone in a basement livehouse in Taipei: a tiny low-ceilinged stage with a microphone stand, a brick wall, string lights, one hard white spotlight, about twenty people as dark silhouettes at small tables with faces lit by phone screens, a silhouetted pianist and cellist at the stage edge, eyes lowering, tears glinting, her mouth shapes shrinking as the white spotlight tightens to a disc around her. Lens 85mm, static. Mood: collapse begins. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "S29",
+   "start": 114.08,
+   "end": 118.0,
+   "song_part": "Vocal passage 2 (fade and stop)",
+   "location": "livehouse",
+   "characters": [
+    "hsiaoyun"
+   ],
+   "time_of_day": "night",
+   "action": "Extreme close, 85mm, a fragment: her lips close (humming on the track), then press shut at 117.66; the spot's iris narrows with the voice until at 118.00 it is a coin of white on her fist in the skirt, and the fist is the whole picture. The voice stops. (Function: the silence is the failure.)",
+   "acting": "Hsiao-yun: lips close, press; a swallow; the fist tightens.",
+   "sing": "hum",
+   "camera": {
+    "shot_size": "extreme close",
+    "lens_mm": 85,
+    "angle": "frontal fragment: lips, then the fist",
+    "height": "eye level",
+    "move": "tilt",
+    "notes": "Slow tilt down from lips to fist synced to the iris-down; iris fade ≥12 frames; the voice and the light end together at 118.00."
+   },
+   "lighting": "White iris shrinking to a coin, then black.",
+   "palette": "white to black",
+   "fx": "none",
+   "transition_in": "cut",
+   "music_cue": "Vocal fades to humming 114-118 and stops at 118.00.",
+   "motif": "the fist in the coin of light (the voice held in and lost)",
+   "ai_prompt": "Extreme close fragment of Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 17, long straight black hair worn down, wearing a plain dark green keyhole-neck knee-length dress and flat black shoes in a basement livehouse in Taipei: a tiny low-ceilinged stage with a microphone stand, a brick wall, string lights, one hard white spotlight, about twenty people as dark silhouettes at small tables with faces lit by phone screens, a silhouetted pianist and cellist at the stage edge: her lips closing and pressing shut, a slow tilt down to her fist gripping her skirt as the white spotlight narrows to a coin of light on the fist. Lens 85mm. Mood: the silence is the failure. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "N01",
+   "start": 118.0,
+   "end": 119.75,
+   "song_part": "Aftermath (118.00-132.00): flight",
+   "location": "livehouse",
+   "characters": [
+    "hsiaoyun"
+   ],
+   "time_of_day": "night",
+   "action": "HARD CUT on 118.00: flat greenish work lights snap on over the room. Top-down from the fly bar, 28mm: she is small, off-centre inside the dead white circle on the floor; her hand lets go of the mic stand and she RUNS out of the circle right to left toward the wing (run mocap); a few silhouettes glance up; the host silhouette drifts toward the mic. The empty circle is left in the frame. (Function: Humiliation into flight.)",
+   "acting": "Hsiao-yun (small, from above): the let-go of the stand is the collapse; the run is pure flight.",
+   "sing": "none",
+   "camera": {
+    "shot_size": "extreme wide",
+    "lens_mm": 28,
+    "angle": "top-down from the fly bar",
+    "height": "overhead",
+    "move": "static",
+    "notes": "Light snap exactly on the cut. Retreat direction = left. This dead white circle is graphic-matched by N24's gold circle."
+   },
+   "lighting": "Flat greenish work lights, shadowless; the dead spot circle still visible on the floor.",
+   "palette": "flat green-white, grey",
+   "fx": "none",
+   "transition_in": "cut",
+   "music_cue": "Aftermath 118.00: the voice is gone; the band plays on; work lights on the cut.",
+   "motif": "the dead circle she runs out of; retreat",
+   "ai_prompt": "Top-down extreme wide from the ceiling of a basement livehouse in Taipei: a tiny low-ceilinged stage with a microphone stand, a brick wall, string lights, one hard white spotlight, about twenty people as dark silhouettes at small tables with faces lit by phone screens, a silhouetted pianist and cellist at the stage edge under flat greenish work lights: Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 17, long straight black hair worn down, wearing a plain dark green keyhole-neck knee-length dress and flat black shoes small inside a dead white spotlight circle, letting go of the microphone stand and running out of the circle toward the wing while the silhouetted audience barely looks up. Lens 28mm, static. Mood: flight. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "N02",
+   "start": 119.75,
+   "end": 122.83,
+   "song_part": "Aftermath: flight",
+   "location": "livehouse",
+   "characters": [
+    "hsiaoyun"
+   ],
+   "time_of_day": "night",
+   "action": "The wing, 35mm, low, static: she runs toward and past the lens (run mocap) through the wing, past the crate in the foreground where her school blouse, skirt and jacket lie folded in a neat square, down the short corridor and up the basement stairs into the blue slab of the street door at the top. She does not look at the crate. (Function: flight; the uniform left behind.)",
+   "acting": "Hsiao-yun: head down, arms tight; the folded uniform in the foreground does the acting.",
+   "sing": "none",
+   "camera": {
+    "shot_size": "medium wide",
+    "lens_mm": 35,
+    "angle": "low, along the wing toward the stairs",
+    "height": "knee height",
+    "move": "static",
+    "notes": "FG crate with the folded uniform (plain white and navy squares), MG her running, BG the stairs and the rain-blue door."
+   },
+   "lighting": "Work-light spill in the wing; a cold blue slab from the street door at the top of the stairs.",
+   "palette": "grey-green, white and navy squares, blue slab",
+   "fx": "rain visible beyond the top door",
+   "transition_in": "cut",
+   "music_cue": "Aftermath; she climbs on 121.30.",
+   "motif": "the folded uniform on the crate (the girl left behind); stairs going up",
+   "ai_prompt": "Low static shot along the dark wing of a basement livehouse in Taipei: a tiny low-ceilinged stage with a microphone stand, a brick wall, string lights, one hard white spotlight, about twenty people as dark silhouettes at small tables with faces lit by phone screens, a silhouetted pianist and cellist at the stage edge: a crate in the foreground with a neatly folded white school blouse and navy skirt on it, Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 17, long straight black hair worn down, wearing a plain dark green keyhole-neck knee-length dress and flat black shoes running past it and up a short basement staircase toward a rain-blue street door. Lens 35mm. Mood: leaving the girl behind. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "N03",
+   "start": 122.83,
+   "end": 129.64,
+   "song_part": "Aftermath: surge 122.83, ghost humming 122-131",
+   "location": "street",
+   "characters": [
+    "hsiaoyun"
+   ],
+   "time_of_day": "night, rain",
+   "action": "Surge 122.83. The street door at the top of the basement stairs bursts open and she comes out into the rain under the arcade; the camera is static as she stops for half a second with a hand on a pillar, and on 124.83 her head lifts: somewhere ahead through the rain there is a thin, tinny hum under a bandoneon (the song's ghost humming: the tape, played on his corner). She does not understand it. She runs anyway, left to right, and as she passes, the camera picks her up in a truck along the arcade past pillars and scooters, neon in the wet; the hum grows; at 128.69 she slows to a jog, looking ahead; the corner is coming. (Function: the planted recording reaches her in the rain; she runs toward it without knowing.)",
+   "acting": "Hsiao-yun: the stop is breath, not thought; the head-lift is hearing herself; the run on is flight that becomes, without her choosing it, a direction.",
+   "sing": "none",
+   "camera": {
+    "shot_size": "medium wide",
+    "lens_mm": 50,
+    "angle": "three-quarter, static then tracking",
+    "height": "eye level",
+    "move": "truck",
+    "notes": "Static for the burst-out, then truck right with her; the background streams at running speed, so render with motion blur off and keep the pillars as the FG wipes. Goal direction = right."
+   },
+   "lighting": "Cold neon spill (teal, magenta) on wet tiles; a warm glow at the far corner grows as she nears.",
+   "palette": "teal, magenta, wet grey, a growing amber at frame right",
+   "fx": "rain, puddles, scooter mirror glints, neon bokeh",
+   "transition_in": "cut",
+   "music_cue": "Surge 122.83; ghost humming 122-131 = the recording of 0:42 heard through rain under his bandoneon.",
+   "motif": "the recording (payoff 1: her own voice reaches her); running toward the warm light",
+   "ai_prompt": "Medium wide shot of Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 17, long straight black hair worn down, wearing a plain dark green keyhole-neck knee-length dress and flat black shoes, soaked by rain, hair stuck to her face bursting out of a basement door into the rain under the covered arcade of an old Taipei apartment block at night in the rain: a grid of iron-grille balconies with air-conditioner boxes and hanging laundry, rooftop water tanks, a covered arcade sidewalk with parked scooters, tiled walls, illegible neon and cram-school signs glowing in the wet, stopping with a hand on a pillar and lifting her head as if hearing something, then running along the arcade past pillars and scooters as the camera tracks with her toward a warm glow at the far corner. Lens 50mm. Mood: fleeing toward something. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "N04",
+   "start": 129.64,
+   "end": 132.0,
+   "song_part": "Aftermath: the collision",
+   "location": "street",
+   "characters": [
+    "hsiaoyun",
+    "hai"
+   ],
+   "time_of_day": "night, rain",
+   "action": "THE COLLISION. Low wide, 35mm, static, from the plaza side of the corner where the arcade meets the side street: Uncle Hai stands under the streetlamp with the bandoneon strapped on, playing softly over the cassette recorder that sits in his open case on a stool (red light on); five or six silhouettes under umbrellas listen. He turns at the sound of running. She rounds the pillar at speed and slams into his shoulder; he staggers and keeps the bandoneon; the stool and case go over; the recorder tumbles onto the wet pavement and its red light dies; the postcard slides face-up into a puddle; she goes down on her knees. The silhouettes do not move. (Function: the crash into the mentor; the tape and the postcard fall at her knees.)",
+   "acting": "Hsiao-yun: the collision is a full-body stop; the knees hit the wet ground; she stares at the recorder. Uncle Hai: the stagger, then stillness; he looks down at her and knows her.",
+   "sing": "none",
+   "camera": {
+    "shot_size": "wide",
+    "lens_mm": 35,
+    "angle": "frontal from the plaza, slightly low",
+    "height": "knee height",
+    "move": "static",
+    "notes": "Pose-to-pose contact: shoulder impact, stagger, the stool and case toppling as rigid props; the recorder and postcard are two small rigid props landing in frame right of centre."
+   },
+   "lighting": "One streetlamp as an amber pool in rain; the shop's illegible neon buzzes behind; cold neon beyond the pillar.",
+   "palette": "amber pool, wet black, teal edge",
+   "fx": "rain, drips from the arcade eave, puddle splash on the knees",
+   "transition_in": "cut",
+   "music_cue": "The ghost hum ends ~131 as the recorder hits the ground; the collision lands on 130.59.",
+   "motif": "the collision; the recording falls; the postcard in the puddle",
+   "ai_prompt": "Low wide static shot at the corner of the corner where the covered arcade of an old Taipei block meets a side street: a small triangular plaza with one streetlamp, a shuttered shop under an illegible buzzing neon sign, a wooden stool and an open instrument case, wet pavement reflecting the lights: Uncle Hai, a 73-year-old Taiwanese man, small and lean with a straight back, a deeply lined brown face, cropped white hair and sparse white stubble, heavy-lidded eyes, a thin pale scar across his throat half hidden by a dark red wool scarf, wearing a worn navy windbreaker over a grey vest, loose grey trousers and black cloth shoes, with a battered black bandoneon with mother-of-pearl buttons standing under the streetlamp playing softly beside an open case on a stool with a cassette recorder in it, silhouettes under umbrellas listening, as Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 17, long straight black hair worn down, wearing a plain dark green keyhole-neck knee-length dress and flat black shoes, soaked by rain, hair stuck to her face rounds the pillar at a run and slams into his shoulder, the stool and case toppling, the recorder and a postcard of a grand theatre falling onto the wet pavement, she dropping to her knees. Lens 35mm. Mood: the crash. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "N05",
+   "start": 132.0,
+   "end": 135.81,
+   "song_part": "Strings rise (132.00-146.08): the gift",
+   "location": "street",
+   "characters": [
+    "hai",
+    "hsiaoyun"
+   ],
+   "time_of_day": "night, rain",
+   "action": "Strings swell 132.00. Over-the-shoulder two-shot from behind her, low, 50mm: she kneels on the wet pavement; in front of her the postcard face-up in a puddle (the theatre, rain dimpling the water) and the recorder on its side. Uncle Hai crouches to her eye level, picks up the recorder, taps it once with a finger (133.44), then taps two fingers twice on his own sternum (133.91, 134.40): that was you; it is in here. The streetlamp's amber takes her face for the first time. Eyelines locked. (Function: Being seen; evidence = 'you always had it'.)",
+   "acting": "Uncle Hai: unhurried, certain, eyes on hers; no smile yet. Hsiao-yun: staring at the recorder, then at him; understanding arriving.",
+   "sing": "none",
+   "camera": {
+    "shot_size": "medium",
+    "lens_mm": 50,
+    "angle": "over her shoulder, low",
+    "height": "her kneeling eye level",
+    "move": "static",
+    "notes": "His hand and the recorder in FG; the postcard in the puddle must read as the theatre. The colour turn begins here: amber takes her face."
+   },
+   "lighting": "Streetlamp amber as key on both; cold neon rim from the arcade; rain lit from above.",
+   "palette": "amber faces, wet black, teal rim",
+   "fx": "rain, puddle rings",
+   "transition_in": "cut",
+   "music_cue": "Strings swell 132.00: warmth enters the music and her face together; the taps on 133.91 and 134.40.",
+   "motif": "the two taps on the sternum (mentor: it is here); the recording (payoff 2); the postcard (plant 2)",
+   "ai_prompt": "Over-the-shoulder low two-shot from behind Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 17, long straight black hair worn down, wearing a plain dark green keyhole-neck knee-length dress and flat black shoes, soaked by rain, hair stuck to her face kneeling on the wet pavement of the corner where the covered arcade of an old Taipei block meets a side street: a small triangular plaza with one streetlamp, a shuttered shop under an illegible buzzing neon sign, a wooden stool and an open instrument case, wet pavement reflecting the lights, a postcard of a grand theatre face-up in a puddle in front of her, Uncle Hai, a 73-year-old Taiwanese man, small and lean with a straight back, a deeply lined brown face, cropped white hair and sparse white stubble, heavy-lidded eyes, a thin pale scar across his throat half hidden by a dark red wool scarf, wearing a worn navy windbreaker over a grey vest, loose grey trousers and black cloth shoes, with a battered black bandoneon with mother-of-pearl buttons crouching to her eye level, picking up a fallen cassette recorder, tapping it once and then tapping two fingers twice on his own sternum, the streetlamp's amber on her face. Lens 50mm, static. Mood: you always had it. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "N06",
+   "start": 135.81,
+   "end": 138.18,
+   "song_part": "Strings rise: the gift",
+   "location": "street",
+   "characters": [
+    "hsiaoyun"
+   ],
+   "time_of_day": "night, rain",
+   "action": "Single on her, 50mm, slow push in: her face in the streetlamp's amber, rain on it; she understands; her hand goes to her sternum, pressing, the old reflex; her eyes fill. (Function: Resolve begins.)",
+   "acting": "Hsiao-yun: recognition; shame and wonder together; the press.",
+   "sing": "none",
+   "camera": {
+    "shot_size": "medium close",
+    "lens_mm": 50,
+    "angle": "frontal, slightly low (his crouching eye level)",
+    "height": "kneeling eye level",
+    "move": "slow dolly in",
+    "notes": "Push <=1.4x. Her face warm-lit frontal for the first time; she is not singing."
+   },
+   "lighting": "Amber key from the streetlamp, high left; cold rim from the arcade neon.",
+   "palette": "amber, blue rim",
+   "fx": "rain in the lamp's cone",
+   "transition_in": "cut",
+   "music_cue": "The swell's first phrase lands on her face.",
+   "motif": "hand pressed flat (the old reflex) in warm light",
+   "ai_prompt": "Slow push-in medium close shot of Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 17, long straight black hair worn down, wearing a plain dark green keyhole-neck knee-length dress and flat black shoes, soaked by rain, hair stuck to her face kneeling in the amber streetlamp light of the corner where the covered arcade of an old Taipei block meets a side street: a small triangular plaza with one streetlamp, a shuttered shop under an illegible buzzing neon sign, a wooden stool and an open instrument case, wet pavement reflecting the lights, understanding, her hand pressing flat to her sternum, eyes filling, rain on her face. Lens 50mm. Mood: recognized. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "N07",
+   "start": 138.18,
+   "end": 140.11,
+   "song_part": "Strings rise: the master plays",
+   "location": "street",
+   "characters": [
+    "hai"
+   ],
+   "time_of_day": "night, rain",
+   "action": "EXTREME LOW HERO on him. 24mm from the wet pavement: Uncle Hai rises, pulls the red scarf loose so the thin scar across his throat shows, and plays FLAT OUT with the swell: the bellows stretched to their limit, the whole body in it, eyes shut, imperfect, everything given; the streetlamp above him haloed in rain; his reflection in the wet ground. Slow push in. (Function: 'Give it your all' as a demonstration; mastery and passion; the mentor's cost shown.)",
+   "acting": "Uncle Hai: the scarf loosened is a confession; the playing is total: head back, bellows wide, foot planted.",
+   "sing": "none",
+   "camera": {
+    "shot_size": "medium wide",
+    "lens_mm": 24,
+    "angle": "extreme low, frontal",
+    "height": "ground level looking up",
+    "move": "slow dolly in",
+    "notes": "Hero angle: he towers; the lamp halo directly above his head; bellows at full stretch on 139.13. Push <=1.3x."
+   },
+   "lighting": "Streetlamp amber from directly above, rain in the cone; neon rim; the mother-of-pearl buttons catching light.",
+   "palette": "amber, red scarf, charcoal, wet black",
+   "fx": "rain in the lamp cone, breath of spray off the bellows",
+   "transition_in": "cut",
+   "music_cue": "The swell climbs; the bellows open on 139.13.",
+   "motif": "bandoneon breath at full stretch; the scar (the mentor's cost); the scarf loosened",
+   "ai_prompt": "Extreme low-angle shot from the wet pavement of the corner where the covered arcade of an old Taipei block meets a side street: a small triangular plaza with one streetlamp, a shuttered shop under an illegible buzzing neon sign, a wooden stool and an open instrument case, wet pavement reflecting the lights looking up at Uncle Hai, a 73-year-old Taiwanese man, small and lean with a straight back, a deeply lined brown face, cropped white hair and sparse white stubble, heavy-lidded eyes, a thin pale scar across his throat half hidden by a dark red wool scarf, wearing a worn navy windbreaker over a grey vest, loose grey trousers and black cloth shoes, with a battered black bandoneon with mother-of-pearl buttons standing under the haloed streetlamp in the rain, his red scarf pulled loose to show the scar across his throat, playing the bandoneon with the bellows stretched wide, head back, eyes shut, everything given, his reflection in the wet ground. Lens 24mm, slow push. Mood: mastery and passion. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "N08",
+   "start": 140.11,
+   "end": 142.06,
+   "song_part": "Strings rise: what it does to her",
+   "location": "street",
+   "characters": [
+    "hsiaoyun"
+   ],
+   "time_of_day": "night, rain",
+   "action": "Close, 85mm, static: her face watching him (off-screen left), lit by the same amber, rain on her lashes; the fear leaving the face by degrees; her lips part; she stands up into the frame's top (the camera stays). (Function: how it changes her.)",
+   "acting": "Hsiao-yun: from stunned to lit; the mouth opens slightly as if to breathe with the bellows; she rises.",
+   "sing": "none",
+   "camera": {
+    "shot_size": "close",
+    "lens_mm": 85,
+    "angle": "three-quarter, eyeline to frame left",
+    "height": "kneeling rising to standing eye level",
+    "move": "tilt",
+    "notes": "Slow tilt up with her as she stands; face >=1/3 frame height."
+   },
+   "lighting": "Amber key, rain-lit; the neon rim.",
+   "palette": "amber, teal rim",
+   "fx": "rain on lashes",
+   "transition_in": "cut",
+   "music_cue": "The swell's second phrase.",
+   "motif": "the face changed by watching someone give everything",
+   "ai_prompt": "Close three-quarter shot of Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 17, long straight black hair worn down, wearing a plain dark green keyhole-neck knee-length dress and flat black shoes, soaked by rain, hair stuck to her face on her knees in the amber lamplight of the corner where the covered arcade of an old Taipei block meets a side street: a small triangular plaza with one streetlamp, a shuttered shop under an illegible buzzing neon sign, a wooden stool and an open instrument case, wet pavement reflecting the lights watching off-screen, rain on her lashes, fear leaving her face, lips parting, as she rises to standing and the camera tilts up with her. Lens 85mm. Mood: changed by what she sees. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "N09",
+   "start": 142.06,
+   "end": 143.55,
+   "song_part": "Strings rise: the crowd grows",
+   "location": "street",
+   "characters": [
+    "hai",
+    "hsiaoyun"
+   ],
+   "time_of_day": "night, rain",
+   "action": "Wide from behind the crowd, 35mm, static: umbrellas and silhouettes form a ring under the streetlamp, more stepping in from the frame edges; Uncle Hai at the centre playing; Hsiao-yun at the inner edge of the ring, standing, soaked, the only face lit, the postcard still in the puddle at her feet. (Function: what a performer is: giving everything to strangers in the rain.)",
+   "acting": "Silhouettes: stopping, turning. Uncle Hai: playing. Hsiao-yun: watching, upright now.",
+   "sing": "none",
+   "camera": {
+    "shot_size": "wide",
+    "lens_mm": 35,
+    "angle": "from behind the crowd, slightly high",
+    "height": "head height over the umbrellas",
+    "move": "static",
+    "notes": "FG umbrellas and silhouettes as a dark ring; MG him in the amber; her at the ring's inner edge, lit. Crowd growth = 3-4 silhouettes stepping in from the edges, no walking animation needed beyond a step."
+   },
+   "lighting": "Streetlamp amber ring on wet ground; silhouettes black; neon beyond.",
+   "palette": "amber ring in black, teal",
+   "fx": "rain, umbrella highlights",
+   "transition_in": "cut",
+   "music_cue": "The swell nears its top.",
+   "motif": "the ring of listeners; her inside the circle of light, standing",
+   "ai_prompt": "Wide shot from behind a ring of umbrella silhouettes gathering under a streetlamp in the rain at the corner where the covered arcade of an old Taipei block meets a side street: a small triangular plaza with one streetlamp, a shuttered shop under an illegible buzzing neon sign, a wooden stool and an open instrument case, wet pavement reflecting the lights, Uncle Hai, a 73-year-old Taiwanese man, small and lean with a straight back, a deeply lined brown face, cropped white hair and sparse white stubble, heavy-lidded eyes, a thin pale scar across his throat half hidden by a dark red wool scarf, wearing a worn navy windbreaker over a grey vest, loose grey trousers and black cloth shoes, with a battered black bandoneon with mother-of-pearl buttons playing the bandoneon at the centre, Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 17, long straight black hair worn down, wearing a plain dark green keyhole-neck knee-length dress and flat black shoes, soaked by rain, hair stuck to her face standing at the inner edge of the ring as the only lit face, a postcard lying in a puddle at her feet. Lens 35mm, static. Mood: a performer and his strangers. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "N10",
+   "start": 143.55,
+   "end": 146.08,
+   "song_part": "Strings rise (end): the English slip",
+   "location": "street",
+   "characters": [
+    "hai",
+    "hsiaoyun"
+   ],
+   "time_of_day": "night, rain",
+   "action": "INSERT, 85mm, top-down over her hands: he stops playing; his hand picks the postcard out of the puddle, wipes it on his sleeve, and turns it over into her open palm: on the back, in old blue ballpoint capitals faded almost to nothing, someone once wrote to him: NEVER GIVE UP. He closes her fingers over the card, and his other hand enters and points back down the arcade the way she came. (Function: the one text in the film; the mentor passes on an instruction he could not follow, and sends her back toward what she fled.)",
+   "acting": "Her hands: open, then closed over the card. His hands: the wipe on the sleeve is tender; the point is an order.",
+   "sing": "none",
+   "camera": {
+    "shot_size": "extreme close",
+    "lens_mm": 85,
+    "angle": "top-down over her hands",
+    "height": "waist height",
+    "move": "static",
+    "notes": "PROTECT THIS PLATE: three English words in capitals, old blue ballpoint, two lines (NEVER / GIVE UP), large and plain; render the text as a clean texture and composite it back if the restyle mangles it. The only text in the film. Water beads on the card."
+   },
+   "lighting": "Streetlamp amber on the wet card; cold rim.",
+   "palette": "cream card, faded blue ink, amber, water beads",
+   "fx": "rain drops hitting the card",
+   "transition_in": "cut",
+   "music_cue": "Final bars of the strings rise; the breakdown at 146.08 arrives as her fingers close on the words.",
+   "motif": "THE LINE: NEVER GIVE UP on the back of the postcard; the hand closed on it; pointed back the way she came",
+   "ai_prompt": "Top-down close insert at the corner where the covered arcade of an old Taipei block meets a side street: a small triangular plaza with one streetlamp, a shuttered shop under an illegible buzzing neon sign, a wooden stool and an open instrument case, wet pavement reflecting the lights of the hands of Uncle Hai, a 73-year-old Taiwanese man, small and lean with a straight back, a deeply lined brown face, cropped white hair and sparse white stubble, heavy-lidded eyes, a thin pale scar across his throat half hidden by a dark red wool scarf, wearing a worn navy windbreaker over a grey vest, loose grey trousers and black cloth shoes, with a battered black bandoneon with mother-of-pearl buttons wiping a wet postcard on his sleeve and turning it over into the open palm of Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 17, long straight black hair worn down, wearing a plain dark green keyhole-neck knee-length dress and flat black shoes, soaked by rain, hair stuck to her face, the back of the card showing three faded blue handwritten capital words NEVER GIVE UP, his fingers closing hers over it and his other hand pointing away down the arcade. Lens 85mm, static. Mood: an instruction passed on. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "N11",
+   "start": 146.08,
+   "end": 148.1,
+   "song_part": "Held breath (146.08-152.14): the decision",
+   "location": "street",
+   "characters": [
+    "hsiaoyun"
+   ],
+   "time_of_day": "night, rain",
+   "action": "THE DECISION, in the falter's framing: close, 85mm, high angle (the exact angle of S28): her head down, soaked hair across her face, the fist clenched around the postcard trembling at the bottom of frame as the fist in the skirt did. On 147.07 she lifts her eyes to the lens. The fist opens: the card flat in her palm. She breathes in (147.6) and takes a step toward the lens. (Function: Resurrection decision; we fear a repeat and she answers it.)",
+   "acting": "Hsiao-yun: the tremor, then the eyes up, steady; the fist opening is the whole beat.",
+   "sing": "none",
+   "camera": {
+    "shot_size": "close",
+    "lens_mm": 85,
+    "angle": "frontal, high (S28's angle)",
+    "height": "above eye level",
+    "move": "static",
+    "notes": "Copy S28's camera: same height and lens, now under the arcade in rain, amber from frame left. Face >=1/3 frame height."
+   },
+   "lighting": "Amber from the streetlamp at frame left, cold neon from the right; rain.",
+   "palette": "amber/teal split on the face",
+   "fx": "rain",
+   "transition_in": "cut",
+   "music_cue": "The held breath 146.08-152.14 begins: stillness; breath in on 147.6.",
+   "motif": "the fist (around the postcard) opens; breath in; the falter's angle answered",
+   "ai_prompt": "High-angle close-up, the same framing as her failure, of Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 17, long straight black hair worn down, wearing a plain dark green keyhole-neck knee-length dress and flat black shoes, soaked by rain, hair stuck to her face under the arcade of an old Taipei apartment block at night in the rain: a grid of iron-grille balconies with air-conditioner boxes and hanging laundry, rooftop water tanks, a covered arcade sidewalk with parked scooters, tiled walls, illegible neon and cram-school signs glowing in the wet at night with her head down and her fist trembling around a postcard, then lifting her eyes to the lens as the fist opens and she breathes in and steps forward. Lens 85mm, static. Mood: the decision. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "N12",
+   "start": 148.1,
+   "end": 150.12,
+   "song_part": "Held breath: transformation 1",
+   "location": "street",
+   "characters": [
+    "hsiaoyun"
+   ],
+   "time_of_day": "night rain -> morning",
+   "action": "TRANSFORMATION WALK 1. Medium wide, 35mm, eye level, static: she walks toward the lens under the arcade in the green dress, soaked, night rain; at 149.12 a foreground pillar fully occludes her for 3 frames and she emerges on the other side changed: a chin-length bob, a plain cream fisherman sweater, a long dark skirt, a plain black music folder under her arm; the rain has stopped; the light is morning grey, shutters half up; the walk continues unbroken toward the lens, the same pace, the same line. (Function: the years and the practice; confidence growing.)",
+   "acting": "Hsiao-yun (17 -> 20): the same walk, but the shoulders are back and the chin level after the wipe.",
+   "sing": "none",
+   "camera": {
+    "shot_size": "medium wide",
+    "lens_mm": 35,
+    "angle": "frontal, down the arcade",
+    "height": "eye level",
+    "move": "static",
+    "notes": "In-shot swap: character/outfit/hair asset and the light state change on the full-occlusion frames behind the pillar (>=2 frames fully covered). May also be built as two clips cut on the occlusion. Her scale grows <=1.5x in the shot."
+   },
+   "lighting": "Before the wipe: night neon and rain. After: flat morning grey, wet ground drying, no neon.",
+   "palette": "teal/magenta night -> morning grey",
+   "fx": "rain stopping on the wipe; puddles still",
+   "transition_in": "cut",
+   "music_cue": "Held breath; the wipe lands on 149.12.",
+   "motif": "the look changes (uniform/green dress -> practice years); the walk toward the lens",
+   "ai_prompt": "Static frontal medium wide shot down the covered arcade of an old Taipei apartment block at night in the rain: a grid of iron-grille balconies with air-conditioner boxes and hanging laundry, rooftop water tanks, a covered arcade sidewalk with parked scooters, tiled walls, illegible neon and cram-school signs glowing in the wet: Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 17, long straight black hair worn down, wearing a plain dark green keyhole-neck knee-length dress and flat black shoes, soaked by rain, hair stuck to her face walking toward the lens at night in the rain, a foreground pillar wiping across her, and Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 20, black hair in a chin-length bob, wearing a plain cream fisherman sweater and a long dark skirt, carrying a plain black music folder emerging on the other side in flat morning light with the rain stopped, continuing the same walk toward the lens. Lens 35mm. Mood: years passing in one walk. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "N13",
+   "start": 150.12,
+   "end": 152.14,
+   "song_part": "Held breath: transformation 2, the turn",
+   "location": "street",
+   "characters": [
+    "hsiaoyun"
+   ],
+   "time_of_day": "morning -> evening gold",
+   "action": "TRANSFORMATION WALK 2. Same axis, medium to medium close, 35mm, static: she keeps coming; at 150.9 a passer-by silhouette with an umbrella crosses the foreground and wipes her; she emerges in a plain black fitted knee-length dress, long hair down, in warm evening gold under the arcade (another year), closer now; she walks up to medium close, stops at 151.5, and turns her back to the lens, facing the arcade's depth: the turn carries across the cut. (Function: the last threshold; the turn match.)",
+   "acting": "Hsiao-yun (20 -> 23): the walk is sure; the stop and the turn are deliberate, as if someone called her name from ahead.",
+   "sing": "none",
+   "camera": {
+    "shot_size": "medium",
+    "lens_mm": 35,
+    "angle": "frontal, down the arcade, to medium close",
+    "height": "eye level",
+    "move": "static",
+    "notes": "Second in-shot swap behind the umbrella silhouette (>=2 frames full occlusion); light state changes on the same frames. The turn begins on 151.5 and is completed in N14 from behind: same screen position, same silhouette height."
+   },
+   "lighting": "Before: morning grey. After: evening gold raking under the arcade, warm neon just coming on.",
+   "palette": "morning grey -> evening gold",
+   "fx": "dust in the gold, no rain",
+   "transition_in": "cut",
+   "music_cue": "Held breath; the wipe on 150.9; the turn starts on 151.5; the cut on 152.14.",
+   "motif": "the look changes (practice years -> small-stage years); the turn away from the lens",
+   "ai_prompt": "Static frontal shot down the covered arcade of an old Taipei apartment block at night in the rain: a grid of iron-grille balconies with air-conditioner boxes and hanging laundry, rooftop water tanks, a covered arcade sidewalk with parked scooters, tiled walls, illegible neon and cram-school signs glowing in the wet: Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 20, black hair in a chin-length bob, wearing a plain cream fisherman sweater and a long dark skirt, carrying a plain black music folder walking toward the lens in morning light, a passer-by's umbrella silhouette wiping across her, and Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 23, long straight black hair worn down, wearing a plain black fitted knee-length dress emerging in warm evening gold, walking up close and turning her back to the lens to face down the arcade. Lens 35mm. Mood: the last threshold. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "N14",
+   "start": 152.14,
+   "end": 156.0,
+   "song_part": "Launch (152.14-156.00) biggest surge",
+   "location": "grand",
+   "characters": [
+    "hsiaoyun"
+   ],
+   "time_of_day": "night (Buenos Aires)",
+   "action": "MATCH CUT on the turn, exactly on 152.14: from behind her (rhyme A, the wing from behind) she completes the turn in the wing of a grand theatre, 26, in the deep red dress with her hair up, and on the cut the full stage lights SNAP ON through the curtain gap in a wall of gold. She walks out of the wing into it; the camera follows low and rises into a crane up as the hall opens: six gilt tiers, haze thick in the beams, the orchestra silhouettes; her hair and dress move in slight slow motion (animated slow, never retimed). She reaches the centre mark by 155.6. (Function: the leap; Taipei to Buenos Aires in one turn.)",
+   "acting": "Hsiao-yun (26): the turn completes into stillness, then a walk that does not hurry; the hand at her side, open.",
+   "sing": "none",
+   "camera": {
+    "shot_size": "medium wide",
+    "lens_mm": 24,
+    "angle": "over the shoulder from behind, then low following into a crane up",
+    "height": "eye level rising",
+    "move": "crane up",
+    "notes": "Light snap on the cut. Crane eased 12+ frames. Rhyme A: same from-behind composition as S21's wing shot, then the move she never had there."
+   },
+   "lighting": "Full gold stage wash snapping on, red curtain lit, cyan backlight through haze, flares; the house lit warm.",
+   "palette": "gold, red, cyan rim: the turn complete",
+   "fx": "thick haze, beams, flares, slow-motion hair",
+   "transition_in": "match_cut: her turn away from the lens in N13 (black dress, arcade gold) completes as a turn toward the stage in the Buenos Aires wing (red dress, hair up); same screen position and silhouette height; arcade gold becomes stage gold on the snap",
+   "music_cue": "Biggest surge of the song 152.14: ensemble at full force; the lights snap on the cut.",
+   "motif": "wing from behind (rhyme A, warm); the last look (red dress, hair up); the leap",
+   "ai_prompt": "Over-the-shoulder shot from behind Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 26, black hair swept up loosely with strands falling at the temples, wearing a plain deep red fitted sleeveless dress completing a turn in the dark wing of a grand Buenos Aires opera-house theatre: a gilt horseshoe of six tiers, red velvet seats, a vast red curtain, a deep stage with a tango orchestra as backlit silhouettes, haze in golden beams as full golden stage lights snap on through the curtain gap, following low behind her as she walks out into the light and rising into a crane that reveals the gilt tiers and haze-filled beams. Lens 24mm, crane up. Mood: the leap. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "N15",
+   "start": 156.0,
+   "end": 157.59,
+   "song_part": "Vocal passage 3 intro (156.00-157.7): arrival",
+   "location": "grand",
+   "characters": [
+    "hsiaoyun"
+   ],
+   "time_of_day": "night (Buenos Aires)",
+   "action": "ARRIVAL. Frontal medium, 35mm, low, static: she stops at the centre mark under the full light beside the mic stand; lifts her head to the house; breathes in; her right hand opens outward from her sternum. The orchestra's intro bars; the first sung note comes on the next cut (157.7). (Function: the breath before the first note.)",
+   "acting": "Hsiao-yun: stillness, the head lifting, the breath, the hand opening.",
+   "sing": "none",
+   "camera": {
+    "shot_size": "medium",
+    "lens_mm": 35,
+    "angle": "frontal",
+    "height": "below eye level",
+    "move": "static",
+    "notes": "No mouth animation: the first note is at 157.7, in N16."
+   },
+   "lighting": "Gold key, cyan backlight, red curtain rim, haze.",
+   "palette": "gold, red, cyan",
+   "fx": "haze, beams",
+   "transition_in": "cut",
+   "music_cue": "Vocal passage 3 section begins 156.00; the intro bars before the first note at 157.7.",
+   "motif": "hand opening from the sternum; breath",
+   "ai_prompt": "Low frontal medium shot of Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 26, black hair swept up loosely with strands falling at the temples, wearing a plain deep red fitted sleeveless dress stopping at the centre mark of the stage of a grand Buenos Aires opera-house theatre: a gilt horseshoe of six tiers, red velvet seats, a vast red curtain, a deep stage with a tango orchestra as backlit silhouettes, haze in golden beams under full golden light, lifting her head, breathing in, her hand opening outward from her chest. Lens 35mm, static. Mood: the breath before the first note. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "N16",
+   "start": 157.59,
+   "end": 159.96,
+   "song_part": "Vocal passage 3 (156.00-174.50) CLIMAX: first note 157.7",
+   "location": "grand",
+   "characters": [
+    "hsiaoyun"
+   ],
+   "time_of_day": "night (Buenos Aires)",
+   "action": "THE FIRST FRONTAL SINGING CLOSE-UP of the film (rhyme B inverted): medium close, 50mm, low, frontal, static: the first note at 157.7; full power (track), eyes OPEN, looking straight out; gold key, cyan backlight, catchlights. She does not search the house. (Function: Triumph; her own key light.)",
+   "acting": "Hsiao-yun: full voice, eyes open, the fear still there under it and used.",
+   "sing": "full",
+   "camera": {
+    "shot_size": "medium close",
+    "lens_mm": 50,
+    "angle": "frontal, low",
+    "height": "below eye level",
+    "move": "static",
+    "notes": "Face >=1/3 frame height. Her own key light for the first time."
+   },
+   "lighting": "Gold key from front-high, cyan backlight through haze, red curtain rim; catchlights in the eyes.",
+   "palette": "gold, cyan, red",
+   "fx": "haze, dust in beams",
+   "transition_in": "cut",
+   "music_cue": "First sung note at 157.7: full power.",
+   "motif": "first-breath close-up (rhyme B, warm, frontal, eyes open)",
+   "ai_prompt": "Low frontal medium close-up of Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 26, black hair swept up loosely with strands falling at the temples, wearing a plain deep red fitted sleeveless dress on the stage of a grand Buenos Aires opera-house theatre: a gilt horseshoe of six tiers, red velvet seats, a vast red curtain, a deep stage with a tango orchestra as backlit silhouettes, haze in golden beams singing at full power with her eyes open, gold key light and cyan backlight through haze. Lens 50mm, static. Mood: triumph, her own light. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "N17",
+   "start": 159.96,
+   "end": 161.5,
+   "song_part": "Climax",
+   "location": "grand",
+   "characters": [
+    "hsiaoyun"
+   ],
+   "time_of_day": "night (Buenos Aires)",
+   "action": "EXTREME LOW HERO: 24mm from the glossy black stage floor at her feet, looking up: she towers against the beams and the gilt tiers, her reflection in the floor beneath her, the mic stand a vertical at frame edge. Static. (Function: Triumph; scale.)",
+   "acting": "Hsiao-yun: full voice, chest open, chin up.",
+   "sing": "full",
+   "camera": {
+    "shot_size": "wide",
+    "lens_mm": 24,
+    "angle": "extreme low, frontal, from the floor",
+    "height": "floor level",
+    "move": "static",
+    "notes": "Her reflection in the glossy black stage must be broad and soft (no detailed mirror)."
+   },
+   "lighting": "Gold key from above-front, cyan rim; the floor reflection doubles the beams.",
+   "palette": "gold, cyan, black gloss",
+   "fx": "haze, beams, floor reflection",
+   "transition_in": "flash (4f gold flare)",
+   "music_cue": "The ensemble under the voice.",
+   "motif": "she towers (answering N01's top-down smallness)",
+   "ai_prompt": "Extreme low-angle wide shot from the glossy black stage floor of a grand Buenos Aires opera-house theatre: a gilt horseshoe of six tiers, red velvet seats, a vast red curtain, a deep stage with a tango orchestra as backlit silhouettes, haze in golden beams looking up at Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 26, black hair swept up loosely with strands falling at the temples, wearing a plain deep red fitted sleeveless dress singing, towering against golden haze beams and the gilt tiers, her reflection in the floor. Lens 24mm, static. Mood: scale. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "N18",
+   "start": 161.5,
+   "end": 163.51,
+   "song_part": "Climax",
+   "location": "grand",
+   "characters": [
+    "hsiaoyun"
+   ],
+   "time_of_day": "night (Buenos Aires)",
+   "action": "PROFILE SILHOUETTE + FAST PUSH: 85mm, profile against the haze beams raking from behind her, she is a silhouette with a gold rim; a fast eased push-in from medium to close on her profile: the open mouth, the throat, the lashes. (Function: catharsis building.)",
+   "acting": "Hsiao-yun: the leap of the vocal line in the throat and jaw.",
+   "sing": "full",
+   "camera": {
+    "shot_size": "medium",
+    "lens_mm": 85,
+    "angle": "profile",
+    "height": "eye level",
+    "move": "dolly in",
+    "notes": "Fast push: medium to close over 2 s (scale ~1.5x), Bezier eased; backlight 150 degrees from camera so the beams rake toward the lens."
+   },
+   "lighting": "Strong backlight through haze; gold rim; the face mostly dark with a warm edge.",
+   "palette": "gold rim on black, cyan beams",
+   "fx": "thick haze, beams, flare",
+   "transition_in": "whip_blur (6f, left-to-right)",
+   "music_cue": "The phrase before the longest phrase.",
+   "motif": "silhouette at the threshold of the longest phrase",
+   "ai_prompt": "Profile shot of Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 26, black hair swept up loosely with strands falling at the temples, wearing a plain deep red fitted sleeveless dress singing as a silhouette with a golden rim against haze beams raking from behind on the stage of a grand Buenos Aires opera-house theatre: a gilt horseshoe of six tiers, red velvet seats, a vast red curtain, a deep stage with a tango orchestra as backlit silhouettes, haze in golden beams, a fast push-in from medium to close on her profile. Lens 85mm. Mood: catharsis building. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "N19",
+   "start": 163.51,
+   "end": 166.56,
+   "song_part": "Climax: strongest phrase begins 163.6",
+   "location": "grand",
+   "characters": [
+    "hsiaoyun"
+   ],
+   "time_of_day": "night (Buenos Aires)",
+   "action": "THE ORBIT: start on rhyme C's framing (medium wide, three-quarter front, stage side) in warm light, then a slow backlit orbit of about 45 degrees, 35mm, low rising to eye level; beams sweep behind her; she lifts both arms; the right hand reaches out palm-up to the house, the gesture given. (Function: catharsis.)",
+   "acting": "Hsiao-yun: full, soaring, eyes wet and open; the arms open fully at ~165; the hand given at ~166.",
+   "sing": "full",
+   "camera": {
+    "shot_size": "medium wide",
+    "lens_mm": 35,
+    "angle": "three-quarter front orbiting toward frontal",
+    "height": "low rising to eye level",
+    "move": "orbit",
+    "notes": "Orbit <=45 degrees over 3.05 s (~15 deg/s at 35mm), eased 12 frames both ends; plain dress so nothing drifts."
+   },
+   "lighting": "Gold key, cyan backlight, red curtain rim; beams raking as the camera passes behind the light.",
+   "palette": "gold, cyan, red",
+   "fx": "thick haze, beams, flares",
+   "transition_in": "zoom (push-through blur)",
+   "music_cue": "2:43.6 the longest, strongest phrase begins.",
+   "motif": "centre mark (rhyme C, warm); arms open; hand given to the house",
+   "ai_prompt": "Slow backlit orbit around Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 26, black hair swept up loosely with strands falling at the temples, wearing a plain deep red fitted sleeveless dress singing at full power at centre stage of a grand Buenos Aires opera-house theatre: a gilt horseshoe of six tiers, red velvet seats, a vast red curtain, a deep stage with a tango orchestra as backlit silhouettes, haze in golden beams, her arms opening and her hand reaching out palm-up to the audience, golden haze beams sweeping behind her. Lens 35mm, orbit about 45 degrees, low rising to eye level. Mood: catharsis. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "N20",
+   "start": 166.56,
+   "end": 168.09,
+   "song_part": "Climax",
+   "location": "grand",
+   "characters": [],
+   "time_of_day": "night (Buenos Aires)",
+   "action": "THE ORCHESTRA: medium wide, 50mm, static, from the stage: the tango orchestra as backlit silhouettes in the haze; on the accent the bandoneonist's bellows stretch wide (the rhyme with Uncle Hai) and the string bows rise together. (Function: the world playing for her.)",
+   "acting": "Silhouettes: the bellows at full stretch, the bows up.",
+   "sing": "none",
+   "camera": {
+    "shot_size": "medium wide",
+    "lens_mm": 50,
+    "angle": "frontal on the orchestra, slightly low",
+    "height": "eye level",
+    "move": "static",
+    "notes": "Backlit silhouettes only; the bandoneon's bellows must read as a shape."
+   },
+   "lighting": "Backlight through haze; gold and cyan; no faces.",
+   "palette": "gold, cyan, black",
+   "fx": "haze, beams",
+   "transition_in": "whip_blur (6f, right-to-left)",
+   "music_cue": "The accent at 167.07.",
+   "motif": "the bandoneon's breath (answering N07) in the orchestra",
+   "ai_prompt": "Medium wide static shot of a tango orchestra as backlit silhouettes in golden haze on the stage of a grand Buenos Aires opera-house theatre: a gilt horseshoe of six tiers, red velvet seats, a vast red curtain, a deep stage with a tango orchestra as backlit silhouettes, haze in golden beams, a bandoneonist's bellows stretching wide and string bows rising together. Lens 50mm. Mood: the world playing for her. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "N21",
+   "start": 168.09,
+   "end": 169.62,
+   "song_part": "Climax",
+   "location": "grand",
+   "characters": [
+    "hsiaoyun"
+   ],
+   "time_of_day": "night (Buenos Aires)",
+   "action": "EXTREME CLOSE-UP, EYES: 100mm, static: her eyes, open and wet, catchlights, the brow lifting with the phrase; a tear at the lash line; the mouth out of frame. (Function: catharsis, inside.)",
+   "acting": "Hsiao-yun: the eyes do the singing; a tear forms and does not fall yet.",
+   "sing": "full",
+   "camera": {
+    "shot_size": "extreme close",
+    "lens_mm": 100,
+    "angle": "frontal, eyes only",
+    "height": "eye level",
+    "move": "static",
+    "notes": "Mouth out of frame; the track drives the brow and lashes only."
+   },
+   "lighting": "Gold key, catchlights; cyan rim on the lashes.",
+   "palette": "gold, skin, black",
+   "fx": "haze bloom",
+   "transition_in": "flash (4f gold flare)",
+   "music_cue": "The long phrase soars.",
+   "motif": "eyes open (answering S28: eyes down)",
+   "ai_prompt": "Extreme close-up of the open, wet eyes of Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 26, black hair swept up loosely with strands falling at the temples, wearing a plain deep red fitted sleeveless dress singing on the stage of a grand Buenos Aires opera-house theatre: a gilt horseshoe of six tiers, red velvet seats, a vast red curtain, a deep stage with a tango orchestra as backlit silhouettes, haze in golden beams, golden catchlights, a tear forming at the lashes. Lens 100mm, static. Mood: inside the song. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "N22",
+   "start": 169.62,
+   "end": 171.13,
+   "song_part": "Climax",
+   "location": "grand",
+   "characters": [
+    "hsiaoyun"
+   ],
+   "time_of_day": "night (Buenos Aires)",
+   "action": "AUDIENCE REVEAL from the top balcony (the second and last audience-side shot): 24mm from the sixth tier, static: audience silhouettes in the foreground lean forward onto the rail; the beams converge down through the haze to her tiny lit figure at the centre of the stage, arms open. (Function: being seen, at scale.)",
+   "acting": "Silhouettes: three in the FG lean in on the phrase. Hsiao-yun (tiny): arms open.",
+   "sing": "full",
+   "camera": {
+    "shot_size": "extreme wide",
+    "lens_mm": 24,
+    "angle": "from the top tier, high",
+    "height": "sixth tier",
+    "move": "static",
+    "notes": "FG rail and three silhouettes leaning; MG the converging beams; BG her in the gold. The beams' convergence sets up N23's match."
+   },
+   "lighting": "House lit warm; gold beams converging; haze.",
+   "palette": "gold, red velvet, black silhouettes",
+   "fx": "thick haze, beams",
+   "transition_in": "cut",
+   "music_cue": "The phrase at its height.",
+   "motif": "the house leaning in (answering S24: the house looking at phones)",
+   "ai_prompt": "Extreme wide shot from the top tier of a grand Buenos Aires opera-house theatre: a gilt horseshoe of six tiers, red velvet seats, a vast red curtain, a deep stage with a tango orchestra as backlit silhouettes, haze in golden beams, audience silhouettes in the foreground leaning forward onto the rail, golden haze beams converging down to the tiny lit figure of Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 26, black hair swept up loosely with strands falling at the temples, wearing a plain deep red fitted sleeveless dress singing with her arms open at centre stage. Lens 24mm, static. Mood: seen. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "N23",
+   "start": 171.13,
+   "end": 172.59,
+   "song_part": "Climax",
+   "location": "grand",
+   "characters": [
+    "hsiaoyun"
+   ],
+   "time_of_day": "night (Buenos Aires)",
+   "action": "TOP-DOWN: directly overhead on the glossy black stage, 35mm, static: she stands in a gold circle of light, arms open, her reflection beneath her like a second figure; the dead white circle of N01 answered in gold. (Function: triumph; the circle redeemed.)",
+   "acting": "Hsiao-yun (from above): arms open, head back.",
+   "sing": "full",
+   "camera": {
+    "shot_size": "wide",
+    "lens_mm": 35,
+    "angle": "top-down, directly overhead",
+    "height": "overhead",
+    "move": "static",
+    "notes": "Same overhead rig as N01 (top-down on the failure); the circle is now gold and she stands at its centre instead of running out of it."
+   },
+   "lighting": "Gold spot from directly above forming a circle on the black gloss; her reflection; cyan haze at the edges.",
+   "palette": "gold circle on black, cyan edge",
+   "fx": "haze, floor reflection",
+   "transition_in": "match_cut: the converging beams of N22 become the circle seen from directly above; her figure stays centred; graphic match with N01's dead white circle, now gold",
+   "music_cue": "The phrase's last climb.",
+   "motif": "the circle of light (redeemed); the top-down (answering N01)",
+   "ai_prompt": "Top-down shot from directly above the glossy black stage of a grand Buenos Aires opera-house theatre: a gilt horseshoe of six tiers, red velvet seats, a vast red curtain, a deep stage with a tango orchestra as backlit silhouettes, haze in golden beams: Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 26, black hair swept up loosely with strands falling at the temples, wearing a plain deep red fitted sleeveless dress standing at the centre of a golden circle of light with her arms open, her reflection beneath her, cyan haze at the edges. Lens 35mm, static. Mood: the circle redeemed. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "N24",
+   "start": 172.59,
+   "end": 174.13,
+   "song_part": "Climax: last note begins 173.8",
+   "location": "grand",
+   "characters": [
+    "hsiaoyun"
+   ],
+   "time_of_day": "night (Buenos Aires)",
+   "action": "EXTREME CLOSE-UP, THE HAND: 85mm, static: her right hand open toward the lens, palm up, fingers spread, gold on the palm, haze behind; the last note begins at 173.8 and the hand holds. (Function: the gesture given.)",
+   "acting": "The hand: open, steady, offered.",
+   "sing": "full",
+   "camera": {
+    "shot_size": "extreme close",
+    "lens_mm": 85,
+    "angle": "frontal on the open palm",
+    "height": "chest height",
+    "move": "static",
+    "notes": "Her face soft in the background; the palm fills a third of the frame."
+   },
+   "lighting": "Gold key on the palm; cyan rim; haze.",
+   "palette": "gold, skin, cyan",
+   "fx": "haze, dust",
+   "transition_in": "zoom (push-through blur)",
+   "music_cue": "The last note begins at 173.8.",
+   "motif": "the open hand (answering S29: the coin of light on the fist)",
+   "ai_prompt": "Extreme close-up of the open right hand of Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 26, black hair swept up loosely with strands falling at the temples, wearing a plain deep red fitted sleeveless dress held palm-up toward the lens on the stage of a grand Buenos Aires opera-house theatre: a gilt horseshoe of six tiers, red velvet seats, a vast red curtain, a deep stage with a tango orchestra as backlit silhouettes, haze in golden beams, fingers spread, gold light on the palm, her singing face soft behind it in haze. Lens 85mm, static. Mood: given. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "N25",
+   "start": 174.13,
+   "end": 178.0,
+   "song_part": "Vocal passage 3 end (174.50) + Gasp (174.50-178.00)",
+   "location": "grand",
+   "characters": [
+    "hsiaoyun"
+   ],
+   "time_of_day": "night (Buenos Aires)",
+   "action": "THE CLOSE, saved: close, 85mm, frontal, eye level, static: she holds the last of the note (the track ends 174.50), then silence: eyes close; chest rising; haze drifting through the beam; the house utterly still. Her open hand comes to rest on her sternum, resting, not pressing. (Function: the gasp; the gesture at peace.)",
+   "acting": "Hsiao-yun: the last note, then breath; eyes closed; a tear falls; the hand rests open.",
+   "sing": "full",
+   "camera": {
+    "shot_size": "close",
+    "lens_mm": 85,
+    "angle": "frontal",
+    "height": "eye level",
+    "move": "static",
+    "notes": "Mouth driven by the track until 174.50, then closed. Hold the silence; nothing moves but haze and the hand."
+   },
+   "lighting": "Gold key dimming slightly; cyan rim; catchlights.",
+   "palette": "gold on black",
+   "fx": "haze, dust",
+   "transition_in": "dissolve (6f)",
+   "music_cue": "Last note ends 174.50, then the Gasp 174.50-178.00: the house holds its breath.",
+   "motif": "hand resting open on the sternum (the gesture at peace)",
+   "ai_prompt": "Frontal close-up of Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 26, black hair swept up loosely with strands falling at the temples, wearing a plain deep red fitted sleeveless dress on the stage of a grand Buenos Aires opera-house theatre: a gilt horseshoe of six tiers, red velvet seats, a vast red curtain, a deep stage with a tango orchestra as backlit silhouettes, haze in golden beams holding her last note then falling silent, eyes closing, chest rising, haze drifting through the gold beam, her open hand coming to rest on her chest. Lens 85mm, static. Mood: the house holds its breath. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "S43",
+   "start": 178.0,
+   "end": 182.18,
+   "song_part": "Vocal passage 4 / coda (178.00-195.00)",
+   "location": "apartment",
+   "characters": [
+    "mother"
+   ],
+   "time_of_day": "morning (Taipei)",
+   "action": "Taipei, the next morning (her night is their breakfast). Close, 50mm, from the parents' side: a phone propped against the soy-sauce bottle on the dinner table, its screen showing Hsiao-yun small on the gold stage, singing softly (track); the mother's hands set a plate of cut fruit beside the phone; morning light through the iron grille lays warm bars across the table. Rack focus from the screen to the mother's hands. (Function: Longing / the broadcast; the father's phone carries her now.)",
+   "acting": "Mother's hands: the fruit plate set down as always, for the daughter who is not there.",
+   "sing": "soft",
+   "camera": {
+    "shot_size": "close",
+    "lens_mm": 50,
+    "angle": "from the parents' side, slightly high",
+    "height": "table height",
+    "move": "static",
+    "notes": "Her singing appears only on the small screen here. Screen glow + first warm daylight of the film."
+   },
+   "lighting": "Morning gold through the grille (first daylight); the phone's glow; the fluorescent OFF.",
+   "palette": "morning gold, warm grey, screen light",
+   "fx": "dust in the window bars, steam from porridge",
+   "transition_in": "cut",
+   "music_cue": "Coda vocal 178.00: soft, ethereal; heard through a phone speaker in Taipei.",
+   "motif": "the phone (payoff: it carries her); cut fruit (payoff: for the absent one); the first warm daylight",
+   "ai_prompt": "Close shot on a dinner table in a small old Taipei apartment: a dinner table under a cold fluorescent ring light, a rice cooker, a narrow hallway, a study desk with a white LED desk lamp and stacks of workbooks, an iron-grille window onto the rainy city at morning: a phone propped against a soy-sauce bottle showing Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 26, black hair swept up loosely with strands falling at the temples, wearing a plain deep red fitted sleeveless dress singing on a golden stage, the hands of Mrs. Lin, Hsiao-yun's mother, a small Taiwanese woman in her sixties with a tired kind face, short permed hair gone grey, a plain pale-blue apron over a grey cardigan placing a plate of cut fruit beside it, warm morning light through the iron grille. Lens 50mm, static, rack focus. Mood: the broadcast reaches home. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "S44",
+   "start": 182.18,
+   "end": 187.01,
+   "song_part": "Coda",
+   "location": "apartment",
+   "characters": [
+    "mother",
+    "father"
+   ],
+   "time_of_day": "morning (Taipei)",
+   "action": "RECONCILIATION FRAME: medium three-shot, 50mm, eye level, static, the same angle as S02's table seen from the hall: the parents side by side at the breakfast table, older, the phone between them with her on it; the father's chopsticks stop halfway; the mother's hand goes to her mouth. The window behind them is open; the rain has stopped. (Function: the parents see her, from their point of view, all three in one frame.)",
+   "acting": "Father: chopsticks frozen; the face slowly undone. Mother: the hand to the mouth; eyes wet.",
+   "sing": "none",
+   "camera": {
+    "shot_size": "medium",
+    "lens_mm": 50,
+    "angle": "frontal from the hallway",
+    "height": "eye level",
+    "move": "static",
+    "notes": "Parents' faces lit warm for the first time; faces ≥1/4 frame height."
+   },
+   "lighting": "Morning gold from the open window as key on both faces; no fluorescent.",
+   "palette": "gold, warm grey",
+   "fx": "dust, steam",
+   "transition_in": "cut",
+   "music_cue": "Coda; breakdown 180.21 just passed; 4-6 s hold.",
+   "motif": "the parents see (the elixir); the window open (changed)",
+   "ai_prompt": "Medium frontal shot in a small old Taipei apartment: a dinner table under a cold fluorescent ring light, a rice cooker, a narrow hallway, a study desk with a white LED desk lamp and stacks of workbooks, an iron-grille window onto the rainy city at morning of Mr. Lin, Hsiao-yun's father, a stocky Taiwanese man in his sixties, hair white at the temples, reading glasses pushed up on his forehead, a white singlet under an open plain olive shirt and Mrs. Lin, Hsiao-yun's mother, a small Taiwanese woman in her sixties with a tired kind face, short permed hair gone grey, a plain pale-blue apron over a grey cardigan side by side at the breakfast table with a phone propped between them showing their daughter singing, his chopsticks stopping, her hand rising to her mouth, warm morning light from the open iron-grille window behind them. Lens 50mm, static. Mood: they see her. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "S45",
+   "start": 187.01,
+   "end": 191.33,
+   "song_part": "Coda",
+   "location": "grand",
+   "characters": [
+    "hsiaoyun"
+   ],
+   "time_of_day": "night (Buenos Aires)",
+   "action": "Medium close, 50mm, frontal, eye level, static: the real thing, not the phone: Hsiao-yun in the dimmed warm pool, singing softly (track), eyes open, a small smile; she is not searching the house. (Function: she stopped needing their eyes; they arrived anyway.)",
+   "acting": "Hsiao-yun: soft, sure; eyes open and calm.",
+   "sing": "soft",
+   "camera": {
+    "shot_size": "medium close",
+    "lens_mm": 50,
+    "angle": "frontal",
+    "height": "eye level",
+    "move": "static",
+    "notes": ""
+   },
+   "lighting": "Warm pool, candle-like; red curtain soft behind; cyan rim faint.",
+   "palette": "candle gold, red",
+   "fx": "haze",
+   "transition_in": "cut",
+   "music_cue": "Coda phrase 187-191.",
+   "motif": "eyes open, unafraid; not searching",
+   "ai_prompt": "Frontal medium close shot of Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 26, black hair swept up loosely with strands falling at the temples, wearing a plain deep red fitted sleeveless dress on the dimmed warm stage of a grand Buenos Aires opera-house theatre: a gilt horseshoe of six tiers, red velvet seats, a vast red curtain, a deep stage with a tango orchestra as backlit silhouettes, haze in golden beams singing softly with her eyes open and a small smile. Lens 50mm, static. Mood: sure. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "S46",
+   "start": 191.33,
+   "end": 195.0,
+   "song_part": "Coda (end)",
+   "location": "apartment",
+   "characters": [
+    "mother",
+    "father"
+   ],
+   "time_of_day": "morning (Taipei)",
+   "action": "Close on hands, 85mm, top-down three-quarter: the mother's hand goes into her apron pocket and brings out the flyer, nine years old, folded tiny, soft at the folds; she unfolds it on the table beside the phone: the microphone image. The father's hand sets down the chopsticks and two fingers tap twice on the table (193.24, 193.70): the same taps, now thanks. (Function: payoff of the planted flyer; the two taps inverted.)",
+   "acting": "Mother's hands: slow, the folds opened like something sacred. Father's hand: the taps gentle, a different meaning.",
+   "sing": "none",
+   "camera": {
+    "shot_size": "close",
+    "lens_mm": 85,
+    "angle": "top-down three-quarter on the table",
+    "height": "table height",
+    "move": "static",
+    "notes": "Hands only; the flyer image must match S06/S15/S16."
+   },
+   "lighting": "Morning gold across the table; the phone's glow.",
+   "palette": "gold, paper, warm grey",
+   "fx": "dust",
+   "transition_in": "cut",
+   "music_cue": "Coda closes at 195.00; the taps land on 193.24 and 193.70.",
+   "motif": "the flyer (payoff: kept all along); the two taps (inverted: thanks)",
+   "ai_prompt": "Top-down close shot on a breakfast table in a small old Taipei apartment: a dinner table under a cold fluorescent ring light, a rice cooker, a narrow hallway, a study desk with a white LED desk lamp and stacks of workbooks, an iron-grille window onto the rainy city: the hands of Mrs. Lin, Hsiao-yun's mother, a small Taiwanese woman in her sixties with a tired kind face, short permed hair gone grey, a plain pale-blue apron over a grey cardigan taking an old flyer printed with a microphone image, folded tiny and soft, from her apron pocket and unfolding it beside the phone, the hand of Mr. Lin, Hsiao-yun's father, a stocky Taiwanese man in his sixties, hair white at the temples, reading glasses pushed up on his forehead, a white singlet under an open plain olive shirt setting down chopsticks and tapping two fingers twice on the table. Lens 85mm, static. Mood: kept all along. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "S47",
+   "start": 195.0,
+   "end": 198.83,
+   "song_part": "Strings (195.00-202.60) quiet",
+   "location": "apartment",
+   "characters": [
+    "mother",
+    "father"
+   ],
+   "time_of_day": "morning (Taipei)",
+   "action": "The cost. Wide, 35mm, from the hallway, static: the whole table in morning light: the parents small and side by side, the phone, the fruit plate, the unfolded flyer, and her empty chair with her bowl covered by a plate. (Function: win-but-lose; the distance.)",
+   "acting": "Parents: still, watching the small screen. The empty chair does the acting.",
+   "sing": "none",
+   "camera": {
+    "shot_size": "wide",
+    "lens_mm": 35,
+    "angle": "frontal from the hallway",
+    "height": "seated eye level",
+    "move": "static",
+    "notes": "Same door-gap vantage as S02 but the door fully open now."
+   },
+   "lighting": "Morning gold; the window open; the fluorescent off.",
+   "palette": "gold, warm grey",
+   "fx": "dust",
+   "transition_in": "cut",
+   "music_cue": "Quiet strings 195-202.5.",
+   "motif": "the empty chair and the covered bowl (the cost); the door open (answering S02)",
+   "ai_prompt": "Wide static shot from the hallway of a small old Taipei apartment: a dinner table under a cold fluorescent ring light, a rice cooker, a narrow hallway, a study desk with a white LED desk lamp and stacks of workbooks, an iron-grille window onto the rainy city at morning: Mr. Lin, Hsiao-yun's father, a stocky Taiwanese man in his sixties, hair white at the temples, reading glasses pushed up on his forehead, a white singlet under an open plain olive shirt and Mrs. Lin, Hsiao-yun's mother, a small Taiwanese woman in her sixties with a tired kind face, short permed hair gone grey, a plain pale-blue apron over a grey cardigan small at the breakfast table watching a phone, a plate of cut fruit and an unfolded old flyer beside it, and an empty chair with a bowl covered by a plate, warm light through the open iron-grille window. Lens 35mm. Mood: the price of the song. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "S48",
+   "start": 198.83,
+   "end": 202.6,
+   "song_part": "Strings",
+   "location": "street",
+   "characters": [
+    "hai"
+   ],
+   "time_of_day": "morning (Taipei)",
+   "action": "The corner at morning after rain, 50mm, medium, static: Uncle Hai plays on his stool under the dead streetlamp as passers-by silhouettes stream across the plaza; one stops to listen. The open case at his feet: inside the lid, a pale rectangle where the postcard used to be taped; the cassette recorder in the case, its red light off. (Function: the mentor's closure; the destination went where it should.)",
+   "acting": "Uncle Hai: eyes half closed, playing, unchanged; he does not need to know.",
+   "sing": "none",
+   "camera": {
+    "shot_size": "medium",
+    "lens_mm": 50,
+    "angle": "frontal, slightly low",
+    "height": "his seated eye level",
+    "move": "static",
+    "notes": "The pale rectangle must read: the postcard is gone. Same corner dressing as N04-N10, relit for morning."
+   },
+   "lighting": "Morning daylight after rain, the streetlamp off, wet pavement reflecting a pale sky; the shop's neon off.",
+   "palette": "daylight grey-gold, washed teal, red scarf",
+   "fx": "steam off the wet pavement, silhouettes streaming",
+   "transition_in": "cut",
+   "music_cue": "Quiet strings; the room exhales.",
+   "motif": "the postcard gone (payoff: the destination taken); someone stops to listen",
+   "ai_prompt": "Medium frontal shot of Uncle Hai, a 73-year-old Taiwanese man, small and lean with a straight back, a deeply lined brown face, cropped white hair and sparse white stubble, heavy-lidded eyes, a thin pale scar across his throat half hidden by a dark red wool scarf, wearing a worn navy windbreaker over a grey vest, loose grey trousers and black cloth shoes, with a battered black bandoneon with mother-of-pearl buttons playing on his stool at the corner where the covered arcade of an old Taipei block meets a side street: a small triangular plaza with one streetlamp, a shuttered shop under an illegible buzzing neon sign, a wooden stool and an open instrument case, wet pavement reflecting the lights in morning light after rain, commuter silhouettes streaming past and one stopping to listen, the open case at his feet showing a pale rectangle inside the lid where a postcard used to be taped and a cassette recorder with its light off. Lens 50mm, static. Mood: the dream went where it should. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "S49",
+   "start": 202.6,
+   "end": 206.1,
+   "song_part": "Last hum (202.60-206.10)",
+   "location": "grand",
+   "characters": [
+    "hsiaoyun"
+   ],
+   "time_of_day": "night (Buenos Aires)",
+   "action": "Close, 85mm, frontal, eye level, static: she hums the final short phrase to the house (track), lips closed, eyes open, calm; dust floats in the warm pool; she begins to lower her head in a bow at 205.5. (Function: the last accent.)",
+   "acting": "Hsiao-yun: humming with closed lips, eyes open, the smallest smile; the bow begins.",
+   "sing": "hum",
+   "camera": {
+    "shot_size": "close",
+    "lens_mm": 85,
+    "angle": "frontal",
+    "height": "eye level",
+    "move": "static",
+    "notes": "If the last phrase is violin rather than voice, the lips stay closed and the shot still plays."
+   },
+   "lighting": "Warm pool dimming; cyan rim; catchlights.",
+   "palette": "candle gold, red",
+   "fx": "dust",
+   "transition_in": "cut",
+   "music_cue": "The last hum 202.60-206.10.",
+   "motif": "humming with eyes open (answering S07: humming hidden, eyes closed)",
+   "ai_prompt": "Frontal close-up of Hsiao-yun, a Taiwanese young woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye, pale warm skin, aged 26, black hair swept up loosely with strands falling at the temples, wearing a plain deep red fitted sleeveless dress on the dimmed stage of a grand Buenos Aires opera-house theatre: a gilt horseshoe of six tiers, red velvet seats, a vast red curtain, a deep stage with a tango orchestra as backlit silhouettes, haze in golden beams humming a last phrase with closed lips and open calm eyes, dust floating in the warm light, beginning to bow. Lens 85mm, static. Mood: the last accent. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  },
+  {
+   "id": "S50",
+   "start": 206.1,
+   "end": 214.76,
+   "song_part": "Outro (206.10-214.76)",
+   "location": "street",
+   "characters": [
+    "mother"
+   ],
+   "time_of_day": "morning (Taipei)",
+   "action": "The answer to S01. Start on the fourth-floor window from outside, now OPEN, the mother leaning on the iron grille looking out at the morning, the phone's glow faint behind her. One long eased CRANE UP and back: the wall of windows at morning, laundry out, water tanks catching the sun, the rain gone, the city breathing; her window becomes one warm open square among many. Fade to black by 214.76. (Function: final image, the opening inverted.)",
+   "acting": "Mother: at the open window, still, a hand flat on her own sternum (the gesture inherited backward).",
+   "sing": "none",
+   "camera": {
+    "shot_size": "medium",
+    "lens_mm": 28,
+    "angle": "frontal rising to high",
+    "height": "fourth floor to rooftop",
+    "move": "crane up",
+    "notes": "Mirror of S01's move. Eased 12+ frames; fade to black over the last 1.5 s."
+   },
+   "lighting": "Morning gold on wet tin and tile; the window open; no fluorescent anywhere.",
+   "palette": "gold, warm grey, washed teal",
+   "fx": "steam off wet roofs, laundry, slow fade",
+   "transition_in": "cut",
+   "music_cue": "Outro violin + piano; the ultimo acento; fade.",
+   "motif": "the window (last): open, warm, one among many; the mother's hand on her sternum",
+   "ai_prompt": "Slow eased crane up and back from a fourth-floor window of an old Taipei apartment block at morning after rain: a grid of iron-grille balconies with air-conditioner boxes and hanging laundry, rooftop water tanks, a covered arcade sidewalk with parked scooters, tiled walls, illegible neon and cram-school signs glowing in the wet where Mrs. Lin, Hsiao-yun's mother, a small Taiwanese woman in her sixties with a tired kind face, short permed hair gone grey, a plain pale-blue apron over a grey cardigan leans on the open iron grille with a hand flat on her chest looking out, rising over a wall of windows with laundry and sunlit water tanks after rain, her window becoming one warm open square among many, fading to black. Lens 28mm, crane up. Mood: and yet. Style: stylized animated-feature look, expressive painterly 3D faces on realistic adult body proportions, soft skin, volumetric haze, plain untextured fabrics, cinematic 16:9, 24 fps, fine film grain, all signage illegible, no captions, no watermark."
+  }
+ ]
+}

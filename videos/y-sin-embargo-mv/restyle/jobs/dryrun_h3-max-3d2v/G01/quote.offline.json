@@ -1,0 +1,64 @@
+{
+  "endpoint": "minimax/h3-max/3d-to-video",
+  "input": {
+    "video_url": "https://placeholder.invalid/guide.mp4",
+    "prompt": "Live-action footage of an old Taipei apartment block and its covered arcade: iron-grille balconies with air-conditioner boxes and hanging laundry, rooftop water tanks, parked scooters, tiled walls, wet pavement, illegible neon; Uncle Hai's corner is a small triangular plaza with one streetlamp, a shuttered shop and a wooden stool. 0.2-5.8 s: Night rain over an old Taipei apartment block. Small window shapes are real apartment windows with curtains, clutter and TV glow. Look: 35 mm film, natural skin with pores, real fabric weave, practical light, soft haze in beams, shallow depth of field, fine grain. One continuous take.",
+    "resolution": "1080P",
+    "max_generated_reference_images": 2
+  },
+  "line_items": [
+    {
+      "label": "h3-max-3d2v 1080P, 146 frames, 0 reference images",
+      "usd": 2.609,
+      "formula": "h3_per_shot",
+      "source": {
+        "date": "2026-10-04",
+        "source": "restyle/research/MODELS_2026-10-04.md and PROMPTING_SEGMENTATION_2026-10-04.md (captured 2026-10-04 14:17-14:37 UTC); OpenAPI schema saved in restyle/schemas",
+        "unverified": [
+          "1080P output pixel size",
+          "exact frame count at 768P/1080P (480P kept it in the 2026-09-30 test)",
+          "which of the two price texts on the model page is billed (budgets use the higher)",
+          "minimum input length",
+          "whether 'Image N' in the scene intent binds to reference order"
+        ]
+      }
+    }
+  ],
+  "estimate_usd": 2.609,
+  "currency": "USD",
+  "live_price": null,
+  "offline": true,
+  "context": {
+    "plan": "/Users/novalien0424/Projects/Generate_Video/videos/y-sin-embargo-mv/restyle/plans/h3-max-3d2v.json",
+    "segment": "G01",
+    "model": "h3-max-3d2v",
+    "resolution": "1080P",
+    "guide_sha256": "6934453a654e07f8471b70e52e3b3c3cb23dacf6183c595a524787ec7be0f6ea",
+    "prompt_pack": "G01",
+    "n_refs": 0,
+    "seconds": 6.0833,
+    "frames": 146,
+    "shots": [
+      "S01"
+    ],
+    "segment_layout": {
+      "frames": 146,
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "ledger": [
+        {
+          "id": "S01",
+          "guide_a": 6,
+          "guide_b": 140,
+          "song_a": 0,
+          "song_b": 134,
+          "render_first": 13
+        }
+      ]
+    },
+    "dry_run": true,
+    "lint_errors": []
+  },
+  "quoted_at": "2026-10-04T15:24:10+00:00"
+}

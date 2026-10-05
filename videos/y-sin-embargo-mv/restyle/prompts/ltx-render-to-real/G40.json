@@ -1,0 +1,27 @@
+{
+  "segment": "G40",
+  "model": "ltx-render-to-real",
+  "created": "2026-10-04T15:29:21+00:00",
+  "refs": [],
+  "timeline": [
+    {
+      "shot": "N11",
+      "t0": 0.25,
+      "t1": 2.25,
+      "beat": "Close from a high angle: her head down, soaked hair across her face, her fist clenched around the postcard trembling at the bottom of frame; she lifts her eyes to the lens; the fist opens, the card flat in her palm; she breathes.",
+      "proxies": "",
+      "events": [
+        "at 1.2 s she lifts her eyes to the lens"
+      ],
+      "camera": "close, 85 mm, static",
+      "lighting": "Amber from the streetlamp at frame left, cold neon from the right; rain.",
+      "sing": "none"
+    }
+  ],
+  "text": "3DREAL. Her head down, soaked hair across her face, her fist clenched around the postcard trembling at the bottom of frame. Live-action feature film, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9, no text.",
+  "override": false,
+  "lint": [
+    "ERROR LTX needs the segment's approved photoreal first frame (lookdev anchors --frame first)"
+  ],
+  "chars": 439
+}

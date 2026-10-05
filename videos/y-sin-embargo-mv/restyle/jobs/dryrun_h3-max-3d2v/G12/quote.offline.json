@@ -1,0 +1,84 @@
+{
+  "endpoint": "minimax/h3-max/3d-to-video",
+  "input": {
+    "video_url": "https://placeholder.invalid/guide.mp4",
+    "prompt": "Live-action footage of a basement livehouse in Taipei: a tiny low-ceilinged stage with a microphone stand, a brick wall, string lights, one hard white spotlight, about twenty people at small tables lit by phone screens, a pianist and a cellist at the stage edge. Hsiao-yun at 17 on her first club night: long straight black hair worn down, a plain dark green sleeveless knee-length dress with a small keyhole neckline, black ballet flats. 0.2-3.3 s: Eyes closed, she takes a breath and sings her first real open notes. She sings at full voice; her mouth opens and closes exactly as the figure's mouth does. 3.3-8.0 s: People at tables with faces down in phone glow, a couple talking, the host. The figures are real club-goers in near darkness; the spot flares in the lens. 8.0-12.7 s: She sings on, staring at the back of the room. Her singing falters; mouth shapes follow the figure exactly. Look: 35 mm film, natural skin with pores, real fabric weave, practical light, soft haze in beams, shallow depth of field, fine grain. 3 shots, cut exactly where the video cuts.",
+    "resolution": "1080P",
+    "max_generated_reference_images": 2
+  },
+  "line_items": [
+    {
+      "label": "h3-max-3d2v 1080P, 310 frames, 0 reference images",
+      "usd": 4.7285,
+      "formula": "h3_per_shot",
+      "source": {
+        "date": "2026-10-04",
+        "source": "restyle/research/MODELS_2026-10-04.md and PROMPTING_SEGMENTATION_2026-10-04.md (captured 2026-10-04 14:17-14:37 UTC); OpenAPI schema saved in restyle/schemas",
+        "unverified": [
+          "1080P output pixel size",
+          "exact frame count at 768P/1080P (480P kept it in the 2026-09-30 test)",
+          "which of the two price texts on the model page is billed (budgets use the higher)",
+          "minimum input length",
+          "whether 'Image N' in the scene intent binds to reference order"
+        ]
+      }
+    }
+  ],
+  "estimate_usd": 4.7285,
+  "currency": "USD",
+  "live_price": null,
+  "offline": true,
+  "context": {
+    "plan": "/Users/novalien0424/Projects/Generate_Video/videos/y-sin-embargo-mv/restyle/plans/h3-max-3d2v.json",
+    "segment": "G12",
+    "model": "h3-max-3d2v",
+    "resolution": "1080P",
+    "guide_sha256": "4bbebea55a2744f4a2811e70d4244c14f962cedc4714af8068e2a1c2f02a1170",
+    "prompt_pack": "G12",
+    "n_refs": 0,
+    "seconds": 12.9167,
+    "frames": 310,
+    "shots": [
+      "S23",
+      "S24",
+      "S25"
+    ],
+    "segment_layout": {
+      "frames": 310,
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "ledger": [
+        {
+          "id": "S23",
+          "guide_a": 6,
+          "guide_b": 80,
+          "song_a": 2088,
+          "song_b": 2162,
+          "render_first": 13
+        },
+        {
+          "id": "S24",
+          "guide_a": 80,
+          "guide_b": 193,
+          "song_a": 2162,
+          "song_b": 2275,
+          "render_first": 13
+        },
+        {
+          "id": "S25",
+          "guide_a": 193,
+          "guide_b": 304,
+          "song_a": 2275,
+          "song_b": 2386,
+          "render_first": 13
+        }
+      ]
+    },
+    "dry_run": true,
+    "lint_errors": [
+      "ERROR no approved photoreal face ref on disk for hy17club: run lookdev refs and approve (Blender renders pull the CG look into the video)"
+    ]
+  },
+  "quoted_at": "2026-10-04T15:24:10+00:00"
+}

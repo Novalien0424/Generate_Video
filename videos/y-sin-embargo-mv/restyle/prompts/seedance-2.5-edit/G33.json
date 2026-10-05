@@ -1,0 +1,50 @@
+{
+  "segment": "G33",
+  "model": "seedance-2.5-edit",
+  "created": "2026-10-04T15:29:20+00:00",
+  "refs": [
+    {
+      "file": "/Users/novalien0424/Projects/Generate_Video/videos/y-sin-embargo-mv/deliverables/character_refs/hy26_face_front.png",
+      "role": "identity",
+      "character": "hsiaoyun",
+      "look": "hy26",
+      "kind": "face",
+      "photoreal_face": false,
+      "approved": true,
+      "stylized": true,
+      "n": 1
+    },
+    {
+      "file": "/Users/novalien0424/Projects/Generate_Video/videos/y-sin-embargo-mv/restyle/refs_prepped/hy26_face_front_fig_native_f808e76a5a54.png",
+      "role": "identity",
+      "character": "hsiaoyun",
+      "look": "hy26",
+      "kind": "body",
+      "photoreal_face": false,
+      "approved": true,
+      "stylized": true,
+      "n": 2
+    }
+  ],
+  "timeline": [
+    {
+      "shot": "S49",
+      "t0": 0.25,
+      "t1": 3.75,
+      "beat": "Close, frontal: she hums the final short phrase to the audience, lips closed, eyes open, calm; dust floats in the warm light; she begins to lower her head in a bow.",
+      "proxies": "",
+      "events": [
+        "at 3.2 s she begins to bow"
+      ],
+      "camera": "close, 85 mm, static",
+      "lighting": "Warm pool dimming; cyan rim; catchlights.",
+      "sing": "hum"
+    }
+  ],
+  "text": "EDIT\nEdit @Video1 into live-action footage: re-render every frame of @Video1 as a real 35 mm film recording of real people in a grand Buenos Aires opera house: a gilt horseshoe of six tiers, red velvet seats, a vast red curtain, a deep stage with a tango orchestra backlit in silhouette, haze in golden beams. Change only surfaces: skin, hair, fabric, materials, light and lens rendering. Keep everything else in @Video1 exactly: every camera position, framing and move, every pose, hand and head position, every mouth opening and closing, and the timing of every movement. Left and right exactly as in @Video1; never mirror the image.\n\nSUBJECTS\nHsiao-yun at 26: black hair swept up loosely with strands falling at the temples, a plain deep red fitted sleeveless dress with a full skirt, ballet flats; a small dark mole just below her left eye (on the right side of the image when she faces the lens), straight dark brows, large dark eyes with a slight downward tilt at the outer corners (@Image1 face, @Image2 clothes and hair).\nUse those images only for identity, hair and clothes. Do not copy their grey background, flat studio light, or computer-rendered skin and hair.\n\nSCENE\nThe place is a grand Buenos Aires opera house: a gilt horseshoe of six tiers, red velvet seats, a vast red curtain, a deep stage with a tango orchestra backlit in silhouette, haze in golden beams.\n\nSHOTS\nShot 1 (close, 85 mm, static): close, frontal: she hums the final short phrase to the audience, lips closed, eyes open, calm; dust floats in the warm light; she begins to lower her head in a bow. She hums with closed lips. (at 3.2 s she begins to bow)\n\nREAL-WORLD DETAIL\nLive-action feature film, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9, no text.\n\nCONSTRAINTS\nKeep it subtitle-free; no logo, no watermark; no background music. Any signs, neon and posters stay illegible.",
+  "override": false,
+  "lint": [
+    "WARN stylized face refs: bisect them once against the face filter before the batch"
+  ],
+  "chars": 2095
+}

@@ -1,0 +1,65 @@
+{
+  "endpoint": "fal-ai/ltx-2.3-quality/render-to-real",
+  "input": {
+    "video_url": "https://placeholder.invalid/guide.mp4",
+    "prompt": "3DREAL. People with umbrellas form a ring under the streetlamp, more stepping in from the edges. Live-action feature film, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9, no text.",
+    "intensity": "strong-v2",
+    "num_frames": 49,
+    "frames_per_second": 24,
+    "resolution": "480p",
+    "generate_audio": false,
+    "seed": 4242
+  },
+  "line_items": [
+    {
+      "label": "ltx-render-to-real 480p, 49 frames, 0 reference images",
+      "usd": 0.0481,
+      "formula": "per_megapixel",
+      "source": {
+        "date": "2026-10-04",
+        "source": "restyle/research/MODELS_2026-10-04.md and PROMPTING_SEGMENTATION_2026-10-04.md (captured 2026-10-04 14:17-14:37 UTC); OpenAPI schema saved in restyle/schemas",
+        "unverified": [
+          "every num_frames value honoured exactly",
+          "identity quality of strong-v2"
+        ]
+      }
+    }
+  ],
+  "estimate_usd": 0.0481,
+  "currency": "USD",
+  "live_price": null,
+  "offline": true,
+  "context": {
+    "plan": "/Users/novalien0424/Projects/Generate_Video/videos/y-sin-embargo-mv/restyle/plans/ltx-render-to-real.json",
+    "segment": "G38",
+    "model": "ltx-render-to-real",
+    "resolution": "480p",
+    "guide_sha256": "8e2227b4996322cf60eaf5f3bc49c03eb5edaa2686e885112b84ecd6fcfda89f",
+    "prompt_pack": "G38",
+    "n_refs": 0,
+    "seconds": 2.0417,
+    "frames": 49,
+    "shots": [
+      "N09"
+    ],
+    "segment_layout": {
+      "frames": 49,
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 1,
+      "ledger": [
+        {
+          "id": "N09",
+          "guide_a": 6,
+          "guide_b": 42,
+          "song_a": 3409,
+          "song_b": 3445,
+          "render_first": 13
+        }
+      ]
+    },
+    "dry_run": true,
+    "lint_errors": []
+  },
+  "quoted_at": "2026-10-04T15:24:14+00:00"
+}

@@ -1,0 +1,45 @@
+{
+ "sid": "S47",
+ "window": {
+  "n": 92,
+  "grid": 107,
+  "pre": 7,
+  "post": 8,
+  "blend_first": 6,
+  "blend_last": 112,
+  "song_start": 194.70833333333334
+ },
+ "width": 864,
+ "height": 480,
+ "length": 107,
+ "pictures": [
+  {
+   "file": "refs/mother_coda_face_front.png",
+   "look": "mother_coda",
+   "kind": "face_front"
+  },
+  {
+   "file": "refs/mother_coda_body.png",
+   "look": "mother_coda",
+   "kind": "body"
+  },
+  {
+   "file": "refs/father_coda_face_front.png",
+   "look": "father_coda",
+   "kind": "face_front"
+  },
+  {
+   "file": "refs/father_coda_body.png",
+   "look": "father_coda",
+   "kind": "body"
+  }
+ ],
+ "looks": {
+  "mother": [
+   "mother_coda"
+  ],
+  "father": [
+   "father_coda"
+  ]
+ }
+}

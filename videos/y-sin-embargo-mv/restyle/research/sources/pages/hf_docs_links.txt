@@ -1,0 +1,59 @@
+[newtab] Opened tab 64 → https://docs.higgsfield.ai/docs
+
+[wait] Network idle
+
+[url] https://docs.higgsfield.ai/docs
+
+[links] --- BEGIN UNTRUSTED EXTERNAL CONTENT (source: https://docs.higgsfield.ai/docs) ---
+/docs/llms.txt → https://docs.higgsfield.ai/docs/llms.txt
+Skip to main content → https://docs.higgsfield.ai/docs#content-area
+Higgsfield API Docs home page → https://docs.higgsfield.ai/docs
+Status → https://status.higgsfield.ai/
+Support → https://discord.gg/BEea92KeR9
+Get API key → https://console.higgsfield.ai/
+Get API key → https://console.higgsfield.ai/
+Overview → https://docs.higgsfield.ai/docs
+Quickstart → https://docs.higgsfield.ai/docs/quickstart
+Authentication → https://docs.higgsfield.ai/docs/authentication
+How the API works → https://docs.higgsfield.ai/docs/how-to/introduction
+Overview → https://docs.higgsfield.ai/docs/models
+Requests and lifecycle → https://docs.higgsfield.ai/docs/concepts/requests
+Idempotent requests → https://docs.higgsfield.ai/docs/concepts/idempotency
+Polling → https://docs.higgsfield.ai/docs/concepts/polling
+Webhooks → https://docs.higgsfield.ai/docs/how-to/webhooks
+File uploads → https://docs.higgsfield.ai/docs/concepts/file-uploads
+Errors and retries → https://docs.higgsfield.ai/docs/concepts/errors
+Rate limits → https://docs.higgsfield.ai/docs/concepts/rate-limits
+Billing and retention → https://docs.higgsfield.ai/docs/concepts/billing-and-retention
+Client libraries → https://docs.higgsfield.ai/docs/how-to/sdk
+Overview → https://docs.higgsfield.ai/docs/organizations
+Managing members → https://docs.higgsfield.ai/docs/organizations/managing-members
+API reference → https://docs.higgsfield.ai/docs/api-reference/overview
+GETGet request status → https://docs.higgsfield.ai/docs/api-reference/requests/get-request-status
+POSTCancel a queued request → https://docs.higgsfield.ai/docs/api-reference/requests/cancel-a-queued-request
+FAQ → https://docs.higgsfield.ai/docs/help/faq
+Support → https://docs.higgsfield.ai/docs/help/support
+Make a request → https://docs.higgsfield.ai/docs#make-a-request
+Choose your path → https://docs.higgsfield.ai/docs#choose-your-path
+Run your first requestCreate credentials and complete a generation from submission to result. → https://docs.higgsfield.ai/docs/quickstart
+Get an API keyCreate and manage server-side credentials in Higgsfield Console. → https://console.higgsfield.ai/
+​ → https://docs.higgsfield.ai/docs#make-a-request
+Genjutsu motion transfer → https://docs.higgsfield.ai/docs/models/genjutsu/motion-transfer
+​ → https://docs.higgsfield.ai/docs#choose-your-path
+Build a prototypeUse the Python or TypeScript SDK to submit a request and wait for its result. → https://docs.higgsfield.ai/docs/how-to/sdk
+Ship to productionLearn the request lifecycle, polling, webhooks, errors, and limits. → https://docs.higgsfield.ai/docs/concepts/requests
+Upload mediaUpload input files to Higgsfield storage before generation. → https://docs.higgsfield.ai/docs/concepts/file-uploads
+Support → https://docs.higgsfield.ai/docs/help/support
+FAQ → https://docs.higgsfield.ai/docs/help/faq
+How the API works → https://docs.higgsfield.ai/docs/how-to/introduction
+Managing members → https://docs.higgsfield.ai/docs/organizations/managing-members
+Model API Reference → https://docs.higgsfield.ai/docs/models
+QuickstartNext → https://docs.higgsfield.ai/docs/quickstart
+x → https://twitter.com/higgsfield_ai
+instagram → https://www.instagram.com/higgsfield.ai
+discord → https://discord.com/invite/higgsfield
+youtube → https://www.youtube.com/@HiggsfieldAI
+Powered byThis documentation is built and hosted on Mintlify, a developer documentation platform → https://www.mintlify.com/?utm_campaign=poweredBy&utm_medium=referral&utm_source=private-hf
+--- END UNTRUSTED EXTERNAL CONTENT ---
+
+[closetab] Closed tab

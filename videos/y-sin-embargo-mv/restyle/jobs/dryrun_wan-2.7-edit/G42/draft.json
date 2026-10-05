@@ -1,0 +1,14 @@
+{
+  "endpoint": "fal-ai/wan/v2.7/edit-video",
+  "input": {
+    "prompt": "Turn this video into live-action footage of an old Taipei apartment block and its covered arcade: iron-grille balconies with air-conditioner boxes and hanging laundry, rooftop water tanks, parked scooters, tiled walls, wet pavement, illegible neon; Uncle Hai's corner is a small triangular plaza with one streetlamp, a shuttered shop and a wooden stool: real people, real materials, real light. Keep framing, camera, poses, mouth movement and timing exactly. She keeps walking toward the lens in the sweater. Live-action feature film, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9, no text.",
+    "video_url": {
+      "$file": "/Users/novalien0424/Projects/Generate_Video/videos/y-sin-embargo-mv/restyle/guides/wan-2.7-edit/G42/guide.mp4"
+    },
+    "duration": 0,
+    "resolution": "1080p",
+    "aspect_ratio": "16:9",
+    "audio_setting": "origin",
+    "seed": 4242
+  }
+}

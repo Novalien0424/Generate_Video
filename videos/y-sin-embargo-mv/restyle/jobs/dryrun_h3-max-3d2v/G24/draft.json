@@ -1,0 +1,11 @@
+{
+  "endpoint": "minimax/h3-max/3d-to-video",
+  "input": {
+    "video_url": {
+      "$file": "/Users/novalien0424/Projects/Generate_Video/videos/y-sin-embargo-mv/restyle/guides/h3-max-3d2v/G24/guide.mp4"
+    },
+    "prompt": "Live-action footage of a small old Taipei apartment: a dinner table under a cold fluorescent ring light, a rice cooker, a narrow hallway, a study desk with a white LED desk lamp and stacks of workbooks, an iron-grille window; a cramped kitchen with a steel sink and a range hood with one small warm bulb. Mrs. Lin nine years later, a small Taiwanese woman in her early sixties with a tired kind face, short permed hair gone grey, a plain pale-blue apron over a grey cardigan. Mr. Lin nine years later, a stocky Taiwanese man in his sixties, hair white at the temples, reading glasses pushed up on his forehead, a white singlet under an open plain olive shirt. 0.2-3.9 s: The mother's hand takes a tiny, soft, old folded flyer from her apron pocket and unfolds it on the table beside the phone, showing the microphone. The flyer has no legible text. 3.9-7.8 s: The whole table, the parents small and side by side, the phone, the fruit plate, the unfolded flyer, and her empty chair with her bowl covered by a. Look: 35 mm film, natural skin with pores, real fabric weave, practical light, soft haze in beams, shallow depth of field, fine grain. 2 shots, cut exactly where the video cuts.",
+    "resolution": "1080P",
+    "max_generated_reference_images": 2
+  }
+}

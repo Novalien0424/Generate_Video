@@ -1,0 +1,16 @@
+URL: https://higgsfield.ai/3d-jutsu
+CAPTURED_UTC: 2026-10-04T14:30:58Z
+-----
+[newtab] Opened tab 61 → https://higgsfield.ai/3d-jutsu
+
+[wait] Network idle
+
+[text] --- BEGIN UNTRUSTED EXTERNAL CONTENT (source: https://higgsfield.ai/3d-jutsu) ---
+Cookie Policy
+We use cookies to run Higgsfield and understand how you use it. Product analytics stays on and may be linked to your account. With your permission, we also share device and activity data with advertising partners to measure results and support advertising. You can stop advertising tracking in Cookie Preferences or with the advertising opt-out button. See our Cookie Notice.
+Cookie Notice
+Accept All CookiesReject Advertising Cookies Cookie PreferencesGet an additional discount on premium plans after signing upGet your discountHiggsfieldExploreImageVideoAudioMCPAPINewAI InfluencerNewChatGPT PluginGenjutsutopAds StudioNewEffectsCinema StudioContestsContestsMarketing StudioSupercomputer3D JutsuNewEditAcademyCommunityPluginsCanvasOriginalsPricing30% OFFEnterpriseLoginSign upHiggsfield 3D JutsuPrompt your 3D sceneAdjust props and cameras, then turn your scene into a videoAutoFree15s16:916:99:161:14:33:421:9Generate1Build the setDescribe it. Props, layout and light arrive as objects you can grab, not a picture2Stage itAdd people and cameras, then move everything by hand until the frame reads3Export to SeedancePress Export. Seedance 2.5 renders your 3D take into the finished shot© 2026 Higgsfield, Inc. All rights reserved.EnglishHelp centerCookie NoticeCookie SettingsTermsPrivacy
+HomeCommunityLibraryProfile
+--- END UNTRUSTED EXTERNAL CONTENT ---
+
+[closetab] Closed tab

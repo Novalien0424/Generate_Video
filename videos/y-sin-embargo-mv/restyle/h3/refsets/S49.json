@@ -1,0 +1,42 @@
+{
+ "sid": "S49",
+ "window": {
+  "n": 84,
+  "grid": 90,
+  "pre": 3,
+  "post": 3,
+  "blend_first": 10,
+  "blend_last": 99,
+  "song_start": 202.45833333333334
+ },
+ "width": 864,
+ "height": 480,
+ "length": 90,
+ "pictures": [
+  {
+   "file": "refs/hy26_face_front.png",
+   "look": "hy26",
+   "kind": "face_front"
+  },
+  {
+   "file": "refs/hy26_face_34.png",
+   "look": "hy26",
+   "kind": "face_34"
+  },
+  {
+   "file": "refs/hy26_sing.png",
+   "look": "hy26",
+   "kind": "sing"
+  },
+  {
+   "file": "refs/hy26_body.png",
+   "look": "hy26",
+   "kind": "body"
+  }
+ ],
+ "looks": {
+  "hsiaoyun": [
+   "hy26"
+  ]
+ }
+}

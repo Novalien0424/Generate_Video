@@ -1,0 +1,25 @@
+{
+  "segment": "G31",
+  "model": "wan-2.7-edit",
+  "created": "2026-10-04T15:29:22+00:00",
+  "refs": [],
+  "timeline": [
+    {
+      "shot": "N02",
+      "t0": 0.25,
+      "t1": 3.33,
+      "beat": "Low in the wing: she runs toward and past the lens, past the crate where her school uniform lies folded, down the short corridor and up the basement stairs into the blue light of the street door; she does not look at the crate.",
+      "proxies": "",
+      "events": [],
+      "camera": "medium wide, 35 mm, static",
+      "lighting": "Work-light spill in the wing; a cold blue slab from the street door at the top of the stairs.",
+      "sing": "none"
+    }
+  ],
+  "text": "Turn this video into live-action footage of a basement livehouse in Taipei: a tiny low-ceilinged stage with a microphone stand, a brick wall, string lights, one hard white spotlight, about twenty people at small tables lit by phone screens, a pianist and a cellist at the stage edge: real people, real materials, real light. Keep framing, camera, poses, mouth movement and timing exactly. She runs toward and past the lens, past the crate where her school uniform lies folded, down the short corridor and up the basement stairs into the blue light of the street door. Live-action feature film, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9, no text.",
+  "override": false,
+  "lint": [
+    "ERROR no approved look plate (anchor) for this segment; it is this route's only reference"
+  ],
+  "chars": 883
+}

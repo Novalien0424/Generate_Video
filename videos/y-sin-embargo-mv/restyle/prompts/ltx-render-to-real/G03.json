@@ -1,0 +1,28 @@
+{
+  "segment": "G03",
+  "model": "ltx-render-to-real",
+  "created": "2026-10-04T15:29:20+00:00",
+  "refs": [],
+  "timeline": [
+    {
+      "shot": "S03",
+      "t0": 0.25,
+      "t1": 2.71,
+      "beat": "Medium close from slightly above: the girl at the dinner table over an open exam workbook; her father's dark shoulder fills the foreground, his phone glowing in his other hand; twice his two fingers tap the workbook beside her bowl.",
+      "proxies": "",
+      "events": [
+        "at 0.8 s his two fingers tap the workbook",
+        "at 1.2 s they tap again"
+      ],
+      "camera": "medium close, 85 mm, static",
+      "lighting": "Hard cold fluorescent top light, no fill; the phone's blue on his hand.",
+      "sing": "none"
+    }
+  ],
+  "text": "3DREAL. The girl at the dinner table over an open exam workbook. Live-action feature film, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9, no text.",
+  "override": false,
+  "lint": [
+    "ERROR LTX needs the segment's approved photoreal first frame (lookdev anchors --frame first)"
+  ],
+  "chars": 380
+}

@@ -1,0 +1,17 @@
+{
+ "sid": "S24",
+ "window": {
+  "n": 113,
+  "grid": 124,
+  "pre": 5,
+  "post": 6,
+  "blend_first": 8,
+  "blend_last": 131,
+  "song_start": 89.875
+ },
+ "width": 864,
+ "height": 480,
+ "length": 124,
+ "pictures": [],
+ "looks": {}
+}

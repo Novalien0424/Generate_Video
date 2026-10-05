@@ -1,0 +1,14 @@
+{
+  "endpoint": "fal-ai/wan/v2.7/edit-video",
+  "input": {
+    "prompt": "Turn this video into live-action footage of a basement livehouse in Taipei: a tiny low-ceilinged stage with a microphone stand, a brick wall, string lights, one hard white spotlight, about twenty people at small tables lit by phone screens, a pianist and a cellist at the stage edge: real people, real materials, real light. Keep framing, camera, poses, mouth movement and timing exactly. Her lips close and hum, then press shut. Live-action feature film, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9, no text.",
+    "video_url": {
+      "$file": "/Users/novalien0424/Projects/Generate_Video/videos/y-sin-embargo-mv/restyle/guides/wan-2.7-edit/G29/guide.mp4"
+    },
+    "duration": 0,
+    "resolution": "1080p",
+    "aspect_ratio": "16:9",
+    "audio_setting": "origin",
+    "seed": 4242
+  }
+}

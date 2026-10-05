@@ -1,0 +1,38 @@
+{
+  "segment": "G06",
+  "model": "h3-max-3d2v",
+  "created": "2026-10-04T15:29:20+00:00",
+  "refs": [],
+  "timeline": [
+    {
+      "shot": "S10",
+      "t0": 0.25,
+      "t1": 7.62,
+      "beat": "A nearly empty Taipei pedestrian underpass at night, a big ventilation fan turning in the foreground; from behind, the girl stands on the mid-landing of the stairs, half hidden by the rail, a trash bag at her feet, and sings softly down the long tiled corridor; far away at the corridor's end an old man sits beside an instrument case.",
+      "proxies": "The tiny far figure is Uncle Hai.",
+      "events": [],
+      "camera": "wide, 35 mm, static",
+      "lighting": "Cold fluorescent tubes; a blue night slab down the stairs; one amber pool far at the end.",
+      "sing": "soft"
+    },
+    {
+      "shot": "S11",
+      "t0": 7.62,
+      "t1": 10.12,
+      "beat": "Slow push in on Uncle Hai at the far end of the underpass corridor: his hands stop on the latches of his instrument case; he lifts his head, listening; his hand goes into the case and presses the red button of an old cassette recorder; the reels turn and a tiny red light comes on.",
+      "proxies": "",
+      "events": [],
+      "camera": "medium close, 85 mm, slow dolly in",
+      "lighting": "Amber clip lamp as his key; cold fluorescent behind; the recorder's red light.",
+      "sing": "none"
+    }
+  ],
+  "text": "Live-action footage of a Taipei pedestrian underpass at night: a long tiled corridor under fluorescent tubes, a wide staircase with rain running down the steps, a big ventilation fan grille, one corner with a wooden stool, an open instrument case and a small amber clip lamp. Hsiao-yun at 17: long straight black hair in a low ponytail, a white cotton school blouse with the sleeves pushed up, a navy box-pleat school skirt, flat black school shoes; a small dark mole just below her left eye (on the right side of the image when she faces the lens), straight dark brows, large dark eyes with a slight downward tilt at the outer corners. Uncle Hai, a 73-year-old Taiwanese man, small and lean with a straight back, a deeply lined brown face, cropped white hair and sparse white stubble, heavy-lidded eyes, a thin pale scar across his throat half hidden by a dark red wool scarf, a worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes, and a battered black bandoneon with mother-of-pearl buttons. 0.2-7.6 s: A nearly empty Taipei pedestrian underpass at night, a big ventilation fan turning in the foreground. She sings softly; her mouth moves exactly as the figure's mouth does. The tiny far figure is Uncle Hai. 7.6-10.1 s: His hands stop on the latches of his instrument case. Look: 35 mm film, natural skin with pores, real fabric weave, practical light, soft haze in beams, shallow depth of field, fine grain. 2 shots, cut exactly where the video cuts.",
+  "override": false,
+  "lint": [
+    "ERROR no approved photoreal face ref on disk for hai, hy17: run lookdev refs and approve (Blender renders pull the CG look into the video)",
+    "WARN no approved look plate (anchor) for this segment; references may impose another room",
+    "WARN prompt is 1481 chars; this model works best under 1200"
+  ],
+  "chars": 1481
+}

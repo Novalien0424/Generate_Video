@@ -1,0 +1,15 @@
+{
+  "endpoint": "fal-ai/ltx-2.3-quality/render-to-real",
+  "input": {
+    "video_url": {
+      "$file": "/Users/novalien0424/Projects/Generate_Video/videos/y-sin-embargo-mv/restyle/guides/ltx-render-to-real/G32/guide.mp4"
+    },
+    "prompt": "3DREAL. The street door at the top of the basement stairs bursts open and she comes out into the rain under the arcade in the green dress. Live-action feature film, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9, no text.",
+    "intensity": "strong-v2",
+    "num_frames": 177,
+    "frames_per_second": 24,
+    "resolution": "480p",
+    "generate_audio": false,
+    "seed": 4242
+  }
+}

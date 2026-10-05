@@ -1,0 +1,84 @@
+{
+  "endpoint": "minimax/h3-max/3d-to-video",
+  "input": {
+    "video_url": "https://placeholder.invalid/guide.mp4",
+    "prompt": "Live-action footage of a Taipei pedestrian underpass at night: a long tiled corridor under fluorescent tubes, a wide staircase with rain running down the steps, a big ventilation fan grille, one corner with a wooden stool, an open instrument case and a small amber clip lamp. Hsiao-yun at 17: long straight black hair in a low ponytail, a white cotton school blouse with the sleeves pushed up, a navy box-pleat school skirt, flat black school shoes; a small dark mole just below her left eye (on the right side of the image when she faces the lens), straight dark brows, large dark eyes with a slight downward tilt at the outer corners. Uncle Hai, a 73-year-old Taiwanese man, small and lean with a straight back, a deeply lined brown face, cropped white hair and sparse white stubble, heavy-lidded eyes, a thin pale scar across his throat half hidden by a dark red wool scarf, a worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes, and a battered black bandoneon with mother-of-pearl buttons. 0.2-3.2 s: The girl sings softly with her eyes closed. She sings softly; her mouth moves exactly as the figure's mouth does. 3.2-5.6 s: A commuter coming down the stairs behind her passes as a dark foreground wipe from right to left. She sings softly; her mouth moves exactly as the figure's mouth does. The dark wipe is a real commuter close to the lens, out of focus. 5.6-9.5 s: The girl hurries up the stairs right to left with the trash bag and is gone. Look: 35 mm film, natural skin with pores, real fabric weave, practical light, soft haze in beams, shallow depth of field, fine grain. 3 shots, cut exactly where the video cuts.",
+    "resolution": "1080P",
+    "max_generated_reference_images": 2
+  },
+  "line_items": [
+    {
+      "label": "h3-max-3d2v 1080P, 233 frames, 0 reference images",
+      "usd": 4.2973,
+      "formula": "h3_per_shot",
+      "source": {
+        "date": "2026-10-04",
+        "source": "restyle/research/MODELS_2026-10-04.md and PROMPTING_SEGMENTATION_2026-10-04.md (captured 2026-10-04 14:17-14:37 UTC); OpenAPI schema saved in restyle/schemas",
+        "unverified": [
+          "1080P output pixel size",
+          "exact frame count at 768P/1080P (480P kept it in the 2026-09-30 test)",
+          "which of the two price texts on the model page is billed (budgets use the higher)",
+          "minimum input length",
+          "whether 'Image N' in the scene intent binds to reference order"
+        ]
+      }
+    }
+  ],
+  "estimate_usd": 4.2973,
+  "currency": "USD",
+  "live_price": null,
+  "offline": true,
+  "context": {
+    "plan": "/Users/novalien0424/Projects/Generate_Video/videos/y-sin-embargo-mv/restyle/plans/h3-max-3d2v.json",
+    "segment": "G07",
+    "model": "h3-max-3d2v",
+    "resolution": "1080P",
+    "guide_sha256": "403d3d0ea5d2117aa8b88fb2b9fe0fdc8343997d7839b87e2c314d3be79b84da",
+    "prompt_pack": "G07",
+    "n_refs": 0,
+    "seconds": 9.7083,
+    "frames": 233,
+    "shots": [
+      "S12",
+      "S13",
+      "S14"
+    ],
+    "segment_layout": {
+      "frames": 233,
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "ledger": [
+        {
+          "id": "S12",
+          "guide_a": 6,
+          "guide_b": 76,
+          "song_a": 1083,
+          "song_b": 1153,
+          "render_first": 13
+        },
+        {
+          "id": "S13",
+          "guide_a": 76,
+          "guide_b": 135,
+          "song_a": 1153,
+          "song_b": 1212,
+          "render_first": 13
+        },
+        {
+          "id": "S14",
+          "guide_a": 135,
+          "guide_b": 227,
+          "song_a": 1212,
+          "song_b": 1304,
+          "render_first": 13
+        }
+      ]
+    },
+    "dry_run": true,
+    "lint_errors": [
+      "ERROR no approved photoreal face ref on disk for hai, hy17: run lookdev refs and approve (Blender renders pull the CG look into the video)"
+    ]
+  },
+  "quoted_at": "2026-10-04T15:24:10+00:00"
+}

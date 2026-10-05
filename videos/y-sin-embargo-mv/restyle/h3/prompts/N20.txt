@@ -1,0 +1,25 @@
+subject_definitions:
+<Subject 1> is the location: a grand Buenos Aires opera house: a gilt horseshoe of six tiers, red velvet seats, a vast red curtain, a deep stage with a tango orchestra backlit in silhouette, haze in golden beams.
+
+summary:
+[reference generation] One continuous 1.62-second shot of a live-action film: <Subject 1>. From the stage: the tango orchestra backlit in silhouette in the haze; on the accent the bandoneon player's bellows stretch wide and the string players' bows rise together.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): weak_reference - the location as described.
+
+detailed_description:
+The target video is real live-action feature-film footage, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9.
+[Shot 1] A medium wide shot, 50 mm lens, frontal on the orchestra, slightly low, camera at eye level; the camera is locked off. From the stage: the tango orchestra backlit in silhouette in the haze; on the accent the bandoneon player's bellows stretch wide and the string players' bows rise together.
+The orchestra are real musicians in formal black, backlit, faces in shadow.
+Time of day: night (Buenos Aires). Palette: gold, cyan, black.
+Lighting: Backlight through haze; gold and cyan; no faces.
+Atmosphere: haze, beams.
+The action continues in one take to the last frame at 00:01.583.
+Everyone in the shot stays silent; lips rest closed, moving only with breath.
+Faces keep real skin texture with pores, fine hair and natural colour from the first frame to the last; every person keeps the same face, hair and clothes for the whole shot. Signs, neon and posters are soft and unreadable; the image is a clean film frame.
+
+overall_soundscape:
+The hush of a vast opera house: the breath of a large audience, the orchestra settling, air moving in the high tiers.
+
+non_diegetic_music:
+A slow Argentine tango: bandoneon, piano, double bass and strings with a wordless female vocalise, slow tempo with sudden swells.

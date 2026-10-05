@@ -1,0 +1,32 @@
+{
+ "sid": "S50",
+ "window": {
+  "n": 208,
+  "grid": 209,
+  "pre": 0,
+  "post": 1,
+  "blend_first": 13,
+  "blend_last": 221,
+  "song_start": 206.08333333333334
+ },
+ "width": 864,
+ "height": 480,
+ "length": 209,
+ "pictures": [
+  {
+   "file": "refs/mother_coda_face_front.png",
+   "look": "mother_coda",
+   "kind": "face_front"
+  },
+  {
+   "file": "refs/mother_coda_body.png",
+   "look": "mother_coda",
+   "kind": "body"
+  }
+ ],
+ "looks": {
+  "mother": [
+   "mother_coda"
+  ]
+ }
+}

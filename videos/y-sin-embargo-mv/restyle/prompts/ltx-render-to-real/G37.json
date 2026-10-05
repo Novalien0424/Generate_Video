@@ -1,0 +1,25 @@
+{
+  "segment": "G37",
+  "model": "ltx-render-to-real",
+  "created": "2026-10-04T15:29:21+00:00",
+  "refs": [],
+  "timeline": [
+    {
+      "shot": "N08",
+      "t0": 0.25,
+      "t1": 2.17,
+      "beat": "Close, static: her face watching him off-screen left in the same amber light, rain on her lashes; the fear leaves her face by degrees; her lips part; she rises and stands up out of the top of the frame.",
+      "proxies": "",
+      "events": [],
+      "camera": "close, 85 mm, tilt",
+      "lighting": "Amber key, rain-lit; the neon rim.",
+      "sing": "none"
+    }
+  ],
+  "text": "3DREAL. Her face watching him off-screen left in the same amber light, rain on her lashes. Live-action feature film, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9, no text.",
+  "override": false,
+  "lint": [
+    "ERROR LTX needs the segment's approved photoreal first frame (lookdev anchors --frame first)"
+  ],
+  "chars": 406
+}

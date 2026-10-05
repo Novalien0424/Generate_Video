@@ -1,0 +1,11 @@
+{
+  "endpoint": "minimax/h3-max/3d-to-video",
+  "input": {
+    "video_url": {
+      "$file": "/Users/novalien0424/Projects/Generate_Video/videos/y-sin-embargo-mv/restyle/guides/h3-max-3d2v/G01/guide.mp4"
+    },
+    "prompt": "Live-action footage of an old Taipei apartment block and its covered arcade: iron-grille balconies with air-conditioner boxes and hanging laundry, rooftop water tanks, parked scooters, tiled walls, wet pavement, illegible neon; Uncle Hai's corner is a small triangular plaza with one streetlamp, a shuttered shop and a wooden stool. 0.2-5.8 s: Night rain over an old Taipei apartment block. Small window shapes are real apartment windows with curtains, clutter and TV glow. Look: 35 mm film, natural skin with pores, real fabric weave, practical light, soft haze in beams, shallow depth of field, fine grain. One continuous take.",
+    "resolution": "1080P",
+    "max_generated_reference_images": 2
+  }
+}

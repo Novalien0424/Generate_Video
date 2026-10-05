@@ -1,0 +1,75 @@
+{
+  "endpoint": "minimax/h3-max/3d-to-video",
+  "input": {
+    "video_url": "https://placeholder.invalid/guide.mp4",
+    "prompt": "Live-action footage of a basement livehouse in Taipei: a tiny low-ceilinged stage with a microphone stand, a brick wall, string lights, one hard white spotlight, about twenty people at small tables lit by phone screens, a pianist and a cellist at the stage edge. Hsiao-yun at 17 on her first club night: long straight black hair worn down, a plain dark green sleeveless knee-length dress with a small keyhole neckline, black ballet flats; a small dark mole just below her left eye (on the right side of the image when she faces the lens), straight dark brows, large dark eyes with a slight downward tilt at the outer corners. 0.2-4.9 s: The small woman with permed hair and glasses lifts a phone whose screen lights a stranger's face, not looking at the stage, then turns and goes out. Her singing falters; mouth shapes follow the figure exactly. 4.9-9.9 s: She stays the same size while the brick walls and the low ceiling slide in and close around her. Her singing falters; mouth shapes follow the figure exactly. Look: 35 mm film, natural skin with pores, real fabric weave, practical light, soft haze in beams, shallow depth of field, fine grain. 2 shots, cut exactly where the video cuts.",
+    "resolution": "1080P",
+    "max_generated_reference_images": 2
+  },
+  "line_items": [
+    {
+      "label": "h3-max-3d2v 1080P, 243 frames, 0 reference images",
+      "usd": 3.7508,
+      "formula": "h3_per_shot",
+      "source": {
+        "date": "2026-10-04",
+        "source": "restyle/research/MODELS_2026-10-04.md and PROMPTING_SEGMENTATION_2026-10-04.md (captured 2026-10-04 14:17-14:37 UTC); OpenAPI schema saved in restyle/schemas",
+        "unverified": [
+          "1080P output pixel size",
+          "exact frame count at 768P/1080P (480P kept it in the 2026-09-30 test)",
+          "which of the two price texts on the model page is billed (budgets use the higher)",
+          "minimum input length",
+          "whether 'Image N' in the scene intent binds to reference order"
+        ]
+      }
+    }
+  ],
+  "estimate_usd": 3.7508,
+  "currency": "USD",
+  "live_price": null,
+  "offline": true,
+  "context": {
+    "plan": "/Users/novalien0424/Projects/Generate_Video/videos/y-sin-embargo-mv/restyle/plans/h3-max-3d2v.json",
+    "segment": "G13",
+    "model": "h3-max-3d2v",
+    "resolution": "1080P",
+    "guide_sha256": "b97a472a481b50b46277aa05fea6c776f2451de665d8002c19a53f609d333188",
+    "prompt_pack": "G13",
+    "n_refs": 0,
+    "seconds": 10.125,
+    "frames": 243,
+    "shots": [
+      "S26",
+      "S27"
+    ],
+    "segment_layout": {
+      "frames": 243,
+      "pre_roll": 6,
+      "post_roll": 6,
+      "hold_pad": 0,
+      "ledger": [
+        {
+          "id": "S26",
+          "guide_a": 6,
+          "guide_b": 117,
+          "song_a": 2386,
+          "song_b": 2497,
+          "render_first": 13
+        },
+        {
+          "id": "S27",
+          "guide_a": 117,
+          "guide_b": 237,
+          "song_a": 2497,
+          "song_b": 2617,
+          "render_first": 13
+        }
+      ]
+    },
+    "dry_run": true,
+    "lint_errors": [
+      "ERROR no approved photoreal face ref on disk for hy17club: run lookdev refs and approve (Blender renders pull the CG look into the video)"
+    ]
+  },
+  "quoted_at": "2026-10-04T15:24:10+00:00"
+}

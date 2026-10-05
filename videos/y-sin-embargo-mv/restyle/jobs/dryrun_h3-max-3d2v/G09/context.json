@@ -1,0 +1,43 @@
+{
+  "plan": "/Users/novalien0424/Projects/Generate_Video/videos/y-sin-embargo-mv/restyle/plans/h3-max-3d2v.json",
+  "segment": "G09",
+  "model": "h3-max-3d2v",
+  "resolution": "1080P",
+  "guide_sha256": "091057c2491c4be4e2c11b2678e9af44a72f7a3f422b0fece61c9a86b6427b96",
+  "prompt_pack": "G09",
+  "n_refs": 0,
+  "seconds": 8.9583,
+  "frames": 215,
+  "shots": [
+    "S17",
+    "S18"
+  ],
+  "segment_layout": {
+    "frames": 215,
+    "pre_roll": 6,
+    "post_roll": 6,
+    "hold_pad": 0,
+    "ledger": [
+      {
+        "id": "S17",
+        "guide_a": 6,
+        "guide_b": 113,
+        "song_a": 1511,
+        "song_b": 1618,
+        "render_first": 13
+      },
+      {
+        "id": "S18",
+        "guide_a": 113,
+        "guide_b": 209,
+        "song_a": 1618,
+        "song_b": 1714,
+        "render_first": 13
+      }
+    ]
+  },
+  "dry_run": true,
+  "lint_errors": [
+    "ERROR no approved photoreal face ref on disk for father, hy17: run lookdev refs and approve (Blender renders pull the CG look into the video)"
+  ]
+}

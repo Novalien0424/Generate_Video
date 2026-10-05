@@ -1,0 +1,25 @@
+{
+  "segment": "G46",
+  "model": "wan-2.7-edit",
+  "created": "2026-10-04T15:29:22+00:00",
+  "refs": [],
+  "timeline": [
+    {
+      "shot": "N17",
+      "t0": 0.25,
+      "t1": 1.79,
+      "beat": "Extreme low angle from the glossy black stage floor at her feet: she towers against the light beams and the gilt tiers, her reflection in the floor below, the microphone stand a vertical at the frame edge.",
+      "proxies": "",
+      "events": [],
+      "camera": "wide, 24 mm, static",
+      "lighting": "Gold key from above-front, cyan rim; the floor reflection doubles the beams.",
+      "sing": "full"
+    }
+  ],
+  "text": "Turn this video into live-action footage of a grand Buenos Aires opera house: a gilt horseshoe of six tiers, red velvet seats, a vast red curtain, a deep stage with a tango orchestra backlit in silhouette, haze in golden beams: real people, real materials, real light. Keep framing, camera, poses, mouth movement and timing exactly. She towers against the light beams and the gilt tiers, her reflection in the floor below, the microphone stand a vertical at the frame edge. Live-action feature film, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9, no text.",
+  "override": false,
+  "lint": [
+    "ERROR no approved look plate (anchor) for this segment; it is this route's only reference"
+  ],
+  "chars": 789
+}

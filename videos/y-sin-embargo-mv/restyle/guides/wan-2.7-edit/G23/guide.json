@@ -1,0 +1,576 @@
+{
+  "created": "2026-10-04T15:17:47+00:00",
+  "plan_segment": {
+    "shots": [
+      "S23"
+    ],
+    "pre_roll": 6,
+    "post_roll": 6,
+    "hold_pad": 0,
+    "frames": 86,
+    "seconds": 3.5833,
+    "cuts": 0,
+    "ledger": [
+      {
+        "id": "S23",
+        "guide_a": 6,
+        "guide_b": 80,
+        "song_a": 2088,
+        "song_b": 2162,
+        "render_first": 13
+      }
+    ],
+    "id": "G23",
+    "location": "livehouse",
+    "looks": {
+      "hsiaoyun": [
+        "hy17club"
+      ]
+    },
+    "flags": [],
+    "sing": [
+      "S23"
+    ],
+    "est_usd": {
+      "720p": 0.3583,
+      "1080p": 0.5375
+    }
+  },
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 24,
+  "file": "/Users/novalien0424/Projects/Generate_Video/videos/y-sin-embargo-mv/restyle/guides/wan-2.7-edit/G23/guide.mp4",
+  "sha256": "774e9cbc224fe42c795dcd7252e64e580cb52b6387de7a5cb6230568706da7c9",
+  "probe": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 24.0,
+    "fps_str": "24/1",
+    "frames": 86,
+    "duration": 3.583333,
+    "bytes": 2099727,
+    "codec": "h264",
+    "pix_fmt": "yuv420p",
+    "audio": false
+  },
+  "frames": [
+    {
+      "i": 0,
+      "shot": "S23",
+      "render_frame": 7,
+      "kind": "roll"
+    },
+    {
+      "i": 1,
+      "shot": "S23",
+      "render_frame": 8,
+      "kind": "roll"
+    },
+    {
+      "i": 2,
+      "shot": "S23",
+      "render_frame": 9,
+      "kind": "roll"
+    },
+    {
+      "i": 3,
+      "shot": "S23",
+      "render_frame": 10,
+      "kind": "roll"
+    },
+    {
+      "i": 4,
+      "shot": "S23",
+      "render_frame": 11,
+      "kind": "roll"
+    },
+    {
+      "i": 5,
+      "shot": "S23",
+      "render_frame": 12,
+      "kind": "roll"
+    },
+    {
+      "i": 6,
+      "shot": "S23",
+      "render_frame": 13,
+      "kind": "cut"
+    },
+    {
+      "i": 7,
+      "shot": "S23",
+      "render_frame": 14,
+      "kind": "cut"
+    },
+    {
+      "i": 8,
+      "shot": "S23",
+      "render_frame": 15,
+      "kind": "cut"
+    },
+    {
+      "i": 9,
+      "shot": "S23",
+      "render_frame": 16,
+      "kind": "cut"
+    },
+    {
+      "i": 10,
+      "shot": "S23",
+      "render_frame": 17,
+      "kind": "cut"
+    },
+    {
+      "i": 11,
+      "shot": "S23",
+      "render_frame": 18,
+      "kind": "cut"
+    },
+    {
+      "i": 12,
+      "shot": "S23",
+      "render_frame": 19,
+      "kind": "cut"
+    },
+    {
+      "i": 13,
+      "shot": "S23",
+      "render_frame": 20,
+      "kind": "cut"
+    },
+    {
+      "i": 14,
+      "shot": "S23",
+      "render_frame": 21,
+      "kind": "cut"
+    },
+    {
+      "i": 15,
+      "shot": "S23",
+      "render_frame": 22,
+      "kind": "cut"
+    },
+    {
+      "i": 16,
+      "shot": "S23",
+      "render_frame": 23,
+      "kind": "cut"
+    },
+    {
+      "i": 17,
+      "shot": "S23",
+      "render_frame": 24,
+      "kind": "cut"
+    },
+    {
+      "i": 18,
+      "shot": "S23",
+      "render_frame": 25,
+      "kind": "cut"
+    },
+    {
+      "i": 19,
+      "shot": "S23",
+      "render_frame": 26,
+      "kind": "cut"
+    },
+    {
+      "i": 20,
+      "shot": "S23",
+      "render_frame": 27,
+      "kind": "cut"
+    },
+    {
+      "i": 21,
+      "shot": "S23",
+      "render_frame": 28,
+      "kind": "cut"
+    },
+    {
+      "i": 22,
+      "shot": "S23",
+      "render_frame": 29,
+      "kind": "cut"
+    },
+    {
+      "i": 23,
+      "shot": "S23",
+      "render_frame": 30,
+      "kind": "cut"
+    },
+    {
+      "i": 24,
+      "shot": "S23",
+      "render_frame": 31,
+      "kind": "cut"
+    },
+    {
+      "i": 25,
+      "shot": "S23",
+      "render_frame": 32,
+      "kind": "cut"
+    },
+    {
+      "i": 26,
+      "shot": "S23",
+      "render_frame": 33,
+      "kind": "cut"
+    },
+    {
+      "i": 27,
+      "shot": "S23",
+      "render_frame": 34,
+      "kind": "cut"
+    },
+    {
+      "i": 28,
+      "shot": "S23",
+      "render_frame": 35,
+      "kind": "cut"
+    },
+    {
+      "i": 29,
+      "shot": "S23",
+      "render_frame": 36,
+      "kind": "cut"
+    },
+    {
+      "i": 30,
+      "shot": "S23",
+      "render_frame": 37,
+      "kind": "cut"
+    },
+    {
+      "i": 31,
+      "shot": "S23",
+      "render_frame": 38,
+      "kind": "cut"
+    },
+    {
+      "i": 32,
+      "shot": "S23",
+      "render_frame": 39,
+      "kind": "cut"
+    },
+    {
+      "i": 33,
+      "shot": "S23",
+      "render_frame": 40,
+      "kind": "cut"
+    },
+    {
+      "i": 34,
+      "shot": "S23",
+      "render_frame": 41,
+      "kind": "cut"
+    },
+    {
+      "i": 35,
+      "shot": "S23",
+      "render_frame": 42,
+      "kind": "cut"
+    },
+    {
+      "i": 36,
+      "shot": "S23",
+      "render_frame": 43,
+      "kind": "cut"
+    },
+    {
+      "i": 37,
+      "shot": "S23",
+      "render_frame": 44,
+      "kind": "cut"
+    },
+    {
+      "i": 38,
+      "shot": "S23",
+      "render_frame": 45,
+      "kind": "cut"
+    },
+    {
+      "i": 39,
+      "shot": "S23",
+      "render_frame": 46,
+      "kind": "cut"
+    },
+    {
+      "i": 40,
+      "shot": "S23",
+      "render_frame": 47,
+      "kind": "cut"
+    },
+    {
+      "i": 41,
+      "shot": "S23",
+      "render_frame": 48,
+      "kind": "cut"
+    },
+    {
+      "i": 42,
+      "shot": "S23",
+      "render_frame": 49,
+      "kind": "cut"
+    },
+    {
+      "i": 43,
+      "shot": "S23",
+      "render_frame": 50,
+      "kind": "cut"
+    },
+    {
+      "i": 44,
+      "shot": "S23",
+      "render_frame": 51,
+      "kind": "cut"
+    },
+    {
+      "i": 45,
+      "shot": "S23",
+      "render_frame": 52,
+      "kind": "cut"
+    },
+    {
+      "i": 46,
+      "shot": "S23",
+      "render_frame": 53,
+      "kind": "cut"
+    },
+    {
+      "i": 47,
+      "shot": "S23",
+      "render_frame": 54,
+      "kind": "cut"
+    },
+    {
+      "i": 48,
+      "shot": "S23",
+      "render_frame": 55,
+      "kind": "cut"
+    },
+    {
+      "i": 49,
+      "shot": "S23",
+      "render_frame": 56,
+      "kind": "cut"
+    },
+    {
+      "i": 50,
+      "shot": "S23",
+      "render_frame": 57,
+      "kind": "cut"
+    },
+    {
+      "i": 51,
+      "shot": "S23",
+      "render_frame": 58,
+      "kind": "cut"
+    },
+    {
+      "i": 52,
+      "shot": "S23",
+      "render_frame": 59,
+      "kind": "cut"
+    },
+    {
+      "i": 53,
+      "shot": "S23",
+      "render_frame": 60,
+      "kind": "cut"
+    },
+    {
+      "i": 54,
+      "shot": "S23",
+      "render_frame": 61,
+      "kind": "cut"
+    },
+    {
+      "i": 55,
+      "shot": "S23",
+      "render_frame": 62,
+      "kind": "cut"
+    },
+    {
+      "i": 56,
+      "shot": "S23",
+      "render_frame": 63,
+      "kind": "cut"
+    },
+    {
+      "i": 57,
+      "shot": "S23",
+      "render_frame": 64,
+      "kind": "cut"
+    },
+    {
+      "i": 58,
+      "shot": "S23",
+      "render_frame": 65,
+      "kind": "cut"
+    },
+    {
+      "i": 59,
+      "shot": "S23",
+      "render_frame": 66,
+      "kind": "cut"
+    },
+    {
+      "i": 60,
+      "shot": "S23",
+      "render_frame": 67,
+      "kind": "cut"
+    },
+    {
+      "i": 61,
+      "shot": "S23",
+      "render_frame": 68,
+      "kind": "cut"
+    },
+    {
+      "i": 62,
+      "shot": "S23",
+      "render_frame": 69,
+      "kind": "cut"
+    },
+    {
+      "i": 63,
+      "shot": "S23",
+      "render_frame": 70,
+      "kind": "cut"
+    },
+    {
+      "i": 64,
+      "shot": "S23",
+      "render_frame": 71,
+      "kind": "cut"
+    },
+    {
+      "i": 65,
+      "shot": "S23",
+      "render_frame": 72,
+      "kind": "cut"
+    },
+    {
+      "i": 66,
+      "shot": "S23",
+      "render_frame": 73,
+      "kind": "cut"
+    },
+    {
+      "i": 67,
+      "shot": "S23",
+      "render_frame": 74,
+      "kind": "cut"
+    },
+    {
+      "i": 68,
+      "shot": "S23",
+      "render_frame": 75,
+      "kind": "cut"
+    },
+    {
+      "i": 69,
+      "shot": "S23",
+      "render_frame": 76,
+      "kind": "cut"
+    },
+    {
+      "i": 70,
+      "shot": "S23",
+      "render_frame": 77,
+      "kind": "cut"
+    },
+    {
+      "i": 71,
+      "shot": "S23",
+      "render_frame": 78,
+      "kind": "cut"
+    },
+    {
+      "i": 72,
+      "shot": "S23",
+      "render_frame": 79,
+      "kind": "cut"
+    },
+    {
+      "i": 73,
+      "shot": "S23",
+      "render_frame": 80,
+      "kind": "cut"
+    },
+    {
+      "i": 74,
+      "shot": "S23",
+      "render_frame": 81,
+      "kind": "cut"
+    },
+    {
+      "i": 75,
+      "shot": "S23",
+      "render_frame": 82,
+      "kind": "cut"
+    },
+    {
+      "i": 76,
+      "shot": "S23",
+      "render_frame": 83,
+      "kind": "cut"
+    },
+    {
+      "i": 77,
+      "shot": "S23",
+      "render_frame": 84,
+      "kind": "cut"
+    },
+    {
+      "i": 78,
+      "shot": "S23",
+      "render_frame": 85,
+      "kind": "cut"
+    },
+    {
+      "i": 79,
+      "shot": "S23",
+      "render_frame": 86,
+      "kind": "cut"
+    },
+    {
+      "i": 80,
+      "shot": "S23",
+      "render_frame": 87,
+      "kind": "roll"
+    },
+    {
+      "i": 81,
+      "shot": "S23",
+      "render_frame": 88,
+      "kind": "roll"
+    },
+    {
+      "i": 82,
+      "shot": "S23",
+      "render_frame": 89,
+      "kind": "roll"
+    },
+    {
+      "i": 83,
+      "shot": "S23",
+      "render_frame": 90,
+      "kind": "roll"
+    },
+    {
+      "i": 84,
+      "shot": "S23",
+      "render_frame": 91,
+      "kind": "roll"
+    },
+    {
+      "i": 85,
+      "shot": "S23",
+      "render_frame": 92,
+      "kind": "roll"
+    }
+  ]
+}

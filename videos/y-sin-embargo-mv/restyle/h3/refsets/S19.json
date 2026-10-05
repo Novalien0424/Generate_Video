@@ -1,0 +1,42 @@
+{
+ "sid": "S19",
+ "window": {
+  "n": 71,
+  "grid": 73,
+  "pre": 1,
+  "post": 1,
+  "blend_first": 12,
+  "blend_last": 84,
+  "song_start": 71.375
+ },
+ "width": 864,
+ "height": 480,
+ "length": 73,
+ "pictures": [
+  {
+   "file": "refs/hy17_face_front.png",
+   "look": "hy17",
+   "kind": "face_front"
+  },
+  {
+   "file": "refs/hy17_face_34.png",
+   "look": "hy17",
+   "kind": "face_34"
+  },
+  {
+   "file": "refs/hy17_sing.png",
+   "look": "hy17",
+   "kind": "sing"
+  },
+  {
+   "file": "refs/hy17_body.png",
+   "look": "hy17",
+   "kind": "body"
+  }
+ ],
+ "looks": {
+  "hsiaoyun": [
+   "hy17"
+  ]
+ }
+}

@@ -1,0 +1,167 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template id="s04-template">
+      <style>
+        @font-face { font-family: "Noto Sans CJK TC"; font-weight: 400; src: url("assets/fonts/sans-400.woff2") format("woff2"), local("Noto Sans CJK TC"); }
+        @font-face { font-family: "Noto Sans CJK TC"; font-weight: 500; src: url("assets/fonts/sans-500.woff2") format("woff2"), local("Noto Sans CJK TC Medium"); }
+        @font-face { font-family: "Noto Sans CJK TC"; font-weight: 700; src: url("assets/fonts/sans-700.woff2") format("woff2"), local("Noto Sans CJK TC Bold"); }
+        @font-face { font-family: "Noto Serif CJK TC"; font-weight: 600; src: url("assets/fonts/serif-600.woff2") format("woff2"), local("Noto Serif CJK TC SemiBold"); }
+        @font-face { font-family: "Noto Serif CJK TC"; font-weight: 700; src: url("assets/fonts/serif-700.woff2") format("woff2"), local("Noto Serif CJK TC Bold"); }
+        #s04-root { position: absolute; inset: 0; overflow: hidden; color: #230c33; font-family: "Noto Sans CJK TC", sans-serif; }
+        .s04-chapter { position: absolute; left: 120px; top: 62px; font-size: 28px; font-weight: 500; letter-spacing: 0.16em; color: #096b72; }
+        .s04-chapter b { font-family: "Noto Serif CJK TC", serif; font-weight: 700; color: #c2414a; margin-right: 14px; }
+        #s04-head { position: absolute; left: 120px; top: 120px; }
+        #s04-kick { font-size: 30px; font-weight: 500; letter-spacing: 0.14em; color: #096b72; }
+        #s04-h { margin-top: 8px; font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 84px; letter-spacing: 0.05em; }
+        #s04-card { position: absolute; left: 120px; top: 300px; width: 1060px; height: 540px; border-radius: 36px; overflow: hidden;
+          background: #fffdfc; border: 3px solid #f0d6d8; box-shadow: 0 24px 60px rgba(35,12,51,0.08); }
+        #s04-card svg.dia { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+        .s04-chip { position: absolute; display: flex; align-items: center; gap: 10px; padding: 10px 24px; border-radius: 999px;
+          font-size: 30px; font-weight: 700; letter-spacing: 0.06em; white-space: nowrap; box-shadow: 0 12px 30px rgba(35,12,51,0.12); }
+        .s04-chip svg { width: 30px; height: 30px; }
+        #s04-cut { left: 590px; top: 92px; background: #fffdfc; border: 2px solid #ebc9cc; color: #c2414a; }
+        #s04-safe { left: 600px; top: 436px; background: #fffdfc; color: #096b72; border: 2px solid #92d1c3; }
+        #s04-keep { left: 640px; top: 218px; background: #fffdfc; color: #096b72; border: 2px solid #92d1c3; }
+        #s04-bye { left: 780px; top: 26px; padding: 10px 26px; background: #fffdfc; border: 2px solid #ebc9cc; color: #d55c62;
+          font-family: "Noto Serif CJK TC", serif; font-size: 34px; border-radius: 26px 26px 26px 6px; }
+        #s04-photo { position: absolute; left: 1240px; top: 140px; width: 560px; height: 393px; border-radius: 32px; overflow: hidden;
+          border: 4px solid #fffdfc; box-shadow: 0 30px 70px rgba(35,12,51,0.16); }
+        #s04-photo img { width: 100%; height: 100%; object-fit: cover; transform-origin: 60% 50%; }
+        #s04-photo-tag { position: absolute; left: 1270px; top: 500px; padding: 10px 26px; border-radius: 999px; background: #230c33; color: #fffdfc;
+          font-family: "Noto Serif CJK TC", serif; font-weight: 600; font-size: 28px; letter-spacing: 0.1em; }
+        .s04-pt { position: absolute; left: 1240px; width: 560px; display: flex; align-items: center; gap: 22px; padding: 24px 30px; border-radius: 30px;
+          background: #fbeff0; border: 3px solid #ebc9cc; box-shadow: 0 20px 50px rgba(35,12,51,0.08); }
+        .s04-pt svg { width: 72px; height: 72px; flex: none; }
+        .s04-pt .t1 { font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 44px; letter-spacing: 0.04em; }
+        .s04-pt .t2 { margin-top: 4px; font-size: 28px; font-weight: 500; color: #5b4a66; letter-spacing: 0.04em; }
+        #s04-p1 { top: 586px; }
+        #s04-p2 { top: 726px; }
+      </style>
+
+      <div id="s04-root" data-composition-id="s04" data-width="1920" data-height="1080" data-duration="18.471">
+        <div class="s04-chapter"><b>03</b>我們的做法</div>
+        <div id="s04-head">
+          <div id="s04-kick">鍾雲霓醫師的手術方式</div>
+          <div id="s04-h">微創痔瘡手術</div>
+        </div>
+
+        <div id="s04-card">
+          <svg class="dia" viewBox="0 0 1060 540" aria-hidden="true">
+            <defs>
+              <pattern id="s04-stripe" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                <rect width="22" height="22" fill="#1c7b81" /><rect width="9" height="22" fill="#2b8a8f" />
+              </pattern>
+            </defs>
+            <rect x="60" y="400" width="940" height="92" rx="24" fill="url(#s04-stripe)" />
+            <rect id="s04-muscle-hl" x="56" y="396" width="948" height="100" rx="28" fill="none" stroke="#92d1c3" stroke-width="8" opacity="0" />
+            <text x="92" y="458" font-size="32" font-weight="700" fill="#fffdfc" font-family="Noto Sans CJK TC, sans-serif">肛門括約肌</text>
+            <g id="s04-shield" opacity="0">
+              <path d="M960 410 L988 421 V441 C988 458 976 469 960 474 C944 469 932 458 932 441 V421 Z" fill="#fffdfc" />
+              <path d="M947 442 L957 452 L974 432" fill="none" stroke="#096b72" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+            <g id="s04-cluster">
+              <ellipse cx="470" cy="318" rx="52" ry="62" fill="#eb666c" />
+              <ellipse cx="562" cy="298" rx="58" ry="72" fill="#e85a61" />
+              <ellipse cx="628" cy="344" rx="40" ry="46" fill="#ef8187" />
+              <ellipse cx="520" cy="372" rx="42" ry="28" fill="#ef8187" />
+              <ellipse cx="548" cy="262" rx="14" ry="22" fill="#f7b4b8" />
+              <ellipse cx="458" cy="290" rx="11" ry="18" fill="#f7b4b8" />
+              <!-- face on the big lobe -->
+              <ellipse cx="545" cy="302" rx="6" ry="7.5" fill="#230c33" /><ellipse cx="581" cy="302" rx="6" ry="7.5" fill="#230c33" />
+              <circle cx="547" cy="299" r="2.2" fill="#fff" /><circle cx="583" cy="299" r="2.2" fill="#fff" />
+              <ellipse cx="533" cy="320" rx="8" ry="4.6" fill="#f9b5ba" /><ellipse cx="593" cy="320" rx="8" ry="4.6" fill="#f9b5ba" />
+              <path d="M553 318 Q563 328 573 318" fill="none" stroke="#230c33" stroke-width="3.6" stroke-linecap="round" />
+              <!-- little waving hand -->
+              <g id="s04-hand"><ellipse cx="632" cy="252" rx="13" ry="16" fill="#e85a61" /><path d="M624 246 L626 238 M632 244 L633 235 M640 246 L641 238" stroke="#e85a61" stroke-width="5" stroke-linecap="round" /></g>
+            </g>
+            <path id="s04-muc-bump" d="M60 330 L360 330 C 420 330, 430 168, 530 168 C 630 168, 640 330, 700 330 L1000 330 L1000 392 L700 392 C 652 392, 628 230, 530 230 C 432 230, 408 392, 360 392 L60 392 Z" fill="#f6cfd2" stroke="#e8a9b0" stroke-width="3" />
+            <path id="s04-muc-flat" d="M60 336 L1000 336 L1000 398 L60 398 Z" fill="#f6cfd2" stroke="#e8a9b0" stroke-width="3" opacity="0" />
+            <text x="92" y="372" font-size="30" font-weight="700" fill="#8a3c48" font-family="Noto Sans CJK TC, sans-serif">黏膜</text>
+            <path id="s04-incision" d="M502 172 Q 530 160 558 172" fill="none" stroke="#c2414a" stroke-width="6" stroke-linecap="round" />
+            <path id="s04-path" d="M530 170 C 560 110, 640 70, 760 70" fill="none" stroke="#eb666c" stroke-width="4" stroke-dasharray="4 12" stroke-linecap="round" opacity="0" />
+            <g id="s04-tissue-label">
+              <path d="M660 300 C 720 300, 760 250, 830 250" fill="none" stroke="#230c33" stroke-width="3" stroke-linecap="round" />
+              <circle cx="660" cy="300" r="6" fill="#230c33" />
+              <text x="842" y="262" font-size="32" font-weight="700" fill="#230c33" font-family="Noto Sans CJK TC, sans-serif">痔瘡組織</text>
+            </g>
+          </svg>
+          <div class="s04-chip" id="s04-cut">小傷口</div>
+          <div class="s04-chip" id="s04-bye">掰掰～</div>
+          <div class="s04-chip" id="s04-keep"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="#096b72" /><path d="M8 15.5 L13 20.5 L22 10.5" fill="none" stroke="#fffdfc" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" /></svg>保留黏膜，平整貼回</div>
+          <div class="s04-chip" id="s04-safe"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="#096b72" /><path d="M8 15.5 L13 20.5 L22 10.5" fill="none" stroke="#fffdfc" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" /></svg>避免傷害括約肌</div>
+        </div>
+
+        <div id="s04-photo"><img src="assets/img/hemorrhoid-surgery-001.jpg" alt="鍾雲霓醫師以模型說明" /></div>
+        <div id="s04-photo-tag">鍾雲霓 醫師</div>
+
+        <div class="s04-pt" id="s04-p1">
+          <svg viewBox="0 0 72 72"><circle cx="28" cy="36" r="20" fill="#eb666c" /><circle cx="46" cy="36" r="20" fill="#f4c6ca" opacity="0.9" /><path d="M14 58 L58 58" stroke="#c2414a" stroke-width="4" stroke-linecap="round" /></svg>
+          <div><div class="t1">內痔、外痔</div><div class="t2">都可以一次處理</div></div>
+        </div>
+        <div class="s04-pt" id="s04-p2">
+          <svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="32" fill="#ddf1ec" /><path d="M14 52 L44 22" stroke="#096b72" stroke-width="5" stroke-linecap="round" /><circle id="s04-laser-dot" cx="50" cy="18" r="7" fill="#eb666c" /><path id="s04-laser-rays" d="M50 4 V10 M50 26 V32 M36 18 H42 M58 18 H64" stroke="#eb666c" stroke-width="3" stroke-linecap="round" /></svg>
+          <div><div class="t1">必要時搭配</div><div class="t2">雷射消融</div></div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const CUE = /*CUE*/{"h": 1.128, "cut": 3.512, "lift": 4.914, "safe": 6.396, "keep": 8.819, "flat": 10.862, "p1": 12.865, "p2": 15.129, "lines": [[1.128, 3.121], [3.171, 6.105], [6.396, 8.549], [8.819, 12.435], [12.865, 14.978], [15.129, 17.362]], "speechEnd": 17.362, "dur": 18.471}/*END-CUE*/;
+          const tl = gsap.timeline({ paused: true });
+          const cut = document.querySelector("#s04-incision");
+          const CL = cut.getTotalLength() * 1.1;
+          cut.style.strokeDasharray = CL;
+          cut.style.strokeDashoffset = CL;
+
+          tl.fromTo(".s04-chapter", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.45);
+          tl.fromTo("#s04-kick", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.55);
+          tl.fromTo("#s04-h", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, CUE.h - 0.2);
+          tl.fromTo("#s04-card", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" }, CUE.h);
+          tl.fromTo("#s04-photo", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.9, ease: "power3.out" }, CUE.h + 0.2);
+          tl.fromTo("#s04-photo img", { scale: 1.0 }, { scale: 1.07, duration: 16, ease: "none" }, CUE.h + 0.2);
+          tl.fromTo("#s04-photo-tag", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "back.out(1.8)" }, CUE.h + 0.8);
+          tl.fromTo("#s04-tissue-label", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, CUE.h + 0.9);
+          tl.fromTo("#s04-cluster", { scale: 0.9, svgOrigin: "540 320" }, { scale: 1, svgOrigin: "540 320", duration: 0.5, ease: "power2.inOut", yoyo: true, repeat: 3 }, CUE.h + 0.9);
+
+          // small incision + 「小傷口」
+          tl.to(cut, { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, CUE.cut);
+          tl.fromTo("#s04-cut", { opacity: 0, y: 14, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(2)" }, CUE.cut + 0.1);
+          // separated and lifted out — waving bye-bye
+          tl.to("#s04-tissue-label", { opacity: 0, duration: 0.4, ease: "power1.in" }, CUE.lift - 0.3);
+          tl.fromTo("#s04-path", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.out" }, CUE.lift - 0.2);
+          tl.fromTo("#s04-hand", { rotation: -20, svgOrigin: "632 268" }, { rotation: 20, svgOrigin: "632 268", duration: 0.22, ease: "sine.inOut", yoyo: true, repeat: 7 }, CUE.lift);
+          tl.fromTo("#s04-bye", { opacity: 0, scale: 0.4, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(2.2)" }, CUE.lift + 0.15);
+          tl.to("#s04-cluster", { x: 200, y: -230, scale: 0.45, opacity: 0, rotation: 12, svgOrigin: "540 320", duration: 1.5, ease: "power2.inOut" }, CUE.lift + 0.35);
+          tl.to("#s04-bye", { opacity: 0, y: -16, duration: 0.4, ease: "power1.in" }, CUE.lift + 1.6);
+          tl.to("#s04-path", { opacity: 0, duration: 0.5, ease: "power1.in" }, CUE.lift + 1.8);
+
+          // sphincter protected
+          tl.fromTo("#s04-muscle-hl", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.out" }, CUE.safe);
+          tl.to("#s04-muscle-hl", { opacity: 0.35, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 3 }, CUE.safe + 0.45);
+          tl.fromTo("#s04-safe", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, CUE.safe + 0.15);
+          tl.fromTo("#s04-shield", { opacity: 0, scale: 0.3, svgOrigin: "960 442" }, { opacity: 1, scale: 1, svgOrigin: "960 442", duration: 0.55, ease: "back.out(2.4)" }, CUE.safe + 0.35);
+
+          // mucosa kept and laid back flat
+          tl.to("#s04-cut", { opacity: 0, duration: 0.4, ease: "power1.in" }, CUE.keep - 0.2);
+          tl.fromTo("#s04-keep", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, CUE.keep);
+          tl.to(cut, { opacity: 0, duration: 0.4, ease: "power1.in" }, CUE.flat - 0.1);
+          tl.to("#s04-muc-bump", { opacity: 0, duration: 1.0, ease: "sine.inOut" }, CUE.flat);
+          tl.to("#s04-muc-flat", { opacity: 1, duration: 1.0, ease: "sine.inOut" }, CUE.flat);
+          tl.fromTo("#s04-muc-flat", { y: -18 }, { y: 0, duration: 1.0, ease: "bounce.out", immediateRender: false }, CUE.flat);
+
+          // inside + outside in one go; laser when needed
+          tl.fromTo("#s04-p1", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.6, ease: "back.out(1.5)" }, CUE.p1);
+          tl.fromTo("#s04-p2", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.6, ease: "back.out(1.5)" }, CUE.p2);
+          tl.fromTo("#s04-laser-rays", { opacity: 0.2 }, { opacity: 1, duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 5 }, CUE.p2 + 0.5);
+          tl.fromTo("#s04-laser-dot", { scale: 0.7, svgOrigin: "50 18" }, { scale: 1.3, svgOrigin: "50 18", duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 5 }, CUE.p2 + 0.5);
+
+          window.__timelines["s04"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

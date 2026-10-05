@@ -1,0 +1,226 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template id="s05-template">
+      <style>
+        @font-face { font-family: "Noto Sans CJK TC"; font-weight: 400; src: url("assets/fonts/sans-400.woff2") format("woff2"), local("Noto Sans CJK TC"); }
+        @font-face { font-family: "Noto Sans CJK TC"; font-weight: 500; src: url("assets/fonts/sans-500.woff2") format("woff2"), local("Noto Sans CJK TC Medium"); }
+        @font-face { font-family: "Noto Sans CJK TC"; font-weight: 700; src: url("assets/fonts/sans-700.woff2") format("woff2"), local("Noto Sans CJK TC Bold"); }
+        @font-face { font-family: "Noto Serif CJK TC"; font-weight: 600; src: url("assets/fonts/serif-600.woff2") format("woff2"), local("Noto Serif CJK TC SemiBold"); }
+        @font-face { font-family: "Noto Serif CJK TC"; font-weight: 700; src: url("assets/fonts/serif-700.woff2") format("woff2"), local("Noto Serif CJK TC Bold"); }
+        #s05-root { position: absolute; inset: 0; overflow: hidden; color: #230c33; font-family: "Noto Sans CJK TC", sans-serif; }
+        .s05-chapter { position: absolute; left: 120px; top: 62px; z-index: 5; font-size: 28px; font-weight: 500; letter-spacing: 0.16em; color: #096b72; }
+        .s05-chapter b { font-family: "Noto Serif CJK TC", serif; font-weight: 700; color: #c2414a; margin-right: 14px; }
+        #s05-world { position: absolute; left: 0; top: 0; width: 5760px; height: 1080px; will-change: transform; }
+        .s05-h { position: absolute; top: 118px; font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 80px; letter-spacing: 0.05em; }
+        .s05-h em { font-style: normal; color: #d55c62; }
+        #s05-rail { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+        #s05-rail path { fill: none; stroke: #eb666c; stroke-width: 5; stroke-linecap: round; opacity: 0.55; }
+        .s05-node { position: absolute; top: 284px; width: 30px; height: 30px; margin-left: -15px; border-radius: 50%; background: #eb666c; border: 6px solid #fbe2e3; box-sizing: content-box; }
+        .s05-prep { position: absolute; top: 360px; width: 500px; height: 440px; border-radius: 36px; background: #fffdfc; border: 3px solid #f0d6d8;
+          box-shadow: 0 24px 60px rgba(35,12,51,0.08); padding: 40px 42px; }
+        .s05-prep .ic { width: 96px; height: 96px; border-radius: 28px; background: #fbeff0; display: flex; align-items: center; justify-content: center; }
+        .s05-prep .ic svg { width: 64px; height: 64px; }
+        .s05-prep .when { margin-top: 30px; font-size: 32px; font-weight: 700; letter-spacing: 0.1em; color: #096b72; }
+        .s05-prep .what { margin-top: 8px; font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 60px; letter-spacing: 0.05em; }
+        .s05-prep .note { margin-top: 16px; font-size: 30px; font-weight: 500; color: #5b4a66; letter-spacing: 0.03em; line-height: 1.45; }
+        #s05-or { position: absolute; left: 2040px; top: 290px; width: 800px; height: 560px; border-radius: 36px; overflow: hidden;
+          border: 4px solid #fffdfc; box-shadow: 0 30px 70px rgba(35,12,51,0.16); }
+        #s05-or img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; transform-origin: 50% 50%; }
+        .s05-tag { position: absolute; padding: 10px 26px; border-radius: 999px; background: #230c33; color: #fffdfc;
+          font-size: 28px; font-weight: 500; letter-spacing: 0.08em; }
+        #s05-steps { position: absolute; left: 2940px; top: 300px; width: 800px; }
+        #s05-spine { position: absolute; left: 47px; top: 60px; width: 6px; height: 360px; border-radius: 3px; background: #ebc9cc; transform-origin: 50% 0%; }
+        .s05-step { position: relative; display: flex; align-items: center; gap: 30px; height: 170px; }
+        .s05-step .dot { flex: none; width: 100px; height: 100px; border-radius: 50%; background: #fffdfc; border: 4px solid #ebc9cc;
+          display: flex; align-items: center; justify-content: center; box-shadow: 0 14px 34px rgba(35,12,51,0.08); }
+        .s05-step .dot svg { width: 56px; height: 56px; }
+        .s05-step .s1 { font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 50px; letter-spacing: 0.04em; }
+        .s05-step .s2 { margin-top: 6px; font-size: 30px; font-weight: 500; color: #5b4a66; letter-spacing: 0.04em; }
+        .s05-z { position: absolute; font-family: "Noto Serif CJK TC", serif; font-weight: 700; color: #096b72; }
+        #s05-ringbox { position: absolute; left: 3960px; top: 290px; width: 560px; height: 560px; }
+        #s05-ringbox svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+        .s05-rc { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        .s05-rc .r1 { font-size: 34px; font-weight: 500; letter-spacing: 0.1em; color: #5b4a66; }
+        .s05-rc .r2 { margin-top: 6px; font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 76px; letter-spacing: 0.04em; }
+        #s05-rc1 .r2 { color: #096b72; }
+        #s05-rc2 .r2 { color: #c2414a; }
+        #s05-rest { position: absolute; left: 4700px; top: 290px; width: 940px; height: 560px; border-radius: 36px; overflow: hidden;
+          border: 4px solid #fffdfc; box-shadow: 0 30px 70px rgba(35,12,51,0.16); }
+        #s05-rest img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; transform-origin: 50% 50%; }
+        #s05-badge { position: absolute; left: 5450px; top: 236px; width: 210px; height: 210px; border-radius: 50%; background: #eb666c; color: #fffdfc;
+          display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 24px 50px rgba(194,65,74,0.35);
+          font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 52px; letter-spacing: 0.06em; }
+        #s05-badge small { font-family: "Noto Sans CJK TC", sans-serif; font-size: 24px; font-weight: 500; letter-spacing: 0.1em; opacity: 0.95; }
+        .s05-conf { position: absolute; left: 5555px; top: 341px; width: 16px; height: 10px; border-radius: 3px; }
+      </style>
+
+      <div id="s05-root" data-composition-id="s05" data-width="1920" data-height="1080" data-duration="25.829">
+        <div class="s05-chapter"><b>04</b>手術流程</div>
+        <div id="s05-world" data-layout-allow-overflow>
+          <div class="s05-h" id="s05-h1" style="left:120px">手術前的<em>準備</em></div>
+          <svg id="s05-rail" viewBox="0 0 1920 1080"><path id="s05-rail-path" d="M370 299 L1550 299" /></svg>
+          <div class="s05-node" id="s05-n1" style="left:370px"></div>
+          <div class="s05-node" id="s05-n2" style="left:960px"></div>
+          <div class="s05-node" id="s05-n3" style="left:1550px"></div>
+          <div class="s05-prep" id="s05-p1" style="left:120px">
+            <div class="ic"><svg viewBox="0 0 64 64"><path d="M8 30 H56 C56 45 45 55 32 55 C19 55 8 45 8 30 Z" fill="#eb666c" /><path d="M22 22 C 22 16, 28 16, 28 10 M36 22 C 36 16, 42 16, 42 10" fill="none" stroke="#c2414a" stroke-width="3.5" stroke-linecap="round" /></svg></div>
+            <div class="when">手術前兩天</div>
+            <div class="what">低渣飲食</div>
+            <div class="note">清蒸水煮、少纖維，<br />暫停奶類</div>
+          </div>
+          <div class="s05-prep" id="s05-p2" style="left:710px">
+            <div class="ic"><svg viewBox="0 0 64 64"><path d="M16 14 H48 L44 54 H20 Z" fill="#f4c6ca" /><path d="M18 28 H46 L43.5 54 H20.5 Z" fill="#eb666c" /><path d="M14 14 H50" stroke="#c2414a" stroke-width="4" stroke-linecap="round" /></svg></div>
+            <div class="when">前一晚</div>
+            <div class="what">喝清腸藥</div>
+            <div class="note">並補充足夠水分</div>
+          </div>
+          <div class="s05-prep" id="s05-p3" style="left:1300px">
+            <div class="ic"><svg viewBox="0 0 64 64"><circle cx="32" cy="34" r="22" fill="#fffdfc" stroke="#eb666c" stroke-width="5" /><path id="s05-hand" d="M32 34 V22" fill="none" stroke="#c2414a" stroke-width="4.5" stroke-linecap="round" /><path d="M32 34 L41 40" fill="none" stroke="#c2414a" stroke-width="4.5" stroke-linecap="round" /><path d="M26 6 H38" stroke="#c2414a" stroke-width="4" stroke-linecap="round" /></svg></div>
+            <div class="when">手術前八小時</div>
+            <div class="what">記得空腹</div>
+            <div class="note">平日用藥，依醫護指示</div>
+          </div>
+
+          <div class="s05-h" id="s05-h2" style="left:2040px">手術<em>當天</em></div>
+          <div id="s05-or"><img src="assets/img/about-hemor-06.jpg" alt="手術室" /></div>
+          <div class="s05-tag" id="s05-or-tag" style="left:2080px; top:780px">本院手術室</div>
+          <div id="s05-steps">
+            <div id="s05-spine"></div>
+            <div class="s05-step" id="s05-st1">
+              <div class="dot"><svg viewBox="0 0 56 56"><rect x="18" y="4" width="20" height="28" rx="6" fill="#f4c6ca" stroke="#eb666c" stroke-width="3" /><path d="M28 32 V44 C28 50 22 52 16 50" fill="none" stroke="#eb666c" stroke-width="3" stroke-linecap="round" /><circle id="s05-drip" cx="28" cy="20" r="3" fill="#eb666c" /></svg></div>
+              <div><div class="s1">打上點滴</div><div class="s2">由麻醉專科醫師負責</div></div>
+            </div>
+            <div class="s05-step" id="s05-st2">
+              <div class="dot"><svg viewBox="0 0 56 56"><path d="M36 8 A 20 20 0 1 0 48 38 A 16 16 0 1 1 36 8 Z" fill="#096b72" /><path d="M18 30 Q22 34 26 30" fill="none" stroke="#fffdfc" stroke-width="2.6" stroke-linecap="round" /><circle cx="44" cy="14" r="3" fill="#92d1c3" /><circle cx="49" cy="24" r="2" fill="#92d1c3" /></svg></div>
+              <div><div class="s1">舒眠麻醉</div><div class="s2">像做無痛腸胃鏡一樣睡著</div></div>
+              <div class="s05-z" id="s05-z1" data-layout-allow-overlap style="left:70px; top:-6px; font-size:40px">Z</div>
+              <div class="s05-z" id="s05-z2" data-layout-allow-overlap style="left:96px; top:-24px; font-size:30px">z</div>
+              <div class="s05-z" id="s05-z3" data-layout-allow-overlap style="left:116px; top:-38px; font-size:24px">z</div>
+            </div>
+            <div class="s05-step" id="s05-st3">
+              <div class="dot"><svg viewBox="0 0 56 56"><path d="M28 6 L46 13 V27 C46 39 38 47 28 50 C18 47 10 39 10 27 V13 Z" fill="#ddf1ec" stroke="#096b72" stroke-width="3.5" stroke-linejoin="round" /><path d="M19 28 L26 35 L38 21" fill="none" stroke="#096b72" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+              <div><div class="s1">局部麻醉</div><div class="s2">鍾醫師再加上一層</div></div>
+            </div>
+          </div>
+
+          <div class="s05-h" id="s05-h3" style="left:3960px">到院到回家，<em>約三小時</em></div>
+          <div id="s05-ringbox">
+            <svg viewBox="0 0 560 560">
+              <circle cx="280" cy="280" r="250" fill="#fffdfc" />
+              <circle cx="280" cy="280" r="226" fill="none" stroke="#fbe2e3" stroke-width="26" />
+              <circle id="s05-ring-total" cx="280" cy="280" r="226" fill="none" stroke="#eb666c" stroke-width="26" stroke-linecap="round" transform="rotate(-90 280 280)" />
+              <circle cx="280" cy="280" r="186" fill="none" stroke="#e6f4f0" stroke-width="22" />
+              <circle id="s05-ring-op" cx="280" cy="280" r="186" fill="none" stroke="#096b72" stroke-width="22" stroke-linecap="round" transform="rotate(-90 280 280)" />
+              <g id="s05-smile" opacity="0"><circle cx="258" cy="398" r="5" fill="#c2414a" /><circle cx="302" cy="398" r="5" fill="#c2414a" /><path d="M264 414 Q280 428 296 414" fill="none" stroke="#c2414a" stroke-width="4.5" stroke-linecap="round" /></g>
+            </svg>
+            <div class="s05-rc" id="s05-rc1"><div class="r1">手術時間</div><div class="r2">約1小時</div></div>
+            <div class="s05-rc" id="s05-rc2" style="opacity:0"><div class="r1">到院 → 回家</div><div class="r2">約3小時</div></div>
+          </div>
+          <div id="s05-rest"><img src="assets/img/about-hemor-07.jpg" alt="恢復室" /></div>
+          <div class="s05-tag" id="s05-rest-tag" style="left:4740px; top:780px">醒來就能走動、吃東西</div>
+          <div id="s05-confetti"></div>
+          <div id="s05-badge">免住院<small>當天回家</small></div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const CUE = /*CUE*/{"p1": 1.109, "p2": 3.73, "p3": 4.85, "day": 7.631, "st1": 8.251, "st2": 11.391, "zzz": 13.852, "st3": 14.692, "op": 17.233, "wake": 18.393, "total": 21.194, "badge": 23.254, "lines": [[1.109, 3.68], [3.73, 6.96], [7.631, 11.121], [11.391, 14.442], [14.692, 16.643], [17.233, 20.684], [21.194, 24.744]], "speechEnd": 24.744, "dur": 25.829}/*END-CUE*/;
+          const tl = gsap.timeline({ paused: true });
+          const world = document.getElementById("s05-world");
+          const cam = { x: 0 };
+          const applyCamera = () => { world.style.transform = "translateX(" + cam.x + "px)"; };
+          applyCamera();
+
+          const rail = document.getElementById("s05-rail-path");
+          const RL = rail.getTotalLength();
+          rail.style.strokeDasharray = RL;
+          rail.style.strokeDashoffset = RL;
+          const ringT = document.getElementById("s05-ring-total");
+          const ringO = document.getElementById("s05-ring-op");
+          const CT = 2 * Math.PI * 226, CO = 2 * Math.PI * 186;
+          ringT.style.strokeDasharray = CT; ringT.style.strokeDashoffset = CT;
+          ringO.style.strokeDasharray = CO; ringO.style.strokeDashoffset = CO;
+
+          // confetti pool for the 免住院 badge (index-seeded, deterministic)
+          const conf = document.getElementById("s05-confetti");
+          const COLS = ["#eb666c", "#92d1c3", "#f2b04b", "#096b72", "#f4a3a8"];
+          const N = 22;
+          const pieces = [];
+          for (let i = 0; i < N; i++) {
+            const d = document.createElement("div");
+            d.className = "s05-conf";
+            d.style.background = COLS[i % COLS.length];
+            d.style.opacity = "0";
+            conf.appendChild(d);
+            const ang = (i / N) * Math.PI * 2 + ((i * 37) % 11) * 0.03;
+            const sp = 380 + ((i * 53) % 7) * 45;
+            pieces.push({ el: d, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 260, rot: ((i * 71) % 13 - 6) * 60 });
+          }
+          const burst = { t: 0 };
+          function drawConfetti() {
+            const t = burst.t;
+            pieces.forEach((p) => {
+              const x = p.vx * t, y = p.vy * t + 0.5 * 900 * t * t;
+              p.el.style.transform = "translate(" + x + "px," + y + "px) rotate(" + p.rot * t + "deg)";
+              p.el.style.opacity = t <= 0 ? "0" : String(Math.max(0, 1 - t / 1.6));
+            });
+          }
+          drawConfetti();
+
+          // ---- page 1: preparation ----
+          tl.fromTo(".s05-chapter", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.45);
+          tl.fromTo("#s05-h1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.5);
+          [["#s05-n1", "#s05-p1", CUE.p1, 0], ["#s05-n2", "#s05-p2", CUE.p2, 0.5], ["#s05-n3", "#s05-p3", CUE.p3, 1]].forEach(([n, p, t, rp]) => {
+            tl.fromTo(n, { scale: 0 }, { scale: 1, duration: 0.45, ease: "back.out(2.4)" }, t);
+            tl.fromTo(p, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.7, ease: "back.out(1.4)" }, t + 0.05);
+            tl.fromTo(p + " .ic", { rotation: -16, scale: 0.6 }, { rotation: 0, scale: 1, duration: 0.8, ease: "elastic.out(1, 0.45)" }, t + 0.2);
+            if (rp > 0) tl.to(rail, { strokeDashoffset: RL * (1 - rp), duration: 0.6, ease: "power2.out" }, t);
+          });
+          tl.fromTo("#s05-hand", { rotation: 0, svgOrigin: "32 34" }, { rotation: 360, svgOrigin: "32 34", duration: 1.6, ease: "power1.inOut" }, CUE.p3 + 0.4);
+
+          // ---- camera → the day (viewport-change) ----
+          const PAN2 = CUE.day - 0.9;
+          tl.to(cam, { x: -1920, duration: 1.3, ease: "power2.inOut", onUpdate: applyCamera }, PAN2);
+          tl.fromTo("#s05-h2", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, PAN2 + 0.5);
+          tl.fromTo("#s05-or img", { scale: 1.12 }, { scale: 1.0, duration: 9, ease: "sine.out" }, PAN2 + 0.1);
+          tl.fromTo("#s05-or-tag", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.8)" }, PAN2 + 1.5);
+          tl.fromTo("#s05-spine", { scaleY: 0 }, { scaleY: 1, duration: CUE.st3 - CUE.st1, ease: "none" }, CUE.st1);
+          [["#s05-st1", CUE.st1], ["#s05-st2", CUE.st2], ["#s05-st3", CUE.st3]].forEach(([s, t]) => {
+            tl.fromTo(s, { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, t);
+            tl.fromTo(s + " .dot", { scale: 0.5 }, { scale: 1, duration: 0.6, ease: "back.out(2.2)" }, t);
+            tl.to(s + " .dot", { borderColor: "#eb666c", duration: 0.4, ease: "power1.out" }, t + 0.3);
+          });
+          tl.fromTo("#s05-drip", { y: -4 }, { y: 10, duration: 0.55, ease: "power1.in", repeat: 4 }, CUE.st1 + 0.5);
+          // sleepy Zzz float up on 「睡著」
+          [["#s05-z1", 0], ["#s05-z2", 0.35], ["#s05-z3", 0.7]].forEach(([s, d]) => {
+            tl.fromTo(s, { opacity: 0, y: 10, x: 0 }, { opacity: 1, y: -26, x: -14, duration: 0.7, ease: "sine.out" }, CUE.zzz - 0.6 + d);
+            tl.to(s, { opacity: 0, y: -70, x: -30, duration: 0.9, ease: "sine.in" }, CUE.zzz + 0.1 + d);
+          });
+
+          // ---- camera → time + home ----
+          const PAN3 = CUE.op - 0.9;
+          tl.to(cam, { x: -3840, duration: 1.3, ease: "power2.inOut", onUpdate: applyCamera }, PAN3);
+          tl.fromTo("#s05-h3", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, PAN3 + 0.5);
+          tl.fromTo("#s05-ringbox", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.8, ease: "back.out(1.6)" }, PAN3 + 0.5);
+          tl.to(ringO, { strokeDashoffset: CO * (1 - 1 / 3), duration: 1.2, ease: "power2.out" }, CUE.op + 0.1);
+          tl.fromTo("#s05-rest img", { scale: 1.1 }, { scale: 1.0, duration: 8, ease: "sine.out" }, PAN3 + 0.2);
+          tl.fromTo("#s05-rest-tag", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "back.out(1.8)" }, CUE.wake);
+          tl.to(ringT, { strokeDashoffset: 0, duration: 1.8, ease: "power2.inOut" }, CUE.total);
+          tl.to("#s05-rc1", { opacity: 0, y: -16, duration: 0.4, ease: "power1.in" }, CUE.total + 0.05);
+          tl.fromTo("#s05-rc2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "back.out(1.8)" }, CUE.total + 0.4);
+          tl.fromTo("#s05-smile", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, CUE.total + 1.8);
+          tl.fromTo("#s05-badge", { opacity: 0, scale: 0.3, rotation: -18 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.7, ease: "back.out(2.2)" }, CUE.badge);
+          tl.fromTo(burst, { t: 0 }, { t: 1.6, duration: 1.6, ease: "none", onUpdate: drawConfetti, immediateRender: false }, CUE.badge + 0.15);
+          tl.to("#s05-badge", { scale: 1.07, duration: 0.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, CUE.badge + 0.9);
+
+          window.__timelines["s05"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

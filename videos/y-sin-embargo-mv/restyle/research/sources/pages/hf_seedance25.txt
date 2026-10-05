@@ -1,0 +1,16 @@
+URL: https://docs.higgsfield.ai/docs/models/seedance-2-5
+CAPTURED_UTC: 2026-10-04T14:32:12Z
+-----
+[newtab] Opened tab 69 → https://docs.higgsfield.ai/docs/models/seedance-2-5
+
+[wait] Network idle
+
+[text] --- BEGIN UNTRUSTED EXTERNAL CONTENT (source: https://docs.higgsfield.ai/docs/models/seedance-2-5) ---
+Documentation IndexFetch the complete documentation index at: /docs/llms.txtUse this file to discover all available pages before exploring further.Skip to main contentHiggsfield API Docs home pageSearch...⌘KAsk Assistant⌘IStatusSupportGet API keyGet API keySearch...NavigationSeedance 2.5Seedance 2.5 APIGet startedOverviewQuickstartAuthenticationHow the API worksModel API referenceOverviewImageVideoOverviewGenjutsuSeedance 2.0Seedance 2.5OverviewText to videoImage to videoReference to videoVideo editVideo extendKling 2.5 TurboKling 2.6Kling 2.6 Motion ControlKling 3.0Kling 3.0 Motion ControlKling O3Kling OmniHappy Horse 1.0HappyHorse 1.1Wan 3.0Wan 3.0 PrimeCinema Studio 4.0LTX-2.5MiniMax H3Hailuo 2.3PixVerse V6Wan 2.6Wan 2.7Grok Imagine Video 1.5Core conceptsRequests and lifecycleIdempotent requestsPollingWebhooksFile uploadsErrors and retriesRate limitsBilling and retentionSDKsClient librariesOrganizationsOverviewManaging membersAPI referenceAPI referenceGETGet request statusPOSTCancel a queued requestResourcesFAQSupportcloseOn this pageWorkflowsSeedance 2.5Seedance 2.5 APICopy pageCopy pageGenerate, edit and extend videos using text and multimodal references.Copy pageCopy page
+Generate, edit and extend videos using text and multimodal references.
+​Workflows
+WorkflowEndpointText to videoPOST /bytedance/seedance-2.5/text-to-videoImage to videoPOST /bytedance/seedance-2.5/image-to-videoReference to videoPOST /bytedance/seedance-2.5/reference-to-videoVideo editPOST /bytedance/seedance-2.5/video-editVideo extendPOST /bytedance/seedance-2.5/video-extend
+Open a workflow to see its complete input schema, required fields, supported values and request examples.Related topicsSeedance 2.5 — Image to video APISeedance 2.5 — Reference to video APISeedance 2.5 — Text to video APISeedance 2.5 — Video edit APISeedance 2.5 — Video extend APIWas this page helpful?YesNoSeedance 2.0 — Reference to video APIPreviousSeedance 2.5 — Text to video APINextxinstagramdiscordyoutubePowered byThis documentation is built and hosted on Mintlify, a developer documentation platformAssistantResponses are generated using AI and may contain mistakes.
+--- END UNTRUSTED EXTERNAL CONTENT ---
+
+[closetab] Closed tab

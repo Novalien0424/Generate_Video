@@ -1,0 +1,26 @@
+{
+  "segment": "G39",
+  "model": "wan-2.7-edit",
+  "created": "2026-10-04T15:29:22+00:00",
+  "refs": [],
+  "timeline": [
+    {
+      "shot": "N10",
+      "t0": 0.25,
+      "t1": 2.79,
+      "beat": "Top-down insert over her hands: an old man's hand picks the postcard out of the puddle, wipes it on his sleeve and turns it over into her open palm; on the back, faded blue ballpoint capitals read NEVER GIVE UP; he closes her fingers over the card, and his other hand points back down the arcade the way she came.",
+      "proxies": "The words on the card must stay exactly NEVER GIVE UP in faded blue ballpoint capitals.",
+      "events": [],
+      "camera": "extreme close, 85 mm, static",
+      "lighting": "Streetlamp amber on the wet card; cold rim.",
+      "sing": "none"
+    }
+  ],
+  "text": "Turn this video into live-action footage of an old Taipei apartment block and its covered arcade: iron-grille balconies with air-conditioner boxes and hanging laundry, rooftop water tanks, parked scooters, tiled walls, wet pavement, illegible neon; Uncle Hai's corner is a small triangular plaza with one streetlamp, a shuttered shop and a wooden stool: real people, real materials, real light. Keep framing, camera, poses, mouth movement and timing exactly. An old man's hand picks the postcard out of the puddle, wipes it on his sleeve and turns it over into her open palm. Live-action feature film, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9, no text.",
+  "override": false,
+  "lint": [
+    "ERROR no approved look plate (anchor) for this segment; it is this route's only reference",
+    "WARN on-screen text in this segment: composite it from the source after restyle (N10 slip)"
+  ],
+  "chars": 891
+}

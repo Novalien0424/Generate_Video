@@ -1,0 +1,32 @@
+{
+  "plan": "/Users/novalien0424/Projects/Generate_Video/videos/y-sin-embargo-mv/restyle/plans/ltx-render-to-real.json",
+  "segment": "G09",
+  "model": "ltx-render-to-real",
+  "resolution": "480p",
+  "guide_sha256": "0c9794a10ed57c3454550a8b02032a02888cd00ce3527eefc96028adf15d7820",
+  "prompt_pack": "G09",
+  "n_refs": 0,
+  "seconds": 5.7083,
+  "frames": 137,
+  "shots": [
+    "S09"
+  ],
+  "segment_layout": {
+    "frames": 137,
+    "pre_roll": 6,
+    "post_roll": 6,
+    "hold_pad": 5,
+    "ledger": [
+      {
+        "id": "S09",
+        "guide_a": 6,
+        "guide_b": 126,
+        "song_a": 726,
+        "song_b": 846,
+        "render_first": 13
+      }
+    ]
+  },
+  "dry_run": true,
+  "lint_errors": []
+}

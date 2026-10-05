@@ -1,0 +1,27 @@
+{
+  "segment": "G41",
+  "model": "ltx-render-to-real",
+  "created": "2026-10-04T15:29:21+00:00",
+  "refs": [],
+  "timeline": [
+    {
+      "shot": "N12",
+      "t0": 0.25,
+      "t1": 2.29,
+      "beat": "She walks toward the lens under the arcade at night in the rain in the green dress; a foreground pillar hides her for an instant and she emerges changed, older: a chin-length bob, a cream fisherman sweater, a long dark skirt, walking on in grey morning light.",
+      "proxies": "The pillar is a real tiled arcade pillar close to the lens.",
+      "events": [
+        "at 1.3 s the pillar hides her; she emerges in the sweater and bob"
+      ],
+      "camera": "medium wide, 35 mm, static",
+      "lighting": "Before the wipe: night neon and rain. After: flat morning grey, wet ground drying, no neon.",
+      "sing": "none"
+    }
+  ],
+  "text": "3DREAL. She walks toward the lens under the arcade at night in the rain in the green dress. Live-action feature film, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9, no text.",
+  "override": false,
+  "lint": [
+    "ERROR LTX needs the segment's approved photoreal first frame (lookdev anchors --frame first)"
+  ],
+  "chars": 407
+}

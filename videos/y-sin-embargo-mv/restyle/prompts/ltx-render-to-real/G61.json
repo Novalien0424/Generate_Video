@@ -1,0 +1,27 @@
+{
+  "segment": "G61",
+  "model": "ltx-render-to-real",
+  "created": "2026-10-04T15:29:21+00:00",
+  "refs": [],
+  "timeline": [
+    {
+      "shot": "S49",
+      "t0": 0.25,
+      "t1": 3.75,
+      "beat": "Close, frontal: she hums the final short phrase to the audience, lips closed, eyes open, calm; dust floats in the warm light; she begins to lower her head in a bow.",
+      "proxies": "",
+      "events": [
+        "at 3.2 s she begins to bow"
+      ],
+      "camera": "close, 85 mm, static",
+      "lighting": "Warm pool dimming; cyan rim; catchlights.",
+      "sing": "hum"
+    }
+  ],
+  "text": "3DREAL. She hums the final short phrase to the audience, lips closed, eyes open, calm. Live-action feature film, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9, no text.",
+  "override": false,
+  "lint": [
+    "ERROR LTX needs the segment's approved photoreal first frame (lookdev anchors --frame first)"
+  ],
+  "chars": 402
+}

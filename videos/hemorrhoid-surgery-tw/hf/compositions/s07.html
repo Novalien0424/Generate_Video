@@ -1,0 +1,195 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template id="s07-template">
+      <style>
+        @font-face { font-family: "Noto Sans CJK TC"; font-weight: 400; src: url("assets/fonts/sans-400.woff2") format("woff2"), local("Noto Sans CJK TC"); }
+        @font-face { font-family: "Noto Sans CJK TC"; font-weight: 500; src: url("assets/fonts/sans-500.woff2") format("woff2"), local("Noto Sans CJK TC Medium"); }
+        @font-face { font-family: "Noto Sans CJK TC"; font-weight: 700; src: url("assets/fonts/sans-700.woff2") format("woff2"), local("Noto Sans CJK TC Bold"); }
+        @font-face { font-family: "Noto Serif CJK TC"; font-weight: 600; src: url("assets/fonts/serif-600.woff2") format("woff2"), local("Noto Serif CJK TC SemiBold"); }
+        @font-face { font-family: "Noto Serif CJK TC"; font-weight: 700; src: url("assets/fonts/serif-700.woff2") format("woff2"), local("Noto Serif CJK TC Bold"); }
+        #s07-root { position: absolute; inset: 0; overflow: hidden; color: #230c33; font-family: "Noto Sans CJK TC", sans-serif; }
+        #s07-root .phase { position: absolute; inset: 0; }
+        .s07-chapter { position: absolute; left: 120px; top: 62px; font-size: 28px; font-weight: 500; letter-spacing: 0.16em; color: #096b72; }
+        .s07-chapter b { font-family: "Noto Serif CJK TC", serif; font-weight: 700; color: #c2414a; margin-right: 14px; }
+        #s07-portrait { position: absolute; left: 120px; top: 140px; width: 560px; height: 720px; border-radius: 280px 280px 40px 40px; overflow: hidden;
+          background: #fbe2e3; border: 4px solid #fffdfc; box-shadow: 0 36px 90px rgba(35,12,51,0.16); }
+        #s07-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 6%; transform-origin: 50% 30%; }
+        #s07-bio { position: absolute; left: 790px; top: 190px; width: 1010px; }
+        #s07-name { font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 108px; letter-spacing: 0.06em; }
+        #s07-name small { font-size: 56px; color: #5b4a66; margin-left: 18px; }
+        #s07-roles { margin-top: 14px; font-size: 32px; font-weight: 500; line-height: 1.6; color: #5b4a66; letter-spacing: 0.04em; }
+        #s07-stats { margin-top: 48px; display: flex; gap: 32px; }
+        .s07-stat { flex: 1; padding: 34px 40px; border-radius: 34px; background: #fffdfc; border: 3px solid #f0d6d8; box-shadow: 0 22px 56px rgba(35,12,51,0.08); }
+        .s07-stat .v { font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 96px; line-height: 1.05; color: #c2414a; letter-spacing: 0.02em; }
+        .s07-stat .v .num { display: inline-block; min-width: 1.15em; font-variant-numeric: tabular-nums; }
+        .s07-stat .v small { font-size: 46px; margin-left: 6px; }
+        .s07-stat .l { margin-top: 10px; font-size: 34px; font-weight: 500; letter-spacing: 0.06em; color: #230c33; }
+        #s07-team { position: absolute; left: 120px; top: 150px; width: 900px; height: 631px; border-radius: 36px; overflow: hidden;
+          border: 4px solid #fffdfc; box-shadow: 0 36px 90px rgba(35,12,51,0.16); }
+        #s07-team img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 40%; }
+        #s07-with { position: absolute; left: 160px; top: 728px; padding: 14px 36px; border-radius: 999px; background: #eb666c; color: #fffdfc;
+          font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 44px; letter-spacing: 0.08em; box-shadow: 0 18px 40px rgba(194,65,74,0.32); }
+        #s07-right { position: absolute; left: 1080px; top: 150px; width: 720px; }
+        #s07-bh { font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 96px; letter-spacing: 0.06em; }
+        #s07-bh em { font-style: normal; color: #d55c62; }
+        .s07-chip { margin-top: 22px; display: flex; align-items: center; gap: 16px; font-size: 40px; font-weight: 700; letter-spacing: 0.05em; }
+        .s07-chip .ic { width: 64px; height: 64px; border-radius: 20px; background: #e6f4f0; display: flex; align-items: center; justify-content: center; }
+        .s07-chip svg { width: 40px; height: 40px; }
+        #s07-rooms-l { margin-top: 44px; font-size: 30px; font-weight: 500; letter-spacing: 0.1em; color: #096b72; }
+        #s07-rooms { margin-top: 16px; display: flex; gap: 18px; }
+        .s07-room { width: 228px; }
+        .s07-room .ph { width: 228px; height: 168px; border-radius: 22px; overflow: hidden; border: 3px solid #fffdfc; box-shadow: 0 14px 34px rgba(35,12,51,0.12); }
+        .s07-room img { width: 100%; height: 100%; object-fit: cover; }
+        .s07-room .lb { margin-top: 10px; text-align: center; font-size: 30px; font-weight: 700; letter-spacing: 0.08em; }
+        .s07-fheart { position: absolute; width: 46px; height: 42px; }
+        #s07-end-l { position: absolute; left: 120px; top: 170px; width: 960px; }
+        #s07-mark { display: flex; align-items: center; gap: 14px; font-family: "Noto Serif CJK TC", serif; font-weight: 600; font-size: 34px; letter-spacing: 0.1em; }
+        #s07-mark .dot { width: 16px; height: 16px; border-radius: 50%; background: #eb666c; }
+        #s07-e1 { margin-top: 40px; font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 128px; letter-spacing: 0.05em; line-height: 1.15; }
+        #s07-e2 { margin-top: 26px; font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 60px; letter-spacing: 0.05em; color: #c2414a; }
+        #s07-e3 { margin-top: 22px; font-size: 40px; font-weight: 500; letter-spacing: 0.06em; color: #5b4a66; }
+        #s07-stage { position: absolute; left: 1150px; top: 210px; width: 650px; height: 620px; border-radius: 50%;
+          background: radial-gradient(circle, #fbe2e3 0%, #fbeff0 55%, rgba(251,239,240,0) 72%); }
+        #s07-m1 { position: absolute; left: 1250px; top: 400px; width: 280px; height: 262px; }
+        #s07-m2 { position: absolute; left: 1520px; top: 440px; width: 240px; height: 225px; }
+        #s07-bubble { position: absolute; left: 1210px; top: 230px; padding: 18px 34px; border-radius: 34px 34px 34px 8px; background: #fffdfc; border: 3px solid #a9dccf;
+          box-shadow: 0 18px 44px rgba(35,12,51,0.12); font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 46px; letter-spacing: 0.04em; color: #096b72; white-space: nowrap; }
+        .mascot { width: 100%; height: 100%; overflow: visible; }
+      </style>
+
+      <div id="s07-root" data-composition-id="s07" data-width="1920" data-height="1080" data-duration="24.728">
+        <div class="phase" id="s07-a">
+          <div class="s07-chapter" data-layout-allow-overlap><b data-layout-allow-overlap>06</b>交給我們</div>
+          <div id="s07-portrait"><img src="assets/img/dr-zhong.jpg" alt="鍾雲霓醫師" /></div>
+          <div id="s07-bio">
+            <div id="s07-name">鍾雲霓<small>醫師</small></div>
+            <div id="s07-roles">鍾雲霓外科診所院長　｜　日本大腸肛門醫學會會員<br />專注微創痔瘡手術</div>
+            <div id="s07-stats">
+              <div class="s07-stat" id="s07-st1"><div class="v"><span class="num" id="s07-count">0</span><small>年以上</small></div><div class="l">外科經驗</div></div>
+              <div class="s07-stat" id="s07-st2"><div class="v">近萬例</div><div class="l">微創痔瘡手術</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="phase" id="s07-b" style="opacity:0">
+          <div class="s07-chapter" data-layout-allow-overlap><b data-layout-allow-overlap>06</b>交給我們</div>
+          <div id="s07-team"><img src="assets/img/dr-hemor-02.jpg" alt="鍾雲霓醫療團隊" /></div>
+          <div id="s07-with">每一步，都陪著你</div>
+          <div id="s07-right">
+            <div id="s07-bh">交給<em>我們</em></div>
+            <div class="s07-chip" id="s07-c1"><span class="ic"><svg viewBox="0 0 40 40"><circle cx="14" cy="13" r="6" fill="#096b72" /><circle cx="27" cy="13" r="6" fill="#92d1c3" /><path d="M3 34 C 3 25, 9 21, 14 21 C 19 21, 25 25, 25 34 Z" fill="#096b72" /><path d="M18 34 C 18 26, 22 21, 27 21 C 32 21, 37 25, 37 34 Z" fill="#92d1c3" /></svg></span>全女性醫護團隊</div>
+            <div class="s07-chip" id="s07-c2"><span class="ic"><svg viewBox="0 0 40 40"><path d="M20 4 L33 9 V19 C33 28 27 34 20 36 C13 34 7 28 7 19 V9 Z" fill="#096b72" /><path d="M20 12 V26 M13 19 H27" stroke="#fffdfc" stroke-width="4" stroke-linecap="round" /></svg></span>麻醉專科醫師把關</div>
+            <div id="s07-rooms-l">從術前準備到恢復室</div>
+            <div id="s07-rooms">
+              <div class="s07-room" id="s07-r1"><div class="ph"><img src="assets/img/about-hemor-05.jpg" alt="" /></div><div class="lb">術前準備</div></div>
+              <div class="s07-room" id="s07-r2"><div class="ph"><img src="assets/img/about-hemor-06.jpg" alt="" /></div><div class="lb">手術</div></div>
+              <div class="s07-room" id="s07-r3"><div class="ph"><img src="assets/img/about-hemor-07.jpg" alt="" /></div><div class="lb">恢復室</div></div>
+            </div>
+          </div>
+          <svg class="s07-fheart" id="s07-fh1" style="left:900px; top:700px" viewBox="0 0 44 40"><path d="M22 38 C 6 27, 2 18, 6 11 C 10 4, 18 5, 22 12 C 26 5, 34 4, 38 11 C 42 18, 38 27, 22 38 Z" fill="#eb666c" /></svg>
+          <svg class="s07-fheart" id="s07-fh2" style="left:960px; top:640px; width:34px; height:31px" viewBox="0 0 44 40"><path d="M22 38 C 6 27, 2 18, 6 11 C 10 4, 18 5, 22 12 C 26 5, 34 4, 38 11 C 42 18, 38 27, 22 38 Z" fill="#f4a3a8" /></svg>
+          <svg class="s07-fheart" id="s07-fh3" style="left:860px; top:600px; width:28px; height:26px" viewBox="0 0 44 40"><path d="M22 38 C 6 27, 2 18, 6 11 C 10 4, 18 5, 22 12 C 26 5, 34 4, 38 11 C 42 18, 38 27, 22 38 Z" fill="#92d1c3" /></svg>
+        </div>
+
+        <div class="phase" id="s07-c" style="opacity:0">
+          <div id="s07-end-l">
+            <div id="s07-mark"><span class="dot"></span>鍾雲霓微創痔瘡診所</div>
+            <div id="s07-e1">痔瘡，<br />不用再忍</div>
+            <div id="s07-e2">先來門診，讓我們幫你看看</div>
+            <div id="s07-e3">再一起決定適合你的治療方式</div>
+          </div>
+          <div id="s07-stage"></div>
+          <div id="s07-m1"></div>
+          <div id="s07-m2"></div>
+          <div id="s07-bubble">男病人也歡迎哦！</div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const CUE = /*CUE*/{"a": 1.587, "count": 2.768, "st2": 4.149, "team": 6.971, "c2": 8.553, "rooms": 10.975, "r3": 12.055, "with": 12.856, "end": 14.978, "e2": 16.139, "e3": 18.22, "men": 21.503, "menB": 22.844, "lines": [[1.587, 4.099], [4.149, 6.921], [6.971, 10.925], [10.975, 14.928], [14.978, 18.17], [18.22, 21.453], [21.503, 23.475]], "speechEnd": 23.475, "dur": 24.728}/*END-CUE*/;
+          const tl = gsap.timeline({ paused: true });
+          const countEl = document.getElementById("s07-count");
+          const count = { v: 0 };
+
+          // two cushion mascots: coral with a hair bow, mint with a bow tie
+          function mascot(host, id, c0, c1, acc) {
+            host.innerHTML =
+              '<svg class="mascot" viewBox="0 0 160 150">' +
+              '<defs><radialGradient id="' + id + '-g" cx="40%" cy="35%" r="70%"><stop offset="0%" stop-color="' + c0 + '"/><stop offset="100%" stop-color="' + c1 + '"/></radialGradient></defs>' +
+              '<ellipse cx="80" cy="141" rx="46" ry="7" fill="rgba(35,12,51,0.10)"/>' +
+              '<g id="' + id + '-body">' +
+              '<path d="M80 18 C 128 18, 146 56, 146 86 C 146 120, 116 136, 80 136 C 44 136, 14 120, 14 86 C 14 56, 32 18, 80 18 Z" fill="url(#' + id + '-g)"/>' +
+              '<ellipse cx="54" cy="44" rx="17" ry="10" fill="#fff" opacity="0.38" transform="rotate(-25 54 44)"/>' +
+              '<ellipse cx="42" cy="98" rx="12" ry="7" fill="#f9b5ba"/><ellipse cx="118" cy="98" rx="12" ry="7" fill="#f9b5ba"/>' +
+              '<g id="' + id + '-eyes"><ellipse cx="58" cy="80" rx="7" ry="9" fill="#230c33"/><ellipse cx="102" cy="80" rx="7" ry="9" fill="#230c33"/><circle cx="60.5" cy="76" r="2.6" fill="#fff"/><circle cx="104.5" cy="76" r="2.6" fill="#fff"/></g>' +
+              '<g id="' + id + '-wink" opacity="0"><ellipse cx="58" cy="80" rx="7" ry="9" fill="#230c33"/><circle cx="60.5" cy="76" r="2.6" fill="#fff"/><path d="M94 82 Q102 74 110 82" fill="none" stroke="#230c33" stroke-width="4.5" stroke-linecap="round"/></g>' +
+              '<path d="M68 102 Q80 114 92 102" fill="none" stroke="#230c33" stroke-width="4.5" stroke-linecap="round"/>' +
+              (acc === "bow"
+                ? '<g><path d="M112 30 L134 18 L130 44 Z M112 30 L94 16 L96 42 Z" fill="#c2414a"/><circle cx="112" cy="30" r="6" fill="#d55c62"/></g>'
+                : '<g><path d="M80 130 L62 120 L62 140 Z M80 130 L98 120 L98 140 Z" fill="#096b72"/><circle cx="80" cy="130" r="5.5" fill="#0d5b61"/></g>') +
+              "</g></svg>";
+          }
+          mascot(document.getElementById("s07-m1"), "s07ma", "#f7979c", "#e85a61", "bow");
+          mascot(document.getElementById("s07-m2"), "s07mb", "#b6e6dc", "#6fbfb2", "tie");
+
+          // ---- A: Dr. 鍾 ----
+          tl.fromTo("#s07-a .s07-chapter", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.45);
+          tl.fromTo("#s07-portrait", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 1.0, ease: "power3.out" }, 0.4);
+          tl.fromTo("#s07-portrait img", { scale: 1.1 }, { scale: 1.0, duration: 7, ease: "sine.out" }, 0.4);
+          tl.fromTo("#s07-name", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, CUE.a - 0.3);
+          tl.fromTo("#s07-roles", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, CUE.a + 0.2);
+          // the count lands on 15 just as 「十五年」 is spoken
+          const C0 = Math.max(CUE.a + 0.35, CUE.count - 1.1);
+          tl.fromTo("#s07-st1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.6)" }, C0 - 0.15);
+          tl.to(count, { v: 15, duration: CUE.count - 0.05 - C0, ease: "power2.out", onUpdate: () => { countEl.textContent = String(Math.round(count.v)); } }, C0);
+          tl.fromTo("#s07-count", { scale: 0.7 }, { scale: 1, duration: 1.1, ease: "elastic.out(1, 0.5)" }, C0);
+          tl.fromTo("#s07-st2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "back.out(1.6)" }, CUE.st2);
+          tl.fromTo("#s07-st2 .v", { scale: 0.8 }, { scale: 1, duration: 0.8, ease: "elastic.out(1, 0.5)" }, CUE.st2 + 0.1);
+
+          // ---- A -> B: the team ----
+          const AB = CUE.team - 0.25;
+          tl.to("#s07-a", { opacity: 0, filter: "blur(16px)", duration: 0.7, ease: "sine.inOut" }, AB);
+          tl.fromTo("#s07-b", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out" }, AB + 0.1);
+          tl.fromTo("#s07-team", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.9, ease: "power3.out" }, AB + 0.15);
+          tl.fromTo("#s07-team img", { scale: 1.0 }, { scale: 1.08, duration: 8, ease: "none" }, AB + 0.15);
+          tl.fromTo("#s07-bh", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, AB + 0.3);
+          tl.fromTo("#s07-c1", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.55, ease: "back.out(1.6)" }, CUE.team + 0.3);
+          tl.fromTo("#s07-c2", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.55, ease: "back.out(1.6)" }, CUE.c2);
+          tl.fromTo("#s07-rooms-l", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.out" }, CUE.rooms);
+          [["#s07-r1", CUE.rooms + 0.15], ["#s07-r2", CUE.rooms + 0.6], ["#s07-r3", CUE.r3]].forEach(([s, t]) =>
+            tl.fromTo(s, { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "back.out(1.8)" }, t));
+          tl.fromTo("#s07-with", { opacity: 0, y: 20, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "back.out(2)" }, CUE.with);
+          [["#s07-fh1", 0], ["#s07-fh2", 0.3], ["#s07-fh3", 0.6]].forEach(([s, d], i) => {
+            tl.fromTo(s, { opacity: 0, scale: 0.3, y: 0 }, { opacity: 1, scale: 1, y: -40, duration: 0.6, ease: "back.out(2)" }, CUE.with + 0.4 + d);
+            tl.to(s, { opacity: 0, y: -170, x: i % 2 ? 20 : -14, duration: 1.4, ease: "sine.in" }, CUE.with + 1.0 + d);
+          });
+
+          // ---- B -> C: end card + "we see men too" ----
+          const BC = CUE.end - 0.25;
+          tl.to("#s07-b", { opacity: 0, filter: "blur(16px)", duration: 0.7, ease: "sine.inOut" }, BC);
+          tl.fromTo("#s07-c", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out" }, BC + 0.1);
+          tl.fromTo("#s07-mark", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, BC + 0.15);
+          tl.fromTo("#s07-e1", { opacity: 0, y: 46 }, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" }, CUE.end);
+          tl.fromTo("#s07-e2", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, CUE.e2);
+          tl.fromTo("#s07-e3", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, CUE.e3);
+          tl.fromTo("#s07-stage", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 1.0, ease: "power2.out" }, CUE.end + 0.2);
+          tl.fromTo("#s07-m1", { opacity: 0, y: 160, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "back.out(1.7)" }, CUE.e2 + 0.1);
+          tl.to("#s07-m1", { y: -16, duration: 0.3, ease: "power2.out", yoyo: true, repeat: 3 }, CUE.e2 + 1.0);
+          tl.fromTo("#s07-m2", { opacity: 0, x: 160, rotation: 25 }, { opacity: 1, x: 0, rotation: 0, duration: 0.8, ease: "back.out(1.8)" }, CUE.men);
+          tl.fromTo("#s07-bubble", { opacity: 0, scale: 0.4, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: "back.out(2.2)" }, CUE.menB - 0.2);
+          tl.set("#s07mb-eyes", { opacity: 0 }, CUE.menB + 0.2);
+          tl.set("#s07mb-wink", { opacity: 1 }, CUE.menB + 0.2);
+          tl.to("#s07-m2", { y: -22, duration: 0.28, ease: "power2.out", yoyo: true, repeat: 3 }, CUE.menB + 0.1);
+          tl.to("#s07-m1", { rotation: -8, transformOrigin: "50% 100%", duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 3 }, CUE.menB + 0.3);
+
+          window.__timelines["s07"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

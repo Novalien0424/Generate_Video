@@ -1,0 +1,94 @@
+{
+  "segment": "G21",
+  "model": "seedance-2.5-edit",
+  "created": "2026-10-04T15:29:20+00:00",
+  "refs": [
+    {
+      "file": "/Users/novalien0424/Projects/Generate_Video/videos/y-sin-embargo-mv/deliverables/character_refs/hy17club_face_front.png",
+      "role": "identity",
+      "character": "hsiaoyun",
+      "look": "hy17club",
+      "kind": "face",
+      "photoreal_face": false,
+      "approved": true,
+      "stylized": true,
+      "n": 1
+    },
+    {
+      "file": "/Users/novalien0424/Projects/Generate_Video/videos/y-sin-embargo-mv/restyle/refs_prepped/hy17club_face_front_fig_native_d5e580565007.png",
+      "role": "identity",
+      "character": "hsiaoyun",
+      "look": "hy17club",
+      "kind": "body",
+      "photoreal_face": false,
+      "approved": true,
+      "stylized": true,
+      "n": 2
+    },
+    {
+      "file": "/Users/novalien0424/Projects/Generate_Video/videos/y-sin-embargo-mv/deliverables/character_refs/hai_face_front.png",
+      "role": "identity",
+      "character": "hai",
+      "look": "hai",
+      "kind": "face",
+      "photoreal_face": false,
+      "approved": true,
+      "stylized": true,
+      "n": 3
+    },
+    {
+      "file": "/Users/novalien0424/Projects/Generate_Video/videos/y-sin-embargo-mv/restyle/refs_prepped/hai_face_front_fig_native_a1785b6ea768.png",
+      "role": "identity",
+      "character": "hai",
+      "look": "hai",
+      "kind": "body",
+      "photoreal_face": false,
+      "approved": true,
+      "stylized": true,
+      "n": 4
+    }
+  ],
+  "timeline": [
+    {
+      "shot": "N05",
+      "t0": 0.25,
+      "t1": 4.04,
+      "beat": "Over her shoulder from behind, low: she kneels on the wet pavement; in front of her the postcard of a grand theatre lies face up in a puddle beside the fallen recorder; Uncle Hai crouches to her eye level, picks up the recorder and taps it once with a finger.",
+      "proxies": "",
+      "events": [
+        "at 1.7 s he taps the recorder once"
+      ],
+      "camera": "medium, 50 mm, static",
+      "lighting": "Streetlamp amber as key on both; cold neon rim from the arcade; rain lit from above.",
+      "sing": "none"
+    },
+    {
+      "shot": "N06",
+      "t0": 4.04,
+      "t1": 6.42,
+      "beat": "Slow push in on her face in the amber streetlamp light, rain on her skin; she understands; her hand goes to her sternum, pressing; her eyes fill.",
+      "proxies": "",
+      "events": [],
+      "camera": "medium close, 50 mm, slow dolly in",
+      "lighting": "Amber key from the streetlamp, high left; cold rim from the arcade neon.",
+      "sing": "none"
+    },
+    {
+      "shot": "N07",
+      "t0": 6.42,
+      "t1": 8.38,
+      "beat": "Extreme low angle from the wet pavement: Uncle Hai rises, pulls his red scarf loose so the thin scar across his throat shows, and plays flat out, bellows stretched to their limit, eyes shut, his whole body in it; the streetlamp haloed in rain above him, his reflection in the puddles.",
+      "proxies": "",
+      "events": [],
+      "camera": "medium wide, 24 mm, slow dolly in",
+      "lighting": "Streetlamp amber from directly above, rain in the cone; neon rim; the mother-of-pearl buttons catching light.",
+      "sing": "none"
+    }
+  ],
+  "text": "EDIT\nEdit @Video1 into live-action footage: re-render every frame of @Video1 as a real 35 mm film recording of real people in an old Taipei apartment block and its covered arcade: iron-grille balconies with air-conditioner boxes and hanging laundry, rooftop water tanks, parked scooters, tiled walls, wet pavement, illegible neon; Uncle Hai's corner is a small triangular plaza with one streetlamp, a shuttered shop and a wooden stool. Change only surfaces: skin, hair, fabric, materials, light and lens rendering. Keep everything else in @Video1 exactly: every cut, every camera position, framing and move, every pose, hand and head position, every mouth opening and closing, and the timing of every movement. Left and right exactly as in @Video1; never mirror the image.\n\nSUBJECTS\nHsiao-yun at 17 on her first club night: long straight black hair worn down, a plain dark green sleeveless knee-length dress with a small keyhole neckline, black ballet flats; a small dark mole just below her left eye (on the right side of the image when she faces the lens), straight dark brows, large dark eyes with a slight downward tilt at the outer corners (@Image1 face, @Image2 clothes and hair).\nUncle Hai, a 73-year-old Taiwanese man, small and lean with a straight back, a deeply lined brown face, cropped white hair and sparse white stubble, heavy-lidded eyes, a thin pale scar across his throat half hidden by a dark red wool scarf, a worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes, and a battered black bandoneon with mother-of-pearl buttons (@Image3 face, @Image4 clothes and hair).\nUse those images only for identity, hair and clothes. Do not copy their grey background, flat studio light, or computer-rendered skin and hair.\nEach person appears once; no duplicated person.\n\nSCENE\nThe place is an old Taipei apartment block and its covered arcade: iron-grille balconies with air-conditioner boxes and hanging laundry, rooftop water tanks, parked scooters, tiled walls, wet pavement, illegible neon; Uncle Hai's corner is a small triangular plaza with one streetlamp, a shuttered shop and a wooden stool.\n\nSHOTS\nShot 1 (medium, 50 mm, static): over her shoulder from behind, low: she kneels on the wet pavement; in front of her the postcard of a grand theatre lies face up in a puddle beside the fallen recorder; Uncle Hai crouches to her eye level, picks up the recorder and taps it once with a finger. (at 1.7 s he taps the recorder once)\nShot 2 (medium close, 50 mm, slow dolly in): slow push in on her face in the amber streetlamp light, rain on her skin; she understands; her hand goes to her sternum, pressing; her eyes fill.\nShot 3 (medium wide, 24 mm, slow dolly in): extreme low angle from the wet pavement: Uncle Hai rises, pulls his red scarf loose so the thin scar across his throat shows, and plays flat out, bellows stretched to their limit, eyes shut, his whole body in it; the streetlamp haloed in rain above him, his reflection in the puddles.\n\nREAL-WORLD DETAIL\nLive-action feature film, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9, no text.\n\nCONSTRAINTS\nKeep it subtitle-free; no logo, no watermark; no background music. Any signs, neon and posters stay illegible.",
+  "override": false,
+  "lint": [
+    "WARN stylized face refs: bisect them once against the face filter before the batch"
+  ],
+  "chars": 3448
+}

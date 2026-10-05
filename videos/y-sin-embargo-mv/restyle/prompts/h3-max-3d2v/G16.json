@@ -1,0 +1,49 @@
+{
+  "segment": "G16",
+  "model": "h3-max-3d2v",
+  "created": "2026-10-04T15:29:20+00:00",
+  "refs": [],
+  "timeline": [
+    {
+      "shot": "N06",
+      "t0": 0.25,
+      "t1": 2.62,
+      "beat": "Slow push in on her face in the amber streetlamp light, rain on her skin; she understands; her hand goes to her sternum, pressing; her eyes fill.",
+      "proxies": "",
+      "events": [],
+      "camera": "medium close, 50 mm, slow dolly in",
+      "lighting": "Amber key from the streetlamp, high left; cold rim from the arcade neon.",
+      "sing": "none"
+    },
+    {
+      "shot": "N07",
+      "t0": 2.62,
+      "t1": 4.58,
+      "beat": "Extreme low angle from the wet pavement: Uncle Hai rises, pulls his red scarf loose so the thin scar across his throat shows, and plays flat out, bellows stretched to their limit, eyes shut, his whole body in it; the streetlamp haloed in rain above him, his reflection in the puddles.",
+      "proxies": "",
+      "events": [],
+      "camera": "medium wide, 24 mm, slow dolly in",
+      "lighting": "Streetlamp amber from directly above, rain in the cone; neon rim; the mother-of-pearl buttons catching light.",
+      "sing": "none"
+    },
+    {
+      "shot": "N08",
+      "t0": 4.58,
+      "t1": 6.5,
+      "beat": "Close, static: her face watching him off-screen left in the same amber light, rain on her lashes; the fear leaves her face by degrees; her lips part; she rises and stands up out of the top of the frame.",
+      "proxies": "",
+      "events": [],
+      "camera": "close, 85 mm, tilt",
+      "lighting": "Amber key, rain-lit; the neon rim.",
+      "sing": "none"
+    }
+  ],
+  "text": "Live-action footage of an old Taipei apartment block and its covered arcade: iron-grille balconies with air-conditioner boxes and hanging laundry, rooftop water tanks, parked scooters, tiled walls, wet pavement, illegible neon; Uncle Hai's corner is a small triangular plaza with one streetlamp, a shuttered shop and a wooden stool. Hsiao-yun at 17 on her first club night: long straight black hair worn down, a plain dark green sleeveless knee-length dress with a small keyhole neckline, black ballet flats; a small dark mole just below her left eye (on the right side of the image when she faces the lens), straight dark brows, large dark eyes with a slight downward tilt at the outer corners. Uncle Hai, a 73-year-old Taiwanese man, small and lean with a straight back, a deeply lined brown face, cropped white hair and sparse white stubble, heavy-lidded eyes, a thin pale scar across his throat half hidden by a dark red wool scarf, a worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes, and a battered black bandoneon with mother-of-pearl buttons. 0.2-2.6 s: Slow push in on her face in the amber streetlamp light, rain on her skin. 2.6-4.6 s: Uncle Hai rises, pulls his red scarf loose so the thin scar across his throat shows, and plays flat out, bellows stretched to their limit, eyes shut. 4.6-6.5 s: Her face watching him off-screen left in the same amber light, rain on her lashes. Look: 35 mm film, natural skin with pores, real fabric weave, practical light, soft haze in beams, shallow depth of field, fine grain. 3 shots, cut exactly where the video cuts.",
+  "override": false,
+  "lint": [
+    "ERROR no approved photoreal face ref on disk for hai, hy17club: run lookdev refs and approve (Blender renders pull the CG look into the video)",
+    "WARN no approved look plate (anchor) for this segment; references may impose another room",
+    "WARN prompt is 1597 chars; this model works best under 1200"
+  ],
+  "chars": 1597
+}

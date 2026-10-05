@@ -1,0 +1,37 @@
+{
+ "sid": "S48",
+ "window": {
+  "n": 90,
+  "grid": 90,
+  "pre": 0,
+  "post": 0,
+  "blend_first": 13,
+  "blend_last": 102,
+  "song_start": 198.83333333333334
+ },
+ "width": 864,
+ "height": 480,
+ "length": 90,
+ "pictures": [
+  {
+   "file": "refs/hai_face_front.png",
+   "look": "hai",
+   "kind": "face_front"
+  },
+  {
+   "file": "refs/hai_face_34.png",
+   "look": "hai",
+   "kind": "face_34"
+  },
+  {
+   "file": "refs/hai_body.png",
+   "look": "hai",
+   "kind": "body"
+  }
+ ],
+ "looks": {
+  "hai": [
+   "hai"
+  ]
+ }
+}

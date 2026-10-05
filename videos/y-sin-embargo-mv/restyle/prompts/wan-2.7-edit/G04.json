@@ -1,0 +1,25 @@
+{
+  "segment": "G04",
+  "model": "wan-2.7-edit",
+  "created": "2026-10-04T15:29:21+00:00",
+  "refs": [],
+  "timeline": [
+    {
+      "shot": "S04",
+      "t0": 0.25,
+      "t1": 2.67,
+      "beat": "Insert from slightly above the dinner table: the father's tired hands count banknotes into a tuition envelope; the mother's hands set a thermos of soup beside it; a rice cooker's orange pilot light at the frame edge.",
+      "proxies": "",
+      "events": [],
+      "camera": "close, 50 mm, static",
+      "lighting": "Fluorescent top light; one orange pilot light.",
+      "sing": "none"
+    }
+  ],
+  "text": "Turn this video into live-action footage of a small old Taipei apartment: a dinner table under a cold fluorescent ring light, a rice cooker, a narrow hallway, a study desk with a white LED desk lamp and stacks of workbooks, an iron-grille window; a cramped kitchen with a steel sink and a range hood with one small warm bulb: real people, real materials, real light. Keep framing, camera, poses, mouth movement and timing exactly. The father's tired hands count banknotes into a tuition envelope. Live-action feature film, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9, no text.",
+  "override": false,
+  "lint": [
+    "ERROR no approved look plate (anchor) for this segment; it is this route's only reference"
+  ],
+  "chars": 812
+}

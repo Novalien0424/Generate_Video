@@ -1,0 +1,28 @@
+subject_definitions:
+<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. <Picture 3> shows her face singing with the mouth open. Her long straight black hair in a low ponytail and her white cotton school blouse with the sleeves pushed up, navy box-pleat school skirt and flat black school shoes come from <Picture 4>.
+<Subject 2> is Mrs. Lin, Hsiao-yun's mother, a 52-year-old Taiwanese woman. Her face is exactly the face in <Picture 5> (front close-up): a small woman with a tired, kind face. Her short permed black hair and her plain pale-blue apron over a grey cardigan come from <Picture 6>.
+<Subject 3> is the location: a small old Taipei apartment: a dinner table under a cold fluorescent ring light, a rice cooker, a narrow hallway, a study desk with a white LED desk lamp and stacks of workbooks, an iron-grille window; a cramped kitchen with a steel sink and a range hood with one small warm bulb.
+
+summary:
+[reference generation] One continuous 5.17-second shot of a live-action film: <Subject 1>, <Subject 2> in <Subject 3>. Medium two-shot at eye level: the mother comes in with a thermos of soup, sets it on the desk and notices the flyer's corner under the workbook; she draws it out, looks at it, looks at her daughter, who does not look up; she folds the flyer smaller and puts it in her own apron pocket.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - her face from <Picture 1> and <Picture 2>, the small mole below her left eye, her long straight black hair in a low ponytail and her white cotton school blouse with the sleeves pushed up, navy box-pleat school skirt are retained exactly.
+<Subject 2> (appears in [Shot 1]): fully_preserved - her face from <Picture 5>, her tired, kind face, her short permed black hair and her plain pale-blue apron over a grey cardigan are retained exactly.
+<Subject 3> (appears in [Shot 1]): weak_reference - the location as described.
+
+detailed_description:
+The target video is real live-action feature-film footage, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9.
+[Shot 1] A medium shot, 50 mm lens, frontal two-shot, camera at eye level; the camera is locked off. In this shot: <Subject 1>, the 17-year-old woman with the face of <Picture 1>, the small mole below her left eye, her low black ponytail and white school blouse; <Subject 2>, the 52-year-old woman with the face of <Picture 5>, her tired, kind face, her short permed hair and pale-blue apron. Medium two-shot at eye level: the mother comes in with a thermos of soup, sets it on the desk and notices the flyer's corner under the workbook; she draws it out, looks at it, looks at her daughter, who does not look up; she folds the flyer smaller and puts it in her own apron pocket.
+Time of day: night. Palette: cold white, grey, steel.
+Lighting: Cold desk lamp; the thermos catches it; the mother half in darkness.
+Atmosphere: steam from the thermos.
+The action continues in one take to the last frame at 00:05.125.
+Everyone in the shot stays silent; lips rest closed, moving only with breath.
+Faces keep real skin texture with pores, fine hair and natural colour from the first frame to the last; every person keeps the same face, hair and clothes for the whole shot. Signs, neon and posters are soft and unreadable; the image is a clean film frame.
+
+overall_soundscape:
+A small apartment at night: the hum of a fridge and a fluorescent light, a television murmuring through the wall, rain against the window.
+
+non_diegetic_music:
+A slow Argentine tango: bandoneon, piano, double bass and strings with a wordless female vocalise, slow tempo with sudden swells.

@@ -1,0 +1,40 @@
+{
+  "segment": "G24",
+  "model": "h3-max-3d2v",
+  "created": "2026-10-04T15:29:20+00:00",
+  "refs": [],
+  "timeline": [
+    {
+      "shot": "S46",
+      "t0": 0.25,
+      "t1": 3.92,
+      "beat": "Close on hands from above: the mother's hand takes a tiny, soft, old folded flyer from her apron pocket and unfolds it on the table beside the phone, showing the microphone image; the father's hand sets down his chopsticks and two fingers tap twice on the table.",
+      "proxies": "The flyer has no legible text.",
+      "events": [
+        "at 2.2 s two fingers tap",
+        "at 2.6 s they tap again"
+      ],
+      "camera": "close, 85 mm, static",
+      "lighting": "Morning gold across the table; the phone's glow.",
+      "sing": "none"
+    },
+    {
+      "shot": "S47",
+      "t0": 3.92,
+      "t1": 7.75,
+      "beat": "Wide from the hallway in morning light: the whole table, the parents small and side by side, the phone, the fruit plate, the unfolded flyer, and her empty chair with her bowl covered by a plate.",
+      "proxies": "",
+      "events": [],
+      "camera": "wide, 35 mm, static",
+      "lighting": "Morning gold; the window open; the fluorescent off.",
+      "sing": "none"
+    }
+  ],
+  "text": "Live-action footage of a small old Taipei apartment: a dinner table under a cold fluorescent ring light, a rice cooker, a narrow hallway, a study desk with a white LED desk lamp and stacks of workbooks, an iron-grille window; a cramped kitchen with a steel sink and a range hood with one small warm bulb. Mrs. Lin nine years later, a small Taiwanese woman in her early sixties with a tired kind face, short permed hair gone grey, a plain pale-blue apron over a grey cardigan. Mr. Lin nine years later, a stocky Taiwanese man in his sixties, hair white at the temples, reading glasses pushed up on his forehead, a white singlet under an open plain olive shirt. 0.2-3.9 s: The mother's hand takes a tiny, soft, old folded flyer from her apron pocket and unfolds it on the table beside the phone, showing the microphone. The flyer has no legible text. 3.9-7.8 s: The whole table, the parents small and side by side, the phone, the fruit plate, the unfolded flyer, and her empty chair with her bowl covered by a. Look: 35 mm film, natural skin with pores, real fabric weave, practical light, soft haze in beams, shallow depth of field, fine grain. 2 shots, cut exactly where the video cuts.",
+  "override": false,
+  "lint": [
+    "ERROR no approved photoreal face ref on disk for father_coda, mother_coda: run lookdev refs and approve (Blender renders pull the CG look into the video)",
+    "WARN no approved look plate (anchor) for this segment; references may impose another room"
+  ],
+  "chars": 1186
+}

@@ -1,0 +1,248 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template id="s02-template">
+      <style>
+        @font-face { font-family: "Noto Sans CJK TC"; font-weight: 400; src: url("assets/fonts/sans-400.woff2") format("woff2"), local("Noto Sans CJK TC"); }
+        @font-face { font-family: "Noto Sans CJK TC"; font-weight: 500; src: url("assets/fonts/sans-500.woff2") format("woff2"), local("Noto Sans CJK TC Medium"); }
+        @font-face { font-family: "Noto Sans CJK TC"; font-weight: 700; src: url("assets/fonts/sans-700.woff2") format("woff2"), local("Noto Sans CJK TC Bold"); }
+        @font-face { font-family: "Noto Serif CJK TC"; font-weight: 600; src: url("assets/fonts/serif-600.woff2") format("woff2"), local("Noto Serif CJK TC SemiBold"); }
+        @font-face { font-family: "Noto Serif CJK TC"; font-weight: 700; src: url("assets/fonts/serif-700.woff2") format("woff2"), local("Noto Serif CJK TC Bold"); }
+        #s02-root { position: absolute; inset: 0; overflow: hidden; color: #230c33; font-family: "Noto Sans CJK TC", sans-serif; }
+        #s02-root .phase { position: absolute; inset: 0; }
+        .s02-chapter { position: absolute; left: 120px; top: 62px; font-size: 28px; font-weight: 500; letter-spacing: 0.16em; color: #096b72; }
+        .s02-chapter b { font-family: "Noto Serif CJK TC", serif; font-weight: 700; color: #c2414a; margin-right: 14px; }
+        #s02-diagram { position: absolute; left: 120px; top: 150px; width: 820px; height: 700px; border-radius: 36px;
+          background: #fbeff0; border: 2px solid #ebc9cc; box-shadow: 0 24px 60px rgba(35,12,51,0.08); overflow: hidden; }
+        #s02-diagram svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+        #s02-glow { position: absolute; left: 180px; top: 225px; width: 340px; height: 340px; border-radius: 50%;
+          background: radial-gradient(circle, rgba(235,102,108,0.45) 0%, rgba(235,102,108,0.12) 45%, rgba(235,102,108,0) 70%); }
+        #s02-text { position: absolute; left: 1030px; top: 190px; width: 780px; }
+        #s02-h { font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 96px; letter-spacing: 0.04em; }
+        #s02-p { margin-top: 30px; font-size: 40px; line-height: 1.6; font-weight: 400; color: #5b4a66; letter-spacing: 0.03em; }
+        #s02-p strong { font-weight: 700; color: #230c33; }
+        #s02-causes-label { margin-top: 44px; font-size: 28px; font-weight: 500; letter-spacing: 0.14em; color: #096b72; }
+        #s02-causes { margin-top: 18px; display: flex; gap: 18px; }
+        .s02-cause { padding: 14px 32px; border-radius: 999px; background: #fffdfc; border: 2px solid #ebc9cc;
+          font-size: 36px; font-weight: 500; letter-spacing: 0.06em; box-shadow: 0 12px 30px rgba(35,12,51,0.07); }
+        #s02-sag { margin-top: 34px; display: flex; align-items: center; gap: 18px; font-family: "Noto Serif CJK TC", serif;
+          font-weight: 600; font-size: 46px; color: #c2414a; letter-spacing: 0.04em; }
+        #s02-sag svg { width: 64px; height: 30px; }
+        #s02-bh { position: absolute; left: 120px; top: 130px; font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 80px; letter-spacing: 0.04em; }
+        #s02-bh em { font-style: normal; color: #d55c62; }
+        #s02-grades { position: absolute; left: 120px; right: 120px; top: 290px; display: flex; gap: 32px; }
+        .s02-card { position: relative; flex: 1; height: 520px; border-radius: 34px; background: #fffdfc; border: 3px solid #f0d6d8;
+          box-shadow: 0 20px 50px rgba(35,12,51,0.07); padding: 30px 30px 0; will-change: transform, opacity; }
+        .s02-card .gname { font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 50px; letter-spacing: 0.06em; }
+        .s02-card .gname span { color: #d55c62; }
+        .s02-card .mini { display: block; width: 100%; height: 280px; margin-top: 14px; border-radius: 22px; background: #fbeff0; overflow: visible; }
+        .s02-card .gdesc { margin-top: 24px; font-size: 34px; line-height: 1.45; font-weight: 500; letter-spacing: 0.03em; color: #230c33; }
+        .s02-ring { position: absolute; inset: -3px; border-radius: 34px; border: 4px solid #eb666c; opacity: 0; pointer-events: none; }
+      </style>
+
+      <div id="s02-root" data-composition-id="s02" data-width="1920" data-height="1080" data-duration="24.141">
+        <div class="phase" id="s02-a">
+          <div class="s02-chapter" data-layout-allow-overlap><b data-layout-allow-overlap>01</b>認識痔瘡</div>
+          <div id="s02-diagram">
+            <div id="s02-glow"></div>
+            <svg viewBox="0 0 820 700" aria-hidden="true">
+              <path d="M150 40 L290 40 L290 470 Q 290 520 240 520 L 200 520 Q 150 520 150 470 Z" fill="#f4c6ca" stroke="#e8b3b8" stroke-width="3" />
+              <path d="M410 40 L550 40 L550 470 Q 550 520 500 520 L 460 520 Q 410 520 410 470 Z" fill="#f4c6ca" stroke="#e8b3b8" stroke-width="3" />
+              <rect x="290" y="40" width="120" height="480" fill="#fcfaf9" />
+              <line x1="290" y1="40" x2="290" y2="490" stroke="#e8b3b8" stroke-width="3" />
+              <line x1="410" y1="40" x2="410" y2="490" stroke="#e8b3b8" stroke-width="3" />
+              <line x1="70" y1="520" x2="640" y2="520" stroke="#5b4a66" stroke-width="3" stroke-dasharray="10 10" />
+              <text x="652" y="530" font-size="30" font-weight="500" fill="#5b4a66" font-family="Noto Sans CJK TC, sans-serif">肛門口</text>
+              <path d="M350 150 L350 70" stroke="#096b72" stroke-width="4" stroke-linecap="round" />
+              <path d="M336 86 L350 68 L364 86" fill="none" stroke="#096b72" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              <text x="372" y="118" font-size="28" font-weight="500" fill="#096b72" font-family="Noto Sans CJK TC, sans-serif">往直腸</text>
+              <g id="s02-cushions">
+                <ellipse cx="312" cy="380" rx="30" ry="52" fill="#eb666c" />
+                <ellipse cx="388" cy="345" rx="30" ry="52" fill="#eb666c" />
+                <ellipse cx="314" cy="455" rx="24" ry="34" fill="#ef8187" />
+                <ellipse cx="304" cy="360" rx="7" ry="13" fill="#f7b4b8" />
+                <ellipse cx="380" cy="325" rx="7" ry="13" fill="#f7b4b8" />
+                <circle cx="304" cy="384" r="3.6" fill="#230c33" /><circle cx="320" cy="384" r="3.6" fill="#230c33" />
+                <circle cx="380" cy="349" r="3.6" fill="#230c33" /><circle cx="396" cy="349" r="3.6" fill="#230c33" />
+                <path class="s02-cface-happy" d="M306 394 Q312 400 318 394 M382 359 Q388 365 394 359" fill="none" stroke="#230c33" stroke-width="2.6" stroke-linecap="round" />
+                <path class="s02-cface-tired" d="M306 398 Q312 393 318 398 M382 363 Q388 358 394 363" fill="none" stroke="#230c33" stroke-width="2.6" stroke-linecap="round" opacity="0" />
+              </g>
+              <path id="s02-leader" d="M420 360 C 500 360, 520 300, 600 300" fill="none" stroke="#230c33" stroke-width="3" stroke-linecap="round" />
+              <circle cx="420" cy="360" r="7" fill="#230c33" />
+              <text x="560" y="262" font-size="34" font-weight="700" fill="#230c33" font-family="Noto Sans CJK TC, sans-serif">肛門墊</text>
+              <text x="560" y="345" font-size="27" font-weight="500" fill="#5b4a66" font-family="Noto Sans CJK TC, sans-serif">血管＋軟組織</text>
+            </svg>
+          </div>
+          <div id="s02-text">
+            <div id="s02-h">痔瘡是什麼？</div>
+            <div id="s02-p">肛門裡的<strong>血管與軟組織</strong>，<br />隨著時間慢慢鬆弛、下垂。</div>
+            <div id="s02-causes-label">常見的原因</div>
+            <div id="s02-causes">
+              <div class="s02-cause" id="s02-c1">排便</div>
+              <div class="s02-cause" id="s02-c2">懷孕生產</div>
+              <div class="s02-cause" id="s02-c3">年紀</div>
+            </div>
+            <div id="s02-sag"><svg viewBox="0 0 64 30"><path d="M4 15 L56 15 M44 4 L58 15 L44 26" fill="none" stroke="#c2414a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></svg>慢慢鬆弛，形成痔瘡</div>
+          </div>
+        </div>
+
+        <div class="phase" id="s02-b" style="opacity:0">
+          <div class="s02-chapter" data-layout-allow-overlap><b data-layout-allow-overlap>01</b>認識痔瘡</div>
+          <div id="s02-bh">依脫出程度，分成<em>四級</em></div>
+          <div id="s02-grades">
+            <div class="s02-card" id="s02-g1"><div class="s02-ring"></div>
+              <div class="gname">第<span>一</span>級</div>
+              <svg class="mini" viewBox="0 0 300 240">
+                <rect x="40" y="0" width="80" height="150" rx="26" fill="#f4c6ca" /><rect x="180" y="0" width="80" height="150" rx="26" fill="#f4c6ca" />
+                <rect x="120" y="0" width="60" height="150" fill="#fcfaf9" />
+                <line x1="14" y1="150" x2="286" y2="150" stroke="#5b4a66" stroke-width="3" stroke-dasharray="8 8" />
+                <g id="s02-g1-blob">
+                  <ellipse cx="150" cy="96" rx="27" ry="30" fill="#eb666c" />
+                  <circle cx="141" cy="92" r="3.4" fill="#230c33" /><circle cx="159" cy="92" r="3.4" fill="#230c33" />
+                  <path d="M143 103 Q150 110 157 103" fill="none" stroke="#230c33" stroke-width="2.8" stroke-linecap="round" />
+                  <ellipse cx="135" cy="101" rx="4.5" ry="2.6" fill="#f9b5ba" /><ellipse cx="165" cy="101" rx="4.5" ry="2.6" fill="#f9b5ba" />
+                </g>
+              </svg>
+              <div class="gdesc">不會脫出</div>
+            </div>
+            <div class="s02-card" id="s02-g2"><div class="s02-ring"></div>
+              <div class="gname">第<span>二</span>級</div>
+              <svg class="mini" viewBox="0 0 300 240">
+                <rect x="40" y="0" width="80" height="150" rx="26" fill="#f4c6ca" /><rect x="180" y="0" width="80" height="150" rx="26" fill="#f4c6ca" />
+                <rect x="120" y="0" width="60" height="150" fill="#fcfaf9" />
+                <line x1="14" y1="150" x2="286" y2="150" stroke="#5b4a66" stroke-width="3" stroke-dasharray="8 8" />
+                <g id="s02-g2-blob">
+                  <ellipse cx="150" cy="158" rx="28" ry="30" fill="#eb666c" />
+                  <circle cx="141" cy="153" r="3.6" fill="#230c33" /><circle cx="159" cy="153" r="3.6" fill="#230c33" />
+                  <ellipse cx="150" cy="167" rx="3.6" ry="4.6" fill="#230c33" />
+                  <ellipse cx="135" cy="162" rx="4.5" ry="2.6" fill="#f9b5ba" /><ellipse cx="165" cy="162" rx="4.5" ry="2.6" fill="#f9b5ba" />
+                </g>
+                <path id="s02-g2-arrow" d="M214 214 C 262 196, 262 132, 214 112" fill="none" stroke="#096b72" stroke-width="5" stroke-linecap="round" />
+                <path id="s02-g2-head" d="M230 104 L212 111 L224 127" fill="none" stroke="#096b72" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <div class="gdesc">排便時脫出，<br />會自己縮回去</div>
+            </div>
+            <div class="s02-card" id="s02-g3"><div class="s02-ring"></div>
+              <div class="gname">第<span>三</span>級</div>
+              <svg class="mini" viewBox="0 0 300 240">
+                <rect x="40" y="0" width="80" height="150" rx="26" fill="#f4c6ca" /><rect x="180" y="0" width="80" height="150" rx="26" fill="#f4c6ca" />
+                <rect x="120" y="0" width="60" height="150" fill="#fcfaf9" />
+                <line x1="14" y1="150" x2="286" y2="150" stroke="#5b4a66" stroke-width="3" stroke-dasharray="8 8" />
+                <g id="s02-g3-blob">
+                  <ellipse cx="150" cy="178" rx="30" ry="30" fill="#eb666c" />
+                  <path d="M137 168 L145 173 L137 178 M163 168 L155 173 L163 178" fill="none" stroke="#230c33" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M140 189 Q145 184 150 189 Q155 194 160 189" fill="none" stroke="#230c33" stroke-width="2.6" stroke-linecap="round" />
+                  <path d="M176 150 C 171 159, 170 164, 174 167 C 179 167, 180 161, 176 150 Z" fill="#9bd3e8" />
+                </g>
+                <path id="s02-g3-push" d="M226 228 L226 172 M212 188 L226 170 L240 188" fill="none" stroke="#c2414a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                <text x="196" y="238" font-size="22" font-weight="700" fill="#c2414a" font-family="Noto Sans CJK TC, sans-serif">手推</text>
+              </svg>
+              <div class="gdesc">要用手<br />才推得回去</div>
+            </div>
+            <div class="s02-card" id="s02-g4"><div class="s02-ring"></div>
+              <div class="gname">第<span>四</span>級</div>
+              <svg class="mini" viewBox="0 0 300 240">
+                <rect x="40" y="0" width="80" height="150" rx="26" fill="#f4c6ca" /><rect x="180" y="0" width="80" height="150" rx="26" fill="#f4c6ca" />
+                <rect x="120" y="0" width="60" height="150" fill="#fcfaf9" />
+                <line x1="14" y1="150" x2="286" y2="150" stroke="#5b4a66" stroke-width="3" stroke-dasharray="8 8" />
+                <g id="s02-g4-blob">
+                  <ellipse cx="150" cy="186" rx="36" ry="34" fill="#eb666c" />
+                  <path d="M134 178 Q140 184 146 178 M154 178 Q160 184 166 178" fill="none" stroke="#230c33" stroke-width="2.8" stroke-linecap="round" />
+                  <path d="M142 198 Q150 192 158 198" fill="none" stroke="#230c33" stroke-width="2.8" stroke-linecap="round" />
+                </g>
+                <path class="s02-tear" id="s02-tear1" d="M137 186 C 133 194, 133 199, 137 201 C 141 199, 141 194, 137 186 Z" fill="#9bd3e8" opacity="0" />
+                <path class="s02-tear" id="s02-tear2" d="M163 186 C 159 194, 159 199, 163 201 C 167 199, 167 194, 163 186 Z" fill="#9bd3e8" opacity="0" />
+                <circle cx="240" cy="196" r="22" fill="#c2414a" />
+                <path d="M231 187 L249 205 M249 187 L231 205" stroke="#fffdfc" stroke-width="4.5" stroke-linecap="round" />
+              </svg>
+              <div class="gdesc">一直卡在外面，<br />怎麼推都推不回去</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const CUE = /*CUE*/{"a": 0.425, "cause1": 5.046, "cause2": 5.506, "cause3": 6.426, "sag": 7.167, "b": 9.481, "g1": 11.682, "g2": 13.002, "back": 15.023, "g3": 16.703, "g4": 19.024, "g4b": 20.365, "lines": [[0.425, 4.736], [4.786, 8.477], [9.481, 11.632], [11.682, 12.952], [13.002, 14.973], [15.023, 16.653], [16.703, 18.974], [19.024, 23.716]], "speechEnd": 23.716, "dur": 24.141}/*END-CUE*/;
+          const tl = gsap.timeline({ paused: true });
+          const leader = document.querySelector("#s02-leader");
+          const L = leader.getTotalLength() * 1.05;
+          leader.style.strokeDasharray = L;
+          leader.style.strokeDashoffset = L;
+
+          // ---- Phase A: what a hemorrhoid is ----
+          tl.fromTo("#s02-a .s02-chapter", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.45);
+          tl.fromTo("#s02-diagram", { opacity: 0, y: 40, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: "power3.out" }, 0.35);
+          tl.fromTo("#s02-h", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.55);
+          tl.fromTo("#s02-cushions", { opacity: 0, scale: 0.5, svgOrigin: "350 400" }, { opacity: 1, scale: 1, svgOrigin: "350 400", duration: 0.9, ease: "back.out(1.6)" }, CUE.a + 0.6);
+          tl.fromTo("#s02-glow", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 1.2, ease: "power2.out" }, CUE.a + 0.7);
+          tl.to(leader, { strokeDashoffset: 0, duration: 0.7, ease: "power2.out" }, CUE.a + 1.2);
+          tl.fromTo("#s02-diagram text", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, CUE.a + 1.6);
+          tl.fromTo("#s02-p", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, CUE.a + 1.4);
+          tl.fromTo("#s02-causes-label", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.out" }, CUE.cause1 - 0.4);
+          [["#s02-c1", CUE.cause1], ["#s02-c2", CUE.cause2], ["#s02-c3", CUE.cause3]].forEach(([s, t]) =>
+            tl.fromTo(s, { opacity: 0, scale: 0.5, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: "back.out(1.8)" }, t));
+          // slow push-in on the diagram while it is explained (camera life during the hold)
+          tl.fromTo("#s02-diagram", { scale: 1 }, { scale: 1.045, duration: CUE.b - 0.3 - (CUE.a + 1.5), ease: "none", immediateRender: false }, CUE.a + 1.5);
+          tl.fromTo("#s02-text", { x: 0 }, { x: -18, duration: CUE.b - 0.3 - (CUE.a + 1.5), ease: "none", immediateRender: false }, CUE.a + 1.5);
+          // the cushions breathe softly while the anatomy is explained (sine-wave-loop, finite)
+          const BR0 = CUE.a + 2.0, BR = 0.7;
+          const brN = Math.max(1, Math.floor((CUE.sag - BR0) / BR) - 1);
+          tl.fromTo("#s02-cushions", { scale: 1, svgOrigin: "350 400" }, { scale: 1.045, svgOrigin: "350 400", duration: BR, ease: "sine.inOut", yoyo: true, repeat: brN % 2 ? brN : brN - 1, immediateRender: false }, BR0);
+          tl.fromTo("#s02-glow", { scale: 1 }, { scale: 1.12, duration: BR, ease: "sine.inOut", yoyo: true, repeat: brN % 2 ? brN : brN - 1, immediateRender: false }, BR0);
+          // cushions slacken and look tired ("慢慢鬆弛")
+          tl.to("#s02-cushions", { y: 26, scaleY: 1.08, svgOrigin: "350 400", duration: 1.4, ease: "sine.inOut" }, CUE.sag);
+          tl.to("#s02-glow", { y: 26, duration: 1.4, ease: "sine.inOut" }, CUE.sag);
+          tl.to("#s02-cushions .s02-cface-happy", { opacity: 0, duration: 0.3 }, CUE.sag + 0.3);
+          tl.to("#s02-cushions .s02-cface-tired", { opacity: 1, duration: 0.3 }, CUE.sag + 0.3);
+          tl.fromTo("#s02-sag", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.7, ease: "power3.out" }, CUE.sag + 0.1);
+
+          // ---- A -> B ----
+          const AB = CUE.b - 0.3;
+          tl.to("#s02-a", { opacity: 0, filter: "blur(16px)", duration: 0.7, ease: "sine.inOut" }, AB);
+          tl.fromTo("#s02-b", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out" }, AB + 0.1);
+          tl.fromTo("#s02-bh", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, AB + 0.25);
+          ["#s02-g1", "#s02-g2", "#s02-g3", "#s02-g4"].forEach((s, i) =>
+            tl.fromTo(s, { opacity: 0, y: 50, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power3.out" }, AB + 0.7 + i * 0.1));
+
+          // slow push-in on the grade row keeps the held frames alive
+          tl.fromTo("#s02-grades", { scale: 1 }, { scale: 1.035, transformOrigin: "50% 40%", duration: CUE.dur - AB - 0.7, ease: "none" }, AB + 0.7);
+          const cues = [CUE.g1, CUE.g2, CUE.g3, CUE.g4];
+          const cards = ["#s02-g1", "#s02-g2", "#s02-g3", "#s02-g4"];
+          cues.forEach((t, i) => {
+            cards.forEach((c, j) => {
+              if (j === i) {
+                tl.to(c, { opacity: 1, y: -14, scale: 1.03, duration: 0.5, ease: "back.out(1.6)" }, t);
+                tl.to(c + " .s02-ring", { opacity: 1, duration: 0.4, ease: "power1.out" }, t);
+              } else {
+                tl.to(c, { opacity: 0.5, y: 0, scale: 1, duration: 0.5, ease: "power2.out" }, t);
+                tl.to(c + " .s02-ring", { opacity: 0, duration: 0.3, ease: "power1.out" }, t);
+              }
+            });
+          });
+          // grade 1: a happy little hop
+          tl.to("#s02-g1-blob", { y: -10, duration: 0.25, ease: "power2.out", yoyo: true, repeat: 3 }, CUE.g1 + 0.2);
+          // grade 2: slips out (surprised), then pops back on 「但是會自己縮回去」
+          tl.fromTo("#s02-g2-blob", { y: -40 }, { y: 0, duration: 0.8, ease: "power2.inOut" }, CUE.g2 + 0.2);
+          tl.to("#s02-g2-blob", { y: -40, duration: 0.7, ease: "back.out(1.6)" }, CUE.back + 0.1);
+          tl.fromTo(["#s02-g2-arrow", "#s02-g2-head"], { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.out" }, CUE.back);
+          // grade 3: a push from below
+          tl.fromTo("#s02-g3-push", { y: 14 }, { y: -6, duration: 0.35, ease: "power2.out", yoyo: true, repeat: 3 }, CUE.g3 + 0.3);
+          tl.fromTo("#s02-g3-blob", { y: 0 }, { y: -8, duration: 0.35, ease: "power2.out", yoyo: true, repeat: 3, immediateRender: false }, CUE.g3 + 0.35);
+          // grade 4: stuck and crying (finite tear drops), then a little shiver on 「怎麼推」
+          ["#s02-tear1", "#s02-tear2"].forEach((s, i) => {
+            tl.fromTo(s, { opacity: 1, y: 0 }, { opacity: 0, y: 24, duration: 0.8, ease: "power1.in", repeat: 3, immediateRender: false }, CUE.g4 + 0.3 + i * 0.35);
+          });
+          tl.fromTo("#s02-g4-blob", { x: -3 }, { x: 3, duration: 0.09, ease: "none", yoyo: true, repeat: 13 }, CUE.g4b);
+          tl.to(cards, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power2.out" }, CUE.speechEnd + 0.1);
+          tl.to(".s02-ring", { opacity: 0, duration: 0.4, ease: "power1.out" }, CUE.speechEnd + 0.1);
+
+          window.__timelines["s02"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

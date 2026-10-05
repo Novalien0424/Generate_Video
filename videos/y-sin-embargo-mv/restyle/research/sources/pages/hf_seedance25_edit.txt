@@ -1,0 +1,161 @@
+URL: https://docs.higgsfield.ai/docs/models/seedance-2-5/video-edit
+CAPTURED_UTC: 2026-10-04T14:32:26Z
+-----
+[newtab] Opened tab 71 → https://docs.higgsfield.ai/docs/models/seedance-2-5/video-edit
+
+[wait] Network idle
+
+[text] --- BEGIN UNTRUSTED EXTERNAL CONTENT (source: https://docs.higgsfield.ai/docs/models/seedance-2-5/video-edit) ---
+Documentation IndexFetch the complete documentation index at: /docs/llms.txtUse this file to discover all available pages before exploring further.Skip to main contentHiggsfield API Docs home pageSearch...⌘KAsk Assistant⌘IStatusSupportGet API keyGet API keySearch...NavigationSeedance 2.5Seedance 2.5 — Video edit APIGet startedOverviewQuickstartAuthenticationHow the API worksModel API referenceOverviewImageVideoOverviewGenjutsuSeedance 2.0Seedance 2.5OverviewText to videoImage to videoReference to videoVideo editVideo extendKling 2.5 TurboKling 2.6Kling 2.6 Motion ControlKling 3.0Kling 3.0 Motion ControlKling O3Kling OmniHappy Horse 1.0HappyHorse 1.1Wan 3.0Wan 3.0 PrimeCinema Studio 4.0LTX-2.5MiniMax H3Hailuo 2.3PixVerse V6Wan 2.6Wan 2.7Grok Imagine Video 1.5Core conceptsRequests and lifecycleIdempotent requestsPollingWebhooksFile uploadsErrors and retriesRate limitsBilling and retentionSDKsClient librariesOrganizationsOverviewManaging membersAPI referenceAPI referenceGETGet request statusPOSTCancel a queued requestResourcesFAQSupportcloseOn this pageUsage notesQuick startInput schemaResponseSeedance 2.5Seedance 2.5 — Video edit APICopy pageCopy pageVideo edit with Seedance 2.5: request parameters, examples and response handling.Copy pageCopy page
+← Seedance 2.5
+Endpoint: POST https://api.higgsfield.ai/bytedance/seedance-2.5/video-edit
+Endpoint ID: bytedance/seedance-2.5/video-edit
+▶Open API PlaygroundSeedance 2.5 · Video edit↗
+​Usage notes
+Use publicly accessible media URLs; asset:// references are rejected for these endpoints.
+The source video_url counts toward the 10-video limit, so include at most 9 additional video_urls. At most 50 media items are accepted across the source video and all reference arrays.
+Videos and audio may be trimmed or padded during preprocessing to fit their respective 30-second total budgets. Output framing follows the source video.
+Do not send duration: this endpoint derives output duration from the processed source video. The main video is normalized to at least 4 seconds.
+​Quick start
+Replace the example media URLs with publicly accessible URLs for your own files before submitting.
+cURLPythonTypeScriptcurl --request POST \
+--url https://api.higgsfield.ai/bytedance/seedance-2.5/video-edit \
+--header "Authorization: Key ${HF_API_KEY_ID}:${HF_API_KEY_SECRET}" \
+--header "Content-Type: application/json" \
+--header "Idempotency-Key: ${IDEMPOTENCY_KEY}" \
+--data '{
+"prompt": "A cinematic wide shot of ocean waves at sunset, with gentle camera movement.",
+"video_url": "https://example.com/input.mp4"
+}'
+import higgsfield_client
+arguments = (
+{'prompt': 'A cinematic wide shot of ocean waves at sunset, with gentle camera '
+'movement.',
+'video_url': 'https://example.com/input.mp4'}
+)
+result = higgsfield_client.subscribe(
+"bytedance/seedance-2.5/video-edit",
+arguments=arguments,
+)
+print(result["video"]["url"])
+import { config, higgsfield } from "@higgsfield/client/v2";
+config({ credentials: process.env.HF_CREDENTIALS });
+const result = await higgsfield.subscribe("bytedance/seedance-2.5/video-edit", {
+input:
+{
+"prompt": "A cinematic wide shot of ocean waves at sunset, with gentle camera movement.",
+"video_url": "https://example.com/input.mp4"
+},
+withPolling: true,
+});
+if (result.status === "completed") {
+console.log(result.video?.url);
+}
+​Input schema
+​promptstringrequiredWrite your prompt here
+Minimum characters: 1.
+​video_urlstringrequiredPublic URL of the source video.
+Format: uri.
+​audio_urlsarrayOrdered public audio reference URLs.
+Minimum items: 1.
+Maximum items: 10.
+Each item: string. Format: uri.
+​image_urlsarrayOrdered public image reference URLs.
+Minimum items: 1.
+Maximum items: 30.
+Each item: string. Format: uri.
+​resolutionstringdefault:"720p"Output resolution tier.
+Allowed values: "480p", "720p", "1080p".
+​video_urlsarrayOrdered public video reference URLs.
+Minimum items: 1.
+Maximum items: 10.
+Each item: string. Format: uri.
+​bitrate_modestringdefault:"high"Allowed values: "standard", "high".
+​generate_audiobooleandefault:"true"Generate audio with the video.
+Complete JSON schema{
+"type": "object",
+"required": [
+"prompt",
+"video_url"
+],
+"properties": {
+"prompt": {
+"type": "string",
+"minLength": 1,
+"description": "Write your prompt here"
+},
+"video_url": {
+"type": "string",
+"format": "uri"
+},
+"audio_urls": {
+"type": "array",
+"items": {
+"type": "string",
+"format": "uri"
+},
+"maxItems": 10,
+"minItems": 1
+},
+"image_urls": {
+"type": "array",
+"items": {
+"type": "string",
+"format": "uri"
+},
+"maxItems": 30,
+"minItems": 1
+},
+"resolution": {
+"enum": [
+"480p",
+"720p",
+"1080p"
+],
+"type": "string",
+"default": "720p"
+},
+"video_urls": {
+"type": "array",
+"items": {
+"type": "string",
+"format": "uri"
+},
+"maxItems": 10,
+"minItems": 1
+},
+"bitrate_mode": {
+"enum": [
+"standard",
+"high"
+],
+"type": "string",
+"default": "high"
+},
+"generate_audio": {
+"type": "boolean",
+"default": true
+}
+},
+"additionalProperties": false
+}
+​Response
+Submission returns a request handle. Poll status_url until status is completed, or use webhooks.
+Accepted{
+"status": "queued",
+"request_id": "REQUEST_ID",
+"status_url": "https://api.higgsfield.ai/requests/REQUEST_ID/status",
+"cancel_url": "https://api.higgsfield.ai/requests/REQUEST_ID/cancel"
+}
+A completed response includes the following output fields:
+{
+"status": "completed",
+"request_id": "REQUEST_ID",
+"video": {
+"url": "https://example.com/output.mp4"
+}
+}
+See idempotent requests, polling, request errors and authentication for shared request handling.Related topicsSeedance 2.5 APISeedance 2.5 — Image to video APISeedance 2.5 — Reference to video APISeedance 2.5 — Text to video APISeedance 2.5 — Video extend APIWas this page helpful?YesNoSeedance 2.5 — Reference to video APIPreviousSeedance 2.5 — Video extend APINextxinstagramdiscordyoutubePowered byThis documentation is built and hosted on Mintlify, a developer documentation platformAssistantResponses are generated using AI and may contain mistakes.
+--- END UNTRUSTED EXTERNAL CONTENT ---
+
+[closetab] Closed tab

@@ -1,0 +1,42 @@
+{
+ "sid": "S22",
+ "window": {
+  "n": 115,
+  "grid": 124,
+  "pre": 4,
+  "post": 5,
+  "blend_first": 9,
+  "blend_last": 132,
+  "song_start": 82.04166666666667
+ },
+ "width": 864,
+ "height": 480,
+ "length": 124,
+ "pictures": [
+  {
+   "file": "refs/hy17club_face_front.png",
+   "look": "hy17club",
+   "kind": "face_front"
+  },
+  {
+   "file": "refs/hy17club_face_34.png",
+   "look": "hy17club",
+   "kind": "face_34"
+  },
+  {
+   "file": "refs/hy17club_sing.png",
+   "look": "hy17club",
+   "kind": "sing"
+  },
+  {
+   "file": "refs/hy17club_body.png",
+   "look": "hy17club",
+   "kind": "body"
+  }
+ ],
+ "looks": {
+  "hsiaoyun": [
+   "hy17club"
+  ]
+ }
+}

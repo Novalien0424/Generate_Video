@@ -1,0 +1,27 @@
+{
+  "segment": "G01",
+  "model": "wan-2.7-edit",
+  "created": "2026-10-04T15:29:21+00:00",
+  "refs": [],
+  "timeline": [
+    {
+      "shot": "S01",
+      "t0": 0.25,
+      "t1": 5.83,
+      "beat": "Night rain over an old Taipei apartment block; the camera cranes down from rooftop water tanks past a wall of iron-grille windows, most dark or flickering blue with television, and settles on one fourth-floor window lit by a single cold-white desk lamp.",
+      "proxies": "Small window shapes are real apartment windows with curtains, clutter and TV glow.",
+      "events": [
+        "at 4.8 s the camera settles and holds on the lit window"
+      ],
+      "camera": "extreme wide, 28 mm, crane down",
+      "lighting": "Night; blue TV flicker in scattered windows; cold-white LED in hers; teal and magenta neon spill in the rain.",
+      "sing": "none"
+    }
+  ],
+  "text": "Turn this video into live-action footage of an old Taipei apartment block and its covered arcade: iron-grille balconies with air-conditioner boxes and hanging laundry, rooftop water tanks, parked scooters, tiled walls, wet pavement, illegible neon; Uncle Hai's corner is a small triangular plaza with one streetlamp, a shuttered shop and a wooden stool: real people, real materials, real light. Keep framing, camera, poses, mouth movement and timing exactly. Night rain over an old Taipei apartment block. Live-action feature film, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9, no text.",
+  "override": false,
+  "lint": [
+    "ERROR no approved look plate (anchor) for this segment; it is this route's only reference"
+  ],
+  "chars": 821
+}

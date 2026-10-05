@@ -1,0 +1,29 @@
+subject_definitions:
+<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. <Picture 3> shows her face singing with the mouth open. Her long straight black hair in a low ponytail and her white cotton school blouse with the sleeves pushed up, navy box-pleat school skirt and flat black school shoes come from <Picture 4>.
+<Subject 2> is Uncle Hai, a 62-year-old Taiwanese man. His face is exactly the face in <Picture 5> (front close-up) and <Picture 6> (three-quarter close-up): a lined, weathered brown face, short grey-white hair, light grey stubble, heavy-lidded eyes and a thin pale scar across his throat. His lean build with a straight back and his dark red wool scarf, worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes and the battered black bandoneon with mother-of-pearl buttons come from <Picture 7>.
+<Subject 3> is the location: a Taipei pedestrian underpass at night: a long tiled corridor under fluorescent tubes, a wide staircase with rain running down the steps, a big ventilation fan grille, one corner with a wooden stool, an open instrument case and a small amber clip lamp.
+
+summary:
+[reference generation] One continuous 8.00-second shot of a live-action film: <Subject 1>, <Subject 2> in <Subject 3>. A nearly empty Taipei pedestrian underpass at night, a big ventilation fan turning in the foreground; from behind, the girl stands on the mid-landing of the stairs, half hidden by the rail, a trash bag at her feet, and sings softly down the long tiled corridor; far away at the corridor's end an old man sits beside an instrument case.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - her face from <Picture 1> and <Picture 2>, the small mole below her left eye, her long straight black hair in a low ponytail and her white cotton school blouse with the sleeves pushed up, navy box-pleat school skirt are retained exactly.
+<Subject 2> (appears in [Shot 1]): fully_preserved - his face from <Picture 5> and <Picture 6>, the thin pale scar across his throat, his lean build with a straight back and his dark red wool scarf, worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes are retained exactly.
+<Subject 3> (appears in [Shot 1]): weak_reference - the location as described.
+
+detailed_description:
+The target video is real live-action feature-film footage, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9.
+[Shot 1] A wide shot, 35 mm lens, from behind, centred on the corridor's vanishing point, camera at her eye level; the camera is locked off. In this shot: <Subject 1>, the 17-year-old woman with the face of <Picture 1>, the small mole below her left eye, her low black ponytail and white school blouse; <Subject 2>, the 62-year-old man with the face of <Picture 5>, the thin pale scar across his throat, his red wool scarf, navy windbreaker and battered black bandoneon. A nearly empty Taipei pedestrian underpass at night, a big ventilation fan turning in the foreground; from behind, the girl stands on the mid-landing of the stairs, half hidden by the rail, a trash bag at her feet, and sings softly down the long tiled corridor; far away at the corridor's end an old man sits beside an instrument case.
+The tiny far figure is Uncle Hai.
+Time of day: night. Palette: fluorescent white-green, blue, one far amber pool.
+Lighting: Cold fluorescent tubes; a blue night slab down the stairs; one amber pool far at the end.
+Atmosphere: fan grille shadows, rain running down the steps, haze.
+The action continues in one take to the last frame at 00:07.958.
+<Subject 1> (S1) sings a wordless vowel melody (soft); her jaw and lips open on the long notes and close on the breaths.
+Faces keep real skin texture with pores, fine hair and natural colour from the first frame to the last; every person keeps the same face, hair and clothes for the whole shot. Signs, neon and posters are soft and unreadable; the image is a clean film frame.
+
+overall_soundscape:
+The echo of a long tiled corridor, the drone of a big ventilation fan, rain running down the steps.
+
+non_diegetic_music:
+A slow Argentine tango: bandoneon, piano, double bass and strings with a wordless female vocalise, slow tempo with sudden swells.

@@ -1,0 +1,29 @@
+subject_definitions:
+<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. <Picture 3> shows her face singing with the mouth open. Her long straight black hair worn down past her shoulders and her plain dark green sleeveless knee-length dress with a small keyhole neckline and black ballet flats come from <Picture 4>.
+<Subject 2> is Uncle Hai, a 62-year-old Taiwanese man. His face is exactly the face in <Picture 5> (front close-up) and <Picture 6> (three-quarter close-up): a lined, weathered brown face, short grey-white hair, light grey stubble, heavy-lidded eyes and a thin pale scar across his throat. His lean build with a straight back and his dark red wool scarf, worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes and the battered black bandoneon with mother-of-pearl buttons come from <Picture 7>.
+<Subject 3> is the location: an old Taipei apartment block and its covered arcade: iron-grille balconies with air-conditioner boxes and hanging laundry, rooftop water tanks, parked scooters, tiled walls, wet pavement, illegible neon; Uncle Hai's corner is a small triangular plaza with one streetlamp, a shuttered shop and a wooden stool.
+
+summary:
+[reference generation] One continuous 3.04-second shot of a live-action film: <Subject 1>, <Subject 2> in <Subject 3>. Low wide from the plaza where the arcade meets a side street: Uncle Hai stands under the streetlamp with his bandoneon strapped on, playing softly over a cassette recorder in his open case on a stool; a few people under umbrellas listen.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - her face from <Picture 1> and <Picture 2>, the small mole below her left eye, her long straight black hair worn down past her shoulders and her plain dark green sleeveless knee-length dress with a small keyhole neckline are retained exactly.
+<Subject 2> (appears in [Shot 1]): fully_preserved - his face from <Picture 5> and <Picture 6>, the thin pale scar across his throat, his lean build with a straight back and his dark red wool scarf, worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes are retained exactly.
+<Subject 3> (appears in [Shot 1]): weak_reference - the location as described.
+
+detailed_description:
+The target video is real live-action feature-film footage, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9.
+[Shot 1] A wide shot, 35 mm lens, frontal from the plaza, slightly low, camera at knee height; the camera is locked off. In this shot: <Subject 1>, the 17-year-old woman with the face of <Picture 1>, the small mole below her left eye, her long loose black hair and the plain dark green sleeveless dress; <Subject 2>, the 62-year-old man with the face of <Picture 5>, the thin pale scar across his throat, his red wool scarf, navy windbreaker and battered black bandoneon. Low wide from the plaza where the arcade meets a side street: Uncle Hai stands under the streetlamp with his bandoneon strapped on, playing softly over a cassette recorder in his open case on a stool; a few people under umbrellas listen. He turns at the sound of running; she rounds the pillar at speed and slams into his shoulder; he staggers but keeps the bandoneon; the stool and case go over, the recorder tumbles onto the wet pavement, a postcard slides face up into a puddle, and she goes down on her knees. The listeners do not move.
+The umbrella figures are real passers-by at night in the rain.
+Time of day: night, rain. Palette: amber pool, wet black, teal edge.
+Lighting: One streetlamp as an amber pool in rain; the shop's illegible neon buzzes behind; cold neon beyond the pillar.
+Atmosphere: rain, drips from the arcade eave, puddle splash on the knees.
+The action continues in one take to the last frame at 00:03.000.
+Everyone in the shot stays silent; lips rest closed, moving only with breath.
+Faces keep real skin texture with pores, fine hair and natural colour from the first frame to the last; every person keeps the same face, hair and clothes for the whole shot. Signs, neon and posters are soft and unreadable; the image is a clean film frame.
+
+overall_soundscape:
+Rain on the arcade roof and the wet pavement, tyres hissing past in the distance, the low buzz of a streetlamp.
+
+non_diegetic_music:
+A slow Argentine tango: bandoneon, piano, double bass and strings with a wordless female vocalise, slow tempo with sudden swells.

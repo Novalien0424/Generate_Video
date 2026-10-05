@@ -1,0 +1,51 @@
+{
+  "segment": "G07",
+  "model": "h3-max-3d2v",
+  "created": "2026-10-04T15:29:20+00:00",
+  "refs": [],
+  "timeline": [
+    {
+      "shot": "S12",
+      "t0": 0.25,
+      "t1": 3.17,
+      "beat": "Profile medium close through the bars of the stair rail: the girl sings softly with her eyes closed; her right hand lifts a few centimetres off her sternum, fingers loosening, almost opening.",
+      "proxies": "",
+      "events": [],
+      "camera": "medium close, 85 mm, static",
+      "lighting": "Cold fluorescent key from above; a faint blue rim from the stairs.",
+      "sing": "soft"
+    },
+    {
+      "shot": "S13",
+      "t0": 3.17,
+      "t1": 5.62,
+      "beat": "A commuter coming down the stairs behind her passes as a dark foreground wipe from right to left; as it passes her mouth shuts, her hand slaps flat onto her sternum and she picks up the trash bag.",
+      "proxies": "The dark wipe is a real commuter close to the lens, out of focus.",
+      "events": [
+        "at 5.4 s her mouth shuts and her hand presses her sternum"
+      ],
+      "camera": "medium, 50 mm, static",
+      "lighting": "Fluorescent; the silhouette blocks the light for a beat.",
+      "sing": "soft"
+    },
+    {
+      "shot": "S14",
+      "t0": 5.62,
+      "t1": 9.46,
+      "beat": "Wide from the corridor floor looking up the stairs: the girl hurries up the stairs right to left with the trash bag and is gone; in the soft foreground Uncle Hai has turned on his stool and watches the empty stairs, his hand on the recorder.",
+      "proxies": "",
+      "events": [],
+      "camera": "wide, 35 mm, static",
+      "lighting": "His amber lamp in FG; fluorescent corridor; blue stair slab.",
+      "sing": "none"
+    }
+  ],
+  "text": "Live-action footage of a Taipei pedestrian underpass at night: a long tiled corridor under fluorescent tubes, a wide staircase with rain running down the steps, a big ventilation fan grille, one corner with a wooden stool, an open instrument case and a small amber clip lamp. Hsiao-yun at 17: long straight black hair in a low ponytail, a white cotton school blouse with the sleeves pushed up, a navy box-pleat school skirt, flat black school shoes; a small dark mole just below her left eye (on the right side of the image when she faces the lens), straight dark brows, large dark eyes with a slight downward tilt at the outer corners. Uncle Hai, a 73-year-old Taiwanese man, small and lean with a straight back, a deeply lined brown face, cropped white hair and sparse white stubble, heavy-lidded eyes, a thin pale scar across his throat half hidden by a dark red wool scarf, a worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes, and a battered black bandoneon with mother-of-pearl buttons. 0.2-3.2 s: The girl sings softly with her eyes closed. She sings softly; her mouth moves exactly as the figure's mouth does. 3.2-5.6 s: A commuter coming down the stairs behind her passes as a dark foreground wipe from right to left. She sings softly; her mouth moves exactly as the figure's mouth does. The dark wipe is a real commuter close to the lens, out of focus. 5.6-9.5 s: The girl hurries up the stairs right to left with the trash bag and is gone. Look: 35 mm film, natural skin with pores, real fabric weave, practical light, soft haze in beams, shallow depth of field, fine grain. 3 shots, cut exactly where the video cuts.",
+  "override": false,
+  "lint": [
+    "ERROR no approved photoreal face ref on disk for hai, hy17: run lookdev refs and approve (Blender renders pull the CG look into the video)",
+    "WARN no approved look plate (anchor) for this segment; references may impose another room",
+    "WARN prompt is 1656 chars; this model works best under 1200"
+  ],
+  "chars": 1656
+}

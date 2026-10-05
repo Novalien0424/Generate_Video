@@ -1,0 +1,346 @@
+{
+  "style": {
+    "target": "photoreal live-action film footage, shot on a digital cinema camera with real lenses, natural skin texture with pores and fine hair, real fabrics with weave and wrinkles, practical and motivated light, subtle film grain",
+    "keep": "Keep the source video's framing, camera move, blocking, body and hand motion, mouth movement, cut points and timing exactly; change only the look.",
+    "avoid": [
+      "animation",
+      "cartoon",
+      "3D render",
+      "CG look",
+      "plastic skin",
+      "doll face",
+      "game engine",
+      "stylized",
+      "anime",
+      "painterly",
+      "text",
+      "captions",
+      "subtitles",
+      "watermark",
+      "logo",
+      "extra people",
+      "extra fingers",
+      "morphing",
+      "flicker",
+      "costume change",
+      "hairstyle change"
+    ],
+    "signage": "Any signs, neon and posters stay illegible.",
+    "block": "Live-action feature film, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9, no text.",
+    "block_short": "35 mm film, natural skin with pores, real fabric weave, practical light, soft haze in beams, shallow depth of field, fine grain."
+  },
+  "characters": {
+    "hsiaoyun": {
+      "name": "Hsiao-yun",
+      "base": "a Taiwanese woman with a round-oval face, large dark eyes with a slight downward tilt at the outer corners, straight dark brows, a small mole below her left eye and pale warm skin",
+      "look_by_shot": [
+        {
+          "shots": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05",
+            "S06",
+            "S07",
+            "S08",
+            "S09",
+            "S10",
+            "S11",
+            "S12",
+            "S13",
+            "S14",
+            "S15",
+            "S16",
+            "S17",
+            "S18",
+            "S19"
+          ],
+          "look": "hy17"
+        },
+        {
+          "shots": [
+            "S20",
+            "S21",
+            "S22",
+            "S23",
+            "S24",
+            "S25",
+            "S26",
+            "S27",
+            "S28",
+            "S29",
+            "N01",
+            "N02",
+            "N03",
+            "N04",
+            "N05",
+            "N06",
+            "N07",
+            "N08",
+            "N09",
+            "N10",
+            "N11"
+          ],
+          "look": "hy17club"
+        },
+        {
+          "shots": [
+            "N14",
+            "N15",
+            "N16",
+            "N17",
+            "N18",
+            "N19",
+            "N20",
+            "N21",
+            "N22",
+            "N23",
+            "N24",
+            "N25",
+            "S43",
+            "S45",
+            "S49"
+          ],
+          "look": "hy26"
+        }
+      ],
+      "invariants": "a small dark mole just below her left eye (on the right side of the image when she faces the lens), straight dark brows, large dark eyes with a slight downward tilt at the outer corners"
+    },
+    "hai": {
+      "name": "Uncle Hai",
+      "look": "hai"
+    },
+    "mother": {
+      "name": "Mrs. Lin",
+      "look_by_shot": [
+        {
+          "shots": [
+            "S43",
+            "S44",
+            "S46",
+            "S47",
+            "S50"
+          ],
+          "look": "mother_coda"
+        },
+        {
+          "shots": [
+            "*"
+          ],
+          "look": "mother"
+        }
+      ]
+    },
+    "father": {
+      "name": "Mr. Lin",
+      "look_by_shot": [
+        {
+          "shots": [
+            "S43",
+            "S44",
+            "S46",
+            "S47",
+            "S50"
+          ],
+          "look": "father_coda"
+        },
+        {
+          "shots": [
+            "*"
+          ],
+          "look": "father"
+        }
+      ]
+    }
+  },
+  "looks": {
+    "hy17": {
+      "character": "hsiaoyun",
+      "age": 17,
+      "description": "Hsiao-yun at 17: long straight black hair in a low ponytail, a white cotton school blouse with the sleeves pushed up, a navy box-pleat school skirt, flat black school shoes",
+      "source_refs": [
+        "../deliverables/character_refs/hy17_face_front.png",
+        "../deliverables/character_refs/hy17_face_34.png",
+        "../deliverables/character_refs/hy17_front.png",
+        "../deliverables/character_refs/hy17_three_quarter.png",
+        "../deliverables/character_refs/hy17_back.png"
+      ],
+      "approved_refs": []
+    },
+    "hy17club": {
+      "character": "hsiaoyun",
+      "age": 17,
+      "description": "Hsiao-yun at 17 on her first club night: long straight black hair worn down, a plain dark green sleeveless knee-length dress with a small keyhole neckline, black ballet flats",
+      "source_refs": [
+        "../deliverables/character_refs/hy17club_face_front.png",
+        "../deliverables/character_refs/hy17club_face_34.png",
+        "../deliverables/character_refs/hy17club_front.png",
+        "../deliverables/character_refs/hy17club_three_quarter.png",
+        "../deliverables/character_refs/hy17club_back.png"
+      ],
+      "approved_refs": []
+    },
+    "hy20": {
+      "character": "hsiaoyun",
+      "age": 20,
+      "description": "Hsiao-yun at 20: a chin-length black bob, a cream cable-knit fisherman sweater, a long dark charcoal skirt, black flats",
+      "source_refs": [
+        "../deliverables/character_refs/hy20_face_front.png",
+        "../deliverables/character_refs/hy20_face_34.png",
+        "../deliverables/character_refs/hy20_front.png",
+        "../deliverables/character_refs/hy20_three_quarter.png",
+        "../deliverables/character_refs/hy20_back.png"
+      ],
+      "approved_refs": []
+    },
+    "hy23": {
+      "character": "hsiaoyun",
+      "age": 23,
+      "description": "Hsiao-yun at 23: long black hair worn down, a plain black fitted knee-length shift dress, black flats",
+      "source_refs": [
+        "../deliverables/character_refs/hy23_face_front.png",
+        "../deliverables/character_refs/hy23_face_34.png",
+        "../deliverables/character_refs/hy23_front.png",
+        "../deliverables/character_refs/hy23_three_quarter.png",
+        "../deliverables/character_refs/hy23_back.png"
+      ],
+      "approved_refs": []
+    },
+    "hy26": {
+      "character": "hsiaoyun",
+      "age": 26,
+      "description": "Hsiao-yun at 26: black hair swept up loosely with strands falling at the temples, a plain deep red fitted sleeveless dress with a full skirt, ballet flats",
+      "source_refs": [
+        "../deliverables/character_refs/hy26_face_front.png",
+        "../deliverables/character_refs/hy26_face_34.png",
+        "../deliverables/character_refs/hy26_front.png",
+        "../deliverables/character_refs/hy26_three_quarter.png",
+        "../deliverables/character_refs/hy26_back.png"
+      ],
+      "approved_refs": []
+    },
+    "hai": {
+      "character": "hai",
+      "age": 62,
+      "description": "Uncle Hai, a Taiwanese man in his early sixties, small and lean with a straight back, a lined, weathered brown face, short grey-white hair and light grey stubble, heavy-lidded eyes, a thin pale scar across his throat half hidden by a dark red wool scarf, a worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes, and a battered black bandoneon with mother-of-pearl buttons",
+      "source_refs": [
+        "../deliverables/character_refs/hai_face_front.png",
+        "../deliverables/character_refs/hai_face_34.png",
+        "../deliverables/character_refs/hai_front.png",
+        "../deliverables/character_refs/hai_three_quarter.png",
+        "../deliverables/character_refs/hai_back.png"
+      ],
+      "approved_refs": []
+    },
+    "mother": {
+      "character": "mother",
+      "age": 52,
+      "description": "Mrs. Lin, a small Taiwanese woman in her fifties with a tired kind face, short permed black hair, a plain pale-blue apron over a grey cardigan",
+      "source_refs": [
+        "../deliverables/character_refs/mother_face_front.png",
+        "../deliverables/character_refs/mother_face_34.png",
+        "../deliverables/character_refs/mother_front.png",
+        "../deliverables/character_refs/mother_three_quarter.png"
+      ],
+      "approved_refs": []
+    },
+    "mother_coda": {
+      "character": "mother",
+      "age": 61,
+      "description": "Mrs. Lin nine years later, a small Taiwanese woman in her early sixties with a tired kind face, short permed hair gone grey, a plain pale-blue apron over a grey cardigan",
+      "source_refs": [
+        "../deliverables/character_refs/mother_face_front.png",
+        "../deliverables/character_refs/mother_face_34.png",
+        "../deliverables/character_refs/mother_front.png"
+      ],
+      "approved_refs": []
+    },
+    "father": {
+      "character": "father",
+      "age": 54,
+      "description": "Mr. Lin, a stocky Taiwanese man in his fifties, thinning hair combed back, reading glasses pushed up on his forehead, a white singlet under an open plain olive shirt",
+      "source_refs": [
+        "../deliverables/character_refs/father_face_front.png",
+        "../deliverables/character_refs/father_face_34.png",
+        "../deliverables/character_refs/father_front.png",
+        "../deliverables/character_refs/father_three_quarter.png"
+      ],
+      "approved_refs": []
+    },
+    "father_coda": {
+      "character": "father",
+      "age": 63,
+      "description": "Mr. Lin nine years later, a stocky Taiwanese man in his sixties, hair white at the temples, reading glasses pushed up on his forehead, a white singlet under an open plain olive shirt",
+      "source_refs": [
+        "../deliverables/character_refs/father_face_front.png",
+        "../deliverables/character_refs/father_face_34.png",
+        "../deliverables/character_refs/father_front.png"
+      ],
+      "approved_refs": []
+    }
+  },
+  "locations": {
+    "street": "an old Taipei apartment block and its covered arcade: iron-grille balconies with air-conditioner boxes and hanging laundry, rooftop water tanks, parked scooters, tiled walls, wet pavement, illegible neon; Uncle Hai's corner is a small triangular plaza with one streetlamp, a shuttered shop and a wooden stool",
+    "apartment": "a small old Taipei apartment: a dinner table under a cold fluorescent ring light, a rice cooker, a narrow hallway, a study desk with a white LED desk lamp and stacks of workbooks, an iron-grille window; a cramped kitchen with a steel sink and a range hood with one small warm bulb",
+    "cram": "a cram-school classroom at night: rows of students at desks under fluorescent tubes, a rain-streaked window wall",
+    "underpass": "a Taipei pedestrian underpass at night: a long tiled corridor under fluorescent tubes, a wide staircase with rain running down the steps, a big ventilation fan grille, one corner with a wooden stool, an open instrument case and a small amber clip lamp",
+    "livehouse": "a basement livehouse in Taipei: a tiny low-ceilinged stage with a microphone stand, a brick wall, string lights, one hard white spotlight, about twenty people at small tables lit by phone screens, a pianist and a cellist at the stage edge",
+    "grand": "a grand Buenos Aires opera house: a gilt horseshoe of six tiers, red velvet seats, a vast red curtain, a deep stage with a tango orchestra backlit in silhouette, haze in golden beams"
+  },
+  "shots": {
+    "N10": {
+      "flags": [
+        "text"
+      ],
+      "text": "NEVER GIVE UP",
+      "note": "Handwritten capitals NEVER / GIVE UP in faded blue ballpoint on the back of a postcard. Composite the text after restyle (research §8); the restyle prompt treats the card as a plain postcard back unless the guide is the textless variant."
+    },
+    "N12": {
+      "flags": [
+        "transformation"
+      ],
+      "looks": {
+        "hsiaoyun": [
+          "hy17club",
+          "hy20"
+        ]
+      },
+      "note": "A foreground pillar hides her for 3 frames; she emerges changed. Both looks must stay distinct; never blend them.",
+      "group": "swap"
+    },
+    "N13": {
+      "flags": [
+        "transformation",
+        "match_cut_out"
+      ],
+      "looks": {
+        "hsiaoyun": [
+          "hy20",
+          "hy23"
+        ]
+      },
+      "note": "A passer-by with an umbrella wipes her; she emerges in the black dress. Ends on her turn away from the lens, which N14 completes.",
+      "group": "swap"
+    },
+    "N14": {
+      "flags": [
+        "match_cut_in"
+      ],
+      "note": "Completes N13's turn in the theatre wing: same screen position and silhouette height."
+    },
+    "N23": {
+      "flags": [
+        "match_cut_in"
+      ]
+    },
+    "S26": {
+      "note": "The small permed silhouette at the back is her mother, younger, with glasses, lifting a phone."
+    },
+    "N11": {
+      "group": "swap",
+      "flags": [],
+      "note": "Start of the designed swap run N11-N13 (one request where the model allows)."
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "segment": "G39",
+  "model": "ltx-render-to-real",
+  "created": "2026-10-04T15:29:21+00:00",
+  "refs": [],
+  "timeline": [
+    {
+      "shot": "N10",
+      "t0": 0.25,
+      "t1": 2.79,
+      "beat": "Top-down insert over her hands: an old man's hand picks the postcard out of the puddle, wipes it on his sleeve and turns it over into her open palm; on the back, faded blue ballpoint capitals read NEVER GIVE UP; he closes her fingers over the card, and his other hand points back down the arcade the way she came.",
+      "proxies": "The words on the card must stay exactly NEVER GIVE UP in faded blue ballpoint capitals.",
+      "events": [],
+      "camera": "extreme close, 85 mm, static",
+      "lighting": "Streetlamp amber on the wet card; cold rim.",
+      "sing": "none"
+    }
+  ],
+  "text": "3DREAL. An old man's hand picks the postcard out of the puddle, wipes it on his sleeve and turns it over into her open palm. Live-action feature film, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9, no text.",
+  "override": false,
+  "lint": [
+    "ERROR LTX needs the segment's approved photoreal first frame (lookdev anchors --frame first)",
+    "WARN on-screen text in this segment: composite it from the source after restyle (N10 slip)"
+  ],
+  "chars": 440
+}

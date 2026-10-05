@@ -1,0 +1,32 @@
+{
+  "plan": "/Users/novalien0424/Projects/Generate_Video/videos/y-sin-embargo-mv/restyle/plans/wan-2.7-edit.json",
+  "segment": "G05",
+  "model": "wan-2.7-edit",
+  "resolution": "1080p",
+  "guide_sha256": "55032c2be69370c0da6c97c867b381f33e25595a0f52cf7fda9fbb2018636cc1",
+  "prompt_pack": "G05",
+  "n_refs": 0,
+  "seconds": 3.4167,
+  "frames": 82,
+  "shots": [
+    "S05"
+  ],
+  "segment_layout": {
+    "frames": 82,
+    "pre_roll": 6,
+    "post_roll": 6,
+    "hold_pad": 0,
+    "ledger": [
+      {
+        "id": "S05",
+        "guide_a": 6,
+        "guide_b": 76,
+        "song_a": 382,
+        "song_b": 452,
+        "render_first": 13
+      }
+    ]
+  },
+  "dry_run": true,
+  "lint_errors": []
+}

@@ -1,0 +1,62 @@
+{
+  "segment": "G14",
+  "model": "h3-max-3d2v",
+  "created": "2026-10-04T15:29:20+00:00",
+  "refs": [],
+  "timeline": [
+    {
+      "shot": "S28",
+      "t0": 0.25,
+      "t1": 5.29,
+      "beat": "Close from a high angle: her eyes go down, tears glint, her mouth shapes go small as the singing thins toward humming; her fist clenched in the skirt at the bottom of frame.",
+      "proxies": "",
+      "events": [],
+      "camera": "close, 85 mm, static",
+      "lighting": "White spot now a tight disc; the edges of her face falling into black.",
+      "sing": "falter"
+    },
+    {
+      "shot": "S29",
+      "t0": 5.29,
+      "t1": 9.21,
+      "beat": "Extreme close fragment: her lips close and hum, then press shut; the spotlight narrows until only a coin of white light rests on her fist in the skirt.",
+      "proxies": "",
+      "events": [
+        "at 8.9 s her lips press shut",
+        "at 9.2 s only her lit fist remains"
+      ],
+      "camera": "extreme close, 85 mm, tilt",
+      "lighting": "White iris shrinking to a coin, then black.",
+      "sing": "hum"
+    },
+    {
+      "shot": "N01",
+      "t0": 9.21,
+      "t1": 10.96,
+      "beat": "Flat greenish work lights snap on over the club; straight down from the ceiling: she stands small inside the dead white circle on the floor, lets go of the microphone stand and runs out of the circle toward the wing; a few people glance up.",
+      "proxies": "The figures are real people seen from above.",
+      "events": [],
+      "camera": "extreme wide, 28 mm, static",
+      "lighting": "Flat greenish work lights, shadowless; the dead spot circle still visible on the floor.",
+      "sing": "none"
+    },
+    {
+      "shot": "N02",
+      "t0": 10.96,
+      "t1": 14.04,
+      "beat": "Low in the wing: she runs toward and past the lens, past the crate where her school uniform lies folded, down the short corridor and up the basement stairs into the blue light of the street door; she does not look at the crate.",
+      "proxies": "",
+      "events": [],
+      "camera": "medium wide, 35 mm, static",
+      "lighting": "Work-light spill in the wing; a cold blue slab from the street door at the top of the stairs.",
+      "sing": "none"
+    }
+  ],
+  "text": "Live-action footage of a basement livehouse in Taipei: a tiny low-ceilinged stage with a microphone stand, a brick wall, string lights, one hard white spotlight, about twenty people at small tables lit by phone screens, a pianist and a cellist at the stage edge. Hsiao-yun at 17 on her first club night: long straight black hair worn down, a plain dark green sleeveless knee-length dress with a small keyhole neckline, black ballet flats. 0.2-5.3 s: Her eyes go down, tears glint, her mouth shapes go small as the singing thins. Her singing falters; mouth shapes follow the figure exactly. 5.3-9.2 s: Her lips close and hum, then press shut. She hums with closed lips. 9.2-11.0 s: She stands small inside the dead white circle on the floor, lets go of the. The figures are real people seen from above. 11.0-14.0 s: She runs toward and past the lens, past the crate where her school uniform lies. Look: 35 mm film, natural skin with pores, real fabric weave, practical light, soft haze in beams, shallow depth of field, fine grain. 4 shots, cut exactly where the video cuts.",
+  "override": false,
+  "lint": [
+    "ERROR no approved photoreal face ref on disk for hy17club: run lookdev refs and approve (Blender renders pull the CG look into the video)",
+    "WARN no approved look plate (anchor) for this segment; references may impose another room"
+  ],
+  "chars": 1073
+}

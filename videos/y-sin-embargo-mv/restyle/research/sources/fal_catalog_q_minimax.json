@@ -1,0 +1,1715 @@
+{
+ "query": "minimax",
+ "captured_utc": "2026-10-04T14:17:37Z",
+ "models": [
+  {
+   "endpoint_id": "minimax/h3-max-turbo/extend-video",
+   "metadata": {
+    "display_name": "H3 Max Turbo Extend Video",
+    "category": "video-to-video",
+    "description": "Extend an existing video with H3 Max Turbo: add 1 to 15 seconds of prompt-guided footage, with optional audio references and output resolutions from 480p to 2K.",
+    "status": "active",
+    "tags": [
+     "extend",
+     "video",
+     "continuation"
+    ],
+    "updated_at": "2026-10-02T18:53:14.384Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0aacaeb7/jUm3mOJpvKxTWhpLVoXCJ.jpg",
+    "model_url": "https://fal.run/minimax/h3-max-turbo/extend-video",
+    "license_type": "commercial",
+    "date": "2026-10-01T21:40:32.625Z",
+    "group": {
+     "key": "hailuo-03-new-max-turbo",
+     "label": "Extend Video Max Turbo"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "minimax/h3-max/recast",
+   "metadata": {
+    "display_name": "H3 Max Recast",
+    "category": "video-to-video",
+    "description": "Recast the people in a video using reference photos with H3 Max, while preserving the source motion, camera, cuts, and audio.",
+    "status": "active",
+    "tags": [
+     "video-to-video",
+     "video-editing",
+     "character-replacement"
+    ],
+    "updated_at": "2026-10-02T18:53:14.384Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0aacabd7/P2ptkl7_WVxobibHV7Ti7.jpg",
+    "model_url": "https://fal.run/minimax/h3-max/recast",
+    "license_type": "commercial",
+    "date": "2026-10-01T18:51:18.250Z",
+    "group": {
+     "key": "hailuo-03-new-turbo",
+     "label": "Recast Max"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "minimax/h3-max/insert-video",
+   "metadata": {
+    "display_name": "H3 Max",
+    "category": "video-to-video",
+    "description": "Insert a new scene into an existing video with H3 Max. Guide the scene with a prompt, reference images, or reference videos, then return to the original footage.",
+    "status": "active",
+    "tags": [
+     "video-to-video",
+     "video-editing",
+     "scene-insertion"
+    ],
+    "updated_at": "2026-10-02T18:53:14.384Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0aac45ed/CUlIKgQ55O4HiSkSG0OEL.jpg",
+    "model_url": "https://fal.run/minimax/h3-max/insert-video",
+    "license_type": "commercial",
+    "date": "2026-09-28T23:44:04.870Z",
+    "group": {
+     "key": "hailuo-03-new-turbo",
+     "label": "Insert Video Max"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "minimax/h3-max/extend-video",
+   "metadata": {
+    "display_name": "H3 Max Extend Video",
+    "category": "video-to-video",
+    "description": "H3 Max Extend Video adds a text-guided continuation to an existing video. It supports prompt expansion, adjustable duration and aspect ratio, and output resolutions from 480p to 2K, returning either the full extended video or only the new footage.",
+    "status": "active",
+    "tags": [
+     "extend",
+     "video",
+     "continuation"
+    ],
+    "updated_at": "2026-10-02T18:53:14.384Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0aaac3c2/Kw78XBxyzztvFFG4978eo.jpg",
+    "model_url": "https://fal.run/minimax/h3-max/extend-video",
+    "license_type": "commercial",
+    "date": "2026-09-17T08:33:13.639Z",
+    "group": {
+     "key": "hailuo-03-new-turbo",
+     "label": "Extend Video Max"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "minimax/h3-max/3d-to-video",
+   "metadata": {
+    "display_name": "H3 Max 3D to Video",
+    "category": "video-to-video",
+    "description": "Transform Blender renders and 3D previs into photorealistic video. H3 Max uses the source clip to guide scene layout, camera movement, and timing, with optional image references for appearance.",
+    "status": "active",
+    "tags": [
+     "3d",
+     "photorealistic",
+     "previs",
+     "video-to-video"
+    ],
+    "updated_at": "2026-10-02T18:53:14.384Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0aaad6ca/MkosWDWpYq9MCbeM0oopg_e4SyohXH.png",
+    "model_url": "https://fal.run/minimax/h3-max/3d-to-video",
+    "license_type": "commercial",
+    "date": "2026-09-16T16:39:24.294Z",
+    "group": {
+     "key": "hailuo-03-new-turbo",
+     "label": "3D to Video"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "minimax/h3-max/styles/vhs",
+   "metadata": {
+    "display_name": "H3 Max VHS",
+    "category": "text-to-video",
+    "description": "Generates 768p VHS-style video with audio from text prompts or an optional first-frame image. Supports 5\u201315 second clips and adjustable tape damage, from subtle analog noise to strong tracking distortion.",
+    "status": "active",
+    "tags": [
+     "vhs",
+     "analog",
+     "retro",
+     "tape-damage"
+    ],
+    "updated_at": "2026-10-02T18:53:14.384Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0aaad605/J4zSNIgmNAoArcg4BwPNp.jpg",
+    "model_url": "https://fal.run/minimax/h3-max/styles/vhs",
+    "license_type": "commercial",
+    "date": "2026-09-17T21:32:21.470Z",
+    "group": {
+     "key": "hailuo-03-new-turbo-lora",
+     "label": "VHS"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "minimax/h3-max/styles/retro-toon-70s",
+   "metadata": {
+    "display_name": "H3 Max Retro Toon 70s",
+    "category": "text-to-video",
+    "description": "Generates 768p video with audio in a retro 1970s hand-painted animation style from text prompts or an optional first-frame image. Supports durations of 5\u201315 seconds.",
+    "status": "active",
+    "tags": [
+     "retro",
+     "1970s",
+     "hand-painted",
+     "animation"
+    ],
+    "updated_at": "2026-10-02T18:53:14.384Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0aaad5fe/vIqC2SSPOPaR305av-iHV.jpg",
+    "model_url": "https://fal.run/minimax/h3-max/styles/retro-toon-70s",
+    "license_type": "commercial",
+    "date": "2026-09-17T21:31:46.115Z",
+    "group": {
+     "key": "hailuo-03-new-turbo-lora",
+     "label": "Retro Toon 70s"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "minimax/h3-max/styles/low-poly",
+   "metadata": {
+    "display_name": "H3 Max Low Poly",
+    "category": "text-to-video",
+    "description": "Generates 768p video with audio in a retro low-poly 3D style from text prompts or an optional first-frame image. Supports durations of 5\u201315 seconds.",
+    "status": "active",
+    "tags": [
+     "low-poly",
+     "retro",
+     "3d-animation",
+     "stylized"
+    ],
+    "updated_at": "2026-10-02T18:53:14.384Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0aaad5f8/7YH1svyhRf42Itvh-gQ4T.jpg",
+    "model_url": "https://fal.run/minimax/h3-max/styles/low-poly",
+    "license_type": "commercial",
+    "date": "2026-09-17T21:30:25.689Z",
+    "group": {
+     "key": "hailuo-03-new-turbo-lora",
+     "label": "Low Poly"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "minimax/h3-max/styles/hand-drawn",
+   "metadata": {
+    "display_name": "H3 Max Hand Drawn",
+    "category": "text-to-video",
+    "description": "Generates 768p video with audio in a hand-drawn animation style from text prompts or an optional first-frame image. Supports durations of 5\u201315 seconds.",
+    "status": "active",
+    "tags": [
+     "hand-drawn",
+     "pencil",
+     "animation",
+     "stylized"
+    ],
+    "updated_at": "2026-10-02T18:53:14.384Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0aaad5f2/3kPTumERGySlFQrvJdc-5.jpg",
+    "model_url": "https://fal.run/minimax/h3-max/styles/hand-drawn",
+    "license_type": "commercial",
+    "date": "2026-09-17T21:29:26.890Z",
+    "group": {
+     "key": "hailuo-03-new-turbo-lora",
+     "label": "Hand Drawn"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "minimax/h3-max/styles/16bit-pixel",
+   "metadata": {
+    "display_name": "H3 Max 16-bit Pixel",
+    "category": "text-to-video",
+    "description": "Generates 768p video with audio in a 16-bit pixel-art style from text prompts or an optional first-frame image. Supports durations of 5\u201315 seconds.",
+    "status": "active",
+    "tags": [
+     "pixel-art",
+     "16-bit",
+     "animation",
+     "stylized"
+    ],
+    "updated_at": "2026-10-02T18:53:14.384Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0aaad5e9/M4QpbIMC5EcjkbBo4AW33.jpg",
+    "model_url": "https://fal.run/minimax/h3-max/styles/16bit-pixel",
+    "license_type": "commercial",
+    "date": "2026-09-17T21:28:00.908Z",
+    "group": {
+     "key": "hailuo-03-new-turbo-lora",
+     "label": "16-bit Pixel"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "minimax/h3-max/lip-sync/image-to-video",
+   "metadata": {
+    "display_name": "H3 Max Lip Sync Image to Video",
+    "category": "image-to-video",
+    "description": "H3 Max Lip Sync generates a video from an image and supplied audio, synchronizing mouth movements to the soundtrack. It supports optional transcription guidance and output resolutions from 480p to 2K.",
+    "status": "active",
+    "tags": [
+     "lipsync",
+     "animation",
+     "audio"
+    ],
+    "updated_at": "2026-10-02T18:53:14.384Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0aaac3b8/AFRNL61Lm2CQntBtg88Hv.jpg",
+    "model_url": "https://fal.run/minimax/h3-max/lip-sync/image-to-video",
+    "license_type": "commercial",
+    "date": "2026-09-17T08:31:16.184Z",
+    "group": {
+     "key": "hailuo-03-new-turbo",
+     "label": "Lip Sync Max"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "minimax/h3-max/camera-controls",
+   "metadata": {
+    "display_name": "H3 Max Camera Controls",
+    "category": "image-to-video",
+    "description": "H3 Max Multi Angle turns a single image into a video with precise, keyframe-based control over the camera's orbit, elevation, and distance in 3D space",
+    "status": "active",
+    "tags": [
+     "stylized",
+     "transform",
+     "editing"
+    ],
+    "updated_at": "2026-10-02T18:53:14.384Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0aaa0943/TDxACZJeJzny7u-Q-tV7w.jpg",
+    "model_url": "https://fal.run/minimax/h3-max/camera-controls",
+    "license_type": "commercial",
+    "date": "2026-09-11T15:56:44.375Z",
+    "group": {
+     "key": "hailuo-03-new-turbo",
+     "label": "Camera Controls"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "minimax/h3-max/director",
+   "metadata": {
+    "display_name": "H3 Max Director",
+    "category": "text-to-video",
+    "description": "Direct continuous, realtime video streams with live prompts while preserving characters, settings, and story continuity.",
+    "status": "active",
+    "tags": [],
+    "updated_at": "2026-10-02T18:53:14.384Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0aa8e1ed/B0XPwpNjLEqrbapCIGPJj.jpg",
+    "model_url": "https://fal.run/minimax/h3-max/director",
+    "license_type": "commercial",
+    "date": "2026-09-03T17:02:49.768Z",
+    "group": {
+     "key": "hailuo-03-new-turbo",
+     "label": "Director"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "minimax/h3-max-turbo/text-to-video",
+   "metadata": {
+    "display_name": "H3 Max Turbo Text to Video",
+    "category": "text-to-video",
+    "description": "fal's H3 Max Turbo is a post-trained variant of MiniMax H3, tuned for stronger prompt adherence and better aesthetics while co-optimized with our custom inference stack for higher throughput with no compromises on output quality",
+    "status": "active",
+    "tags": [
+     "stylized",
+     "transform",
+     "lipsync"
+    ],
+    "updated_at": "2026-10-02T18:53:14.384Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0aa8d50b/vj4BiCoQwOlmK7ku4KBZq.jpg",
+    "model_url": "https://fal.run/minimax/h3-max-turbo/text-to-video",
+    "license_type": "commercial",
+    "date": "2026-09-02T16:44:59.129Z",
+    "group": {
+     "key": "hailuo-03-new-max-turbo",
+     "label": "Text to Video Max Turbo"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "minimax/h3-max-turbo/image-to-video",
+   "metadata": {
+    "display_name": "H3 Max Turbo Image to Video",
+    "category": "image-to-video",
+    "description": "fal's H3 Max Turbo is a post-trained variant of MiniMax H3, tuned for stronger prompt adherence and better aesthetics while co-optimized with our custom inference stack for higher throughput with no compromises on output quality",
+    "status": "active",
+    "tags": [
+     "stylized",
+     "transform",
+     "lipsync"
+    ],
+    "updated_at": "2026-10-02T18:53:14.384Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0aa8d532/tsMg9lPG9DaXI7bqzqz6Y.jpg",
+    "model_url": "https://fal.run/minimax/h3-max-turbo/image-to-video",
+    "license_type": "commercial",
+    "date": "2026-09-02T16:51:51.105Z",
+    "group": {
+     "key": "hailuo-03-new-max-turbo",
+     "label": "Image to Video Max Turbo"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "minimax/h3-max/reference-to-video",
+   "metadata": {
+    "display_name": "H3 Max Reference to Video",
+    "category": "image-to-video",
+    "description": "fal's H3 Max is a post-trained variant of MiniMax H3, tuned for stronger prompt adherence and better aesthetics while co-optimized with our custom inference stack for higher throughput with no compromises on output quality",
+    "status": "active",
+    "tags": [
+     "stylized",
+     "transform",
+     "typography"
+    ],
+    "updated_at": "2026-10-02T18:53:14.384Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0aa84d7e/Weqd1RIL2EmDlzxnkQzCq.jpg",
+    "model_url": "https://fal.run/minimax/h3-max/reference-to-video",
+    "license_type": "commercial",
+    "date": "2026-08-29T16:21:32.325Z",
+    "group": {
+     "key": "hailuo-03-new-turbo",
+     "label": "Reference to Video Max"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "minimax/h3-max/image-to-video",
+   "metadata": {
+    "display_name": "H3 Max Image to Video",
+    "category": "image-to-video",
+    "description": "fal's H3 Max is a post-trained variant of MiniMax H3, tuned for stronger prompt adherence and better aesthetics while co-optimized with our custom inference stack for higher throughput with no compromises on output quality",
+    "status": "active",
+    "tags": [
+     "stylized",
+     "transform",
+     "lipsync"
+    ],
+    "updated_at": "2026-10-02T18:53:14.384Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0aa7658f/fSQlWMcduHn4_abgJ7qhQ.jpg",
+    "model_url": "https://fal.run/minimax/h3-max/image-to-video",
+    "license_type": "commercial",
+    "date": "2026-08-23T18:01:01.388Z",
+    "group": {
+     "key": "hailuo-03-new-turbo",
+     "label": "Image to Video Max"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "minimax/h3-max/text-to-video",
+   "metadata": {
+    "display_name": "MiniMax H3 Max Text to Video",
+    "category": "text-to-video",
+    "description": "fal's H3 Max is a post-trained variant of MiniMax H3, tuned for stronger prompt adherence and better aesthetics while co-optimized with our custom inference stack for higher throughput with no compromises on output quality",
+    "status": "active",
+    "tags": [
+     "stylized",
+     "transform",
+     "lipsync"
+    ],
+    "updated_at": "2026-10-02T18:53:14.384Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0aa7657e/LlavC7cCdZ_GGyvyglA82.jpg",
+    "model_url": "https://fal.run/minimax/h3-max/text-to-video",
+    "license_type": "commercial",
+    "date": "2026-08-23T17:56:01.222Z",
+    "group": {
+     "key": "hailuo-03-new-turbo",
+     "label": "Text to Video Max"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "minimax/music-3",
+   "metadata": {
+    "display_name": "MiniMax Music 3",
+    "category": "text-to-audio",
+    "description": "MiniMax Music 3 is a high-performance music generation model for creating complete songs up to five minutes long",
+    "status": "active",
+    "tags": [
+     "sfx",
+     "audio",
+     "effects",
+     ""
+    ],
+    "updated_at": "2026-08-18T17:00:49.092Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0aa6363a/E6MV5Yy0mhJ2pOzNHcHAU.jpg",
+    "model_url": "https://fal.run/minimax/music-3",
+    "license_type": "commercial",
+    "date": "2026-08-13T19:47:14.143Z",
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "minimax/h3/reference-to-video/lora",
+   "metadata": {
+    "display_name": "MiniMax H3 Reference to Video LoRA",
+    "category": "video-to-video",
+    "description": "References into video with synchronized audio using MiniMax H3",
+    "status": "active",
+    "tags": [
+     "utility",
+     "editing"
+    ],
+    "updated_at": "2026-08-25T17:43:52.103Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0aa5d1a9/U9LZw7fmLzSjY6ycSnNYY.jpg",
+    "model_url": "https://fal.run/minimax/h3/reference-to-video/lora",
+    "license_type": "commercial",
+    "date": "2026-08-10T20:13:09.052Z",
+    "group": {
+     "key": "hailuo-03-lora",
+     "label": "Reference to Video LoRA"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false,
+    "training_endpoint_ids": [
+     "minimax/h3/flf2v/trainer",
+     "minimax/h3/i2v/trainer"
+    ]
+   }
+  },
+  {
+   "endpoint_id": "minimax/h3/text-to-video/lora",
+   "metadata": {
+    "display_name": "MiniMax H3 Text to Video LoRA",
+    "category": "text-to-video",
+    "description": "Generate video with synchronized audio from a text prompt using MiniMax H3; load a trained LoRA at adjustable strength to lock in style, character, or motion.",
+    "status": "active",
+    "tags": [
+     "utility",
+     "editing"
+    ],
+    "updated_at": "2026-09-01T21:35:15.577Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0aa4c826/eJSEtWE-CowTbabIAcO5f.jpg",
+    "model_url": "https://fal.run/minimax/h3/text-to-video/lora",
+    "license_type": "commercial",
+    "date": "2026-08-02T23:26:20.888Z",
+    "group": {
+     "key": "hailuo-03-lora",
+     "label": "Text to Video LoRA"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false,
+    "training_endpoint_ids": [
+     "minimax/h3/t2v/trainer"
+    ]
+   }
+  },
+  {
+   "endpoint_id": "minimax/h3/image-to-video/lora",
+   "metadata": {
+    "display_name": "MiniMax H3 Image to Video LoRA",
+    "category": "image-to-video",
+    "description": "Images into video with synchronized audio using MiniMax H3; your image becomes the first frame, prompt optional, with trained LoRA support for subject consistency.",
+    "status": "active",
+    "tags": [
+     "utility",
+     "editing"
+    ],
+    "updated_at": "2026-08-25T17:43:52.103Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0aa4c825/EewvNmxzIkXlC4vNqsPgi.jpg",
+    "model_url": "https://fal.run/minimax/h3/image-to-video/lora",
+    "license_type": "commercial",
+    "date": "2026-08-02T23:27:10.009Z",
+    "group": {
+     "key": "hailuo-03-lora",
+     "label": "Image to Video LoRA"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false,
+    "training_endpoint_ids": [
+     "minimax/h3/flf2v/trainer",
+     "minimax/h3/i2v/trainer"
+    ]
+   }
+  },
+  {
+   "endpoint_id": "minimax/h3/ref2va/trainer",
+   "metadata": {
+    "display_name": "MiniMax H3 Reference to Video LoRA Trainer",
+    "category": "training",
+    "description": "Train a MiniMax H3 LoRA with reference conditioning, so different modalities animate into video with audio; captions optional.",
+    "status": "active",
+    "tags": [],
+    "updated_at": "2026-09-01T21:34:14.751Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0aa5ce43/QHlY-BQzMKU1t0r1e5cGs.jpg",
+    "model_url": "https://fal.run/minimax/h3/ref2va/trainer",
+    "license_type": "commercial",
+    "date": "2026-08-10T17:48:29.973Z",
+    "group": {
+     "key": "minimax-h3-trainer",
+     "label": "Reference to Video"
+    },
+    "highlighted": false,
+    "kind": "training",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "minimax/h3/flf2v/trainer",
+   "metadata": {
+    "display_name": "MiniMax H3 First Last Frame LoRA Trainer",
+    "category": "training",
+    "description": "Train a MiniMax H3 LoRA on first/last/both keyframe signatures, teaching it to generate video with audio that starts on one image and lands on another.",
+    "status": "active",
+    "tags": [
+     "utility",
+     "editing"
+    ],
+    "updated_at": "2026-09-01T21:34:14.751Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0aa4c7e5/uSvYTt7kgW68f5wSHkQco.jpg",
+    "model_url": "https://fal.run/minimax/h3/flf2v/trainer",
+    "license_type": "commercial",
+    "date": "2026-08-02T23:13:31.815Z",
+    "group": {
+     "key": "minimax-h3-trainer",
+     "label": "First&Last Frame to Video-Audio"
+    },
+    "highlighted": false,
+    "kind": "training",
+    "pinned": false,
+    "inference_endpoint_ids": [
+     "minimax/h3/image-to-video/lora"
+    ]
+   }
+  },
+  {
+   "endpoint_id": "minimax/h3/i2v/trainer",
+   "metadata": {
+    "display_name": "MiniMax H3 Image to Video Audio LoRA Trainer",
+    "category": "training",
+    "description": "Train a MiniMax H3 LoRA with first-frame conditioning, so a still image animates into video with audio; captions optional.",
+    "status": "active",
+    "tags": [
+     "utility",
+     "editing"
+    ],
+    "updated_at": "2026-08-25T20:08:57.489Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0aa4c7e2/g_bTE07BPKDYnHM51ySM-.jpg",
+    "model_url": "https://fal.run/minimax/h3/i2v/trainer",
+    "license_type": "commercial",
+    "date": "2026-08-02T23:13:09.898Z",
+    "group": {
+     "key": "minimax-h3-trainer",
+     "label": "Image to Video-Audio"
+    },
+    "highlighted": false,
+    "kind": "training",
+    "pinned": false,
+    "inference_endpoint_ids": [
+     "minimax/h3/image-to-video/lora"
+    ]
+   }
+  },
+  {
+   "endpoint_id": "minimax/h3/t2v/trainer",
+   "metadata": {
+    "display_name": "MiniMax H3 Text to Video LoRA Trainer",
+    "category": "training",
+    "description": "Train a MiniMax H3 LoRA on your own captioned clips for pure text-to-video generation with matching audio.",
+    "status": "active",
+    "tags": [
+     "utility",
+     "editing"
+    ],
+    "updated_at": "2026-09-01T21:34:14.751Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0aa4c7ed/p7BcKn3HYb-pOF2U4XZjX.jpg",
+    "model_url": "https://fal.run/minimax/h3/t2v/trainer",
+    "license_type": "commercial",
+    "date": "2026-08-02T23:14:40.505Z",
+    "group": {
+     "key": "minimax-h3-trainer",
+     "label": "Text to Video-Audio"
+    },
+    "highlighted": false,
+    "kind": "training",
+    "pinned": false,
+    "inference_endpoint_ids": [
+     "minimax/h3/text-to-video/lora"
+    ]
+   }
+  },
+  {
+   "endpoint_id": "minimax/h3/image-to-video",
+   "metadata": {
+    "display_name": "MiniMax H3 Image to Video",
+    "category": "image-to-video",
+    "description": "MiniMax H3 is a frontier video model. This endpoint animates a supplied image into 2K video, using it as the opening frame or pairs a first and last frame to control a transition between two images with the aspect ratio following the input.",
+    "status": "active",
+    "tags": [
+     "stylized",
+     "transform",
+     "lipsync"
+    ],
+    "updated_at": "2026-08-25T17:41:07.462Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0aa42dac/wjm-S2eWgG8vU2uJoRwPx.jpg",
+    "model_url": "https://fal.run/minimax/h3/image-to-video",
+    "license_type": "commercial",
+    "date": "2026-07-31T05:54:55.532Z",
+    "group": {
+     "key": "hailuo-03-new",
+     "label": "Image to Video"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "minimax/h3/text-to-video",
+   "metadata": {
+    "display_name": "MiniMax H3 Text to Video",
+    "category": "text-to-video",
+    "description": "MiniMax H3 is a frontier video model. This endpoint generates video from a text prompt alone, rendering at 2K in durations from 5 to 15 seconds across seven aspect ratios.",
+    "status": "active",
+    "tags": [
+     "stylized",
+     "transform",
+     "lipsync"
+    ],
+    "updated_at": "2026-08-26T06:41:51.586Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0aa42d8c/uJC3CQO20PyPi5iM7eu3a.jpg",
+    "model_url": "https://fal.run/minimax/h3/text-to-video",
+    "license_type": "commercial",
+    "date": "2026-07-31T05:56:07.158Z",
+    "group": {
+     "key": "hailuo-03-new",
+     "label": "Text to Video"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "minimax/h3/reference-to-video",
+   "metadata": {
+    "display_name": "MiniMax H3 Reference to Video",
+    "category": "image-to-video",
+    "description": "MiniMax H3 is a frontier video model. This endpoint generates 2K video from multimodal references up to 9 images for subject and style, 3 video clips for motion, and 3 audio clips each cited in the prompt by order, keeping subjects consistent while following the referenced motion and audio.",
+    "status": "active",
+    "tags": [
+     "stylized",
+     "transform",
+     "lipsync"
+    ],
+    "updated_at": "2026-08-25T17:41:07.462Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0aa42dcf/3VDKabd7ifjCezrQpdfEI.jpg",
+    "model_url": "https://fal.run/minimax/h3/reference-to-video",
+    "license_type": "commercial",
+    "date": "2026-07-31T05:55:07.987Z",
+    "group": {
+     "key": "hailuo-03-new",
+     "label": "Reference to Video"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "fal-ai/minimax-music/v2.5",
+   "metadata": {
+    "display_name": "Minimax Music 2.5",
+    "category": "text-to-audio",
+    "description": "MiniMax Music 2.5 creates complete tracks with singing, backing music, and detailed arrangements from lyrics and a style description.",
+    "status": "active",
+    "tags": [
+     "stylized",
+     "transform",
+     "lipsync"
+    ],
+    "updated_at": "2026-04-21T02:06:24.967Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://refinery.fal.media/url/https%3A%2F%2Fv3b.fal.media%2Ffiles%2Fb%2F0a959abf%2F6tnoknThTQqVLnqwuX7Xv_97eaac1b47904e9cb8f02fedba07132e.jpg/tr:w-1920,q-80/6tnoknThTQqVLnqwuX7Xv_97eaac1b47904e9cb8f02fedba07132e.webp",
+    "model_url": "https://fal.run/fal-ai/minimax-music/v2.5",
+    "license_type": "commercial",
+    "date": "2026-04-11T06:22:56.672Z",
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "fal-ai/minimax-music/v2.6",
+   "metadata": {
+    "display_name": "Minimax Music 2.6",
+    "category": "text-to-audio",
+    "description": "MiniMax Music 2.6 creates complete tracks with singing, backing music, and detailed arrangements from lyrics and a style description.",
+    "status": "active",
+    "tags": [
+     "stylized",
+     "transform",
+     "lipsync"
+    ],
+    "updated_at": "2026-04-21T02:05:12.810Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0a959abf/bBuGvGbMCy6eYzC8n05Ql_7f5c08f2be3f495cb9847f89217309a8.jpg",
+    "model_url": "https://fal.run/fal-ai/minimax-music/v2.6",
+    "license_type": "commercial",
+    "date": "2026-04-11T06:21:38.930Z",
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "fal-ai/minimax/speech-2.8-hd",
+   "metadata": {
+    "display_name": "MiniMax Speech 2.8 [HD]",
+    "category": "text-to-speech",
+    "description": "Generate speech from text prompts and different voices using the MiniMax Speech-2.8 HD model, which leverages advanced AI techniques to create high-quality text-to-speech.",
+    "status": "active",
+    "tags": [],
+    "updated_at": "2026-05-07T21:20:34.572Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0a8d0e4a/5FhhsQ0BicVC_DZ_BDLGL_895a8e6af34848f8844c20244c3e4672.jpg",
+    "model_url": "https://fal.run/fal-ai/minimax/speech-2.8-hd",
+    "license_type": "commercial",
+    "date": "2026-02-04T00:13:29.621Z",
+    "group": {
+     "key": "minimax-speech",
+     "label": "Text To Speech 2.8 HD"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "stream_url": "https://fal.run/fal-ai/minimax/speech-2.8-hd/stream",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "fal-ai/minimax/speech-2.8-turbo",
+   "metadata": {
+    "display_name": "MiniMax Speech 2.8 [Turbo]",
+    "category": "text-to-speech",
+    "description": "Generate speech from text prompts and different voices using the MiniMax Speech-2.8 Turbo model, which leverages advanced AI techniques to create high-quality text-to-speech.",
+    "status": "active",
+    "tags": [],
+    "updated_at": "2026-04-21T17:52:12.732Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0a8d0e23/l9QaO81QWM5lp_w3ZnahE_efa53369ffad488ba50146e6f9567df1.jpg",
+    "model_url": "https://fal.run/fal-ai/minimax/speech-2.8-turbo",
+    "license_type": "commercial",
+    "date": "2026-02-04T00:09:54.525Z",
+    "group": {
+     "key": "minimax-speech",
+     "label": "Text To Speech 2.8 Turbo"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "stream_url": "https://fal.run/fal-ai/minimax/speech-2.8-turbo/stream",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "fal-ai/minimax-music/v2",
+   "metadata": {
+    "display_name": "Minimax Music",
+    "category": "text-to-audio",
+    "description": "Generate music from text prompts using the MiniMax Music 2.0 model, which leverages advanced AI techniques to create high-quality, diverse musical compositions.",
+    "status": "active",
+    "tags": [
+     "music",
+     "audio"
+    ],
+    "updated_at": "2026-04-21T17:51:57.425Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/penguin/jnrLOiQsmRXqYCI_haHe5_63de465a7ccb447bb3bf9ed6c0c1c88e.jpg",
+    "model_url": "https://fal.run/fal-ai/minimax-music/v2",
+    "license_type": "commercial",
+    "date": "2025-10-30T22:33:42.886Z",
+    "group": {
+     "key": "minimax-music",
+     "label": "v2.0"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "fal-ai/minimax/speech-2.6-turbo",
+   "metadata": {
+    "display_name": "MiniMax Speech 2.6 [Turbo]",
+    "category": "text-to-speech",
+    "description": "Generate speech from text prompts and different voices using the MiniMax Speech-2.6 HD model, which leverages advanced AI techniques to create high-quality text-to-speech.",
+    "status": "active",
+    "tags": [
+     "text-to-speech"
+    ],
+    "updated_at": "2026-04-21T17:52:11.120Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/koala/i6OK72M3MRgCjSurJLlYT_018f5a573af24e69aadfc9a9b559a110.jpg",
+    "model_url": "https://fal.run/fal-ai/minimax/speech-2.6-turbo",
+    "license_type": "commercial",
+    "date": "2025-10-29T14:37:37.968Z",
+    "group": {
+     "key": "minimax-speech",
+     "label": "Text To Speech 2.6 Turbo"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "stream_url": "https://fal.run/fal-ai/minimax/speech-2.6-turbo/stream",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "fal-ai/minimax/speech-2.6-hd",
+   "metadata": {
+    "display_name": "MiniMax Speech 2.6 [HD]",
+    "category": "text-to-speech",
+    "description": "Generate speech from text prompts and different voices using the MiniMax Speech-2.6 HD model, which leverages advanced AI techniques to create high-quality text-to-speech.",
+    "status": "active",
+    "tags": [
+     "text-to-speech"
+    ],
+    "updated_at": "2026-04-21T17:52:10.330Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/penguin/SjejS2pB-SmgrWVM-2UQ9_0b44c0c9f723499297b9f93624fa899b.jpg",
+    "model_url": "https://fal.run/fal-ai/minimax/speech-2.6-hd",
+    "license_type": "commercial",
+    "date": "2025-10-29T14:33:02.910Z",
+    "group": {
+     "key": "minimax-speech",
+     "label": "Text To Speech 2.6 HD"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "stream_url": "https://fal.run/fal-ai/minimax/speech-2.6-hd/stream",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "fal-ai/minimax/hailuo-2.3/pro/image-to-video",
+   "metadata": {
+    "display_name": "MiniMax Hailuo 2.3 [Pro] (Image to Video)",
+    "category": "image-to-video",
+    "description": "MiniMax Hailuo-2.3 Image To Video API (Pro, 1080p): Advanced image-to-video generation model with 1080p resolution",
+    "status": "active",
+    "tags": [
+     "image-to-video"
+    ],
+    "updated_at": "2026-04-21T17:52:03.713Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/elephant/tFrccsrBCt7X_80Je77Ie_a073f11dc9354f5eab801768841430a9.jpg",
+    "model_url": "https://fal.run/fal-ai/minimax/hailuo-2.3/pro/image-to-video",
+    "license_type": "commercial",
+    "date": "2025-10-27T13:16:08.044Z",
+    "group": {
+     "key": "hailuo-23",
+     "label": "Image To Video (pro)"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "fal-ai/minimax/hailuo-2.3-fast/standard/image-to-video",
+   "metadata": {
+    "display_name": "MiniMax Hailuo 2.3 Fast [Standard] (Image to Video)",
+    "category": "image-to-video",
+    "description": "MiniMax Hailuo-2.3-Fast Image To Video API (Standard, 768p): Advanced fast image-to-video generation model with 768p resolution",
+    "status": "active",
+    "tags": [
+     "image-to-video"
+    ],
+    "updated_at": "2026-04-21T17:52:03.155Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/penguin/wEXBG5qZxdJ1Ed5P-EWYT_c69665fc168a437bb53d99ae8534eabe.jpg",
+    "model_url": "https://fal.run/fal-ai/minimax/hailuo-2.3-fast/standard/image-to-video",
+    "license_type": "commercial",
+    "date": "2025-10-27T13:12:54.242Z",
+    "group": {
+     "key": "hailuo-23",
+     "label": "Fast Image To Video (standard)"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "fal-ai/minimax/hailuo-2.3/standard/image-to-video",
+   "metadata": {
+    "display_name": "MiniMax Hailuo 2.3 [Standard] (Image to Video)",
+    "category": "image-to-video",
+    "description": "MiniMax Hailuo-2.3 Image To Video API (Standard, 768p): Advanced image-to-video generation model with 768p resolution",
+    "status": "active",
+    "tags": [
+     "image-to-video"
+    ],
+    "updated_at": "2026-04-21T17:52:04.952Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/zebra/7kDvX2hsHnnUu9mSt-I_C_3a18467c2b234f6590e01edd53840f2d.jpg",
+    "model_url": "https://fal.run/fal-ai/minimax/hailuo-2.3/standard/image-to-video",
+    "license_type": "commercial",
+    "date": "2025-10-27T13:11:19.864Z",
+    "group": {
+     "key": "hailuo-23",
+     "label": "Image To Video (standard)"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "fal-ai/minimax/hailuo-2.3-fast/pro/image-to-video",
+   "metadata": {
+    "display_name": "MiniMax Hailuo 2.3 Fast [Pro] (Image to Video)",
+    "category": "image-to-video",
+    "description": "MiniMax Hailuo-2.3-Fast Image To Video API (Pro, 1080p): Advanced fast image-to-video generation model with 1080p resolution",
+    "status": "active",
+    "tags": [
+     "image-to-video"
+    ],
+    "updated_at": "2026-04-21T17:52:02.568Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/penguin/37ZHJodysdkE5NcfUc3fu_5731672b9b3c4e47b4b851a5145e5d3c.jpg",
+    "model_url": "https://fal.run/fal-ai/minimax/hailuo-2.3-fast/pro/image-to-video",
+    "license_type": "commercial",
+    "date": "2025-10-27T13:08:20.657Z",
+    "group": {
+     "key": "hailuo-23",
+     "label": "Fast Image To Video (pro)"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "fal-ai/minimax/hailuo-2.3/standard/text-to-video",
+   "metadata": {
+    "display_name": "MiniMax Hailuo 2.3 [Standard] (Text to Video)",
+    "category": "text-to-video",
+    "description": "MiniMax Hailuo-2.3 Text To Video API (Standard, 768p): Advanced text-to-video generation model with 768p resolution",
+    "status": "active",
+    "tags": [
+     "text-to-video"
+    ],
+    "updated_at": "2026-04-21T17:52:05.453Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/elephant/j3hSIKLqmWT7NXmIwTUQ0_1ec8fc1d7a53473fac7c2892ff459693.jpg",
+    "model_url": "https://fal.run/fal-ai/minimax/hailuo-2.3/standard/text-to-video",
+    "license_type": "commercial",
+    "date": "2025-10-27T13:06:48.176Z",
+    "group": {
+     "key": "hailuo-23",
+     "label": "Text To Video (standard)"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "fal-ai/minimax/hailuo-2.3/pro/text-to-video",
+   "metadata": {
+    "display_name": "MiniMax Hailuo 2.3 [Pro] (Text to Video)",
+    "category": "text-to-video",
+    "description": "MiniMax Hailuo-2.3 Text To Video API (Pro, 1080p): Advanced text-to-video generation model with 1080p resolution",
+    "status": "active",
+    "tags": [
+     "text-to-video"
+    ],
+    "updated_at": "2026-04-21T17:52:04.297Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/kangaroo/x_n_LT1ApmpYZnZw8sdNq_0147471d0d7e4bbba8780820dee6a3da.jpg",
+    "model_url": "https://fal.run/fal-ai/minimax/hailuo-2.3/pro/text-to-video",
+    "license_type": "commercial",
+    "date": "2025-10-27T13:05:46.983Z",
+    "group": {
+     "key": "hailuo-23",
+     "label": "Text To Video (pro)"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "fal-ai/minimax-music/v1.5",
+   "metadata": {
+    "display_name": "MiniMax (Hailuo AI) Music v1.5",
+    "category": "text-to-audio",
+    "description": "Generate music from text prompts using the MiniMax model, which leverages advanced AI techniques to create high-quality, diverse musical compositions.",
+    "status": "active",
+    "tags": [
+     "music"
+    ],
+    "updated_at": "2026-06-24T11:34:22.087Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0a9f92cc/aUmpKwGz4nPeB6JqmAyxr_pKYFLz4u.png",
+    "model_url": "https://fal.run/fal-ai/minimax-music/v1.5",
+    "license_type": "commercial",
+    "date": "2025-09-11T22:14:58.124Z",
+    "group": {
+     "key": "minimax-music",
+     "label": "v1.5"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "fal-ai/minimax/preview/speech-2.5-hd",
+   "metadata": {
+    "display_name": "Minimax",
+    "category": "text-to-speech",
+    "description": "Generate speech from text prompts and different voices using the MiniMax Speech-02 HD model, which leverages advanced AI techniques to create high-quality text-to-speech.",
+    "status": "active",
+    "tags": [
+     "speech"
+    ],
+    "updated_at": "2026-06-24T11:42:01.057Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0a9f92d1/HmXRZPRtPK9mGJUDtlnu0_59gznpUE.png",
+    "model_url": "https://fal.run/fal-ai/minimax/preview/speech-2.5-hd",
+    "license_type": "commercial",
+    "date": "2025-08-11T09:41:03.032Z",
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "fal-ai/minimax/preview/speech-2.5-turbo",
+   "metadata": {
+    "display_name": "Minimax",
+    "category": "text-to-speech",
+    "description": "Generate fast speech from text prompts and different voices using the MiniMax Speech-02 Turbo model, which leverages advanced AI techniques to create high-quality text-to-speech.",
+    "status": "active",
+    "tags": [
+     "text-to-speech"
+    ],
+    "updated_at": "2026-06-24T11:49:45.147Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0a9f92da/CVkTH0KATZIyuBLbfuVz4_ca6fAKxo.png",
+    "model_url": "https://fal.run/fal-ai/minimax/preview/speech-2.5-turbo",
+    "license_type": "commercial",
+    "date": "2025-08-11T09:33:12.088Z",
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "fal-ai/minimax/hailuo-02-fast/image-to-video",
+   "metadata": {
+    "display_name": "Minimax",
+    "category": "image-to-video",
+    "description": "Create blazing fast and economical videos with MiniMax Hailuo-02 Image To Video API at 512p resolution",
+    "status": "active",
+    "tags": [
+     "stylized",
+     "transform"
+    ],
+    "updated_at": "2026-06-24T11:08:47.394Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0a9f921d/RHcsJffErSrCYhfAxUF1Y_Y4MdqvFW.png",
+    "model_url": "https://fal.run/fal-ai/minimax/hailuo-02-fast/image-to-video",
+    "license_type": "commercial",
+    "date": "2025-08-06T17:29:12.950Z",
+    "group": {
+     "key": "hailuo-02",
+     "label": "Fast Image to Video"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "fal-ai/minimax/voice-design",
+   "metadata": {
+    "display_name": "MiniMax Voice Design",
+    "category": "text-to-speech",
+    "description": "Design a personalized voice from a text description, and generate speech from text prompts using the MiniMax model, which leverages advanced AI techniques to create high-quality text-to-speech.",
+    "status": "active",
+    "tags": [
+     "speech",
+     ""
+    ],
+    "updated_at": "2026-06-24T11:32:38.157Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0a9f922c/aV3yMfiK-rdJiNGqmfVru_lPguf8oY.png",
+    "model_url": "https://fal.run/fal-ai/minimax/voice-design",
+    "license_type": "commercial",
+    "date": "2025-07-18T21:21:52.686Z",
+    "group": {
+     "key": "minimax-speech",
+     "label": "Voice Design"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "fal-ai/minimax/hailuo-02/standard/image-to-video",
+   "metadata": {
+    "display_name": "MiniMax Hailuo 02 [Standard] (Image to Video)",
+    "category": "image-to-video",
+    "description": "MiniMax Hailuo-02 Image To Video API (Standard, 768p, 512p): Advanced image-to-video generation model with 768p and 512p resolutions",
+    "status": "active",
+    "tags": [],
+    "updated_at": "2026-04-21T17:52:01.440Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://storage.googleapis.com/fal_cdn/fal/Upscale.jpg",
+    "model_url": "https://fal.run/fal-ai/minimax/hailuo-02/standard/image-to-video",
+    "license_type": "commercial",
+    "date": "2025-06-18T00:47:27.952Z",
+    "group": {
+     "key": "hailuo-02",
+     "label": "Image to Video (standard) "
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "duration_estimate": 4,
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "fal-ai/minimax/hailuo-02/pro/image-to-video",
+   "metadata": {
+    "display_name": "MiniMax Hailuo 02 [Pro] (Image to Video)",
+    "category": "image-to-video",
+    "description": "MiniMax Hailuo-02 Image To Video API (Pro, 1080p): Advanced image-to-video generation model with 1080p resolution",
+    "status": "active",
+    "tags": [],
+    "updated_at": "2026-04-21T17:52:00.135Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://storage.googleapis.com/fal_cdn/fal/Upscale-1.jpeg",
+    "model_url": "https://fal.run/fal-ai/minimax/hailuo-02/pro/image-to-video",
+    "license_type": "commercial",
+    "date": "2025-06-18T00:46:50.998Z",
+    "group": {
+     "key": "hailuo-02",
+     "label": "Image to Video (pro) "
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "duration_estimate": 2,
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "fal-ai/minimax/hailuo-02/pro/text-to-video",
+   "metadata": {
+    "display_name": "MiniMax Hailuo 02 [Pro] (Text to Video)",
+    "category": "text-to-video",
+    "description": "MiniMax Hailuo-02 Text To Video API (Pro, 1080p): Advanced video generation model with 1080p resolution",
+    "status": "active",
+    "tags": [],
+    "updated_at": "2026-04-21T17:52:00.824Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://storage.googleapis.com/fal_cdn/fal/Upscale-2.jpg",
+    "model_url": "https://fal.run/fal-ai/minimax/hailuo-02/pro/text-to-video",
+    "license_type": "commercial",
+    "date": "2025-06-18T00:41:11.159Z",
+    "group": {
+     "key": "hailuo-02",
+     "label": "Text to Video (pro) "
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "duration_estimate": 8,
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "fal-ai/minimax/hailuo-02/standard/text-to-video",
+   "metadata": {
+    "display_name": "MiniMax Hailuo 02 [Standard] (Text to Video)",
+    "category": "text-to-video",
+    "description": "MiniMax Hailuo-02 Text To Video API (Standard, 768p): Advanced video generation model with 768p resolution",
+    "status": "active",
+    "tags": [],
+    "updated_at": "2026-04-21T17:52:01.991Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://storage.googleapis.com/fal_cdn/fal/for%20videos-1.jpg",
+    "model_url": "https://fal.run/fal-ai/minimax/hailuo-02/standard/text-to-video",
+    "license_type": "commercial",
+    "date": "2025-06-18T00:40:08.840Z",
+    "group": {
+     "key": "hailuo-02",
+     "label": "Text to Video (standard) "
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "duration_estimate": 4,
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "fal-ai/minimax/voice-clone",
+   "metadata": {
+    "display_name": "MiniMax Voice Cloning",
+    "category": "text-to-speech",
+    "description": "Clone a voice from a sample audio and generate speech from text prompts using the MiniMax model, which leverages advanced AI techniques to create high-quality text-to-speech.",
+    "status": "active",
+    "tags": [
+     "speech",
+     ""
+    ],
+    "updated_at": "2026-04-21T17:52:17.626Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://storage.googleapis.com/falserverless/web-examples/minimax-tts/minimax-tts.webp",
+    "model_url": "https://fal.run/fal-ai/minimax/voice-clone",
+    "license_type": "commercial",
+    "date": "2025-05-06T16:22:37.683Z",
+    "group": {
+     "key": "minimax-speech",
+     "label": "Voice Cloning"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "fal-ai/minimax/speech-02-turbo",
+   "metadata": {
+    "display_name": "MiniMax Speech-02 Turbo",
+    "category": "text-to-speech",
+    "description": "Generate fast speech from text prompts and different voices using the MiniMax Speech-02 Turbo model, which leverages advanced AI techniques to create high-quality text-to-speech.",
+    "status": "active",
+    "tags": [
+     "speech",
+     ""
+    ],
+    "updated_at": "2026-06-24T10:45:42.193Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0a9f91b6/054Hl3dIeF1BDfoCszbuS_1WPpjHNS.png",
+    "model_url": "https://fal.run/fal-ai/minimax/speech-02-turbo",
+    "license_type": "commercial",
+    "date": "2025-05-06T16:20:17.682Z",
+    "group": {
+     "key": "minimax-speech",
+     "label": "Text to Speech 2.0 Turbo"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "fal-ai/minimax/speech-02-hd",
+   "metadata": {
+    "display_name": "MiniMax Speech-02 HD",
+    "category": "text-to-speech",
+    "description": "Generate speech from text prompts and different voices using the MiniMax Speech-02 HD model, which leverages advanced AI techniques to create high-quality text-to-speech.",
+    "status": "active",
+    "tags": [
+     "speech"
+    ],
+    "updated_at": "2026-06-24T10:36:41.475Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0a9f91b5/Li_VoZtaOd5__F9GMv1O4_yPTcO4eQ.png",
+    "model_url": "https://fal.run/fal-ai/minimax/speech-02-hd",
+    "license_type": "commercial",
+    "date": "2025-05-06T16:17:49.560Z",
+    "group": {
+     "key": "minimax-speech",
+     "label": "Text To Speech 2.0 HD"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "fal-ai/minimax/image-01/subject-reference",
+   "metadata": {
+    "display_name": "Minimax Image Subject Reference",
+    "category": "image-to-image",
+    "description": "Generate images from text and a reference image using MiniMax Image-01 for consistent character appearance.",
+    "status": "active",
+    "tags": [
+     "stylized",
+     "transform"
+    ],
+    "updated_at": "2026-04-21T17:52:06.465Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://storage.googleapis.com/fal_cdn/fal/Upscale-3.jpeg",
+    "model_url": "https://fal.run/fal-ai/minimax/image-01/subject-reference",
+    "license_type": "commercial",
+    "date": "2025-05-06T16:14:51.517Z",
+    "group": {
+     "key": "minimax-image",
+     "label": "Subject Reference"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "fal-ai/minimax/image-01",
+   "metadata": {
+    "display_name": "MiniMax (Hailuo AI) Text to Image",
+    "category": "text-to-image",
+    "description": "Generate high quality images from text prompts using MiniMax Image-01. Longer text prompts will result in better quality images.",
+    "status": "active",
+    "tags": [
+     "stylized",
+     "realism"
+    ],
+    "updated_at": "2026-04-21T17:52:05.963Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://storage.googleapis.com/falserverless/web-examples/minimax-image/minimax.webp",
+    "model_url": "https://fal.run/fal-ai/minimax/image-01",
+    "license_type": "commercial",
+    "date": "2025-05-06T16:11:12.334Z",
+    "group": {
+     "key": "minimax-image",
+     "label": "Text to Image"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "fal-ai/minimax/video-01-director/image-to-video",
+   "metadata": {
+    "display_name": "MiniMax (Hailuo AI) Video 01 Director - Image to Video",
+    "category": "image-to-video",
+    "description": "Generate video clips more accurately with respect to initial image, natural language descriptions, and using camera movement instructions for shot control.",
+    "status": "active",
+    "tags": [
+     "motion",
+     "transformation",
+     "camera-controls"
+    ],
+    "updated_at": "2026-04-21T17:52:14.662Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://storage.googleapis.com/falserverless/gallery/red_clouds.jpg",
+    "model_url": "https://fal.run/fal-ai/minimax/video-01-director/image-to-video",
+    "date": "2025-02-24T00:00:00.000Z",
+    "group": {
+     "key": "minimax-video",
+     "label": "I2V-01 Director (Camera Control)"
+    },
+    "highlighted": false,
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "fal-ai/minimax/video-01-director",
+   "metadata": {
+    "display_name": "MiniMax (Hailuo AI) Video 01 Director",
+    "category": "text-to-video",
+    "description": "Generate video clips more accurately with respect to natural language descriptions and using camera movement instructions for shot control.",
+    "status": "active",
+    "tags": [
+     "motion",
+     "transformation",
+     "camera-controls"
+    ],
+    "updated_at": "2026-04-21T17:52:14.021Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://storage.googleapis.com/falserverless/gallery/red_clouds.jpg",
+    "model_url": "https://fal.run/fal-ai/minimax/video-01-director",
+    "date": "2025-02-11T00:00:00.000Z",
+    "group": {
+     "key": "minimax-video",
+     "label": "T2V-01 Director (Camera Control)"
+    },
+    "highlighted": false,
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "fal-ai/minimax/video-01-subject-reference",
+   "metadata": {
+    "display_name": "MiniMax (Hailuo AI) Video 01 Subject Reference",
+    "category": "image-to-video",
+    "description": "Generate video clips maintaining consistent, realistic facial features and identity across dynamic video content",
+    "status": "active",
+    "tags": [
+     "subject",
+     "transformation"
+    ],
+    "updated_at": "2026-04-21T17:52:16.298Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://storage.googleapis.com/falserverless/gallery/minimax-video-01-subject-reference.webp",
+    "model_url": "https://fal.run/fal-ai/minimax/video-01-subject-reference",
+    "date": "2025-01-20T00:00:00.000Z",
+    "group": {
+     "key": "minimax-video",
+     "label": "Image to Video (Subject Reference)"
+    },
+    "highlighted": false,
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "fal-ai/minimax-music",
+   "metadata": {
+    "display_name": "MiniMax (Hailuo AI) Music",
+    "category": "text-to-audio",
+    "description": "Generate music from text prompts using the MiniMax model, which leverages advanced AI techniques to create high-quality, diverse musical compositions.",
+    "status": "active",
+    "tags": [
+     "music"
+    ],
+    "updated_at": "2026-06-24T11:27:47.551Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/0a9f9226/ErX7ZBppvx3nKC_mTIZOs_5HfTRVWx.png",
+    "model_url": "https://fal.run/fal-ai/minimax-music",
+    "license_type": "commercial",
+    "date": "2024-12-17T00:00:00.000Z",
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "fal-ai/minimax/video-01-live",
+   "metadata": {
+    "display_name": "MiniMax (Hailuo AI) Video 01 Live",
+    "category": "text-to-video",
+    "description": "Generate video clips from your prompts using MiniMax model",
+    "status": "active",
+    "tags": [
+     "motion",
+     "transformation"
+    ],
+    "updated_at": "2026-04-21T17:52:15.277Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://storage.googleapis.com/fal_cdn/Fal_Visuals_V1_016.jpg",
+    "model_url": "https://fal.run/fal-ai/minimax/video-01-live",
+    "date": "2024-12-16T00:00:00.000Z",
+    "group": {
+     "key": "minimax-video",
+     "label": "Text to Video (Live)"
+    },
+    "highlighted": false,
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "fal-ai/minimax/video-01-live/image-to-video",
+   "metadata": {
+    "display_name": "MiniMax (Hailuo AI) Video 01",
+    "category": "image-to-video",
+    "description": "Generate video clips from your images using MiniMax Video model",
+    "status": "active",
+    "tags": [
+     "motion",
+     "transformation"
+    ],
+    "updated_at": "2026-04-21T23:40:51.997Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://storage.googleapis.com/fal_cdn/Fal_Visuals_V1_016.jpg",
+    "model_url": "https://fal.run/fal-ai/minimax/video-01-live/image-to-video",
+    "license_type": "commercial",
+    "date": "2024-12-16T00:00:00.000Z",
+    "group": {
+     "key": "minimax-video",
+     "label": "Image to Video (Live)"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "fal-ai/minimax/video-01/image-to-video",
+   "metadata": {
+    "display_name": "MiniMax (Hailuo AI) Video 01",
+    "category": "image-to-video",
+    "description": "Generate video clips from your images using MiniMax Video model",
+    "status": "active",
+    "tags": [
+     "motion",
+     "transformation"
+    ],
+    "updated_at": "2026-04-21T17:52:17.032Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://storage.googleapis.com/falserverless/gallery/minimax-video-01-image-to-video.webp",
+    "thumbnail_animated_url": "https://storage.googleapis.com/falserverless/gallery/minimax-video-01-image-to-video-animated.webp",
+    "model_url": "https://fal.run/fal-ai/minimax/video-01/image-to-video",
+    "license_type": "commercial",
+    "date": "2024-10-30T00:00:00.000Z",
+    "group": {
+     "key": "minimax-video",
+     "label": "Image to Video"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "fal-ai/minimax/video-01",
+   "metadata": {
+    "display_name": "MiniMax (Hailuo AI) Video 01",
+    "category": "text-to-video",
+    "description": "Generate video clips from your prompts using MiniMax model",
+    "status": "active",
+    "tags": [
+     "motion",
+     "transformation"
+    ],
+    "updated_at": "2026-04-21T17:52:13.503Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://storage.googleapis.com/falserverless/gallery/red_clouds.jpg",
+    "model_url": "https://fal.run/fal-ai/minimax/video-01",
+    "date": "2024-02-13T00:00:00.000Z",
+    "group": {
+     "key": "minimax-video",
+     "label": "Text to Video"
+    },
+    "highlighted": false,
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "fal-ai/bytedance/seedance/v1/pro/fast/image-to-video",
+   "metadata": {
+    "display_name": "Bytedance Seedance V1 Pro Fast Image To Video",
+    "category": "image-to-video",
+    "description": "Image to Video endpoint for Seedance 1.0 Pro Fast, a next-generation video model designed to deliver maximum performance at minimal cost",
+    "status": "active",
+    "tags": [
+     "bytedance",
+     "seedance",
+     "pro",
+     "fast"
+    ],
+    "updated_at": "2026-04-21T17:44:36.450Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/kangaroo/OHnRF5artsmMtvv5DikBL_0d31376b45fc47c28ad70e15245ca449.jpg",
+    "model_url": "https://fal.run/fal-ai/bytedance/seedance/v1/pro/fast/image-to-video",
+    "license_type": "commercial",
+    "date": "2025-10-24T11:57:48.061Z",
+    "group": {
+     "key": "seedance-v1",
+     "label": "Seedance 1.0 Pro Fast -- Image to Video"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  },
+  {
+   "endpoint_id": "fal-ai/bytedance/seedance/v1/pro/fast/text-to-video",
+   "metadata": {
+    "display_name": "Bytedance Seedance V1 Pro Fast Text To Video",
+    "category": "text-to-video",
+    "description": "Text to Video endpoint for Seedance 1.0 Pro Fast, a next-generation video model designed to deliver maximum performance at minimal cost",
+    "status": "active",
+    "tags": [
+     "bytedance",
+     "fast",
+     "motion"
+    ],
+    "updated_at": "2026-04-21T17:44:37.016Z",
+    "is_favorited": null,
+    "thumbnail_url": "https://v3b.fal.media/files/b/monkey/vuOJvxcEA4z0fsRkw3r4Y_4930420a08f045c9ae3c401e3a6d20fc.jpg",
+    "model_url": "https://fal.run/fal-ai/bytedance/seedance/v1/pro/fast/text-to-video",
+    "license_type": "commercial",
+    "date": "2025-10-24T11:54:23.140Z",
+    "group": {
+     "key": "seedance-v1",
+     "label": "Seedance 1.0 Pro Fast --Text to Video"
+    },
+    "highlighted": false,
+    "kind": "inference",
+    "pinned": false
+   }
+  }
+ ]
+}

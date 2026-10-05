@@ -1,0 +1,115 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template id="s08-template">
+      <style>
+        @font-face { font-family: "Noto Sans CJK TC"; font-weight: 400; src: url("assets/fonts/sans-400.woff2") format("woff2"), local("Noto Sans CJK TC"); }
+        @font-face { font-family: "Noto Sans CJK TC"; font-weight: 500; src: url("assets/fonts/sans-500.woff2") format("woff2"), local("Noto Sans CJK TC Medium"); }
+        @font-face { font-family: "Noto Sans CJK TC"; font-weight: 700; src: url("assets/fonts/sans-700.woff2") format("woff2"), local("Noto Sans CJK TC Bold"); }
+        @font-face { font-family: "Noto Serif CJK TC"; font-weight: 600; src: url("assets/fonts/serif-600.woff2") format("woff2"), local("Noto Serif CJK TC SemiBold"); }
+        @font-face { font-family: "Noto Serif CJK TC"; font-weight: 700; src: url("assets/fonts/serif-700.woff2") format("woff2"), local("Noto Serif CJK TC Bold"); }
+        #s08-root { position: absolute; inset: 0; overflow: hidden; color: #230c33; font-family: "Noto Sans CJK TC", sans-serif; }
+        #s08-mark { position: absolute; left: 120px; top: 70px; display: flex; align-items: center; gap: 14px; font-family: "Noto Serif CJK TC", serif; font-weight: 600; font-size: 34px; letter-spacing: 0.1em; }
+        #s08-mark .dot { width: 16px; height: 16px; border-radius: 50%; background: #eb666c; }
+        #s08-left { position: absolute; left: 120px; top: 200px; width: 1100px; }
+        #s08-kick { display: inline-flex; align-items: center; gap: 12px; padding: 10px 26px; border-radius: 999px; background: #e6f4f0; border: 2px solid #a9dccf;
+          font-size: 32px; font-weight: 700; letter-spacing: 0.14em; color: #096b72; }
+        #s08-name { margin-top: 30px; font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 84px; letter-spacing: 0.06em; }
+        #s08-num { position: relative; margin-top: 18px; display: flex; align-items: baseline; gap: 0; font-family: "Noto Serif CJK TC", serif; font-weight: 700;
+          font-size: 138px; letter-spacing: 0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+        #s08-num span { display: inline-block; }
+        #s08-n1 { margin-right: 28px; }
+        #s08-n3 { color: #c2414a; }
+        #s08-kk { position: absolute; left: 960px; top: -128px; padding: 14px 30px; border-radius: 30px 30px 30px 8px; background: #eb666c; color: #fffdfc;
+          font-family: "Noto Serif CJK TC", serif; font-size: 44px; letter-spacing: 0.08em; box-shadow: 0 18px 40px rgba(194,65,74,0.32); white-space: nowrap; }
+        #s08-call { margin-top: 34px; display: inline-flex; align-items: center; gap: 16px; padding: 18px 44px; border-radius: 999px; background: #230c33; color: #fffdfc;
+          font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 52px; letter-spacing: 0.12em; box-shadow: 0 20px 44px rgba(35,12,51,0.28); }
+        #s08-call svg { width: 46px; height: 42px; }
+        #s08-info { position: absolute; left: 120px; top: 830px; display: flex; gap: 40px; font-size: 28px; font-weight: 500; color: #5b4a66; letter-spacing: 0.04em; }
+        #s08-info span { display: flex; align-items: center; gap: 10px; }
+        #s08-info svg { width: 30px; height: 30px; }
+        #s08-stage { position: absolute; left: 1260px; top: 230px; width: 560px; height: 560px; border-radius: 50%;
+          background: radial-gradient(circle, #fbe2e3 0%, #fbeff0 55%, rgba(251,239,240,0) 72%); }
+        #s08-phone { position: absolute; left: 1380px; top: 330px; width: 320px; height: 320px; overflow: visible; }
+        .s08-wave { fill: none; stroke: #eb666c; stroke-width: 9; stroke-linecap: round; }
+        .s08-spark { position: absolute; width: 40px; height: 40px; }
+        #s08-note { position: absolute; left: 0; right: 0; bottom: 70px; text-align: center; font-size: 26px; font-weight: 500; letter-spacing: 0.06em; color: #5b4a66; }
+      </style>
+
+      <div id="s08-root" data-composition-id="s08" data-width="1920" data-height="1080" data-duration="12.612">
+        <div id="s08-mark"><span class="dot"></span>鍾雲霓微創痔瘡診所</div>
+        <div id="s08-left">
+          <div id="s08-kick"><svg viewBox="0 0 30 30" width="30" height="30"><path d="M9 3 L13 3 L15 9 L11.5 11.5 C 13 15.5, 15 17.5, 19 19 L21.5 15.5 L27 17.5 L27 21.5 C 27 24.5, 25 26.5, 22 26.5 C 12 25.5, 4 17.5, 3 8 C 3 5, 5.5 3, 9 3 Z" fill="#096b72" /></svg>預約專線</div>
+          <div id="s08-name">如一聯合診所</div>
+          <div id="s08-num"><span id="s08-n1">(02)</span><span id="s08-n2">2755</span><span id="s08-n3">-0077</span>
+            <div id="s08-kk">空空七七！</div>
+          </div>
+          <div id="s08-call"><svg viewBox="0 0 44 40"><path d="M22 38 C 6 27, 2 18, 6 11 C 10 4, 18 5, 22 12 C 26 5, 34 4, 38 11 C 42 18, 38 27, 22 38 Z" fill="#eb666c" /></svg>記得來電</div>
+        </div>
+        <div id="s08-info">
+          <span><svg viewBox="0 0 44 44"><path d="M22 4 C 13 4, 8 11, 8 18 C 8 28, 22 40, 22 40 C 22 40, 36 28, 36 18 C 36 11, 31 4, 22 4 Z" fill="#eb666c" /><circle cx="22" cy="18" r="5.5" fill="#fffdfc" /></svg>台北市大安區信義路三段149號10樓</span>
+          <span><svg viewBox="0 0 44 44"><rect x="9" y="5" width="26" height="28" rx="8" fill="#096b72" /><rect x="14" y="11" width="16" height="9" rx="2" fill="#ddf1ec" /><circle cx="16" cy="26" r="2.4" fill="#ddf1ec" /><circle cx="28" cy="26" r="2.4" fill="#ddf1ec" /><path d="M13 39 L17 33 M31 39 L27 33" stroke="#096b72" stroke-width="3" stroke-linecap="round" /></svg>捷運大安站 1 號出口</span>
+          <span><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="17" fill="none" stroke="#096b72" stroke-width="3.5" /><path d="M5 22 H39 M22 5 C 14 13, 14 31, 22 39 M22 5 C 30 13, 30 31, 22 39" fill="none" stroke="#096b72" stroke-width="3" /></svg>www.hemordr.com</span>
+        </div>
+        <div id="s08-stage"></div>
+        <svg id="s08-phone" viewBox="0 0 320 320">
+          <g id="s08-waves">
+            <path class="s08-wave" id="s08-w1" d="M228 72 Q 250 94 228 116" />
+            <path class="s08-wave" id="s08-w2" d="M250 50 Q 290 94 250 138" />
+            <path class="s08-wave" id="s08-w3" d="M92 72 Q 70 94 92 116" />
+            <path class="s08-wave" id="s08-w4" d="M70 50 Q 30 94 70 138" />
+          </g>
+          <g id="s08-handset">
+            <rect x="100" y="40" width="120" height="230" rx="40" fill="#eb666c" />
+            <rect x="114" y="62" width="92" height="150" rx="24" fill="#fffdfc" />
+            <ellipse cx="140" cy="122" rx="8" ry="10" fill="#230c33" /><ellipse cx="180" cy="122" rx="8" ry="10" fill="#230c33" />
+            <circle cx="143" cy="118" r="3" fill="#fff" /><circle cx="183" cy="118" r="3" fill="#fff" />
+            <ellipse cx="128" cy="146" rx="9" ry="5" fill="#f9b5ba" /><ellipse cx="192" cy="146" rx="9" ry="5" fill="#f9b5ba" />
+            <path d="M146 150 Q160 166 174 150" fill="none" stroke="#230c33" stroke-width="5" stroke-linecap="round" />
+            <circle cx="160" cy="240" r="12" fill="#fffdfc" opacity="0.85" />
+          </g>
+        </svg>
+        <svg class="s08-spark" id="s08-sp1" style="left:1090px; top:400px" viewBox="-12 -12 24 24"><path d="M0 -11 L2.6 -2.6 L11 0 L2.6 2.6 L0 11 L-2.6 2.6 L-11 0 L-2.6 -2.6 Z" fill="#f2b04b" /></svg>
+        <svg class="s08-spark" id="s08-sp2" style="left:1150px; top:520px; width:28px; height:28px" viewBox="-12 -12 24 24"><path d="M0 -11 L2.6 -2.6 L11 0 L2.6 2.6 L0 11 L-2.6 2.6 L-11 0 L-2.6 -2.6 Z" fill="#eb666c" /></svg>
+        <div id="s08-note">本影片為衛教說明，實際治療方式請依醫師評估。</div>
+      </div>
+
+      <script>
+        (function () {
+          const CUE = /*CUE*/{"name": 1.254, "n1": 2.558, "n2": 3.139, "n3": 3.981, "kk": 5.726, "call": 8.072, "lines": [[1.254, 2.508], [2.558, 5.676], [5.726, 8.804]], "speechEnd": 8.804, "dur": 12.612}/*END-CUE*/;
+          const tl = gsap.timeline({ paused: true });
+
+          tl.fromTo("#s08-mark", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.4);
+          tl.fromTo("#s08-kick", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "back.out(1.8)" }, 0.5);
+          tl.fromTo("#s08-stage", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 1.0, ease: "power2.out" }, 0.4);
+          tl.fromTo("#s08-phone", { opacity: 0, y: 120, rotation: -14 }, { opacity: 1, y: 0, rotation: 0, duration: 0.9, ease: "back.out(1.7)" }, 0.6);
+          tl.fromTo("#s08-name", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, CUE.name - 0.1);
+          // the number builds as it is spoken
+          [["#s08-n1", CUE.n1], ["#s08-n2", CUE.n2], ["#s08-n3", CUE.n3]].forEach(([s, t]) =>
+            tl.fromTo(s, { opacity: 0, y: 50, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "back.out(2)" }, t));
+          // ringing handset: finite wiggles while the number is read, waves pulse outward
+          tl.fromTo("#s08-handset", { rotation: -7, svgOrigin: "160 155" }, { rotation: 7, svgOrigin: "160 155", duration: 0.09, ease: "sine.inOut", yoyo: true, repeat: 15 }, CUE.n1);
+          tl.fromTo("#s08-handset", { rotation: -7, svgOrigin: "160 155" }, { rotation: 7, svgOrigin: "160 155", duration: 0.09, ease: "sine.inOut", yoyo: true, repeat: 15, immediateRender: false }, CUE.call - 0.1);
+          ["#s08-w1", "#s08-w3"].forEach((s) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out", yoyo: true, repeat: 5 }, CUE.n1));
+          ["#s08-w2", "#s08-w4"].forEach((s) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out", yoyo: true, repeat: 5 }, CUE.n1 + 0.15));
+          // 空空七七 — the easy way to remember the last four digits
+          tl.fromTo("#s08-kk", { opacity: 0, scale: 0.3, rotation: -10 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.55, ease: "back.out(2.4)" }, CUE.kk);
+          tl.to("#s08-n3", { scale: 1.12, duration: 0.22, ease: "power2.out", yoyo: true, repeat: 3, transformOrigin: "50% 60%" }, CUE.kk + 0.1);
+          [["#s08-sp1", 0], ["#s08-sp2", 0.25]].forEach(([s, d], i) => {
+            tl.fromTo(s, { opacity: 0, scale: 0, rotation: -45 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2.4)" }, CUE.kk + 0.2 + d);
+            tl.to(s, { scale: 0.6, opacity: 0.5, duration: 0.5 + i * 0.1, ease: "sine.inOut", yoyo: true, repeat: 3 }, CUE.kk + 0.65 + d);
+          });
+          tl.fromTo("#s08-call", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2.2)" }, CUE.call - 0.15);
+          tl.fromTo("#s08-call svg", { scale: 0.6 }, { scale: 1.15, duration: 0.3, ease: "power2.out", yoyo: true, repeat: 5, transformOrigin: "50% 50%" }, CUE.call + 0.3);
+          tl.fromTo("#s08-info span", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", stagger: 0.12 }, CUE.call + 0.5);
+          tl.fromTo("#s08-note", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, CUE.call + 1.4);
+
+          window.__timelines["s08"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

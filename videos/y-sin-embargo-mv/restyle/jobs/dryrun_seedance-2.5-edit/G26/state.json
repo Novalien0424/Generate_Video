@@ -1,0 +1,10 @@
+{
+  "status": "draft",
+  "endpoint": "bytedance/seedance-2.5/reference-to-video",
+  "log": [
+    {
+      "at": "2026-10-04T15:29:22+00:00",
+      "event": "draft"
+    }
+  ]
+}

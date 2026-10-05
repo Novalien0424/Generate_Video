@@ -1,0 +1,26 @@
+subject_definitions:
+<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. <Picture 3> shows her face singing with the mouth open. Her long straight black hair worn down past her shoulders and her plain dark green sleeveless knee-length dress with a small keyhole neckline and black ballet flats come from <Picture 4>.
+<Subject 2> is the location: a basement livehouse in Taipei: a tiny low-ceilinged stage with a microphone stand, a brick wall, string lights, one hard white spotlight, about twenty people at small tables lit by phone screens, a pianist and a cellist at the stage edge.
+
+summary:
+[reference generation] One continuous 3.75-second shot of a live-action film: <Subject 1> in <Subject 2>. Close from the side, half hidden by the microphone, slight handheld drift: eyes closed, she takes a breath and sings her first real open notes; the flat white light leaves no shadow on her face.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - her face from <Picture 1> and <Picture 2>, the small mole below her left eye, her long straight black hair worn down past her shoulders and her plain dark green sleeveless knee-length dress with a small keyhole neckline are retained exactly.
+<Subject 2> (appears in [Shot 1]): weak_reference - the location as described.
+
+detailed_description:
+The target video is real live-action feature-film footage, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9.
+[Shot 1] A close shot, 85 mm lens, side, half hidden by the mic, camera at eye level; camera move: handheld drift. In this shot: <Subject 1>, the 17-year-old woman with the face of <Picture 1>, the small mole below her left eye, her long loose black hair and the plain dark green sleeveless dress. Close from the side, half hidden by the microphone, slight handheld drift: eyes closed, she takes a breath and sings her first real open notes; the flat white light leaves no shadow on her face.
+Time of day: night. Palette: white, black.
+Lighting: Flat hard white key from high front; no fill, no haze.
+Atmosphere: none.
+The action continues in one take to the last frame at 00:03.708.
+<Subject 1> (S1) sings a wordless vowel melody (full); her jaw and lips open on the long notes and close on the breaths.
+Faces keep real skin texture with pores, fine hair and natural colour from the first frame to the last; every person keeps the same face, hair and clothes for the whole shot. Signs, neon and posters are soft and unreadable; the image is a clean film frame.
+
+overall_soundscape:
+A small low basement room: a murmuring crowd, glasses on tables, the room's warm air.
+
+non_diegetic_music:
+A slow Argentine tango: bandoneon, piano, double bass and strings with a wordless female vocalise, slow tempo with sudden swells.

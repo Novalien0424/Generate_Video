@@ -1,0 +1,41 @@
+{
+  "plan": "/Users/novalien0424/Projects/Generate_Video/videos/y-sin-embargo-mv/restyle/plans/seedance-2.5-edit.json",
+  "segment": "G15",
+  "model": "seedance-2.5-edit",
+  "resolution": "720p",
+  "guide_sha256": "5726f2d923d2f5173d0979c17d9f004c7b97224a138b358df21998da7d379e67",
+  "prompt_pack": "G15",
+  "n_refs": 2,
+  "seconds": 8.5417,
+  "frames": 205,
+  "shots": [
+    "S22",
+    "S23"
+  ],
+  "segment_layout": {
+    "frames": 205,
+    "pre_roll": 6,
+    "post_roll": 6,
+    "hold_pad": 4,
+    "ledger": [
+      {
+        "id": "S22",
+        "guide_a": 6,
+        "guide_b": 121,
+        "song_a": 1973,
+        "song_b": 2088,
+        "render_first": 13
+      },
+      {
+        "id": "S23",
+        "guide_a": 121,
+        "guide_b": 195,
+        "song_a": 2088,
+        "song_b": 2162,
+        "render_first": 13
+      }
+    ]
+  },
+  "dry_run": true,
+  "lint_errors": []
+}

@@ -1,0 +1,25 @@
+{
+  "segment": "G05",
+  "model": "wan-2.7-edit",
+  "created": "2026-10-04T15:29:21+00:00",
+  "refs": [],
+  "timeline": [
+    {
+      "shot": "S05",
+      "t0": 0.25,
+      "t1": 3.17,
+      "beat": "From the back of a cram-school classroom at night: rows of students at desks under fluorescent tubes, the girl small among them seen from behind, her shoulders moving slightly off the rhythm of the room; rain streaks the window wall.",
+      "proxies": "The dark seated figures are real students seen from behind in low light.",
+      "events": [],
+      "camera": "wide, 35 mm, static",
+      "lighting": "Fluorescent tubes; rain-blue window wall as backlight.",
+      "sing": "none"
+    }
+  ],
+  "text": "Turn this video into live-action footage of a cram-school classroom at night: rows of students at desks under fluorescent tubes, a rain-streaked window wall: real people, real materials, real light. Keep framing, camera, poses, mouth movement and timing exactly. Rows of students at desks under fluorescent tubes, the girl small among them seen from behind, her shoulders moving slightly off the rhythm of the room. Live-action feature film, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9, no text.",
+  "override": false,
+  "lint": [
+    "ERROR no approved look plate (anchor) for this segment; it is this route's only reference"
+  ],
+  "chars": 731
+}

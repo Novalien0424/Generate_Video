@@ -1,0 +1,37 @@
+{
+  "segment": "G13",
+  "model": "h3-max-3d2v",
+  "created": "2026-10-04T15:29:20+00:00",
+  "refs": [],
+  "timeline": [
+    {
+      "shot": "S26",
+      "t0": 0.25,
+      "t1": 4.88,
+      "beat": "Long lens from the stage past her dark shoulder to the back of the room: the small woman with permed hair and glasses lifts a phone whose screen lights a stranger's face, not looking at the stage, then turns and goes out the door.",
+      "proxies": "",
+      "events": [],
+      "camera": "medium, 135 mm, static",
+      "lighting": "Phone glow on the stranger's face; black; the spot's edge on her shoulder.",
+      "sing": "falter"
+    },
+    {
+      "shot": "S27",
+      "t0": 4.88,
+      "t1": 9.88,
+      "beat": "A slow dolly zoom from slightly above: she stays the same size while the brick walls and the low ceiling slide in and close around her; she keeps singing, voice wavering, dark headroom pressing down.",
+      "proxies": "",
+      "events": [],
+      "camera": "medium close, 85 mm, dolly out with zoom in",
+      "lighting": "Flat white spot; the iris one step tighter again at 107.00.",
+      "sing": "falter"
+    }
+  ],
+  "text": "Live-action footage of a basement livehouse in Taipei: a tiny low-ceilinged stage with a microphone stand, a brick wall, string lights, one hard white spotlight, about twenty people at small tables lit by phone screens, a pianist and a cellist at the stage edge. Hsiao-yun at 17 on her first club night: long straight black hair worn down, a plain dark green sleeveless knee-length dress with a small keyhole neckline, black ballet flats; a small dark mole just below her left eye (on the right side of the image when she faces the lens), straight dark brows, large dark eyes with a slight downward tilt at the outer corners. 0.2-4.9 s: The small woman with permed hair and glasses lifts a phone whose screen lights a stranger's face, not looking at the stage, then turns and goes out. Her singing falters; mouth shapes follow the figure exactly. 4.9-9.9 s: She stays the same size while the brick walls and the low ceiling slide in and close around her. Her singing falters; mouth shapes follow the figure exactly. Look: 35 mm film, natural skin with pores, real fabric weave, practical light, soft haze in beams, shallow depth of field, fine grain. 2 shots, cut exactly where the video cuts.",
+  "override": false,
+  "lint": [
+    "ERROR no approved photoreal face ref on disk for hy17club: run lookdev refs and approve (Blender renders pull the CG look into the video)",
+    "WARN no approved look plate (anchor) for this segment; references may impose another room"
+  ],
+  "chars": 1193
+}

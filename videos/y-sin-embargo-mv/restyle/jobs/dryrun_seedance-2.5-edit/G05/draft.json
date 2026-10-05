@@ -1,0 +1,23 @@
+{
+  "endpoint": "bytedance/seedance-2.5/reference-to-video",
+  "input": {
+    "prompt": "EDIT\nEdit @Video1 into live-action footage: re-render every frame of @Video1 as a real 35 mm film recording of real people in an old Taipei apartment block and its covered arcade: iron-grille balconies with air-conditioner boxes and hanging laundry, rooftop water tanks, parked scooters, tiled walls, wet pavement, illegible neon; Uncle Hai's corner is a small triangular plaza with one streetlamp, a shuttered shop and a wooden stool. Change only surfaces: skin, hair, fabric, materials, light and lens rendering. Keep everything else in @Video1 exactly: every camera position, framing and move, every pose, hand and head position, every mouth opening and closing, and the timing of every movement. Left and right exactly as in @Video1; never mirror the image.\n\nSUBJECTS\nHsiao-yun at 17: long straight black hair in a low ponytail, a white cotton school blouse with the sleeves pushed up, a navy box-pleat school skirt, flat black school shoes; a small dark mole just below her left eye (on the right side of the image when she faces the lens), straight dark brows, large dark eyes with a slight downward tilt at the outer corners (@Image1 face, @Image2 clothes and hair).\nUse those images only for identity, hair and clothes. Do not copy their grey background, flat studio light, or computer-rendered skin and hair.\n\nSCENE\nThe place is an old Taipei apartment block and its covered arcade: iron-grille balconies with air-conditioner boxes and hanging laundry, rooftop water tanks, parked scooters, tiled walls, wet pavement, illegible neon; Uncle Hai's corner is a small triangular plaza with one streetlamp, a shuttered shop and a wooden stool.\n\nSHOTS\nShot 1 (medium, 50 mm, static): under the covered arcade at night the girl walks home past parked scooters, stops at a pillar where flyers sit under a stone, takes one, looks at it, folds it twice and pushes it deep into her jacket pocket, then walks on. The flyer shows a halftone microphone and no legible text.\n\nREAL-WORLD DETAIL\nLive-action feature film, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9, no text.\n\nCONSTRAINTS\nKeep it subtitle-free; no logo, no watermark; no background music. Any signs, neon and posters stay illegible.",
+    "task": "editing",
+    "video_urls": [
+      {
+        "$file": "/Users/novalien0424/Projects/Generate_Video/videos/y-sin-embargo-mv/restyle/guides/seedance-2.5-edit/G05/guide.mp4"
+      }
+    ],
+    "image_urls": [
+      {
+        "$file": "/Users/novalien0424/Projects/Generate_Video/videos/y-sin-embargo-mv/deliverables/character_refs/hy17_face_front.png"
+      },
+      {
+        "$file": "/Users/novalien0424/Projects/Generate_Video/videos/y-sin-embargo-mv/restyle/refs_prepped/hy17_face_front_fig_native_b9f859d27af6.png"
+      }
+    ],
+    "resolution": "720p",
+    "generate_audio": false,
+    "seed": 4242
+  }
+}

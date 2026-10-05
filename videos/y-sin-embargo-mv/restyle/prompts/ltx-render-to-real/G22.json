@@ -1,0 +1,27 @@
+{
+  "segment": "G22",
+  "model": "ltx-render-to-real",
+  "created": "2026-10-04T15:29:21+00:00",
+  "refs": [],
+  "timeline": [
+    {
+      "shot": "S22",
+      "t0": 0.25,
+      "t1": 5.04,
+      "beat": "Wide profile from the side of the low stage: the girl walks out of the dark into the hard white circle, takes the microphone stand with both hands and closes her eyes; the brick wall close behind her, the pianist dark in the foreground.",
+      "proxies": "",
+      "events": [
+        "at 2.2 s the white spotlight hits her"
+      ],
+      "camera": "wide, 35 mm, static",
+      "lighting": "Flat white 5600K spot, hard-edged, high; no haze; phone-blue dots beyond.",
+      "sing": "none"
+    }
+  ],
+  "text": "3DREAL. The girl walks out of the dark into the hard white circle, takes the microphone stand with both hands and closes her eyes. Live-action feature film, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9, no text.",
+  "override": false,
+  "lint": [
+    "ERROR LTX needs the segment's approved photoreal first frame (lookdev anchors --frame first)"
+  ],
+  "chars": 446
+}

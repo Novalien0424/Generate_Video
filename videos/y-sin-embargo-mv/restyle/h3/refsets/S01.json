@@ -1,0 +1,17 @@
+{
+ "sid": "S01",
+ "window": {
+  "n": 134,
+  "grid": 141,
+  "pre": 3,
+  "post": 4,
+  "blend_first": 10,
+  "blend_last": 150,
+  "song_start": -0.125
+ },
+ "width": 864,
+ "height": 480,
+ "length": 141,
+ "pictures": [],
+ "looks": {}
+}

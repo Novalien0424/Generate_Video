@@ -1,0 +1,60 @@
+{
+ "sid": "N04",
+ "window": {
+  "n": 57,
+  "grid": 73,
+  "pre": 8,
+  "post": 8,
+  "blend_first": 5,
+  "blend_last": 77,
+  "song_start": 129.29166666666666
+ },
+ "width": 864,
+ "height": 480,
+ "length": 73,
+ "pictures": [
+  {
+   "file": "refs/hy17club_face_front.png",
+   "look": "hy17club",
+   "kind": "face_front"
+  },
+  {
+   "file": "refs/hy17club_face_34.png",
+   "look": "hy17club",
+   "kind": "face_34"
+  },
+  {
+   "file": "refs/hy17club_sing.png",
+   "look": "hy17club",
+   "kind": "sing"
+  },
+  {
+   "file": "refs/hy17club_body.png",
+   "look": "hy17club",
+   "kind": "body"
+  },
+  {
+   "file": "refs/hai_face_front.png",
+   "look": "hai",
+   "kind": "face_front"
+  },
+  {
+   "file": "refs/hai_face_34.png",
+   "look": "hai",
+   "kind": "face_34"
+  },
+  {
+   "file": "refs/hai_body.png",
+   "look": "hai",
+   "kind": "body"
+  }
+ ],
+ "looks": {
+  "hsiaoyun": [
+   "hy17club"
+  ],
+  "hai": [
+   "hai"
+  ]
+ }
+}

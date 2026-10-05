@@ -1,0 +1,25 @@
+{
+  "segment": "G56",
+  "model": "ltx-render-to-real",
+  "created": "2026-10-04T15:29:21+00:00",
+  "refs": [],
+  "timeline": [
+    {
+      "shot": "S44",
+      "t0": 0.25,
+      "t1": 5.08,
+      "beat": "Medium three-shot at eye level, the same angle as the old dinner table: the parents, older now, side by side at the breakfast table with the phone between them; the father's chopsticks stop halfway; the mother's hand goes to her mouth; the window behind them is open and the rain has stopped.",
+      "proxies": "",
+      "events": [],
+      "camera": "medium, 50 mm, static",
+      "lighting": "Morning gold from the open window as key on both faces; no fluorescent.",
+      "sing": "none"
+    }
+  ],
+  "text": "3DREAL. The parents, older now, side by side at the breakfast table with the phone between them. Live-action feature film, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9, no text.",
+  "override": false,
+  "lint": [
+    "ERROR LTX needs the segment's approved photoreal first frame (lookdev anchors --frame first)"
+  ],
+  "chars": 412
+}
