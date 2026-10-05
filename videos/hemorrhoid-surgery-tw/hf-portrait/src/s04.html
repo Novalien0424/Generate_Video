@@ -9,8 +9,11 @@
       <style>
         #s04-hl1 { position: absolute; left: 64px; top: 372px; font-size: 64px; }
         #s04-hl2 { position: absolute; left: 64px; top: 452px; font-size: 104px; white-space: nowrap; }
-        #s04-photo { position: absolute; left: 724px; top: 362px; width: 292px; height: 250px; border-radius: 40px; }
-        #s04-photo img { position: absolute; left: -414px; top: -16px; width: 791px; height: 555px; object-fit: fill; transform-origin: 62% 30%; }
+        /* hero card (Dr. 鍾 demonstrating fine work on a tomato) that shrinks to a portrait thumbnail before 小傷口 */
+        #s04-photo { position: absolute; left: 760px; top: 352px; width: 256px; height: 290px; border-radius: 16px; border-width: 4px; z-index: 3; }
+        #s04-photo img { object-fit: cover; object-position: 50% 8%; transform-origin: 40% 70%; }
+        #s04-who { position: absolute; left: 196px; top: 640px; z-index: 4; }
+        #s04-who .chip { font-family: "Noto Serif CJK TC", serif; font-size: 50px; }
         #s04-card { left: 64px; top: 660px; width: 952px; height: 790px; overflow: hidden; }
         #s04-dia { position: absolute; left: 0; top: 0; }
         .s04-ov { position: absolute; }
@@ -31,7 +34,8 @@
         <div class="chapter" id="s04-chap"><b>04</b>我們的手術</div>
         <div class="hl" id="s04-hl1">我們的</div>
         <div class="hl" id="s04-hl2"><em>微創</em>痔瘡手術</div>
-        <div class="photo" id="s04-photo"><img src="assets/img/hemorrhoid-surgery-001.jpg" alt="" /></div>
+        <div class="photo" id="s04-photo"><img src="assets/img/surgery-demo.jpg" alt="" /></div>
+        <div id="s04-who" style="opacity:0"><div class="chip">鍾雲霓 醫師</div></div>
 
         <div class="card" id="s04-card">
           <svg id="s04-dia" width="952" height="600" viewBox="0 0 952 600" aria-hidden="true">
@@ -99,15 +103,23 @@
           tl.fromTo("#s04-chap", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 0.45);
           H.rise(tl, "#s04-hl1", 0.45, 24, 0.5);
           H.rise(tl, "#s04-hl2", CUE.h, 30, 0.6);
-          tl.fromTo("#s04-photo", { opacity: 0, scale: 0.85, rotation: 4 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.6, ease: "back.out(1.6)" }, 0.6);
-          tl.fromTo("#s04-photo img", { scale: 1 }, { scale: 1.07, duration: 8, ease: "none" }, 0.6);
-          tl.fromTo("#s04-card", { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, CUE.h + 0.2);
-          tl.fromTo(["#s04-inner", "#s04-outer"], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.5, stagger: 0.15, ease: "back.out(2)" }, CUE.h + 0.8);
-          tl.fromTo(["#s04-tin", "#s04-tout"], { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.15 }, CUE.h + 1.0);
-          tl.fromTo("#s04-me", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(2)" }, CUE.h + 1.2);
-          H.bob(tl, "#s04-in", CUE.h + 1.4, CUE.lift, 5, 0.5);
-          H.bob(tl, "#s04-out", CUE.h + 1.6, CUE.p1, 4, 0.55);
-          H.bob(tl, "#s04-p", CUE.h + 1.8, CUE.dur, 5, 0.6);
+          // hero photo while 「我們的微創痔瘡手術」 is spoken, then it shrinks beside the headline
+          const SH = CUE.cut - 0.75;
+          // FLIP: the photo lives at its thumbnail spot (256x290) and starts scaled 2.89x over the stage (740x838)
+          const HX = -348, HY = 533, HS = 740 / 256;
+          tl.fromTo("#s04-photo", { opacity: 0, x: HX, y: HY + 80, scale: HS * 0.96, transformOrigin: "50% 50%" }, { opacity: 1, x: HX, y: HY, scale: HS, transformOrigin: "50% 50%", duration: 0.7, ease: "power3.out" }, 0.5);
+          tl.fromTo("#s04-photo img", { scale: 1 }, { scale: 1.05, duration: SH - 0.5, ease: "none" }, 0.5);
+          tl.fromTo("#s04-who", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(2)" }, CUE.h + 0.3);
+          tl.to("#s04-who", { opacity: 0, y: 16, duration: 0.25, ease: "power1.in" }, SH - 0.15);
+          tl.fromTo("#s04-photo", { x: HX, y: HY, scale: HS }, { x: 0, y: 0, scale: 1, transformOrigin: "50% 50%", duration: 0.6, ease: "power3.inOut", immediateRender: false }, SH);
+          tl.to("#s04-photo img", { scale: 1, duration: 0.6, ease: "power3.inOut" }, SH);
+          tl.fromTo("#s04-card", { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, SH + 0.25);
+          tl.fromTo(["#s04-inner", "#s04-outer"], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, stagger: 0.1, ease: "back.out(2)" }, SH + 0.45);
+          tl.fromTo(["#s04-tin", "#s04-tout"], { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.1 }, SH + 0.55);
+          tl.fromTo("#s04-me", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(2)" }, SH + 0.6);
+          H.bob(tl, "#s04-in", SH + 1.0, CUE.lift, 5, 0.5);
+          H.bob(tl, "#s04-out", SH + 1.1, CUE.p1, 4, 0.55);
+          H.bob(tl, "#s04-p", SH + 1.2, CUE.dur, 5, 0.6);
 
           // cut: a tiny dotted cut through the mucosa
           tl.fromTo("#s04-incision", { opacity: 0, scaleX: 0, svgOrigin: "236 222" }, { opacity: 1, scaleX: 1, svgOrigin: "236 222", duration: 0.45, ease: "power2.out" }, CUE.cut);
