@@ -5,4 +5,4 @@ log() { echo "[$(date +%T)] $*"; }
 log "hai anime pictures"
 python3 restyle/h3/make_refs.py --style anime --master hai=master_anime/hai_ANIME_MASTER.png --looks hai --seeds 1 2
 log "pictures done"
-restyle/h3/runs_anime.sh
+restyle/h3/batches/runs_anime.sh

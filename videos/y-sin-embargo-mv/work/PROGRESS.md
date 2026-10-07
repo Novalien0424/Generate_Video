@@ -92,14 +92,14 @@ Next: client feedback, or the photoreal restyle below.
 - [x] fal key saved by the user in ~/Projects/Generate_Video/.env (repo root, chmod 600, git-ignored); validated
       2026-10-05 (authenticated, free). Live prices calibrated and accepted for h3-max-3d2v, seedance-2.5-edit,
       ltx-render-to-real, nano-banana-pro-edit, sync-lipsync-v3 (all match the profiles).
-- [ ] WAITING FOR USER: approval + cap. User's fal credit: $16.40 (their figure; API key can't read balance).
+- [~] SUPERSEDED 2026-10-05 (no budget for fal; local route). Was: approval + cap. User's fal credit: $16.40 (their figure; API key can't read balance).
       Full pilot $14.15 (too tight). Recommended LEAN pilot $8.09: hy26 refs $1.20; N16 anchors (look plate +
       LTX first frame) $1.20; H3 480P N14-N16 $1.76; Seedance 480p draft N14-N16 $2.19 + S02 $1.58; LTX 720p N16
       $0.16. Leaves $8.31 (one retake or H3 1080P winner check $4.08). Whole film needs a top-up later
       (H3 ~$45 at 480P, ~$101 at 1080P). Nothing spent so far.
-- [ ] Pilot (needs approval): lookdev refs for pilot looks -> anchors -> H3 480P / Seedance 480p draft / LTX 720p on
+- [~] SUPERSEDED (fal pilot): lookdev refs for pilot looks -> anchors -> H3 480P / Seedance 480p draft / LTX 720p on
       2-3 segments -> QA -> read the first invoice, fix the H3 price variant, recalibrate QA thresholds.
-- [ ] Route per scene, quote the film, approve, run, promote, rebuild with assemble.py --src restyled, verify.
+- [~] SUPERSEDED (fal film): Route per scene, quote the film, approve, run, promote, rebuild with assemble.py --src restyled, verify.
 
 ## Local restyle route (2026-10-05; fal film is over budget)
 - [x] Research (4 agents) + Fable review: restyle/research/local/ (LOCAL_ROUTE_REPORT_2026-10-05.md v2 is the
@@ -107,7 +107,7 @@ Next: client feedback, or the photoreal restyle below.
 - Verdict: LTX-2.3 IC-LoRA (Union-Control / 3DREAL) on ltx-2-mlx is the floor buildable on this M6 32 GB; H3-Base
   Ref2VA + Fun ControlNet 2.0 (ComfyUI MPS) is the quality ceiling, unproven on Mac. Route per shot by face size
   (LTX VAE is 32x: medium-shot faces at risk). ~2-4 nights per full pass, free. No LoRA training on 32 GB.
-- [ ] WAITING FOR USER: watch the candidate videos, then approve the benchmark (Step 0 VAE round trips ~7 GB, then
+- [x] User watched them and chose MiniMax H3 (2026-10-05). Was: watch the candidate videos, then approve the benchmark (Step 0 VAE round trips ~7 GB, then
       one night on N16, N05, S50, N23 (+S27, N12)).
 - 2026-10-05: user watched the videos and chose **MiniMax H3** (clear winner). Next: pick the H3 runtime for
   32 GB (quality + memory first, time irrelevant): research in restyle/research/local/h3/, then Fable review.
@@ -115,7 +115,7 @@ Next: client feedback, or the photoreal restyle below.
   Track A = ComfyUI on MPS, Ref2VA GGUF Q4/Q5 + Fun ControlNet 2.0 (Blender depth/pose) + refs, 864x480, 20 steps,
   ~3.5-6 nights/pass (likely film route, unproven on Mac). Track B = vpipe BF16 streamed, i8_gemm off, clay clip as
   <Video 1> (Mickmumpitz mode), 864x480 ~11-16 nights; 768p only for 14 close-ups. h3.c = cross-check only.
-  [ ] WAITING FOR USER: approve Night 0 + Track A install (~60 GB downloads); external drive? vpipe CN request?
+  [x] Approved and done 2026-10-05: Night 0 + Track A install (~60 GB downloads); external drive? vpipe CN request?
 - 2026-10-05: Draw Things + speed-LoRA survey (h3/DRAW_THINGS.md): DT can't follow a render (no H3 ref video, ControlNet
   fatalError, CLI broken on M5/macOS 27), so ranking unchanged. Roles: keyframe/look-plate/sheet tool, and a Night-0
   N16 8-bit H3 speed/identity reference. Speed LoRAs cut steps not memory; 8-step for drafts only, finals 20+ steps.
@@ -129,8 +129,8 @@ Next: client feedback, or the photoreal restyle below.
         the output); CN 1.0/end 1.0 + night wording needed.
   - [x] Master face: user chose candidate #6 (master/hsiaoyun_MASTER.png = hy_master_seed_66). Uncle Hai now
         early sixties (62), not 73 (user); bible + identity updated; Claude picks Hai's master.
-  - [ ] Reference pictures (make_refs.py, Qwen-Image-2.1 8-bit, one edit per picture, scored by tools/faceid.py)
-  - [ ] Night 0: N04-N08 TaoMate + N05 20-step reference, QA contact sheets + identity scores
+  - [x] Reference pictures (make_refs.py, Qwen-Image-2.1 8-bit, one edit per picture, scored by tools/faceid.py)
+  - [x] Night 0: N04-N08 TaoMate + N05 20-step reference, QA contact sheets + identity scores
 - 2026-10-05/06 Night 0 (restyle/h3/reports/, Desktop links): N04-N08 TaoMate done (exact frames; ~17 s/frame;
   close-up identity 0.63/0.54 pass). N05 two-character swap fixed by staging.json + back-view ref (night 0b).
   20-step OOM at end of sampling -> split sampling (night 0c running). TaoMate drifts framing in close-ups.
@@ -153,7 +153,7 @@ Next: client feedback, or the photoreal restyle below.
   [x] Her anime master: master_anime/hsiaoyun_ANIME_MASTER.png = seed 3 from mars_3 (candidates_sheet_round1.jpg)
   [x] Hai anime master = hai_anime_seed_22 (anime-only edit of hai_MASTER; plain edit stayed a photo, style-
       picture edit was semi-realistic; candidates_sheet_hai.jpg)
-  [x] Anime pictures hy17club (front 0.94, 3/4 0.72, body 0.89, back)  [ ] hai (front, 3/4, body)
+  [x] Anime pictures hy17club (front 0.94, 3/4 0.72, body 0.89, back)  [x] hai (front 0.97, 3/4 0.75, body 0.88)
   [x] N04-N08 anime at 1024x576, Acc8 (done 19:31): N08 48, N06 66, N07 46, N04 80 min here; N05 137 min on m6b
       (fleet hand-off). Identity vs anime pictures: her 0.66/0.77, Hai 0.62. Upscaled on the M4 to 1920x1080
       (realesr-animevideov3, 365 frames in ~3 min). Review: 00_REVIEW_THIS/7 (1080p scene + song), 8 (characters).
@@ -163,3 +163,8 @@ Next: client feedback, or the photoreal restyle below.
   provisioned as a second H3 renderer (ComfyUI-H3 copied, weights fetched from HF at ~17-21 MB/s). m4 =
   louiss-mac-mini (16 GB): blocked by the tailnet SSH policy until the user tags it tag:macmini; planned role:
   anime upscale to 1080p (realesr-animevideov3 x2), Blender depth/rain passes, encodes, QA.
+- 2026-10-07 CLOCK OUT. Open: [ ] user's verdict on the anime look (00_REVIEW_THIS/7 + 8); [ ] merge PR #1
+  (Novalien0424/Generate_Video, branch skills-harness-2026-10-07; this Mac stays on it until merged). Before
+  a film pass: staging for the other two-character shots, anime pictures for hy17/hy20/hy23/hy26 + parents,
+  Fable review. All Macs clean (this Mac: ComfyUI server stopped; m6b: renderer only; m4: upscaler only).
+  Batch scripts now live in restyle/h3/batches/ (README lists what each one ran).

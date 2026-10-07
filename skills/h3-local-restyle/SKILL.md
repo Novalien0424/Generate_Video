@@ -1,11 +1,12 @@
 ---
 name: h3-local-restyle
-description: Restyle Blender/CG shots into photoreal video LOCALLY on an Apple Silicon Mac with MiniMax H3-Base (open weights) in ComfyUI on MPS - Ref2VA GGUF + Fun ControlNet-Union 2.0 driven by exact Blender depth passes, identity locked by photoreal reference pictures, frame-exact on H3's 17k+5 grid. Use when the user wants free/local 3D-to-real or render-to-real with H3, H3 on a Mac, depth-controlled H3, character-consistent H3 shots, or mentions ComfyUI-H3, Fun ControlNet, Ref2VA, TaoMate, GGUF H3. Paid fal routes live in the render-to-real skill.
+description: Restyle Blender/CG shots into photoreal OR Japanese-anime video LOCALLY on Apple Silicon Macs with MiniMax H3-Base (open weights) in ComfyUI on MPS - Ref2VA GGUF + Fun ControlNet-Union 2.0 driven by exact Blender depth passes, identity locked by reference pictures (photo or drawn anime masters, e.g. from the user's own photos), frame-exact on H3's 17k+5 grid, staged to fit 32 GB, with report/Drive-export/cleanup tools. Use when the user wants free/local 3D-to-real, render-to-anime or render-to-real with H3, H3 on a Mac, depth-controlled H3, character-consistent H3 shots, or mentions ComfyUI-H3, Fun ControlNet, Ref2VA, TaoMate, Acc8, GGUF H3. Shots can be farmed out to other Macs with the mac-fleet skill. Paid fal routes live in the render-to-real skill.
 ---
 
 # H3 local restyle (Mac, ComfyUI on MPS)
 
-Status: built 2026-10-05 for the "Y sin embargo" MV (videos/y-sin-embargo-mv). Night-0 validation in progress;
+Status: built 2026-10-05 for the "Y sin embargo" MV (videos/y-sin-embargo-mv). 2026-10-07: photoreal dropped by the
+user; current route = Japanese anime at a fixed 1024x576, Acc 8-step, upscaled to 1080p on the M4 (mac-fleet);
 update this file with measured numbers after each milestone (user rule: improve the skill as you go, research
 current best practice before choosing tools).
 

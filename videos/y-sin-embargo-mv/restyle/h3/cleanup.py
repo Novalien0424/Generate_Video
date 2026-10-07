@@ -83,7 +83,7 @@ def main():
                for f in (H3 / "master_anime").glob("*_anime_seed_*.png")
                if (H3 / "master_anime" / f"{f.name.split('_anime_seed_')[0]}_ANIME_MASTER.png").exists()]
     # batch logs: timings/memory live in runs/*.json + *_usage.csv; keep them while any batch is still running
-    busy = subprocess.run(["pgrep", "-f", "restyle/h3/runs_|comfy_staged.py"], capture_output=True).returncode == 0
+    busy = subprocess.run(["pgrep", "-f", "restyle/h3/batches/|restyle/h3/runs_|comfy_staged.py"], capture_output=True).returncode == 0
     if not busy:
         doomed += [(f, "batch log (records are in runs/)") for f in H3.glob("*.log")]
     doomed += [(d, "segment pieces") for d in (H3 / "reports").glob("*/tmp")]
