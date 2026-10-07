@@ -71,3 +71,4 @@ videos/*/restyle/h3/runs/*.fleet
 
 # The project's working notes in work/ (PROGRESS.md checklist, song_map.md) are text: keep them tracked
 !videos/*/work/*.md
+videos/*/restyle/h3/runs_memlog*.txt
