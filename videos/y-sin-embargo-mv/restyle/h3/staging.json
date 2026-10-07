@@ -1,0 +1,11 @@
+{
+ "_about": "Per-shot staging for multi-character shots (H3 confused identities in N05 night 0: she was seen from behind and became a second Hai). 'extra_kinds' adds pictures; 'staging' is inserted right after the camera sentence; sing pictures are only used in shots where the shot list says she sings.",
+ "N05": {
+  "extra_kinds": {
+   "hsiaoyun": [
+    "back"
+   ]
+  },
+  "staging": "Exactly two people are in the foreground. On the left, kneeling with her back to the camera, is <S:hsiaoyun>, the young woman: we see only the back of her head with her long dark hair falling down her back, her bare shoulders and the back of her dark green sleeveless dress; her face is turned away from the lens toward him. On the right, crouching and facing her and the camera, is <S:hai>, the older man with grey-white hair, the red wool scarf and the navy windbreaker. They are two different people: a young woman and an older man."
+ }
+}

@@ -115,8 +115,8 @@
         "body"
       ],
       "hair": "lean build with a straight back",
-      "clothes": "dark red wool scarf, worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes and the battered black bandoneon with mother-of-pearl buttons",
-      "inline": "his red wool scarf, navy windbreaker and battered black bandoneon"
+      "clothes": "dark red wool scarf, worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes and his battered black bandoneon: a square button instrument held between both hands, two small black wooden end boxes covered in rows of mother-of-pearl buttons, with a folded black bellows between them",
+      "inline": "his red wool scarf, navy windbreaker and square black button bandoneon with mother-of-pearl buttons"
     },
     "mother": {
       "person": "mother",
@@ -167,7 +167,8 @@
     "face_front": "front close-up",
     "face_34": "three-quarter close-up",
     "sing": "singing, mouth open",
-    "body": "knees-up, showing the clothes"
+    "body": "knees-up, showing the clothes",
+    "back": "seen from behind, showing her hair and the back of the outfit"
   },
   "soundscape": {
     "street": "Rain on the arcade roof and the wet pavement, tyres hissing past in the distance, the low buzz of a streetlamp.",
@@ -178,5 +179,22 @@
     "grand": "The hush of a vast opera house: the breath of a large audience, the orchestra settling, air moving in the high tiers.",
     "default": "Quiet room tone."
   },
-  "music": "A slow Argentine tango: bandoneon, piano, double bass and strings with a wordless female vocalise, slow tempo with sudden swells."
+  "music": "A slow Argentine tango: bandoneon, piano, double bass and strings with a wordless female vocalise, slow tempo with sudden swells.",
+  "styles": {
+    "anime": {
+      "_about": "Overrides for the Japanese anime version (user, 2026-10-07): the main character is drawn from the user's reference photos (Drive AI_Stuff/AI_Video/Source/Mars, Mars_COMBO.png -> source_mars/mars_1..3.png); pictures in refs_anime/ are single edits of master_anime/<person>_ANIME_MASTER.png.",
+      "people": {
+        "hsiaoyun": {
+          "face": "an oval face with soft full cheeks and a softly pointed chin, dark brown almond-shaped eyes that smile at the outer corners, natural straight dark brows, a small nose and a gentle closed-lip smile",
+          "inline_face": "her dark almond eyes that smile at the outer corners"
+        }
+      },
+      "looks": {
+        "hy17club": {
+          "hair": "long dark brown hair with soft layers and long side-swept bangs, worn down past her shoulders",
+          "inline": "her long layered dark brown hair and the plain dark green sleeveless dress"
+        }
+      }
+    }
+  }
 }

@@ -1,0 +1,32 @@
+---
+name: video-doctor
+description: Health check for the local video toolchain behind opus-video-pipeline — Python venv, edge-tts, Manim, WhisperX, HyperFrames, Remotion skills, FFmpeg, zero-cost guard — with an optional offline end-to-end smoke render. Use when a video pipeline step fails (narrate/compose/verify, manim, hyperframes render, pip build errors like "tapi error"), after upgrading tools or macOS/Xcode, or when asked to check, repair or re-install the video setup.
+---
+
+# Video doctor
+
+Run the check and read every FAIL/WARN line:
+
+```bash
+bash ~/.claude/skills/video-doctor/scripts/doctor.sh           # checks only (~30 s)
+bash ~/.claude/skills/video-doctor/scripts/doctor.sh --smoke   # + 2-scene say→manim→compose→verify render
+```
+
+`VIDEO_HOME` (default `~/Projects/Generate_Video`) locates `.venv-mv`.
+
+## Fixes
+
+| Symptom | Fix |
+|---|---|
+| Python package import FAIL | `cd $VIDEO_HOME && bash ~/.claude/skills/opus-video-pipeline/scripts/setup.sh --engine both --tts --manim --lyrics --stems --global` (safe to re-run) |
+| `ld: tapi error … unknown architecture` during a native build | Xcode is older than macOS: the user updates Xcode and runs `sudo xcode-select --switch /Applications/Xcode.app`; stopgap: prefix the install with `SDKROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk` |
+| venv conflicts (`uv pip check` fails, torchaudio won't load) | WhisperX needs torch/torchaudio 2.8.*: `uv pip install --python $VIDEO_HOME/.venv-mv/bin/python "torch==2.8.*" "torchaudio==2.8.*" "torchvision==0.23.*"`; put tools that need newer torch in their own env |
+| venv missing | `uv venv --python 3.12 .venv-mv` first; Python 3.13+ lacks wheels for torch/whisperx/manim deps |
+| Skill missing | same setup command; it reinstalls HyperFrames and Remotion skills into `~/.claude/skills` |
+| hyperframes doctor issues | `HYPERFRAMES_PYTHON=$VIDEO_HOME/.venv-mv/bin/python npx hyperframes doctor` and follow its hints; choose local/offline options only |
+| cost guard FAIL | an API key or routing variable is set; relaunch Claude Code with `bash ~/.claude/skills/opus-video-pipeline/scripts/safe-claude.sh` |
+| LaTeX packages / libass / OCR / local AI tools (parakeet-mlx, mflux, upscaler) missing | the user runs `bash ~/.claude/skills/video-doctor/scripts/install-extras.sh` (needs their password once; `--help` for options) |
+| Meijia Enhanced voice | manual: System Settings → Accessibility → Spoken Content → Manage Voices |
+
+Installs that need sudo or a password are the user's to run: suggest the command with a `!` prefix.
+After a fix, re-run the doctor and report the final RESULT line.

@@ -1,0 +1,85 @@
+{
+  "id": "ltx-render-to-real",
+  "endpoint": "fal-ai/ltx-2.3-quality/render-to-real",
+  "kind": "video",
+  "verified": {
+    "date": "2026-10-04",
+    "source": "restyle/research/MODELS_2026-10-04.md and PROMPTING_SEGMENTATION_2026-10-04.md (captured 2026-10-04 14:17-14:37 UTC); OpenAPI schema saved in restyle/schemas",
+    "unverified": [
+      "every num_frames value honoured exactly",
+      "identity quality of strong-v2"
+    ]
+  },
+  "role": "timing-safe baseline and fallback; you set the frame count; first-frame photoreal anchor",
+  "multi_shot": false,
+  "timing_locked": true,
+  "seed": true,
+  "out_shortfall_s": 0,
+  "input": {
+    "min_s": 0.375,
+    "max_s": 15.0,
+    "max_s_by_res": {
+      "480p": 15.0,
+      "720p": 6.0
+    },
+    "max_cuts": 0
+  },
+  "guide": {
+    "fps": 24,
+    "frame_grid": {
+      "mult": 8,
+      "add": 1
+    },
+    "roll_s": 0.25,
+    "min_tail_frames": 0
+  },
+  "resolutions": [
+    "480p",
+    "720p"
+  ],
+  "plan_resolution": "720p",
+  "output_size": {
+    "480p": [
+      848,
+      480
+    ],
+    "720p": [
+      1280,
+      720
+    ]
+  },
+  "refs": {
+    "max_images": 1,
+    "per_look": 0,
+    "identity_policy": "photoreal_required",
+    "first_frame_anchor": true
+  },
+  "prompt_style": "ltx_3dreal",
+  "prompt": {
+    "max_chars": null
+  },
+  "payload": {
+    "video_url": "$guide",
+    "image_url": "$anchor_first",
+    "prompt": "$prompt",
+    "intensity": "strong-v2",
+    "num_frames": "$frames",
+    "frames_per_second": 24,
+    "resolution": "$resolution",
+    "generate_audio": false,
+    "seed": "$seed"
+  },
+  "pricing": {
+    "kind": "per_megapixel",
+    "usd_per_mp": 0.0024075,
+    "round_up_mp": true,
+    "live_check": {
+      "unit_price": 0.0024075,
+      "unit": "megapixels",
+      "matches": "usd_per_mp",
+      "checked_at": "2026-10-04T22:40:17+00:00",
+      "source": "https://api.fal.ai/v1/models/pricing?endpoint_id=fal-ai%2Fltx-2.3-quality%2Frender-to-real"
+    }
+  },
+  "output_has_audio": false
+}

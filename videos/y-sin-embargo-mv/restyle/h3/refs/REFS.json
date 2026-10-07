@@ -82,5 +82,33 @@
   },
   "chosen": "hai_face_34_seed_1.png",
   "score": 0.797
+ },
+ "hai_body": {
+  "master": "master/hai_MASTER.png",
+  "prompt": "Keep this exact man's identity from the reference photo: the same lined, weathered face, eyes, nose, light grey stubble and short grey-white hair, and the thin pale scar across his throat.  Knees-up photograph, standing facing the camera, arms relaxed at the sides, showing the full outfit. Lean build with a straight back; wearing dark red wool scarf, worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes and the battered black bandoneon with mother-of-pearl buttons. Plain mid-grey seamless studio background, soft even studio light, 85 mm lens, sharp focus on the eyes, real photograph with natural skin texture and pores.",
+  "seeds": [
+   1,
+   2
+  ],
+  "scores": {
+   "hai_body_seed_1.png": 0.898,
+   "hai_body_seed_2.png": 0.886
+  },
+  "chosen": "hai_body_seed_1.png",
+  "score": 0.898
+ },
+ "hy17club_back": {
+  "master": "master/hsiaoyun_MASTER.png",
+  "prompt": "Keep this exact woman's identity from the reference photo: the same face shape, eyes, eyebrows, nose, lips, skin tone and the small dark mole just below her left eye (right side of the image). She is 17 years old: slightly fuller youthful cheeks, natural untouched eyebrows, bare face. Knees-up photograph of her seen from directly behind, standing, showing the back of her head and hair and the back of the full outfit. Long straight black hair worn down past her shoulders; wearing plain dark green sleeveless knee-length dress with a small keyhole neckline and black ballet flats. Plain mid-grey seamless studio background, soft even studio light, 85 mm lens, sharp focus on the eyes, real photograph with natural skin texture and pores.",
+  "seeds": [
+   1,
+   2
+  ],
+  "scores": {
+   "hy17club_back_seed_1.png": null,
+   "hy17club_back_seed_2.png": null
+  },
+  "chosen": "hy17club_back_seed_1.png",
+  "score": null
  }
 }

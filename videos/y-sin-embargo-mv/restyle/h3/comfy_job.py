@@ -28,6 +28,11 @@ PRESETS = {
                 "steps": 3, "sampler": "euler", "scheduler": "simple", "shift": 12.0},
     # Base quality reference: 20 steps, no speed LoRA (finals recipe).
     "base20": {"lora": None, "steps": 20, "sampler": "res_multistep", "scheduler": "simple", "shift": 12.0},
+    # 20-step finals on 32 GB: euler keeps no multistep history (res_multistep OOMed at step ~20 on N05, 107 f)
+    # alibaba-pai Ref2VA Acc 8-step (PDD), Kijai pruned ComfyUI conversion: Ref2VA-trained middle ground
+    "acc8": {"lora": "MiniMax-H3-Ref2VA-Acc-8Step_pruned_comfy.safetensors", "lora_strength": 1.0,
+             "steps": 8, "sampler": "euler", "scheduler": "simple", "shift": 12.0},
+    "base20e": {"lora": None, "steps": 20, "sampler": "euler", "scheduler": "simple", "shift": 12.0},
 }
 MODELS = {
     "unet": "MiniMax-H3-Ref2VA-Pruned-Q4_K_M.gguf",

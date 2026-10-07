@@ -1,0 +1,47 @@
+# Explainer mode (educational videos)
+
+Pipeline: SCRIPT.md + FACTS.md (approved) → narrate.py → scenes.json → visuals per scene (each
+exactly `span_sec` long) → raw.mp4 → compose.py --voice [--music bed] → verify.py.
+
+## SCRIPT.md format (narrate.py reads it)
+
+```markdown
+# <video title>
+## S01 | <scene title>
+NARRATION:
+<what the voice says — flowing sentences, no stage directions>
+VISUAL:
+<what the viewer sees; formulas; what animates on which sentence>
+```
+Target 120–180 s for a first video (≈ 550–800 CJK characters or 300–450 English words).
+`narrate.py --dry-run` estimates duration before any voice is generated.
+
+## Voice (all free)
+
+| Need | Command |
+|---|---|
+| Fastest, offline (Mac) | `narrate.py --script SCRIPT.md --work $P/work --engine say` (Meijia zh-TW / Samantha en) |
+| Best free zh-TW quality | `--engine edge-tts` (HsiaoChen / HsiaoYu / YunJhe; online, unofficial) |
+| Local neural model | `--engine cmd --cmd-template '<your tts cli> --text-file {text_file} --out {out}'` — CosyVoice, Qwen3-TTS, or mlx-audio on Apple Silicon; check the tool's `--help` first. On a 16 GB Mac prefer small models and one scene at a time. |
+
+Re-voice a single scene after an edit: `--scene S03`. Word-level captions: run
+`align_lyrics.py --lyrics $P/work/narration_text.txt --vocals $P/work/narration.wav --work $P/work`
+(or feed a SenseVoice/sherpa-onnx transcript via `--transcript`); otherwise use the
+sentence-level `captions.srt` from narrate.py.
+
+## Visual engine by content
+
+| Content | Engine | How scenes match the voice |
+|---|---|---|
+| Math, physics, algorithms, formulas | **Manim CE** | One `Scene` class per script scene. End every scene with `rest = SPAN - self.renderer.time` then `if rest > 1/30: self.wait(rest)` (SPAN = that scene's `span_sec`; check the clip length with ffprobe). Render `manim -qh --fps 30 -r 1920,1080 scenes.py S01 S02 …`, concat the clips in order (ffmpeg concat demuxer) → `renders/raw.mp4`. MathTex needs LaTeX (BasicTeX). |
+| Diagrams, typography, UI, data-viz, Chinese text | **HyperFrames** (`/hyperframes`) | One sub-composition per scene at `data-start = span_start`, duration `span_sec`; mount `work/narration.wav` as the audio track; captions from `captions.json`. English-only narration can instead use `/faceless-explainer` with offline Kokoro (free) — set `music: none`, then extract its narration (`ffmpeg -i raw.mp4 -vn work/narration.wav`) for compose. |
+| React ecosystem, 3D, charts libraries | **Remotion** | `assets/remotion/video-timeline.ts` → `useNarration()`; mount each scene in a `<Sequence from={round(span_start*fps)} durationInFrames={round(span_sec*fps)}>`; `<Audio src={staticFile("narration.wav")}/>`. |
+
+Mixing engines is fine: render each scene with whatever suits it, make every clip exactly its
+`span_sec` at the same size/fps, concat in scene order.
+
+## Music bed (optional)
+
+Make an **instrumental** in Suno (calm, no vocals, roughly the video length — it is looped if
+shorter). compose.py places it at −20 dB, side-chain ducks it under the voice and fades it out:
+`compose.py --video $P/renders/raw.mp4 --voice $P/work/narration.wav --music $P/input/bed.wav --out $P/renders/final.mp4 --subs $P/work/captions.srt --subs-mode soft`

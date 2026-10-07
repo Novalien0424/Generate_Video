@@ -1,0 +1,5 @@
+source: master/hai_MASTER.png
+style ref: None
+seeds: [21, 22]
+
+Redraw this photo as a 2D Japanese anime film character with cel-shaded anime styling: simplified anime facial features with clean dark outlines, anime eyes with small highlights, a nose drawn with two short lines, flat two-tone cel shading with soft gradients, smooth flat colour on the skin, hair drawn as clean grouped strands. Keep his look: lean face with a few clean wrinkle lines, heavy-lidded eyes, short grey-white hair, light grey stubble, a thin pale scar across his throat, 62 years old. Head-and-shoulders, facing the viewer, dark red wool scarf, worn navy windbreaker, plain mid-grey background, soft even light.

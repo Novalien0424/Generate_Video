@@ -1,0 +1,29 @@
+subject_definitions:
+<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): an oval face with soft full cheeks and a softly pointed chin, dark brown almond-shaped eyes that smile at the outer corners, natural straight dark brows, a small nose and a gentle closed-lip smile. Her long dark brown hair with soft layers and long side-swept bangs, worn down past her shoulders and her plain dark green sleeveless knee-length dress with a small keyhole neckline and black ballet flats come from <Picture 3>.
+<Subject 2> is Uncle Hai, a 62-year-old Taiwanese man. His face is exactly the face in <Picture 4> (front close-up) and <Picture 5> (three-quarter close-up): a lined, weathered brown face, short grey-white hair, light grey stubble, heavy-lidded eyes and a thin pale scar across his throat. His lean build with a straight back and his dark red wool scarf, worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes and his battered black bandoneon: a square button instrument held between both hands, two small black wooden end boxes covered in rows of mother-of-pearl buttons, with a folded black bellows between them come from <Picture 6>.
+<Subject 3> is the location: an old Taipei apartment block and its covered arcade: iron-grille balconies with air-conditioner boxes and hanging laundry, rooftop water tanks, parked scooters, tiled walls, wet pavement, illegible neon; Uncle Hai's corner is a small triangular plaza with one streetlamp, a shuttered shop and a wooden stool.
+
+summary:
+[reference generation] One continuous 3.04-second shot of a Japanese anime film: <Subject 1>, <Subject 2> in <Subject 3>. Low wide from the plaza where the arcade meets a side street: Uncle Hai stands under the streetlamp with his bandoneon strapped on, playing softly over a cassette recorder in his open case on a stool; a few people under umbrellas listen.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - her face from <Picture 1> and <Picture 2>, her dark almond eyes that smile at the outer corners, her long dark brown hair with soft layers and long side-swept bangs, worn down past her shoulders and her plain dark green sleeveless knee-length dress with a small keyhole neckline are retained exactly.
+<Subject 2> (appears in [Shot 1]): fully_preserved - his face from <Picture 4> and <Picture 5>, the thin pale scar across his throat, his lean build with a straight back and his dark red wool scarf, worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes are retained exactly.
+<Subject 3> (appears in [Shot 1]): weak_reference - the location as described.
+
+detailed_description:
+The target video is a high-detail Japanese anime feature film in theatrical 2D animation: hand-drawn characters with clean, fine, even line art and two-tone cel shading with soft painted gradients on faces and hair; richly detailed hand-painted background art with dense architectural detail; wet streets that mirror every light; rain drawn as fine bright streaks catching the light; cinematic composition, gentle bloom around lamps and neon, 16:9.
+[Shot 1] A wide shot, 35 mm lens, frontal from the plaza, slightly low, camera at knee height; the camera is locked off. In this shot: <Subject 1>, the 17-year-old woman with the face of <Picture 1>, her dark almond eyes that smile at the outer corners, her long layered dark brown hair and the plain dark green sleeveless dress; <Subject 2>, the 62-year-old man with the face of <Picture 4>, the thin pale scar across his throat, his red wool scarf, navy windbreaker and square black button bandoneon with mother-of-pearl buttons. Low wide from the plaza where the arcade meets a side street: Uncle Hai stands under the streetlamp with his bandoneon strapped on, playing softly over a cassette recorder in his open case on a stool; a few people under umbrellas listen. He turns at the sound of running; she rounds the pillar at speed and slams into his shoulder; he staggers but keeps the bandoneon; the stool and case go over, the recorder tumbles onto the wet pavement, a postcard slides face up into a puddle, and she goes down on her knees. The listeners do not move.
+The umbrella figures are real passers-by at night in the rain.
+Time of day: night, rain. Palette: amber pool, wet black, teal edge.
+Lighting: One streetlamp as an amber pool in rain; the shop's illegible neon buzzes behind; cold neon beyond the pillar.
+Atmosphere: rain, drips from the arcade eave, puddle splash on the knees.
+The action continues in one take to the last frame at 00:03.000.
+Everyone in the shot stays silent; lips rest closed, moving only with breath.
+Faces keep the clean anime character design of the pictures from the first frame to the last: the same eye shape, eye colour and highlights, line weight and hair colour; every person keeps the same face, hair and clothes for the whole shot. Signs, neon and posters are soft and unreadable; the image is a clean anime film frame.
+
+overall_soundscape:
+Rain on the arcade roof and the wet pavement, tyres hissing past in the distance, the low buzz of a streetlamp.
+
+non_diegetic_music:
+A slow Argentine tango: bandoneon, piano, double bass and strings with a wordless female vocalise, slow tempo with sudden swells.

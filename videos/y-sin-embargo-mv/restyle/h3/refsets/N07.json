@@ -12,6 +12,7 @@
  "width": 864,
  "height": 480,
  "length": 56,
+ "style": "photo",
  "pictures": [
   {
    "file": "refs/hai_face_front.png",

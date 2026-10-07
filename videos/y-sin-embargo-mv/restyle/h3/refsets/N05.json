@@ -12,6 +12,7 @@
  "width": 864,
  "height": 480,
  "length": 107,
+ "style": "photo",
  "pictures": [
   {
    "file": "refs/hy17club_face_front.png",
@@ -24,14 +25,14 @@
    "kind": "face_34"
   },
   {
-   "file": "refs/hy17club_sing.png",
-   "look": "hy17club",
-   "kind": "sing"
-  },
-  {
    "file": "refs/hy17club_body.png",
    "look": "hy17club",
    "kind": "body"
+  },
+  {
+   "file": "refs/hy17club_back.png",
+   "look": "hy17club",
+   "kind": "back"
   },
   {
    "file": "refs/hai_face_front.png",

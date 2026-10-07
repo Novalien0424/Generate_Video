@@ -1,0 +1,39 @@
+{
+  "id": "sync-lipsync-v3",
+  "endpoint": "fal-ai/sync-lipsync/v3",
+  "kind": "repair",
+  "verified": {
+    "date": "2026-10-04",
+    "source": "restyle/research/MODELS_2026-10-04.md and PROMPTING_SEGMENTATION_2026-10-04.md (captured 2026-10-04 14:17-14:37 UTC); OpenAPI schema saved in restyle/schemas",
+    "unverified": [
+      "singing quality on stylised-to-real takes"
+    ]
+  },
+  "role": "mouth repair on singing shots whose mouth check fails, driven by the isolated vocal stem",
+  "payload": {
+    "video_url": "$video",
+    "audio_url": "$audio",
+    "sync_mode": "cut_off"
+  },
+  "pricing": {
+    "kind": "per_output_second",
+    "usd_per_s": {
+      "*": 0.133333
+    },
+    "min_billed_s": 0,
+    "usd_per_minute": 8.0,
+    "live_check": {
+      "unit_price": 8.0,
+      "unit": "minutes",
+      "matches": "usd_per_minute",
+      "checked_at": "2026-10-04T22:40:17+00:00",
+      "source": "https://api.fal.ai/v1/models/pricing?endpoint_id=fal-ai%2Fsync-lipsync%2Fv3"
+    }
+  },
+  "resolutions": [
+    "*"
+  ],
+  "guide": {
+    "fps": 24
+  }
+}

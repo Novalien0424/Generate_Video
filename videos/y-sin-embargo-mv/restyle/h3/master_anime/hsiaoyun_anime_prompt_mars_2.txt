@@ -1,0 +1,4 @@
+source: source_mars/mars_2.png
+seeds: [11, 12]
+
+Redraw the woman in this photo as a character in a high-detail Japanese anime feature-film character art: clean fine even line art, two-tone cel shading with soft painted gradients on skin and hair, detailed hair strands, layered eye highlights. Keep her exact face: the same oval face with soft full cheeks and a softly pointed chin, the same dark brown almond eyes with a gentle smile in them, the same natural straight eyebrows, small nose and closed-lip smile. Draw her as a 17-year-old girl with a youthful face, bare of makeup. Long dark brown hair with soft layers and long side-swept bangs, worn down past her shoulders. Head-and-shoulders portrait facing the viewer, plain dark green sleeveless dress, plain mid-grey background, soft even light.
