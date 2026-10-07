@@ -12,7 +12,8 @@ DELETE:
   * ComfyUI frame folders output/h3/<run>/ once that run's clip is exported to Drive AND no run of the same tag
     is still in progress (its report/preview would need the frames)
   * passes/*/depth_raw* (16-bit Blender depth; control frames already made; re-render in ~1 min)
-  * control variants used only by finished experiments (listed in RETIRED_CONTROLS)
+  * control variants of retired sizes/experiments (RETIRED_CONTROLS: 864 depth, 1344, no-head-blur)
+  * restyle/h3/*.log batch logs once no batch is running (timings/memory are in runs/)
   * refs_work/ (unchosen picture seeds; scores live in refs/REFS.json), refs_smoke/ (CG stand-ins)
   * master/*_seed_*.png except the chosen ones, master/*.log; master_anime/*_anime_seed_*.png once that person's
     *_ANIME_MASTER.png exists (the candidates sheet stays); refs_anime_work/
@@ -22,15 +23,16 @@ KEEP also: source_mars/ (the user's reference photos), master_anime/*_ANIME_MAST
 import argparse
 import json
 import shutil
+import subprocess
 from pathlib import Path
 
 H3 = Path(__file__).resolve().parent
 COMFY = Path.home() / "ComfyUI-H3"
 DRIVE_TESTS = (Path.home() / "Library/CloudStorage/GoogleDrive-novalien@gmail.com/我的雲端硬碟/AI_Stuff/AI_Video"
                / "Y_sin_embargo_MV_動畫音樂影片/H3_local_restyle_tests")
-RETIRED_CONTROLS = ["passes/N08/depth_nohb"]
+# control variants of retired experiments; the film is fixed at 1024x576 (user, 2026-10-06), so only depth_1024 stays
+RETIRED_CONTROLS = ["passes/*/depth_nohb", "passes/*/depth", "passes/*/depth_1344"]
 CHOSEN_MASTERS = {"hy_master_seed_66.png", "hai_master_seed_27.png"}
-CHOSEN_ANIME = {"hsiaoyun_anime_seed_3.png", "hai_anime_seed_22.png"}        # anime master seeds to keep beside <person>_ANIME_MASTER.png (filled when chosen)
 
 
 def run_of(stage_file):
@@ -65,7 +67,8 @@ def main():
         if d.is_dir() and d.name in exported and tag not in active_tags:
             doomed.append((d, "frames; clip exported to Drive"))
     doomed += [(d, "raw Blender depth (control already made)") for d in H3.glob("passes/*/depth_raw*")]
-    doomed += [(H3 / c, "control of a finished experiment") for c in RETIRED_CONTROLS if (H3 / c).exists()]
+    doomed += [(d, "control of a retired size/experiment") for c in RETIRED_CONTROLS for d in H3.glob(c)
+               if d.is_dir() and not any(d.name in a for a in active)]
     for d, why in ((H3 / "refs_work", "unchosen picture seeds"), (H3 / "refs_smoke", "CG stand-in pictures"),
                    (H3 / "refs_anime_work", "unchosen anime picture seeds"),
                    (COMFY / "input/h3", "pictures copied into ComfyUI (re-staged per run)")):
@@ -74,10 +77,15 @@ def main():
     doomed += [(f, "unchosen master candidate") for f in (H3 / "master").glob("*_seed_*.png")
                if f.name not in CHOSEN_MASTERS]
     doomed += [(f, "generation log") for f in (H3 / "master").glob("*.log")]
-    if any((H3 / "master_anime").glob("*_ANIME_MASTER.png")):   # only once a master is chosen
-        doomed += [(f, "unchosen anime master candidate") for f in (H3 / "master_anime").glob("*_anime_seed_*.png")
-                   if not (H3 / "master_anime" / f"{f.name.split('_anime_seed_')[0]}_ANIME_MASTER.png").exists()
-                   or f.name not in CHOSEN_ANIME]
+    # anime candidates of a person whose <person>_ANIME_MASTER.png exists (the chosen seed is copied into it;
+    # candidates_sheet*.jpg keeps the record of all of them)
+    doomed += [(f, "anime master candidate (chosen one is <person>_ANIME_MASTER.png)")
+               for f in (H3 / "master_anime").glob("*_anime_seed_*.png")
+               if (H3 / "master_anime" / f"{f.name.split('_anime_seed_')[0]}_ANIME_MASTER.png").exists()]
+    # batch logs: timings/memory live in runs/*.json + *_usage.csv; keep them while any batch is still running
+    busy = subprocess.run(["pgrep", "-f", "restyle/h3/runs_|comfy_staged.py"], capture_output=True).returncode == 0
+    if not busy:
+        doomed += [(f, "batch log (records are in runs/)") for f in H3.glob("*.log")]
     doomed += [(d, "segment pieces") for d in (H3 / "reports").glob("*/tmp")]
     doomed += [(f, "download log") for f in COMFY.glob("download*.log")]
     total = 0

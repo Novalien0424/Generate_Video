@@ -154,8 +154,11 @@ Next: client feedback, or the photoreal restyle below.
   [x] Hai anime master = hai_anime_seed_22 (anime-only edit of hai_MASTER; plain edit stayed a photo, style-
       picture edit was semi-realistic; candidates_sheet_hai.jpg)
   [x] Anime pictures hy17club (front 0.94, 3/4 0.72, body 0.89, back)  [ ] hai (front, 3/4, body)
-  [ ] N04-N08 anime at 1024x576, Acc8 (runs_anime.sh, N08 first), report, Drive, cleanup. N08 48 min, N06 66 min
-      here; N05 handed to the second M6 (mac-fleet: m6b, runs/N05_anime_1024.fleet, started 17:20).
+  [x] N04-N08 anime at 1024x576, Acc8 (done 19:31): N08 48, N06 66, N07 46, N04 80 min here; N05 137 min on m6b
+      (fleet hand-off). Identity vs anime pictures: her 0.66/0.77, Hai 0.62. Upscaled on the M4 to 1920x1080
+      (realesr-animevideov3, 365 frames in ~3 min). Review: 00_REVIEW_THIS/7 (1080p scene + song), 8 (characters).
+      Known: N08 framing loosens, N05 Hai's head cut at the start, rain mostly invisible, 17f jumps 1.5 on N04/N05.
+  [ ] WAITING FOR USER: verdict on the anime look before more shots
 - 2026-10-07 Mac fleet (mac-fleet skill, FLEET_* in ~/Projects/Generate_Video/.env): m6b = macmini-m6-33 (M6 32 GB)
   provisioned as a second H3 renderer (ComfyUI-H3 copied, weights fetched from HF at ~17-21 MB/s). m4 =
   louiss-mac-mini (16 GB): blocked by the tailnet SSH policy until the user tags it tag:macmini; planned role:

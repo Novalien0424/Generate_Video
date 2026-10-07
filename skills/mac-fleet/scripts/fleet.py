@@ -370,9 +370,11 @@ def cmd_h3(argv):
         # anything outside ~/ComfyUI-H3/{output,input,temp} and ~/fleet
         shot, tag = argv[2], argv[3]
         run = f"{shot}_{tag}"
-        ssh(name, f"rm -rf ~/ComfyUI-H3/output/h3/{run} ~/ComfyUI-H3/output/h3_stages/{run}* "
-                  f"~/fleet/jobs/h3_{shot}.pid ~/fleet/jobs/h3_{shot}.exit ~/fleet/jobs/h3_{shot}.log")
-        return cmd_clean(name)
+        # (N): zsh aborts the whole rm when a glob matches nothing
+        ssh(name, f"rm -rf ~/ComfyUI-H3/output/h3/{run} ~/ComfyUI-H3/output/h3_stages/{run}*(N) "
+                  f"~/fleet/jobs/h3_{shot}.pid ~/fleet/jobs/h3_{shot}.exit ~/fleet/jobs/h3_{shot}.log; "
+                  f"echo removed {run} outputs")
+        return cmd_clean(name, scratch=True)
     sys.exit(f"h3 {sub}?")
 
 

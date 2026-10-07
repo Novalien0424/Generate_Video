@@ -1,0 +1,628 @@
+{
+ "tag": "anime_1024",
+ "shots": {
+  "N04": {
+   "frames": 73,
+   "expected": 73,
+   "run": {
+    "sid": "N04",
+    "tag": "anime_1024",
+    "preset": "acc8",
+    "lora": "MiniMax-H3-Ref2VA-Acc-8Step_pruned_comfy.safetensors",
+    "lora_strength": 1.0,
+    "steps": 8,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "shift": 12.0,
+    "seed": 7,
+    "cn_strength": 1.0,
+    "cn_end": 1.0,
+    "ref_size": "match",
+    "refs_dir": "refs_anime",
+    "style": "anime",
+    "chunk_ff": 0,
+    "split_steps": 4,
+    "control": "/Users/novalien0424/Projects/Generate_Video/videos/y-sin-embargo-mv/restyle/h3/passes/N04/depth_1024",
+    "models": {
+     "unet": "MiniMax-H3-Ref2VA-Pruned-Q4_K_M.gguf",
+     "clip": "qwen3vl-32B-MiniMax-H3-Q4_K_M.gguf",
+     "vae": "minimax_h3_video_vae_fp16.safetensors",
+     "audio_vae": "minimax_h3_audio_vae_fp32.safetensors",
+     "controlnet": "minimax_h3_fun_controlnet_union_2.0_pruned_bf16.safetensors"
+    },
+    "length": 73,
+    "size": [
+     1024,
+     576
+    ],
+    "pictures": [
+     "h3/hy17club_face_front.png",
+     "h3/hy17club_face_34.png",
+     "h3/hy17club_body.png",
+     "h3/hai_face_front.png",
+     "h3/hai_face_34.png",
+     "h3/hai_body.png"
+    ],
+    "stages": [
+     {
+      "stage": "enc",
+      "status": "success",
+      "seconds": 112.3,
+      "peak_footprint_gb": 24.0,
+      "peak_swap_gb": 13.35,
+      "cpu_mean_pct": 7.31,
+      "cpu_peak_pct": 84.4,
+      "gpu_mean_pct": 89.31,
+      "gpu_peak_pct": 99,
+      "sys_free_min_pct": 15
+     },
+     {
+      "stage": "ctl",
+      "status": "success",
+      "seconds": 265.4,
+      "peak_footprint_gb": 13.0,
+      "peak_swap_gb": 8.4,
+      "cpu_mean_pct": 4.15,
+      "cpu_peak_pct": 170.9,
+      "gpu_mean_pct": 77.02,
+      "gpu_peak_pct": 86,
+      "sys_free_min_pct": 64
+     },
+     {
+      "stage": "samp1",
+      "status": "success",
+      "seconds": 2139.2,
+      "peak_footprint_gb": 30.0,
+      "peak_swap_gb": 13.62,
+      "cpu_mean_pct": 7.71,
+      "cpu_peak_pct": 87.1,
+      "gpu_mean_pct": 92.63,
+      "gpu_peak_pct": 100,
+      "sys_free_min_pct": 13
+     },
+     {
+      "stage": "samp2",
+      "status": "success",
+      "seconds": 2209.9,
+      "peak_footprint_gb": 30.0,
+      "peak_swap_gb": 15.43,
+      "cpu_mean_pct": 8.5,
+      "cpu_peak_pct": 90.5,
+      "gpu_mean_pct": 92.09,
+      "gpu_peak_pct": 100,
+      "sys_free_min_pct": 13
+     },
+     {
+      "stage": "dec",
+      "status": "success",
+      "seconds": 61.2,
+      "peak_footprint_gb": 11.0,
+      "peak_swap_gb": 6.66,
+      "cpu_mean_pct": 8.58,
+      "cpu_peak_pct": 93.0,
+      "gpu_mean_pct": 79.55,
+      "gpu_peak_pct": 99,
+      "sys_free_min_pct": 66
+     }
+    ],
+    "seconds_total": 4803.7
+   },
+   "flicker": {
+    "mean_frame_diff": 2.13,
+    "max_frame_diff": 4.9,
+    "boundary_jump_ratio": 1.5
+   },
+   "identity": {
+    "hsiaoyun": {
+     "frames_sampled": 25,
+     "usable": 1,
+     "median": 0.079,
+     "p10": 0.079,
+     "worst": 0.079,
+     "std": 0.0,
+     "margin_median": -0.052,
+     "verdict": "review (few frames)"
+    },
+    "hai": {
+     "frames_sampled": 25,
+     "usable": 1,
+     "median": 0.131,
+     "p10": 0.131,
+     "worst": 0.131,
+     "std": 0.0,
+     "margin_median": 0.052,
+     "verdict": "review (few frames)"
+    }
+   }
+  },
+  "N05": {
+   "frames": 107,
+   "expected": 107,
+   "run": {
+    "sid": "N05",
+    "tag": "anime_1024",
+    "preset": "acc8",
+    "lora": "MiniMax-H3-Ref2VA-Acc-8Step_pruned_comfy.safetensors",
+    "lora_strength": 1.0,
+    "steps": 8,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "shift": 12.0,
+    "seed": 7,
+    "cn_strength": 1.0,
+    "cn_end": 1.0,
+    "ref_size": "match",
+    "refs_dir": "refs_anime",
+    "style": "anime",
+    "chunk_ff": 0,
+    "split_steps": 4,
+    "control": "/Users/novalien0424/fleet/work/y-sin-embargo-mv/restyle/h3/passes/N05/depth_1024",
+    "models": {
+     "unet": "MiniMax-H3-Ref2VA-Pruned-Q4_K_M.gguf",
+     "clip": "qwen3vl-32B-MiniMax-H3-Q4_K_M.gguf",
+     "vae": "minimax_h3_video_vae_fp16.safetensors",
+     "audio_vae": "minimax_h3_audio_vae_fp32.safetensors",
+     "controlnet": "minimax_h3_fun_controlnet_union_2.0_pruned_bf16.safetensors"
+    },
+    "length": 107,
+    "size": [
+     1024,
+     576
+    ],
+    "pictures": [
+     "h3/hy17club_face_front.png",
+     "h3/hy17club_face_34.png",
+     "h3/hy17club_body.png",
+     "h3/hy17club_back.png",
+     "h3/hai_face_front.png",
+     "h3/hai_face_34.png",
+     "h3/hai_body.png"
+    ],
+    "stages": [
+     {
+      "stage": "enc",
+      "status": "success",
+      "seconds": 151.7,
+      "peak_footprint_gb": 24.0,
+      "peak_swap_gb": 13.04,
+      "cpu_mean_pct": 9.62,
+      "cpu_peak_pct": 61.0,
+      "gpu_mean_pct": 83.31,
+      "gpu_peak_pct": 99,
+      "sys_free_min_pct": 27
+     },
+     {
+      "stage": "ctl",
+      "status": "success",
+      "seconds": 368.5,
+      "peak_footprint_gb": 28.0,
+      "peak_swap_gb": 7.8,
+      "cpu_mean_pct": 3.06,
+      "cpu_peak_pct": 104.3,
+      "gpu_mean_pct": 70.32,
+      "gpu_peak_pct": 80,
+      "sys_free_min_pct": 63
+     },
+     {
+      "stage": "samp1",
+      "status": "success",
+      "seconds": 3866.3,
+      "peak_footprint_gb": 30.0,
+      "peak_swap_gb": 15.93,
+      "cpu_mean_pct": 5.21,
+      "cpu_peak_pct": 87.6,
+      "gpu_mean_pct": 95.95,
+      "gpu_peak_pct": 100,
+      "sys_free_min_pct": 14
+     },
+     {
+      "stage": "samp2",
+      "status": "success",
+      "seconds": 3744.7,
+      "peak_footprint_gb": 30.0,
+      "peak_swap_gb": 14.57,
+      "cpu_mean_pct": 4.25,
+      "cpu_peak_pct": 90.0,
+      "gpu_mean_pct": 96.31,
+      "gpu_peak_pct": 100,
+      "sys_free_min_pct": 16
+     },
+     {
+      "stage": "dec",
+      "status": "success",
+      "seconds": 85.7,
+      "peak_footprint_gb": 11.0,
+      "peak_swap_gb": 6.98,
+      "cpu_mean_pct": 6.25,
+      "cpu_peak_pct": 74.6,
+      "gpu_mean_pct": 88.68,
+      "gpu_peak_pct": 99,
+      "sys_free_min_pct": 66
+     }
+    ],
+    "seconds_total": 8234.9,
+    "fleet_host": "m6b"
+   },
+   "flicker": {
+    "mean_frame_diff": 2.11,
+    "max_frame_diff": 4.55,
+    "boundary_jump_ratio": 1.51
+   },
+   "identity": {
+    "hsiaoyun": {
+     "verdict": "n/a (seen from behind)"
+    },
+    "hai": {
+     "frames_sampled": 36,
+     "usable": 31,
+     "median": 0.619,
+     "p10": 0.561,
+     "worst": 0.304,
+     "std": 0.076,
+     "margin_median": 0.555,
+     "verdict": "pass"
+    }
+   }
+  },
+  "N06": {
+   "frames": 73,
+   "expected": 73,
+   "run": {
+    "sid": "N06",
+    "tag": "anime_1024",
+    "preset": "acc8",
+    "lora": "MiniMax-H3-Ref2VA-Acc-8Step_pruned_comfy.safetensors",
+    "lora_strength": 1.0,
+    "steps": 8,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "shift": 12.0,
+    "seed": 7,
+    "cn_strength": 1.0,
+    "cn_end": 1.0,
+    "ref_size": "match",
+    "refs_dir": "refs_anime",
+    "style": "anime",
+    "chunk_ff": 0,
+    "split_steps": 4,
+    "control": "/Users/novalien0424/Projects/Generate_Video/videos/y-sin-embargo-mv/restyle/h3/passes/N06/depth_1024",
+    "models": {
+     "unet": "MiniMax-H3-Ref2VA-Pruned-Q4_K_M.gguf",
+     "clip": "qwen3vl-32B-MiniMax-H3-Q4_K_M.gguf",
+     "vae": "minimax_h3_video_vae_fp16.safetensors",
+     "audio_vae": "minimax_h3_audio_vae_fp32.safetensors",
+     "controlnet": "minimax_h3_fun_controlnet_union_2.0_pruned_bf16.safetensors"
+    },
+    "length": 73,
+    "size": [
+     1024,
+     576
+    ],
+    "pictures": [
+     "h3/hy17club_face_front.png",
+     "h3/hy17club_face_34.png",
+     "h3/hy17club_body.png"
+    ],
+    "stages": [
+     {
+      "stage": "enc",
+      "status": "success",
+      "seconds": 71.4,
+      "peak_footprint_gb": 24.0,
+      "peak_swap_gb": 12.72,
+      "cpu_mean_pct": 6.49,
+      "cpu_peak_pct": 55.1,
+      "gpu_mean_pct": 83.87,
+      "gpu_peak_pct": 99,
+      "sys_free_min_pct": 18
+     },
+     {
+      "stage": "ctl",
+      "status": "success",
+      "seconds": 265.5,
+      "peak_footprint_gb": 13.0,
+      "peak_swap_gb": 12.22,
+      "cpu_mean_pct": 4.34,
+      "cpu_peak_pct": 166.6,
+      "gpu_mean_pct": 76.11,
+      "gpu_peak_pct": 85,
+      "sys_free_min_pct": 64
+     },
+     {
+      "stage": "samp1",
+      "status": "success",
+      "seconds": 1720.3,
+      "peak_footprint_gb": 28.0,
+      "peak_swap_gb": 17.04,
+      "cpu_mean_pct": 11.43,
+      "cpu_peak_pct": 84.3,
+      "gpu_mean_pct": 88.95,
+      "gpu_peak_pct": 100,
+      "sys_free_min_pct": 15
+     },
+     {
+      "stage": "samp2",
+      "status": "success",
+      "seconds": 1802.9,
+      "peak_footprint_gb": 29.0,
+      "peak_swap_gb": 15.87,
+      "cpu_mean_pct": 11.37,
+      "cpu_peak_pct": 81.0,
+      "gpu_mean_pct": 90.75,
+      "gpu_peak_pct": 100,
+      "sys_free_min_pct": 15
+     },
+     {
+      "stage": "dec",
+      "status": "success",
+      "seconds": 60.5,
+      "peak_footprint_gb": 11.0,
+      "peak_swap_gb": 7.22,
+      "cpu_mean_pct": 6.42,
+      "cpu_peak_pct": 32.2,
+      "gpu_mean_pct": 84.2,
+      "gpu_peak_pct": 99,
+      "sys_free_min_pct": 66
+     }
+    ],
+    "seconds_total": 3936.2
+   },
+   "flicker": {
+    "mean_frame_diff": 4.59,
+    "max_frame_diff": 5.94,
+    "boundary_jump_ratio": 1.04
+   },
+   "identity": {
+    "hsiaoyun": {
+     "frames_sampled": 25,
+     "usable": 25,
+     "median": 0.662,
+     "p10": 0.646,
+     "worst": 0.635,
+     "std": 0.011,
+     "verdict": "pass"
+    }
+   }
+  },
+  "N07": {
+   "frames": 56,
+   "expected": 56,
+   "run": {
+    "sid": "N07",
+    "tag": "anime_1024",
+    "preset": "acc8",
+    "lora": "MiniMax-H3-Ref2VA-Acc-8Step_pruned_comfy.safetensors",
+    "lora_strength": 1.0,
+    "steps": 8,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "shift": 12.0,
+    "seed": 7,
+    "cn_strength": 1.0,
+    "cn_end": 1.0,
+    "ref_size": "match",
+    "refs_dir": "refs_anime",
+    "style": "anime",
+    "chunk_ff": 0,
+    "split_steps": 4,
+    "control": "/Users/novalien0424/Projects/Generate_Video/videos/y-sin-embargo-mv/restyle/h3/passes/N07/depth_1024",
+    "models": {
+     "unet": "MiniMax-H3-Ref2VA-Pruned-Q4_K_M.gguf",
+     "clip": "qwen3vl-32B-MiniMax-H3-Q4_K_M.gguf",
+     "vae": "minimax_h3_video_vae_fp16.safetensors",
+     "audio_vae": "minimax_h3_audio_vae_fp32.safetensors",
+     "controlnet": "minimax_h3_fun_controlnet_union_2.0_pruned_bf16.safetensors"
+    },
+    "length": 56,
+    "size": [
+     1024,
+     576
+    ],
+    "pictures": [
+     "h3/hai_face_front.png",
+     "h3/hai_face_34.png",
+     "h3/hai_body.png"
+    ],
+    "stages": [
+     {
+      "stage": "enc",
+      "status": "success",
+      "seconds": 70.6,
+      "peak_footprint_gb": 24.0,
+      "peak_swap_gb": 13.4,
+      "cpu_mean_pct": 8.2,
+      "cpu_peak_pct": 49.6,
+      "gpu_mean_pct": 84.61,
+      "gpu_peak_pct": 99,
+      "sys_free_min_pct": 20
+     },
+     {
+      "stage": "ctl",
+      "status": "success",
+      "seconds": 212.5,
+      "peak_footprint_gb": 13.0,
+      "peak_swap_gb": 8.93,
+      "cpu_mean_pct": 4.33,
+      "cpu_peak_pct": 85.6,
+      "gpu_mean_pct": 66.28,
+      "gpu_peak_pct": 91,
+      "sys_free_min_pct": 65
+     },
+     {
+      "stage": "samp1",
+      "status": "success",
+      "seconds": 1193.6,
+      "peak_footprint_gb": 26.0,
+      "peak_swap_gb": 14.47,
+      "cpu_mean_pct": 8.6,
+      "cpu_peak_pct": 88.8,
+      "gpu_mean_pct": 92.04,
+      "gpu_peak_pct": 100,
+      "sys_free_min_pct": 17
+     },
+     {
+      "stage": "samp2",
+      "status": "success",
+      "seconds": 1208.5,
+      "peak_footprint_gb": 27.0,
+      "peak_swap_gb": 14.88,
+      "cpu_mean_pct": 12.18,
+      "cpu_peak_pct": 95.4,
+      "gpu_mean_pct": 91.09,
+      "gpu_peak_pct": 100,
+      "sys_free_min_pct": 16
+     },
+     {
+      "stage": "dec",
+      "status": "success",
+      "seconds": 45.9,
+      "peak_footprint_gb": 11.0,
+      "peak_swap_gb": 6.83,
+      "cpu_mean_pct": 7.95,
+      "cpu_peak_pct": 47.0,
+      "gpu_mean_pct": 79.07,
+      "gpu_peak_pct": 99,
+      "sys_free_min_pct": 65
+     }
+    ],
+    "seconds_total": 2746.6
+   },
+   "flicker": {
+    "mean_frame_diff": 3.98,
+    "max_frame_diff": 5.02,
+    "boundary_jump_ratio": 1.07
+   },
+   "identity": {
+    "hai": {
+     "frames_sampled": 19,
+     "usable": 2,
+     "median": 0.146,
+     "p10": 0.094,
+     "worst": 0.081,
+     "std": 0.064,
+     "verdict": "review (few frames)"
+    }
+   }
+  },
+  "N08": {
+   "frames": 56,
+   "expected": 56,
+   "run": {
+    "sid": "N08",
+    "tag": "anime_1024",
+    "preset": "acc8",
+    "lora": "MiniMax-H3-Ref2VA-Acc-8Step_pruned_comfy.safetensors",
+    "lora_strength": 1.0,
+    "steps": 8,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "shift": 12.0,
+    "seed": 7,
+    "cn_strength": 1.0,
+    "cn_end": 1.0,
+    "ref_size": "match",
+    "refs_dir": "refs_anime",
+    "style": "anime",
+    "chunk_ff": 0,
+    "split_steps": 4,
+    "control": "/Users/novalien0424/Projects/Generate_Video/videos/y-sin-embargo-mv/restyle/h3/passes/N08/depth_1024",
+    "models": {
+     "unet": "MiniMax-H3-Ref2VA-Pruned-Q4_K_M.gguf",
+     "clip": "qwen3vl-32B-MiniMax-H3-Q4_K_M.gguf",
+     "vae": "minimax_h3_video_vae_fp16.safetensors",
+     "audio_vae": "minimax_h3_audio_vae_fp32.safetensors",
+     "controlnet": "minimax_h3_fun_controlnet_union_2.0_pruned_bf16.safetensors"
+    },
+    "length": 56,
+    "size": [
+     1024,
+     576
+    ],
+    "pictures": [
+     "h3/hy17club_face_front.png",
+     "h3/hy17club_face_34.png",
+     "h3/hy17club_body.png"
+    ],
+    "stages": [
+     {
+      "stage": "enc",
+      "status": "success",
+      "seconds": 77.3,
+      "peak_footprint_gb": 24.0,
+      "peak_swap_gb": 13.14,
+      "cpu_mean_pct": 11.05,
+      "cpu_peak_pct": 55.6,
+      "gpu_mean_pct": 77.32,
+      "gpu_peak_pct": 99,
+      "sys_free_min_pct": 21
+     },
+     {
+      "stage": "ctl",
+      "status": "success",
+      "seconds": 214.7,
+      "peak_footprint_gb": 13.0,
+      "peak_swap_gb": 8.8,
+      "cpu_mean_pct": 3.99,
+      "cpu_peak_pct": 79.8,
+      "gpu_mean_pct": 75.57,
+      "gpu_peak_pct": 92,
+      "sys_free_min_pct": 64
+     },
+     {
+      "stage": "samp1",
+      "status": "success",
+      "seconds": 1248.2,
+      "peak_footprint_gb": 28.0,
+      "peak_swap_gb": 14.89,
+      "cpu_mean_pct": 11.37,
+      "cpu_peak_pct": 91.9,
+      "gpu_mean_pct": 88.96,
+      "gpu_peak_pct": 100,
+      "sys_free_min_pct": 17
+     },
+     {
+      "stage": "samp2",
+      "status": "success",
+      "seconds": 1275.5,
+      "peak_footprint_gb": 28.0,
+      "peak_swap_gb": 14.77,
+      "cpu_mean_pct": 13.38,
+      "cpu_peak_pct": 94.1,
+      "gpu_mean_pct": 89.14,
+      "gpu_peak_pct": 100,
+      "sys_free_min_pct": 16
+     },
+     {
+      "stage": "dec",
+      "status": "success",
+      "seconds": 46.0,
+      "peak_footprint_gb": 11.0,
+      "peak_swap_gb": 7.13,
+      "cpu_mean_pct": 7.38,
+      "cpu_peak_pct": 33.5,
+      "gpu_mean_pct": 79.0,
+      "gpu_peak_pct": 99,
+      "sys_free_min_pct": 66
+     }
+    ],
+    "seconds_total": 2877.6
+   },
+   "flicker": {
+    "mean_frame_diff": 9.78,
+    "max_frame_diff": 31.24,
+    "boundary_jump_ratio": 1.04
+   },
+   "identity": {
+    "hsiaoyun": {
+     "frames_sampled": 19,
+     "usable": 19,
+     "median": 0.768,
+     "p10": 0.73,
+     "worst": 0.697,
+     "std": 0.025,
+     "verdict": "pass"
+    }
+   }
+  }
+ }
+}

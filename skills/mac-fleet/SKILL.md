@@ -89,4 +89,7 @@ finish together.
   end to end; the host keeps only ~/fleet/bin/realesrgan (27 MB) afterwards.
 - m6b: h3 install (anchored excludes - an unanchored `input` exclude once dropped comfy_api/input and the server
   failed), h3 fetch (all 7 weights, sizes OK), h3 serve (ready in 12 s), h3 run N05 anime: ~970 s per Acc8 step
-  at 1024x576 x 107 frames (same speed class as this Mac).
+  at 1024x576 x 107 frames (137 min, same speed class as this Mac); hand-off + pull OK. Two clean bugs found
+  and fixed: a zsh glob with no match aborted the whole `rm` (use `(N)`), and the post-pull clean did not
+  remove ~/fleet/work (now `scratch=True`). After every batch run `fleet.py clean HOST --scratch` on each host.
+- m4: `upscale` of 5 anime clips (365 frames) in 183 s end to end, frame counts checked.
