@@ -79,6 +79,14 @@ record is read from final.compose.json). Exit 1 = fix and re-run. Open `renders/
 and look at it yourself; for explainers also re-read FACTS.md against what is on screen. Deliver path,
 duration, resolution, loudness, and any WARN with its reason.
 
+**Tidy (mandatory, last step of every job; user rule 2026-10-08).** Only the final video stays; every
+intermediate file, artifact and video goes. After verify passes and any export is confirmed (Drive size matches),
+run `tidy.py $P` (dry run), read the list, then `tidy.py $P --apply` and report what was freed. It keeps
+`renders/final*.mp4`, records (json/md/txt/srt), contact sheets, input/, story/, scripts, assets and timing data;
+it deletes raw/preview/mix renders, frame folders, qa frames, old version folders, HyperFrames snapshot scratch,
+Manim media, `*.blend1` and old TTS takes. Project-specific leftovers (guide packs, stems, retired shots) go in
+`$P/tidy.json` (`finals`, `delete`, `keep` with a reason each). Remote Macs: `fleet.py clean HOST --scratch`.
+
 ## Rules that prevent the classic failures
 
 - One clock per video: narration (explainer) or song (mv). Visuals conform to it, never the reverse.
@@ -97,6 +105,7 @@ duration, resolution, loudness, and any WARN with its reason.
 | approved storyboard | E4 / M5 |
 | renders/raw.mp4 | E5 / M6 |
 | renders/final.mp4 | Verify |
+| verified + exported final | Tidy |
 
 ## References
 

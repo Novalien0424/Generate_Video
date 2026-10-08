@@ -75,8 +75,12 @@ master faces (+ their prompts and candidates_sheet.jpg), and the final outputs. 
   (frames of exported runs, stage files of finished runs, raw depth, retired controls, refs_work/, refs_smoke/,
   unchosen masters, ComfyUI input copies, logs). It protects runs still in progress and frames a pending report
   needs. Run it dry first if unsure; report what was freed.
-- never delete: anything not yet exported, control frames a queued job uses, model weights, renders/ of the
-  Blender project (ask first), the Drive audit folder.
+- never delete: anything not yet exported, control frames a queued job uses, model weights, the Drive audit
+  folder.
+- when the film (or a delivery) is finished: the project-level `tidy.py` of opus-video-pipeline (see its Tidy
+  step; the project's `tidy.json` protects restyle/h3/, which this cleanup owns). Blender PNG renders are
+  intermediates once their shot clips are on Drive: Y sin embargo's audits read the Drive `<ID>_handles.mp4`
+  through `restyle/h3/tools/blender_ref.py` (frame ranges in renders/meta/blender_frames.json).
 
 ## Night 0 lessons (2026-10-05/06, N04-N08 rain segment, real photoreal refs from one master face)
 - Speed at TaoMate 3 steps, 864x480: ~17 s of compute per output frame (14-34 min per shot; sampling ~65%,

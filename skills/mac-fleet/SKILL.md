@@ -76,6 +76,9 @@ finish together.
 - Zero extra cost: everything local over the tailnet; no hosted render services.
 - Record time and memory: comfy_staged.py writes the usage CSV on the remote; pull it with the frames.
 - `job stop` kills by pid file / process group. Never `pkill -f` (it kills unrelated shells: a known gotcha).
+- Disk surveys over SSH: `du` on ~ blocks for minutes on privacy-protected folders (Documents, Downloads,
+  Desktop, Movies, Pictures). Measure only our footprint (`fleet.py clean HOST` prints what is left) or
+  cap each `du` (`perl -e 'alarm 60; exec @ARGV' du -xsk DIR`).
 - Long jobs run under `caffeinate -i` (done by `job start`). Ask before installing big things on a remote Mac
   the user hasn't set up for this, and before deleting anything there that this tool didn't create.
 

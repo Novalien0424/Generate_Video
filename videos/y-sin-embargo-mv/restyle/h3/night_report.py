@@ -16,6 +16,7 @@ H3 = Path(__file__).resolve().parent
 PROJ = H3.parent.parent
 OUT = Path.home() / "ComfyUI-H3/output/h3"
 sys.path.insert(0, str(H3 / "tools"))
+import blender_ref  # noqa: E402
 import faceid  # noqa: E402
 
 
@@ -43,10 +44,7 @@ def sheet(sid, tag, fs, refset, dst):
         tiles = []
         for i in idx:
             if name == "blender":
-                have = sorted((PROJ / f"renders/shots/{sid}").glob("f_*.png"))
-                want = w["blend_first"] + i
-                near = min(have, key=lambda f: abs(int(f.stem[2:]) - want)) if have else None
-                im = cv2.imread(str(near)) if near else None
+                im = blender_ref.frame(sid, w["blend_first"] + i)
             elif name == "depth":
                 im = cv2.imread(str(ctl[min(i, len(ctl) - 1)]))
             else:

@@ -168,3 +168,7 @@ Next: client feedback, or the photoreal restyle below.
   a film pass: staging for the other two-character shots, anime pictures for hy17/hy20/hy23/hy26 + parents,
   Fable review. All Macs clean (this Mac: ComfyUI server stopped; m6b: renderer only; m4: upscaler only).
   Batch scripts now live in restyle/h3/batches/ (README lists what each one ran).
+- 2026-10-08 cleanup (user: "only the final video is needed"): removed renders/shots PNGs (16.9 GB), raw/preview
+  renders, stills, review sheets, fal guide media, local ai_shots/_retired_rev1/MV copies (on Drive, sizes
+  checked), stems, *.blend1, retired S30-S42 .blend, blender/tests media: 23.1 GB. Kept: renders/final.mp4,
+  records, prompts, scripts, .blend of current shots, restyle/h3. Audits use restyle/h3/tools/blender_ref.py.

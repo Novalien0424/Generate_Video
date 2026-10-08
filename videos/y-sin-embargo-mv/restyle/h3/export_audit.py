@@ -16,6 +16,7 @@ import csv
 import json
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import cv2
@@ -23,6 +24,9 @@ import numpy as np
 
 H3 = Path(__file__).resolve().parent
 PROJ = H3.parent.parent
+sys.path.insert(0, str(H3 / "tools"))
+import blender_ref  # noqa: E402
+
 OUT = Path.home() / "ComfyUI-H3/output/h3"
 DRIVE = Path.home() / "Library/CloudStorage/GoogleDrive-novalien@gmail.com/我的雲端硬碟/AI_Stuff/AI_Video/Y_sin_embargo_MV_動畫音樂影片"
 
@@ -74,16 +78,14 @@ def write_mp4(frames_bgr, path, fps=24):
 def audit_frames(sid, rec, h3_files):
     refset = json.loads((H3 / "refsets" / f"{sid}.json").read_text())
     w = refset["window"]
-    blender = sorted((PROJ / f"renders/shots/{sid}").glob("f_*.png"))
     ctl_dir = Path(rec.get("control") or (H3 / "passes" / sid / "depth"))
     ctl = sorted(ctl_dir.glob("c_*.png"))
     cut0, cut1 = w["pre"], w["pre"] + w["n"] - 1
     out = []
     for i, f in enumerate(h3_files):
         want = w["blend_first"] + i
-        b = min(blender, key=lambda x: abs(int(x.stem[2:]) - want)) if blender else None
         tiles = []
-        for name, im in (("BLENDER", cv2.imread(str(b)) if b else None),
+        for name, im in (("BLENDER", blender_ref.frame(sid, want)),
                          ("DEPTH CONTROL", cv2.imread(str(ctl[min(i, len(ctl) - 1)])) if ctl else None),
                          ("H3 OUTPUT", cv2.imread(str(f)))):
             im = np.zeros((480, 864, 3), np.uint8) if im is None else im
