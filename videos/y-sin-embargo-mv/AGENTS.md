@@ -6,11 +6,12 @@ Read `work/PROGRESS.md` when resuming production and update it after completed w
 
 ## Current direction
 
-The latest recorded choice (2026-10-07) is **local H3 Japanese anime, fixed 1024×576,
-Acc 8-step, upscale to 1920×1080**. It supersedes the paid photoreal default in `CLAUDE.md`
-and older H3 notes. Keep one generation resolution for the film. Rain shots N04–N08 were
-exported for review; check subsequent progress/user feedback before starting a full-film batch.
-Use `h3-local-restyle`; read `restyle/h3/identity.json`, staging and existing run records as needed.
+**2026-10-15: local H3 (and all local video generation) is retired**: it did not pass the
+user's quality round, and the `h3-local-restyle` skill and ComfyUI runners were removed. The
+film's code-rendered Blender (EEVEE) animation is the default deliverable. A restyle pass runs
+only through paid fal or Higgsfield on the user's explicit instruction, with a quoted, capped
+batch (`render-to-real`). `restyle/h3/` keeps the per-shot prompts, reference sets and run
+records as inputs for such a pass (see `restyle/h3/RETIRED.md`).
 
 ## Blender work
 

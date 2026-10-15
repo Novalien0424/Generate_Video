@@ -2,12 +2,13 @@
 # One-shot installer for every free/local tool the video skills can use on this Mac, including the
 # steps that need sudo. Run it as yourself (NOT with sudo); it asks for your password once.
 #
-#   bash ~/.claude/skills/video-doctor/scripts/install-extras.sh [--no-models] [--switch-clt]
+#   bash ~/.claude/skills/video-doctor/scripts/install-extras.sh [--no-models] [--no-acestep] [--switch-clt]
 #
 #   (default)     TeX for Manim (sudo) · ffmpeg-full (libass) · OCR/audio/media CLIs · fonts ·
 #                 local AI tools (Parakeet ASR, FLUX image gen, upscaler, scene/silence cutters) ·
 #                 model pre-downloads (~25 GB) · settings · verification
 #   --no-models   skip model pre-downloads (they then happen on first use, mid-session)
+#   --no-acestep  skip ACE-Step 1.5 (local song demos; own uv env + ~11.5 GB of weights)
 #   --switch-clt  sudo xcode-select --switch to the Command Line Tools: fixes native builds
 #                 ("ld: tapi error") but xcodebuild/iOS then need DEVELOPER_DIR. Prefer updating
 #                 Xcode to 27 from the App Store.
@@ -16,12 +17,13 @@
 # Safe to re-run: steps are idempotent, downloads are checksum-verified, a failed step only warns.
 set -uo pipefail
 
-MODELS=1; SWITCH_CLT=0
+MODELS=1; ACESTEP=1; SWITCH_CLT=0
 for a in "$@"; do
   case "$a" in
     --no-models)  MODELS=0 ;;
+    --no-acestep) ACESTEP=0 ;;
     --switch-clt) SWITCH_CLT=1 ;;
-    -h|--help)    sed -n '2,16p' "$0"; exit 0 ;;
+    -h|--help)    sed -n '2,17p' "$0"; exit 0 ;;
     *) echo "unknown option: $a"; exit 2 ;;
   esac
 done
@@ -74,7 +76,7 @@ command -v uv >/dev/null || die "uv missing (brew install uv)"
 [[ -x "$TEXBIN/tlmgr" ]] || die "BasicTeX missing — brew install --cask basictex"
 ok "macOS $(sw_vers -productVersion), brew, uv, venv, BasicTeX"
 FREE_GB=$(df -g "$HOME" | awk 'NR==2 {print $4}')
-NEED_GB=30
+NEED_GB=$(( 30 + ACESTEP * 12 ))
 [[ $FREE_GB -ge $NEED_GB ]] && ok "${FREE_GB} GB free" || warn "only ${FREE_GB} GB free; this run wants ~${NEED_GB} GB"
 
 echo "  sudo is needed for: TeX packages; Rosetta (only if the upscaler needs it)$([[ $SWITCH_CLT -eq 1 ]] && echo "; xcode-select")"
@@ -126,9 +128,11 @@ done
 
 # ---------------------------------------------------------------------------------------------
 step "4/8 fonts (user Library, no sudo)"
-# Noto CJK TC: consistent Traditional Chinese typography across HyperFrames/Remotion/Manim.
-# Inter: HyperFrames' default UI font. JetBrains Mono: code scenes.
-for c in font-noto-sans-cjk-tc font-noto-serif-cjk-tc font-inter font-jetbrains-mono; do
+# Traditional Chinese typography (design-spec.md): Noto CJK TC, Source Han VF, GenSeki/GenSen/GenYo (Taiwan-tuned),
+# jf open-huninn (rounded), LXGW WenKai TC (kai). Inter: HyperFrames' default UI font. JetBrains Mono: code scenes.
+for c in font-noto-sans-cjk-tc font-noto-serif-cjk-tc font-source-han-sans-vf font-source-han-serif-vf \
+         font-gensekigothic font-gensenrounded font-genyomin font-jf-open-huninn font-lxgw-wenkai-tc \
+         font-inter font-jetbrains-mono; do
   if brew list --cask "$c" >/dev/null 2>&1; then ok "$c (already installed)"
   elif brew install --cask "$c" >"$WORK/cask-$c.log" 2>&1; then ok "$c"
   else warn "$c failed — see $WORK/cask-$c.log"; fi
@@ -182,6 +186,15 @@ else warn "parakeet-mlx failed — see $WORK/parakeet-mlx.log"; fi
 if VIRTUAL_ENV="$HOME/.venvs/mflux" uv pip install -q "mflux==0.9.6" >>"$WORK/mflux.log" 2>&1; then
   for b in "$HOME"/.venvs/mflux/bin/mflux-*; do link_bin "$b"; done; ok "mflux 0.9.6 (~/.venvs/mflux)"
 else warn "mflux failed — see $WORK/mflux.log"; fi
+
+# ACE-Step 1.5: local song demos (songwriting.md §3). Own uv env (Python 3.12, MLX on Apple Silicon); MIT code + weights.
+ACE_DIR="$LOCAL_SHARE/ACE-Step-1.5"
+if [[ $ACESTEP -eq 1 ]]; then
+  if { [[ -d "$ACE_DIR/.git" ]] && git -C "$ACE_DIR" pull -q || git clone -q --depth 1 https://github.com/ace-step/ACE-Step-1.5.git "$ACE_DIR"; } \
+       >"$WORK/acestep.log" 2>&1 && (cd "$ACE_DIR" && uv sync -q --python 3.12) >>"$WORK/acestep.log" 2>&1; then
+    ok "ACE-Step 1.5 ($ACE_DIR)"
+  else warn "ACE-Step failed — see $WORK/acestep.log"; fi
+fi
 
 # CLI tools in their own uv-managed envs, exposed in ~/.local/bin
 #   scenedetect: split multi-shot footage (embedded-captions admission) · auto-editor: silence cuts
@@ -245,7 +258,11 @@ whisperx.load_model("large-v3", "cpu", compute_type="int8")
 for lang in ("zh", "en"):
     whisperx.load_align_model(language_code=lang, device="cpu")
 EOF
-  hf_prefetch "MusicGen small (local BGM)" facebook/musicgen-small
+  hf_prefetch "MusicGen small (local BGM; CC-BY-NC, demo only)" facebook/musicgen-small
+  if [[ $ACESTEP -eq 1 && -d "$ACE_DIR" ]]; then
+    ( cd "$ACE_DIR" && uv run acestep-download && uv run acestep-download --model acestep-5Hz-lm-0.6B --skip-main ) \
+      >"$WORK/acestep-models.log" 2>&1 && ok "ACE-Step weights (2B turbo + LM 0.6B/1.7B)" || warn "ACE-Step weights failed — see $WORK/acestep-models.log"
+  fi
   hf_prefetch "Parakeet TDT 0.6B v3, MLX (parakeet-mlx)" mlx-community/parakeet-tdt-0.6b-v3
   hf_prefetch "FLUX.1 schnell int4 (mflux, ~8.7 GB)" dhairyashil/FLUX.1-schnell-mflux-4bit
 

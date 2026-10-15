@@ -9,8 +9,7 @@ Use `skills/sync.sh install` to put the reviewed repo versions on a new Mac.
 | `opus-video-pipeline` | entry point: explainers and music/lyric videos (incl. songwriting for Suno) with HyperFrames, Remotion and Manim; design treatment and independent review |
 | `video-doctor` | health check and installer for the local video toolchain |
 | `render-to-real` | paid fal.ai 3D-to-video restyle (quote, approval, one POST, recover); only on the user's explicit instruction with a capped approval |
-| `h3-local-restyle` | free local MiniMax H3 restyle on Apple Silicon (ComfyUI on MPS, Blender depth control, anime/photo refs); `comfyui/` holds the custom node, launcher and requirements |
-| `mac-fleet` | split work across the Mac minis over Tailscale (`scripts/fleet.py`: check, jobs, H3 shot hand-off, remote upscale, cleanup) |
+| `mac-fleet` | split work across the Mac minis over Tailscale (`scripts/fleet.py`: check, jobs, remote upscale, cleanup, `retire-h3`) |
 
 Third-party packs (gstack, HyperFrames, Remotion, media skills) come from their own installers and are not kept here.
 Secrets never live in skills: keys stay in the git-ignored `.env`.

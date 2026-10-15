@@ -66,9 +66,9 @@ establish master sync. Verify the final mix and listen for the intended effects.
   `--local-only` means no network, including free services. Free online Edge TTS is a separate
   allowed option, not an offline provider. If a resolver cannot constrain its fallback chain,
   use the selected provider directly.
-- Never generate video footage through media-use `resolve --type video`, `hyperframes videogen`
-  or any LTX model, local or hosted, unless the user names that route; their fallback ladders
-  reach HeyGen video and local LTX.
+- No local video generation (H3/ComfyUI, LTX): retired 2026-10-15. Never generate footage through
+  media-use `resolve --type video` or `hyperframes videogen` (their ladders reach HeyGen video and
+  local LTX). Paid generation (fal, Higgsfield) only when the user names the service.
 - Credentials, a free allowance, a provider name or upstream “user requested it” shortcuts do
   not authorize charges.
 - Toolchain currency: a new project pins the latest release of its engine at project start

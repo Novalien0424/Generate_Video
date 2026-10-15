@@ -30,7 +30,7 @@ validation alone does not establish visual compatibility.
 Repair the cause, then rerun the failed check:
 
 - The shared environment is Python 3.12, torch/torchaudio 2.8.*, torchvision 0.23.*.
-  Isolate audio-separator and ComfyUI instead of upgrading this environment's torch.
+  Isolate audio-separator instead of upgrading this environment's torch.
 - `ld: tapi error` usually means Xcode/SDK mismatch: inspect `xcode-select -p` and installed
   versions. Give the user the exact sudo command if a privileged repair is necessary.
 - `say -v '?'` lists offline voices; Meijia is the zh-TW choice. Edge TTS requires network.

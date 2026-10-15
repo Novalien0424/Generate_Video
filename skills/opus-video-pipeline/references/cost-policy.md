@@ -2,11 +2,11 @@
 
 | What | Default | Paid route allowed when |
 |---|---|---|
-| **Visuals** | Code-rendered locally: HyperFrames, Remotion, Manim, p5/p5.brush, Three.js, Blender | Video-generation APIs (fal, Seedance, hosted H3, Veo, Kling, Runway, HeyGen video) only on the user's explicit instruction naming the service, plus a quoted batch with a USD cap |
+| **Visuals** | Code-rendered locally: HyperFrames, Remotion, Manim, p5/p5.brush, Three.js, Blender | Paid video generation (fal, Higgsfield; models such as Seedance, hosted H3, Veo, Kling, LTX) only on the user's explicit instruction naming the service, plus a quoted batch with a USD cap |
 | **Voice** | Demo: macOS `say`, edge-tts, Kokoro, local TTS via `narrate.py --engine cmd` | Final: ElevenLabs / Azure TTS after the user OKs the demo and a blind A/B (references/audio.md) |
 | **Music / song** | Demo: code (Tone.js) or local models (ACE-Step, Stable Audio Open); MusicGen is CC-BY-NC, demo only | Final: Suno (user's plan) / ElevenLabs Music after the user OKs the demo |
 | **SFX** | Local files or local models | Final: ElevenLabs SFX |
-| **Never** | Local or hosted LTX video generation; media-use `resolve --type video` / `hyperframes videogen` without an explicit instruction | — |
+| **Never** | Local video generation (H3/ComfyUI, LTX, any local video model): retired 2026-10-15, it did not pass the quality round. media-use `resolve --type video` / `hyperframes videogen` (their ladders reach local LTX) | — |
 
 Paid audio in a final needs the user's explicit OK of the local demo (Claude's review does not
 count). Then:
@@ -39,9 +39,11 @@ A key in the environment is never permission by itself; a demo never uses a paid
 2. Routing variables (`ANTHROPIC_BASE_URL`, Bedrock/Vertex/Foundry flags) → billing elsewhere.
 3. Video-generation and auto-detected provider keys visible to skills: a Gemini key makes
    HyperFrames generate BGM with Lyria; AWS keys enable Lambda rendering; fal/OpenRouter keys invite
-   image/video models. `safe-claude.sh` hides these. `ELEVENLABS_API_KEY` / `AZURE_SPEECH_KEY`
-   reach the session only with `safe-claude.sh --with-audio-keys`, for a session that makes final
-   audio. `SUNO_API_KEY` is always hidden: Suno has no public API, so such a key only feeds
+   image/video models. `safe-claude.sh` hides these. Keep every paid key in the git-ignored,
+   owner-only `.env` (template: `.env.example`) or the Keychain. Scripts read them at call time
+   (`scripts/secret.sh`; fal via render-to-real), so no key needs to be in Claude Code's
+   environment. `safe-claude.sh --with-audio-keys` remains for tools that only read exported
+   ElevenLabs/Azure keys. `SUNO_API_KEY` is always hidden: Suno has no public API, so such a key only feeds
    unofficial wrappers.
 4. HeyGen sign-in: HyperFrames prefers HeyGen-hosted TTS/BGM/video when signed in (`heygen.video` is
    metered). Choose offline/local when asked.

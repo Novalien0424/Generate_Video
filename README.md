@@ -6,6 +6,6 @@ audio for demos; paid voices/music only for approved finals).
 
 - **[CHEATSHEET.md](CHEATSHEET.md)** — what you can ask for, example requests, how audio is handled.
 - Each video lives in `videos/<slug>/` (`input/`, `work/`, `renders/`); media and renders are git-ignored.
-- **Codex:** [AGENTS.md](AGENTS.md) + five repo-local skills in [.agents/skills](.agents/skills/).
+- **Codex:** [AGENTS.md](AGENTS.md) + four repo-local skills in [.agents/skills](.agents/skills/).
   Use `$video-pipeline` for production; model selection stays in Codex (these instructions are tuned for GPT-6 Astra).
 - **[Harness audit](docs/codex-harness-audit.md)** — migration decisions, current official guidance and checks.

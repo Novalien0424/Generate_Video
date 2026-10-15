@@ -16,7 +16,12 @@
 | MusicGen (HyperFrames BGM) | weights CC-BY-NC | Demo only |
 | Audio tiers | Demo: edge-tts / Kokoro / BreezyVoice / ACE-Step 1.5 / Tone.js. Final: Azure zh-TW or ElevenLabs `eleven_v4`; Suno v6 | audio.md |
 | MiniMax Music API | closed to new users 2026-08-20 | Not used |
-| LTX (local or via media-use `videogen`) | user decision 2026-10-15 | Never |
+| LTX local (or via media-use `videogen`) | user decision 2026-10-15 | Never; hosted LTX on fal/Higgsfield only on explicit instruction |
+| Versions (2026-10-15) | p5 2.3.4, p5.brush 2.2.3, tone 15.1.22, three 0.186.1, @lottiefiles/dotlottie-web 0.81.0, @fal-ai/client 1.10.1 | Pin exact versions per project |
+| Local video generation (H3/ComfyUI, LTX) | retired 2026-10-15 (failed the quality round) | Removed from the repo; `fleet.py retire-h3` removes old installs |
+| Higgsfield | official API (`api.higgsfield.ai`, `HF_API_KEY`+`HF_API_SECRET`), prepaid balance | Paid route on explicit instruction (render-to-real notes) |
+| ACE-Step 1.5 | installed in `~/.local/share/ACE-Step-1.5` (own uv env, MLX), REST API on :8001 | Local song demo (songwriting.md §3) |
+| BreezyVoice | CPU-only on Mac, pins torch 2.3.1 and Linux-only wheels | Not installed; edge-tts is the zh-TW demo voice |
 | Survey MV skills | Take One, cinetic, ClaudeAnimationBase, huashu-art-motion: methods ported (review.md, design-spec.md); HiAPI skill ignored (reseller proxy) | Not installed |
 
 

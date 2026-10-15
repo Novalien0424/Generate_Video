@@ -20,7 +20,7 @@ for f in ~/.zshrc ~/.zprofile ~/.zshenv ~/.bashrc ~/.bash_profile ~/.profile ~/.
 done
 
 echo "== paid media providers visible to tools (auto-detected by some skills)"
-for v in OPENAI_API_KEY OPENROUTER_API_KEY FAL_KEY FAL_API_KEY HEYGEN_API_KEY GEMINI_API_KEY GOOGLE_API_KEY REPLICATE_API_TOKEN RUNWAYML_API_SECRET KIE_API_KEY SUNO_API_KEY AWS_ACCESS_KEY_ID; do
+for v in OPENAI_API_KEY OPENROUTER_API_KEY FAL_KEY FAL_API_KEY HF_KEY HF_API_KEY HF_API_SECRET HF_CREDENTIALS HEYGEN_API_KEY GEMINI_API_KEY GOOGLE_API_KEY REPLICATE_API_TOKEN RUNWAYML_API_SECRET KIE_API_KEY SUNO_API_KEY AWS_ACCESS_KEY_ID; do
   [[ -n "${!v:-}" ]] && W "$v is set — video/image generation, unofficial Suno or auto-routed providers (a Gemini key makes HyperFrames use Lyria; AWS keys enable Lambda). Explicit instruction only; safe-claude.sh hides these."
 done
 for v in ELEVENLABS_API_KEY AZURE_SPEECH_KEY; do

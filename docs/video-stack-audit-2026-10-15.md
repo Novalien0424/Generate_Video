@@ -143,7 +143,28 @@ inside the song's one download), still no public Suno API; MiniMax Music API clo
   - A provenance line on every ported method; nothing taken from unlicensed repos.
   - `--vertical` replaced by "9:16 is a second project".
 
-## Open items for the user
+## Follow-up decisions (user, 2026-10-15, same day)
+
+1. **Latest tools for the best quality.**
+   - HyperFrames project pins bumped to 0.8.161.
+   - Traditional Chinese font casks installed.
+   - ACE-Step 1.5 installed for local song demos.
+   - BreezyVoice skipped: CPU-only on Mac with Linux-pinned dependencies; edge-tts stays the zh-TW demo voice.
+2. **No more local video generation:** it did not pass the quality round.
+   - `h3-local-restyle` was removed: the skill, the Codex entry and the installed copy.
+   - The H3 commands were removed from `fleet.py`; a new `fleet.py retire-h3 HOST|local` deletes old
+     installs and their weights.
+   - The MV project's ComfyUI runners were removed. Its prompts, references and run records are kept.
+3. **Paid fal or Higgsfield is a route, on the user's instruction.**
+   - Higgsfield was added to the policy, the guard and the launcher.
+   - render-to-real has Higgsfield notes; its adapter gets built on the first instructed job.
+   - Correction: only *local* LTX is banned; hosted LTX is a paid route like any other.
+4. **API keys.**
+   - Template: `.env.example` (ElevenLabs, Azure, fal, Higgsfield).
+   - `scripts/secret.sh` reads a key at call time (environment → owner-only `.env` → Keychain), so keys
+     never sit in Claude Code's environment.
+
+## Open items for the user (before the follow-up)
 
 1. **Portrait right edge (#14).** The shipped `hf-portrait` render (HyperFrames 0.8.132) may carry an
    8-px black strip on its right edge; 0.8.155 fixed this for FFmpeg 7.1/8.0. Check the delivered

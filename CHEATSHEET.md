@@ -149,8 +149,8 @@ stills-only review pack (up to 3 rounds) before delivery.
 ## Cost rules (full policy: `skills/opus-video-pipeline/references/cost-policy.md`)
 
 - Launch with `safe-claude.sh`; `/status` must show the subscription. Keep "extra usage" off on your plan.
-- Visuals: code only. Video-generation APIs (fal, Seedance, Veo, HeyGen video…) only when you name one.
-  Never LTX.
+- Visuals: code by default. Paid video generation (fal, Higgsfield…) only when you name the service;
+  it's quoted first. Local video generation (H3, LTX) is retired.
 - Audio: local for demos. Final voice/music may be paid after you OK the demo; metered APIs are quoted first.
 - Approve script/lyrics once; iterate per scene; one delivery render at the end.
 

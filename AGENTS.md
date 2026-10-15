@@ -3,14 +3,14 @@
 Local video production: `videos/<slug>/` holds each brief, source, timing data and render.
 Use `.venv-mv/bin/python` from the repo root; set `HYPERFRAMES_PYTHON` to its absolute path
 when invoking HyperFrames. Keep Python 3.12 and torch/torchaudio 2.8.* in this environment;
-ComfyUI and tools requiring newer torch use separate environments.
+tools requiring newer torch (audio-separator) use separate environments.
 
 ## Working agreements
 
 - Visuals are rendered by code by default (HyperFrames, Remotion, Manim, p5, Three.js, Blender).
-  Video-generation APIs (fal, Seedance, hosted H3, Veo, Kling, Runway, HeyGen video) run only on
-  the user's explicit instruction naming the service, with a quoted batch and USD cap.
-  Local LTX video generation is not used.
+  Video-generation APIs (fal, Higgsfield, Seedance, hosted H3, Veo, Kling, Runway, HeyGen video)
+  run only on the user's explicit instruction naming the service, with a quoted batch and USD cap.
+  No local video generation (H3/ComfyUI, LTX).
 - Audio: code/local tools for the first demo. Paid audio is allowed for the final mix after the
   user has explicitly OK'd the local demo (Claude's own review does not count). Credits inside a
   plan the user named (e.g. Suno downloads): state the use and proceed. Metered APIs (ElevenLabs,
@@ -36,7 +36,8 @@ ComfyUI and tools requiring newer torch use separate environments.
 ## Load only what the task needs
 
 Repo skills are in `.agents/skills/`: `video-pipeline` (production), `video-doctor` (repair),
-`h3-local-restyle` (local CG restyling), `render-to-real` (paid fal jobs), `mac-fleet` (remote compute).
+`render-to-real` (paid fal jobs, explicit instruction only), `mac-fleet` (remote compute).
+Local video generation (H3/ComfyUI, LTX) was retired on 2026-10-15 after failing the quality round.
 Preserve the requested or existing engine: Blender, Manim, Remotion, FFmpeg and custom code
 are valid routes. Use the installed `hyperframes` router when HyperFrames is selected or the
 engine is undecided; reading it does not require migrating another engine.

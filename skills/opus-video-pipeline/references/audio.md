@@ -30,19 +30,20 @@ Not usable here:
 
 ## Final voice through `narrate.py --engine cmd`
 
-The session must run under `safe-claude.sh --with-audio-keys`. The output may be MP3: narrate
-re-encodes `{out}` to WAV. JSON braces are doubled because the template goes through Python
-`str.format`.
+Keys are read at call time with `scripts/secret.sh` (exported variable → owner-only `.env` →
+Keychain), so the key never sits in Claude Code's environment, where skills could auto-detect it.
+Never run `secret.sh` bare: it prints the key. The output may be MP3: narrate re-encodes `{out}` to
+WAV. JSON braces are doubled because the template goes through Python `str.format`.
 
 ElevenLabs (untested here: costs money; check the model id in the current docs):
 
 ```bash
 narrate.py --script $P/SCRIPT.md --work $P/work --engine cmd --voice <voice_id> --cmd-template \
- 'jq -Rs "{{text: ., model_id: \"eleven_v4\"}}" {text_file} | curl -sf -X POST "https://api.elevenlabs.io/v1/text-to-speech/{voice}?output_format=mp3_44100_192" -H "xi-api-key: $ELEVENLABS_API_KEY" -H "Content-Type: application/json" -d @- -o {out}'
+ 'jq -Rs "{{text: ., model_id: \"eleven_v4\"}}" {text_file} | curl -sf -X POST "https://api.elevenlabs.io/v1/text-to-speech/{voice}?output_format=mp3_44100_192" -H "xi-api-key: $(bash skills/opus-video-pipeline/scripts/secret.sh ELEVENLABS_API_KEY)" -H "Content-Type: application/json" -d @- -o {out}'
 ```
 
 Azure TTS needs SSML with XML-escaped text. When it is first chosen, write a 20-line wrapper
-(`scripts/tts_azure.py --text-file --voice --out`, reading `AZURE_SPEECH_KEY` / `AZURE_SPEECH_REGION`)
+(`scripts/tts_azure.py --text-file --voice --out`, getting `AZURE_SPEECH_KEY` / `AZURE_SPEECH_REGION` via `secret.sh`)
 and test it on one sentence.
 
 Re-voice a single scene with `--scene S03` to save characters.

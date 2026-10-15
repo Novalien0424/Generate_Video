@@ -102,12 +102,11 @@ one judge) costs four sub-agents. Offer it to the user; never run it by default.
 - Han↔Latin/numeral spacing ≤ ¼ em: CSS `text-autospace: normal`, `text-spacing-trim: trim-start`,
   `font-feature-settings: 'halt'` on titles. Set `lang="zh-Hant-TW"`.
 - Line length is a whole multiple of the font size.
-- Free TC fonts (all OFL):
-  - Noto Sans/Serif CJK TC (installed).
-  - Source Han.
-  - GenSen Rounded / GenYo Min (Taiwan-tuned Source Han derivatives).
+- Free TC fonts (all OFL; installed as Homebrew casks):
+  - Noto Sans/Serif CJK TC.
+  - Source Han Sans/Serif VF.
+  - GenSeki Gothic, GenSen Rounded, GenYo Min (Taiwan-tuned Source Han derivatives).
   - jf open-huninn 粉圓: rounded, friendly.
-  - Taipei Sans TC.
   - LXGW WenKai TC: handwritten kai.
 - Self-host and subset to the glyphs used (`videos/hemorrhoid-surgery-tw/hf/tools/subset_fonts.sh`).
 - Never fake bold or italic CJK: use a real weight.

@@ -26,9 +26,9 @@ converts them to frames.
 Run `bash SKILL_DIR/scripts/cost_guard.sh`. On FAIL, stop and tell the user how to fix it (usually:
 relaunch with `bash SKILL_DIR/scripts/safe-claude.sh`), and ask them to confirm `/status` shows their
 subscription. Hold [references/cost-policy.md](references/cost-policy.md) for the whole session:
-- Visuals are code-rendered. Video-generation APIs (fal, Seedance, Veo, hosted H3, HeyGen video,
-  Kling, Runway) only on the user's explicit instruction naming the service. Never local or
-  hosted LTX; never media-use `resolve --type video`.
+- Visuals are code-rendered. Paid video generation (fal, Higgsfield; Seedance, Veo, hosted H3,
+  Kling, LTX, HeyGen video…) only on the user's explicit instruction naming the service. No
+  local video generation (retired); never media-use `resolve --type video` / `videogen`.
 - Audio: local/code for demos. A paid final voice or music only after the user OKs the demo:
   quote metered APIs and ask, and call the provider explicitly (never via key auto-detection).
 - When a HyperFrames skill offers sign-in or a hosted provider, choose offline/local. Stay
