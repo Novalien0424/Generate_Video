@@ -77,6 +77,15 @@ class ComposeTests(unittest.TestCase):
         self.assertEqual(report["sfx"], [])
         self.assertEqual(Path(report["audio_of_record"]), self.root / "master.wav")
 
+    def test_reencoded_picture_is_tagged_bt709(self):
+        vertical = self.root / "vertical.mp4"
+        _, report = self.render("tagged", "--offset", "0", "--vertical", str(vertical))
+        self.assertIn("video stream-copied (no re-encode)", report["actions"])  # main output untouched
+        tags = self.run_cmd(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                             "stream=color_primaries,color_transfer,color_space", "-of", "csv=p=0",
+                             str(vertical)]).stdout.strip()
+        self.assertEqual(tags, "bt709,bt709,bt709")
+
     def test_multiple_stems_gain_padding_trimming_and_auto_sync(self):
         out, report = self.render("effects", "--sfx", str(self.root / "sfx.wav"),
                                   "--sfx", str(self.root / "sfx-long.wav"), "--sfx-db", "-6")

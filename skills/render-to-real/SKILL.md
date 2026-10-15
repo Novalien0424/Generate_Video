@@ -1,6 +1,6 @@
 ---
 name: render-to-real
-description: Use when Blender or other 3D renders, animatics or previz shots should become photoreal live-action video through fal.ai video models (MiniMax H3 Max 3d-to-video, Seedance 2.5, LTX render-to-real, Wan, Kling), when a cut film must be split into model-legal requests and cut back frame-exactly, when preparing restyle prompts or reference images, or when quoting, submitting, recovering, conforming, lip-syncing or checking paid fal video jobs.
+description: Use ONLY when the user explicitly asks for a paid fal.ai run (video-generation APIs are opt-in per the 2026-10-15 policy) to turn Blender or other 3D renders, animatics or previz shots into photoreal live-action video through fal.ai video models (MiniMax H3 Max 3d-to-video, Seedance 2.5, LTX render-to-real, Wan, Kling), when a cut film must be split into model-legal requests and cut back frame-exactly, when preparing restyle prompts or reference images, or when quoting, submitting, recovering, conforming, lip-syncing or checking paid fal video jobs.
 ---
 
 # Render to real
@@ -76,3 +76,19 @@ Read before acting: [models.md](references/models.md) (routes, limits, prices, A
 | Approving "the batch" without a number | Show `BATCH.md`; record the user's cap |
 | Re-rolling a bad-looking take automatically | Report defect and cause; fix input; quote a new take |
 | Deleting takes or selections | Keep everything; promote moves old frames to `stale_frames/` |
+
+## Higgsfield (second paid provider, not yet integrated)
+Same rule as fal: only when the user names Higgsfield, with a quoted, capped batch. The scripts here speak
+fal only; on the first instructed Higgsfield job, add a provider adapter rather than calling it ad hoc.
+Facts checked 2026-10-15 (re-verify before quoting):
+- Official API `https://api.higgsfield.ai`, header `Authorization: Key <key_id>:<key_secret>`.
+- The Python SDK `higgsfield-client` reads `HF_KEY="id:secret"` or `HF_API_KEY` + `HF_API_SECRET`. Keep them in
+  the owner-only `.env` (`.env.example`); read them with `opus-video-pipeline/scripts/secret.sh`.
+- Jobs: submit → poll `GET /requests/{id}/status` (or webhook). Statuses: queued, in_progress, completed, failed,
+  nsfw, canceled.
+- A price-estimate endpoint exists; quote from it. Failed or NSFW jobs are not charged.
+- Billing: a prepaid API balance, separate from website plans and credits.
+- Models via API: Seedance, Kling, Wan, MiniMax, PixVerse, LTX, Higgsfield Soul/DoP, … (the API catalog
+  differs from the website's).
+- Docs: https://docs.higgsfield.ai/docs/llms.txt
+

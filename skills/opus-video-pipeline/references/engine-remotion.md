@@ -14,7 +14,7 @@ use" note; a commercial project for a larger company would need a Remotion Compa
 
 ```bash
 P=videos/<slug>; mkdir -p $P/input/stems $P/work $P/renders
-npx create-video@latest --yes --blank --no-tailwind $P/remotion
+npx create-video@4.0.535 --yes --blank --no-tailwind $P/remotion   # pin; keep every @remotion/* at the same exact version
 cp <skill>/assets/remotion/video-timeline.ts $P/remotion/src/
 ```
 
@@ -30,7 +30,7 @@ The official Remotion skills (installed by setup.sh) cover framework rules; read
 3. `align_lyrics.py ... --work work` → `work/lyrics.json`
 4. Copy into the Remotion project:
    `cp work/timeline.json work/lyrics.json work/master.wav $P/remotion/public/`
-5. Composition: 30 fps, size from brief, `durationInFrames = Math.round(timeline.duration_sec * fps)`
+5. Composition: fps and size from the brief (30 by default), `durationInFrames = Math.round(timeline.duration_sec * fps)`
    (set it in `calculateMetadata` or from the imported JSON). Include
    `<Audio src={staticFile("master.wav")} />` (from `@remotion/media`) so Studio previews in sync and
    compose.py can measure the render's offset. The delivered audio is replaced later anyway.
@@ -52,7 +52,8 @@ m.lyric && <LyricLine text={m.lyric.line.text} word={m.lyric.wordIndex} fill={m.
 
 Map `key_moments`: `surge` → big transition / camera move on that downbeat; `breakdown` → strip the
 frame back; `silence` → hold or black; `peak_section` → the most intense visual of the video.
-Plan the storyboard from `sections` first (one scene per section), show it to the user, then build.
+Plan the storyboard from `sections` first (one scene per section, per design-spec.md), then build under the existing story approval.
+Polish: `@remotion/effects` (`lut`, `noise`, `vignette`, `light-leak`, `glow`), `@remotion/motion-blur` on snap beats only.
 
 Determinism (Remotion renders frames in parallel and out of order): derive everything from
 `useCurrentFrame()`; use `random(seed)` from `remotion`, never `Math.random()` or `Date.now()`.

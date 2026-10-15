@@ -16,13 +16,38 @@ VISUAL:
 Target 120–180 s for a first video (≈ 550–800 CJK characters or 300–450 English words).
 `narrate.py --dry-run` estimates duration before any voice is generated.
 
-## Voice (all free)
+## De-AI pass (before the script approval)
+
+Every script gets a de-AI pass on the text people hear or read: NARRATION, on-screen titles and
+labels, and the delivered transcript. VISUAL directions are instructions to the builder; skip them.
+
+| Script language | Skill |
+|---|---|
+| Traditional Chinese (incl. English terms inside zh-TW lines) | `speak-human-tw` (claude.ai synced: `anthropic-skills:speak-human-tw`) |
+| English | `humanizer` (plugin `humanizer-blader@anthropic-plugin-directory`) |
+| Both languages | each skill on its own lines |
+
+1. Write the draft and FACTS.md first.
+2. Run the skill. speak-human-tw returns a numbered list (original / why / suggested fix) and
+   writes nothing until the user picks; humanizer runs in embedded mode and returns the final text.
+3. Check the rewrite against FACTS.md: no number, term, unit or claim added, dropped or softened.
+   Read narration as speech: keep sentences a narrator can say in one breath, and spell numbers and
+   symbols the way they should be voiced.
+4. Present the de-AI'd script + FACTS.md (+ the speak-human-tw list, for zh-TW) in one message.
+   The user's script approval covers the picked fixes; this adds no separate gate.
+
+Re-run the pass on any scene whose narration changes after approval. In a sub-agent or other
+non-interactive run, speak-human-tw applies its fixes and reports a summary instead of asking.
+If a skill is missing, say so and run `video-doctor`; do not skip the pass silently.
+
+## Voice (demo free; final per audio.md)
 
 | Need | Command |
 |---|---|
 | Fastest, offline (Mac) | `narrate.py --script SCRIPT.md --work $P/work --engine say` (Meijia zh-TW / Samantha en) |
-| Best free zh-TW quality | `--engine edge-tts` (HsiaoChen / HsiaoYu / YunJhe; online, unofficial) |
-| Local neural model | `--engine cmd --cmd-template '<your tts cli> --text-file {text_file} --out {out}'` — CosyVoice, Qwen3-TTS, or mlx-audio on Apple Silicon; check the tool's `--help` first. On a 16 GB Mac prefer small models and one scene at a time. |
+| Best free zh-TW quality | `--engine edge-tts` (HsiaoChen / HsiaoYu / YunJhe; online, unofficial: demo voice) |
+| Local neural model | `--engine cmd --cmd-template '<your tts cli> --text-file {text_file} --out {out}'`: BreezyVoice (Taiwan accent), VoxCPM2, or mlx-audio on Apple Silicon; check the tool's `--help` first. On a 16 GB Mac prefer small models and one scene at a time. |
+| Paid final voice | Only after the user OKs the demo, then blind A/B and a quoted batch: [audio.md](audio.md) (ElevenLabs template, Azure). Settle it before the build: a new voice changes every span. |
 
 Re-voice a single scene after an edit: `--scene S03`. Word-level captions: run
 `align_lyrics.py --lyrics $P/work/narration_text.txt --vocals $P/work/narration.wav --work $P/work`
@@ -33,7 +58,7 @@ sentence-level `captions.srt` from narrate.py.
 
 | Content | Engine | How scenes match the voice |
 |---|---|---|
-| Math, physics, algorithms, formulas | **Manim CE** | One `Scene` class per script scene. End every scene with `rest = SPAN - self.renderer.time` then `if rest > 1/30: self.wait(rest)` (SPAN = that scene's `span_sec`; check the clip length with ffprobe). Render `manim -qh --fps 30 -r 1920,1080 scenes.py S01 S02 …`, concat the clips in order (ffmpeg concat demuxer) → `renders/raw.mp4`. MathTex needs LaTeX (BasicTeX). |
+| Math, physics, algorithms, formulas | **Manim CE** | One `Scene` class per script scene. End every scene with `rest = SPAN - self.renderer.time` then `if rest > 1/FPS: self.wait(rest)` (SPAN = that scene's `span_sec`; check the clip length with ffprobe). Render `manim -qh --fps <brief fps> -r 1920,1080 scenes.py S01 S02 …`, concat the clips in order (ffmpeg concat demuxer) → `renders/raw.mp4`. MathTex needs LaTeX (BasicTeX). |
 | Diagrams, typography, UI, data-viz, Chinese text | **HyperFrames** (`/hyperframes`) | One sub-composition per scene at `data-start = span_start`, duration `span_sec`; mount `work/narration.wav` as the audio track; captions from `captions.json`. English-only narration can instead use `/faceless-explainer` with offline Kokoro (free) — set `music: none`, then extract its narration (`ffmpeg -i raw.mp4 -vn work/narration.wav`) for compose. |
 | React ecosystem, 3D, charts libraries | **Remotion** | `assets/remotion/video-timeline.ts` → `useNarration()`; mount each scene in a `<Sequence from={round(span_start*fps)} durationInFrames={round(span_sec*fps)}>`; `<Audio src={staticFile("narration.wav")}/>`. |
 
@@ -42,6 +67,6 @@ Mixing engines is fine: render each scene with whatever suits it, make every cli
 
 ## Music bed (optional)
 
-Make an **instrumental** in Suno (calm, no vocals, roughly the video length — it is looped if
-shorter). compose.py places it at −20 dB, side-chain ducks it under the voice and fades it out:
+Demo: an instrumental made by code (Tone.js) or a local model (audio.md). Final: an **instrumental**
+from Suno or ElevenLabs Music (calm, no vocals, roughly the video length; it is looped if shorter). compose.py places it at −20 dB, side-chain ducks it under the voice and fades it out:
 `compose.py --video $P/renders/raw.mp4 --voice $P/work/narration.wav --music $P/input/bed.wav --out $P/renders/final.mp4 --subs $P/work/captions.srt --subs-mode soft`

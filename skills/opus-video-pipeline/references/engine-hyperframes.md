@@ -4,7 +4,7 @@ HyperFrames' own `music-to-video` skill does the creative middle of the pipeline
 storyboard, one frame-worker sub-agent per scene, assembly, render. This skill wraps it: it
 prepares the Suno audio and lyrics before, and replaces the audio, verifies and packages after.
 
-Requirements: Node ≥22, FFmpeg, Python 3.10+ with librosa (setup.sh). `npx hyperframes doctor`
+Requirements: Node ≥22, FFmpeg, Python 3.10+ with librosa (setup.sh). `npx hyperframes@<pin> doctor`
 must pass; Chrome Headless Shell is fetched on first local render.
 
 ## Division of labour — do not blur it
@@ -22,13 +22,17 @@ the single source of beat timing, and its validators check anchors against `audi
 
 ## Project layout (HyperFrames owns the folder)
 
-`hyperframes init` refuses a non-empty directory, so initialise first, then add our folders:
+Follow the project contract: pinned CLI, `HYPERFRAMES_SKIP_SKILLS=1`, an empty engine directory,
+canonical `BRIEF.md` symlinked into it. `<pin>` = the latest release at project start (record it in BRIEF.md;
+never upgrade mid-production):
 
 ```bash
-npx hyperframes init "videos/<slug>" --non-interactive --example=blank --skill=music-to-video
-P=videos/<slug>; mkdir -p $P/input/stems $P/work $P/assets $P/renders
-# user drops song.wav, stems/, lyrics.txt, brief.md into $P/input/
+P=videos/<slug>; mkdir -p $P/input/stems $P/work $P/renders
+HYPERFRAMES_SKIP_SKILLS=1 npx hyperframes@<pin> init "$P/hf" --non-interactive --example=blank --skill=music-to-video
+ln -s ../BRIEF.md "$P/hf/BRIEF.md"; mkdir -p $P/hf/assets
+# song.wav, stems/, lyrics.txt go in $P/input/; the brief is $P/BRIEF.md
 ```
+Paths below written `$P/assets`, `$P/audiomap.json` mean the engine root (`$P/hf/…`).
 
 ## Steps
 
@@ -44,11 +48,13 @@ P=videos/<slug>; mkdir -p $P/input/stems $P/work $P/assets $P/renders
      transcript — converting to frame-local seconds (`local_t = t − span_sec[0]`).
    - For a full-length song (3–5 min), lay out roughly one frame per musical section from
      `energy_phases` / `phrases`; its "~1–6 frames" guidance is tuned for short promos.
-   - Canvas from `brief.md` (1920×1080, 1080×1920, or 1080×1080), 30 fps.
-   - Step 3 (plan approval) is a human checkpoint: show the storyboard before building frames.
+   - Canvas and fps from `BRIEF.md` (1920×1080, 1080×1920, or 1080×1080; 30 fps unless the brief says 60).
+   - Design: TREATMENT.md is the design spec; lyric choreography per design-spec.md §3.
+   - `flow: automation`, `storyboard: no` (contract): skip its plan-approval gate; build under the existing story approval.
 5. **Render** — draft while iterating, delivery for the final:
-   `( cd $P && npx hyperframes check . --snapshots )`
-   `( cd $P && npx hyperframes render . --quality delivery -o renders/raw.mp4 --fps 30 )`
+   `( cd $P/hf && npx hyperframes@<pin> check . --snapshots --at-transitions --frame-check --caption-zone --strict )`
+   `( cd $P/hf && npx hyperframes@<pin> render . --quality delivery -o ../renders/raw.mp4 --fps <brief fps> )`
+   (+ `--resolution landscape-4k` only for a requested YouTube 4K deliverable)
 6. **(Optional) bias check** — `analyze_music.py --master $P/work/master.wav --out $P/work/timeline.json`
    then `beat_bias.py --audiomap $P/audiomap.json --timeline $P/work/timeline.json`.
    If it prints an `--offset` value, pass it to compose (one global shift; cuts stay relative).

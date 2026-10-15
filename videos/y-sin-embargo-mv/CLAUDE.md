@@ -1,8 +1,9 @@
 # Y sin embargo: animated music video (Blender 5.2 + MPFB, EEVEE)
 
 3:34.76 wordless tango MV. Story by Fable (`story/STORY.md`, approved, revision 2); Opus builds and renders it in
-Blender. The photoreal pass runs on fal through the `render-to-real` skill (`restyle/`), only with the user's
-own approval of a quoted batch with a USD cap; the per-shot AI package is on Drive
+Blender. A photoreal/anime restyle pass runs only on paid fal or Higgsfield through the `render-to-real` skill
+(`restyle/`), only on the user's explicit instruction and approval of a quoted batch with a USD cap (local H3
+was retired 2026-10-15); the per-shot AI package is on Drive
 (`ai_shots/`; locally only its prompts remain).
 Start sessions from this folder, or open this file first: a CLAUDE.md in a subfolder only loads when a file
 here is read.
@@ -63,7 +64,7 @@ here is read.
 - Load the `render-to-real` skill and run `scripts/status.py --project restyle/restyle.json` first.
 - Inputs: `restyle/restyle.json`, `bible.json` (style block, looks, locations, flags), `beats.json` (per-shot
   prompt content). Research and verified prices: `restyle/research/*_2026-10-04.md`.
-- Default route H3 Max 3d-to-video; Seedance 2.5 edit for singing close-ups (stylized refs only; fal refuses
+- Routes, only when the user names one: H3 Max 3d-to-video; Seedance 2.5 edit for singing close-ups (stylized refs only; fal refuses
   photoreal faces); LTX render-to-real as the timing-safe baseline. N10's "NEVER GIVE UP" is composited, never
   generated. Restyled frames land in `renders/restyled/`; `blender/tools/assemble.py --src restyled` rebuilds.
 - Key: `~/Projects/Generate_Video/.env` (`FAL_KEY=`, owner-only, git-ignored; the user edits it, never read it into chat) or the

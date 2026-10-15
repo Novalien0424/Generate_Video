@@ -30,10 +30,14 @@ validation alone does not establish visual compatibility.
 Repair the cause, then rerun the failed check:
 
 - The shared environment is Python 3.12, torch/torchaudio 2.8.*, torchvision 0.23.*.
-  Isolate audio-separator and ComfyUI instead of upgrading this environment's torch.
+  Isolate audio-separator instead of upgrading this environment's torch.
 - `ld: tapi error` usually means Xcode/SDK mismatch: inspect `xcode-select -p` and installed
   versions. Give the user the exact sudo command if a privileged repair is necessary.
 - `say -v '?'` lists offline voices; Meijia is the zh-TW choice. Edge TTS requires network.
+  Missing `kokoro_onnx` (HyperFrames offline TTS): `uv pip install --python .venv-mv/bin/python
+  kokoro-onnx`; it adds only small deps and leaves torch alone.
+- HyperFrames transcription needs `whisper-cli` (`brew install whisper-cpp`). Its doctor's
+  "Docker running" check only matters for Docker renders; Docker here is OrbStack.
 - Missing libass affects burned subtitles, not caption-free output. Manim formulas need LaTeX;
   Chinese text needs Noto Sans CJK TC/PingFang TC; use a ctex template for Chinese TeX.
 - Never run the legacy `setup.sh` blindly: it targets Claude and its fallback stem installer

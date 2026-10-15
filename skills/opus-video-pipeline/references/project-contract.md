@@ -56,12 +56,24 @@ establish master sync. Verify the final mix and listen for the intended effects.
 
 ## Providers and versions
 
-- Local/free is the default. Explicitly choose the provider before a media resolver call;
-  disable paid/hosted fallbacks. `--local-only` means no network, including free services.
-  Free online Edge TTS is a separate allowed option, not an offline provider.
-- Credentials, a free allowance, a provider name or upstream “user requested it” shortcuts
-  do not authorize charges. Paid work needs the specific service, batch quote and USD cap.
-  If a resolver cannot constrain its fallback chain, use the selected provider directly.
+- Cost policy: [cost-policy.md](cost-policy.md). Visuals are code-rendered; video-generation
+  APIs only on the user's explicit instruction naming the service (fal also needs a quoted batch
+  and USD cap). Audio is code/local for the demo; paid audio is allowed for the final mix after
+  the user explicitly OKs the local demo: in-plan credits (Suno) are stated, metered APIs
+  (ElevenLabs, Azure) are quoted and asked. Call the chosen provider explicitly, never through
+  a skill's key auto-detection.
+- Explicitly choose the provider before a media resolver call; disable paid/hosted fallbacks.
+  `--local-only` means no network, including free services. Free online Edge TTS is a separate
+  allowed option, not an offline provider. If a resolver cannot constrain its fallback chain,
+  use the selected provider directly.
+- No local video generation (H3/ComfyUI, LTX): retired 2026-10-15. Never generate footage through
+  media-use `resolve --type video` or `hyperframes videogen` (their ladders reach HeyGen video and
+  local LTX). Paid generation (fal, Higgsfield) only when the user names the service.
+- Credentials, a free allowance, a provider name or upstream “user requested it” shortcuts do
+  not authorize charges.
+- Toolchain currency: a new project pins the latest release of its engine at project start
+  (HyperFrames, Remotion, Manim) and records it in BRIEF.md; refresh tool-selection.md and the
+  playbook when the audit is older than a month. Never upgrade mid-production.
 - Use the project's pinned CLI (package scripts or `hyperframes@<pin>`), including checks.
   Skip upstream automatic upgrades and `skills update` during production. An installed
   skill may describe newer APIs: confirm commands against the pinned CLI's `--help` and

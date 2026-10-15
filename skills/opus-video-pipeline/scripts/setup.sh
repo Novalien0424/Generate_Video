@@ -7,7 +7,8 @@
 #   --engine   which render engine skills to install (default: hyperframes)
 #   --lyrics   WhisperX for lyric/narration word timing (large download; CPU on Mac is fine but slow)
 #   --stems    audio-separator (only needed if Suno stems are unavailable)
-#   --tts      edge-tts (free online zh-TW voices); macOS `say` needs nothing
+#   --tts      edge-tts (free online zh-TW voices) + kokoro-onnx (offline Kokoro for HyperFrames tts);
+#              macOS `say` needs nothing
 #   --manim    Manim Community Edition for math/science scenes (macOS: brew install cairo pango pkg-config;
 #              formulas need LaTeX: brew install --cask basictex)
 #   --global   install agent skills to ~/.claude/skills instead of this project
@@ -72,8 +73,12 @@ if [[ $STEMS  -eq 1 ]]; then
   else "${PIP[@]}" "audio-separator[$SEP_EXTRA]" audioread; fi
   ok "audio-separator"
 fi
-if [[ $TTS -eq 1 ]]; then "${PIP[@]}" edge-tts && ok "edge-tts (free online voices; macOS say works offline)"; fi
-if [[ $MANIM -eq 1 ]]; then "${PIP[@]}" manim && ok "manim (needs cairo/pango; LaTeX for MathTex)" || warn "manim install failed — macOS: brew install cairo pango pkg-config, then re-run"; fi
+if [[ $TTS -eq 1 ]]; then
+  "${PIP[@]}" edge-tts && ok "edge-tts (free online voices; macOS say works offline)"
+  # HyperFrames `tts` imports kokoro_onnx from HYPERFRAMES_PYTHON (this venv); doctor.sh checks it
+  "${PIP[@]}" kokoro-onnx && ok "kokoro-onnx (offline Kokoro voices; model downloads on first use)"
+fi
+if [[ $MANIM -eq 1 ]]; then "${PIP[@]}" "manim==0.22.0" && ok "manim 0.22.0 (needs cairo/pango; LaTeX for MathTex)" || warn "manim install failed — macOS: brew install cairo pango pkg-config, then re-run"; fi
 
 echo "== agent skills (${SCOPE[*]:-project scope})"
 if [[ "$ENGINE" == "hyperframes" || "$ENGINE" == "both" ]]; then

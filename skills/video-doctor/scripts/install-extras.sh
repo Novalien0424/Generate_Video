@@ -2,13 +2,13 @@
 # One-shot installer for every free/local tool the video skills can use on this Mac, including the
 # steps that need sudo. Run it as yourself (NOT with sudo); it asks for your password once.
 #
-#   bash ~/.claude/skills/video-doctor/scripts/install-extras.sh [--no-models] [--with-ltx] [--switch-clt]
+#   bash ~/.claude/skills/video-doctor/scripts/install-extras.sh [--no-models] [--no-acestep] [--switch-clt]
 #
 #   (default)     TeX for Manim (sudo) · ffmpeg-full (libass) · OCR/audio/media CLIs · fonts ·
 #                 local AI tools (Parakeet ASR, FLUX image gen, upscaler, scene/silence cutters) ·
 #                 model pre-downloads (~25 GB) · settings · verification
 #   --no-models   skip model pre-downloads (they then happen on first use, mid-session)
-#   --with-ltx    also install LTX-2 local video generation (~60 GB model; slow, optional)
+#   --no-acestep  skip ACE-Step 1.5 (local song demos; own uv env + ~11.5 GB of weights)
 #   --switch-clt  sudo xcode-select --switch to the Command Line Tools: fixes native builds
 #                 ("ld: tapi error") but xcodebuild/iOS then need DEVELOPER_DIR. Prefer updating
 #                 Xcode to 27 from the App Store.
@@ -17,13 +17,13 @@
 # Safe to re-run: steps are idempotent, downloads are checksum-verified, a failed step only warns.
 set -uo pipefail
 
-MODELS=1; LTX=0; SWITCH_CLT=0
+MODELS=1; ACESTEP=1; SWITCH_CLT=0
 for a in "$@"; do
   case "$a" in
     --no-models)  MODELS=0 ;;
-    --with-ltx)   LTX=1 ;;
+    --no-acestep) ACESTEP=0 ;;
     --switch-clt) SWITCH_CLT=1 ;;
-    -h|--help)    sed -n '2,19p' "$0"; exit 0 ;;
+    -h|--help)    sed -n '2,17p' "$0"; exit 0 ;;
     *) echo "unknown option: $a"; exit 2 ;;
   esac
 done
@@ -76,7 +76,7 @@ command -v uv >/dev/null || die "uv missing (brew install uv)"
 [[ -x "$TEXBIN/tlmgr" ]] || die "BasicTeX missing — brew install --cask basictex"
 ok "macOS $(sw_vers -productVersion), brew, uv, venv, BasicTeX"
 FREE_GB=$(df -g "$HOME" | awk 'NR==2 {print $4}')
-NEED_GB=$(( 30 + LTX * 70 ))
+NEED_GB=$(( 30 + ACESTEP * 12 ))
 [[ $FREE_GB -ge $NEED_GB ]] && ok "${FREE_GB} GB free" || warn "only ${FREE_GB} GB free; this run wants ~${NEED_GB} GB"
 
 echo "  sudo is needed for: TeX packages; Rosetta (only if the upscaler needs it)$([[ $SWITCH_CLT -eq 1 ]] && echo "; xcode-select")"
@@ -117,9 +117,10 @@ step "3/8 Homebrew tools"
 # ffmpeg-full     libass (burned subtitles), rubberband, soxr, vidstab, zimg; keg-only (step 6 → PATH)
 # tesseract-lang  OCR incl. chi_tra: lets Claude read rendered frames and check on-screen text
 # espeak-ng       phonemizer Kokoro needs for non-English voices (zh, ja, …)
+# whisper-cpp     whisper-cli for `hyperframes transcribe` (doctor.sh and hyperframes doctor check it)
 # sox mediainfo imagemagick fd gifski  audio inspection, media metadata, image QA/montage,
 #                 fast file search, high-quality GIF export of renders
-for f in ffmpeg-full tesseract-lang espeak-ng sox mediainfo imagemagick fd gifski; do
+for f in ffmpeg-full tesseract-lang espeak-ng whisper-cpp sox mediainfo imagemagick fd gifski; do
   if brew list --formula "$f" >/dev/null 2>&1; then ok "$f (already installed)"
   elif brew install "$f" >"$WORK/brew-$f.log" 2>&1; then ok "$f"
   else warn "$f failed — see $WORK/brew-$f.log"; fi
@@ -127,9 +128,11 @@ done
 
 # ---------------------------------------------------------------------------------------------
 step "4/8 fonts (user Library, no sudo)"
-# Noto CJK TC: consistent Traditional Chinese typography across HyperFrames/Remotion/Manim.
-# Inter: HyperFrames' default UI font. JetBrains Mono: code scenes.
-for c in font-noto-sans-cjk-tc font-noto-serif-cjk-tc font-inter font-jetbrains-mono; do
+# Traditional Chinese typography (design-spec.md): Noto CJK TC, Source Han VF, GenSeki/GenSen/GenYo (Taiwan-tuned),
+# jf open-huninn (rounded), LXGW WenKai TC (kai). Inter: HyperFrames' default UI font. JetBrains Mono: code scenes.
+for c in font-noto-sans-cjk-tc font-noto-serif-cjk-tc font-source-han-sans-vf font-source-han-serif-vf \
+         font-gensekigothic font-gensenrounded font-genyomin font-jf-open-huninn font-lxgw-wenkai-tc \
+         font-inter font-jetbrains-mono; do
   if brew list --cask "$c" >/dev/null 2>&1; then ok "$c (already installed)"
   elif brew install --cask "$c" >"$WORK/cask-$c.log" 2>&1; then ok "$c"
   else warn "$c failed — see $WORK/cask-$c.log"; fi
@@ -184,6 +187,15 @@ if VIRTUAL_ENV="$HOME/.venvs/mflux" uv pip install -q "mflux==0.9.6" >>"$WORK/mf
   for b in "$HOME"/.venvs/mflux/bin/mflux-*; do link_bin "$b"; done; ok "mflux 0.9.6 (~/.venvs/mflux)"
 else warn "mflux failed — see $WORK/mflux.log"; fi
 
+# ACE-Step 1.5: local song demos (songwriting.md §3). Own uv env (Python 3.12, MLX on Apple Silicon); MIT code + weights.
+ACE_DIR="$LOCAL_SHARE/ACE-Step-1.5"
+if [[ $ACESTEP -eq 1 ]]; then
+  if { [[ -d "$ACE_DIR/.git" ]] && git -C "$ACE_DIR" pull -q || git clone -q --depth 1 https://github.com/ace-step/ACE-Step-1.5.git "$ACE_DIR"; } \
+       >"$WORK/acestep.log" 2>&1 && (cd "$ACE_DIR" && uv sync -q --python 3.12) >>"$WORK/acestep.log" 2>&1; then
+    ok "ACE-Step 1.5 ($ACE_DIR)"
+  else warn "ACE-Step failed — see $WORK/acestep.log"; fi
+fi
+
 # CLI tools in their own uv-managed envs, exposed in ~/.local/bin
 #   scenedetect: split multi-shot footage (embedded-captions admission) · auto-editor: silence cuts
 #   hf: Hugging Face downloads
@@ -194,16 +206,6 @@ for t in "scenedetect[opencv]" "auto-editor" "huggingface_hub[cli]"; do
   elif uv tool install -q "$t" >"$WORK/uvtool-$name.log" 2>&1; then ok "$name (uv tool)"
   else warn "$name failed — see $WORK/uvtool-$name.log"; fi
 done
-
-if [[ $LTX -eq 1 ]]; then
-  # LTX-2.3 on MLX: media-use's local text-to-video ladder (~19 min for 33 frames at 512x320)
-  LTX_DIR="$LOCAL_SHARE/ltx-2-mlx"
-  if { if [[ -d "$LTX_DIR/.git" ]]; then git -C "$LTX_DIR" pull -q; else git clone -q https://github.com/dgrauet/ltx-2-mlx "$LTX_DIR"; fi; } >"$WORK/ltx.log" 2>&1 \
-     && (cd "$LTX_DIR" && uv sync -q --all-extras) >>"$WORK/ltx.log" 2>&1 \
-     && [[ -x "$LTX_DIR/.venv/bin/ltx-2-mlx" ]]; then
-    link_bin "$LTX_DIR/.venv/bin/ltx-2-mlx"; ok "ltx-2-mlx ($LTX_DIR)"
-  else warn "ltx-2-mlx failed — see $WORK/ltx.log"; fi
-fi
 
 # ---------------------------------------------------------------------------------------------
 step "6/8 shell PATH + Claude Code settings"
@@ -256,10 +258,13 @@ whisperx.load_model("large-v3", "cpu", compute_type="int8")
 for lang in ("zh", "en"):
     whisperx.load_align_model(language_code=lang, device="cpu")
 EOF
-  hf_prefetch "MusicGen small (local BGM)" facebook/musicgen-small
+  # MusicGen (HyperFrames BGM) is not prefetched: CC-BY-NC weights; ACE-Step / Tone.js cover local demos (2026-10-15)
+  if [[ $ACESTEP -eq 1 && -d "$ACE_DIR" ]]; then
+    ( cd "$ACE_DIR" && uv run acestep-download && uv run acestep-download --model acestep-5Hz-lm-0.6B --skip-main ) \
+      >"$WORK/acestep-models.log" 2>&1 && ok "ACE-Step weights (2B turbo + LM 0.6B/1.7B)" || warn "ACE-Step weights failed — see $WORK/acestep-models.log"
+  fi
   hf_prefetch "Parakeet TDT 0.6B v3, MLX (parakeet-mlx)" mlx-community/parakeet-tdt-0.6b-v3
   hf_prefetch "FLUX.1 schnell int4 (mflux, ~8.7 GB)" dhairyashil/FLUX.1-schnell-mflux-4bit
-  [[ $LTX -eq 1 ]] && hf_prefetch "LTX-2.3 int4 (~60 GB)" dgrauet/ltx-2.3-mlx-q4
 
   # audio-separator's default model; original on GitHub (TRvlvr/model_repo, 639,331,213 bytes).
   # Mirror verified 2026-10-02: same size, identical bytes at 0–2 MB and 300–302 MB.
@@ -304,8 +309,7 @@ step "8/8 verification"
 ffmpeg -hide_banner -filters 2>/dev/null | grep -c " subtitles " >/dev/null && ok "ffmpeg on PATH has libass" || warn "ffmpeg on PATH lacks libass"
 tesseract --list-langs 2>/dev/null | grep -c '^chi_tra$' >/dev/null && ok "tesseract chi_tra" || warn "tesseract chi_tra missing"
 command -v dvisvgm >/dev/null && ok "dvisvgm" || warn "dvisvgm missing"
-TOOLS="espeak-ng sox mediainfo magick fd gifski scenedetect auto-editor hf audio-separator parakeet-mlx mflux-generate realesrgan-ncnn-vulkan"
-[[ $LTX -eq 1 ]] && TOOLS="$TOOLS ltx-2-mlx"
+TOOLS="espeak-ng whisper-cli sox mediainfo magick fd gifski scenedetect auto-editor hf audio-separator parakeet-mlx mflux-generate realesrgan-ncnn-vulkan"
 for c in $TOOLS; do
   command -v "$c" >/dev/null && ok "$c on PATH" || warn "$c not on PATH"
 done

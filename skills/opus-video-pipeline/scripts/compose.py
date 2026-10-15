@@ -182,6 +182,11 @@ def mix_effects(master: Path, effects: list[Path], dst: Path, gain_db: float) ->
 
 
 # ---------------------------------------------------------------- main
+# SDR web delivery: tag re-encodes so players and YouTube do not guess the colour space. A filter,
+# because FFmpeg 9 lets the frames' (unknown) colour properties override the -color_* output options.
+BT709 = "setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv"
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--video", required=True, type=Path, help="engine render (picture source)")
@@ -201,7 +206,8 @@ def main() -> None:
     ap.add_argument("--tp", type=float, default=-1.0, help="true-peak ceiling dBTP")
     ap.add_argument("--no-normalize", action="store_true", help="keep Suno's loudness untouched")
     ap.add_argument("--offset", default="auto", help="'auto', '0', or seconds the render's picture lags the master")
-    ap.add_argument("--crf", type=int, default=18); ap.add_argument("--preset", default="slow")
+    ap.add_argument("--crf", type=int, default=16, help="x264 CRF when the picture must be re-encoded (subs burn/vertical)")
+    ap.add_argument("--preset", default="slow")
     ap.add_argument("--vertical", type=Path, help="also write a 1080x1920 blur-pad variant here")
     args = ap.parse_args()
 
@@ -343,7 +349,7 @@ def main() -> None:
             report["actions"].append(f"AAC overshoot: trimmed {enc['post_encode_gain_db']} dB to keep TP ≤ {args.tp} dBTP")
         cmd = ["-i", str(video), "-i", str(m4a), *sub_input, "-map", "0:v:0", "-map", "1:a:0", *sub_maps]
         if v_filters:
-            cmd += ["-vf", ",".join(v_filters), "-c:v", "libx264", "-crf", str(args.crf), "-preset", args.preset,
+            cmd += ["-vf", ",".join([*v_filters, BT709]), "-c:v", "libx264", "-crf", str(args.crf), "-preset", args.preset,
                     "-pix_fmt", "yuv420p", "-profile:v", "high", "-r", f"{fps:.6g}"]
         else:
             cmd += ["-c:v", "copy"]
@@ -357,7 +363,7 @@ def main() -> None:
             print("[compose] --vertical skipped: render is already portrait/square")
         else:
             vf = ("split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=25:2[bg];"
-                  "[b]scale=1080:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2")
+                  f"[b]scale=1080:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,{BT709}")
             ff(["-i", str(out), "-filter_complex", f"[0:v]{vf}[v]", "-map", "[v]", "-map", "0:a", "-c:v", "libx264",
                 "-crf", str(args.crf), "-preset", args.preset, "-pix_fmt", "yuv420p", "-c:a", "copy",
                 "-movflags", "+faststart", str(args.vertical.resolve())])
