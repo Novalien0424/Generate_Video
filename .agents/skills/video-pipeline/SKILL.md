@@ -33,6 +33,8 @@ build through delivery. Preserve an already approved voice, story and advertisin
 
 1. Write `SCRIPT.md` using the format below and `FACTS.md` with sources/derivations for claims.
    Estimate duration with `narrate.py --script "$P/SCRIPT.md" --work "$P/work" --dry-run`.
+   Before approval, run the de-AI pass in `skills/opus-video-pipeline/references/explainer.md`
+   (speak-human-tw for Traditional Chinese, humanizer for English).
 2. After approval, use `narrate.py` with `--engine say` (offline) or `--engine edge-tts`
    (free online; zh-TW: `--voice zh-TW-HsiaoChenNeural`) for the demo. Settle any paid final voice
    (audio.md: demo OK, blind A/B, quote) before building, because it changes every span. For supplied recordings, preserve the

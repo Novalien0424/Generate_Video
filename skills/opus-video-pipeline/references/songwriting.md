@@ -41,6 +41,11 @@ Files (all in `$P/song/`):
 
    It returns line-numbered fixes. Revise until every axis is ≥ 8, or after 3 rounds report what is
    still weak.
+
+   Before the first critique, run the de-AI check (`speak-human-tw` for Traditional Chinese,
+   `humanizer` for English) on `lyrics.txt` as a flag list only. Act on stock AI phrasing (empty
+   contrasts, slogan closers, inflated or sales words, chatbot residue). Keep what makes it a song:
+   hook repetition, parallel lines, rhyme, line length and section tags.
 5. **User approval of the lyrics is the MV's story approval** (AGENTS.md: approve once).
 
 ## 2. Suno prompt (v6, 2026-09)

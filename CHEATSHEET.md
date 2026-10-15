@@ -71,7 +71,8 @@ Each video lives in `videos/<slug>/` with `input/`, `work/`, `renders/`.
 
 ## Approval checkpoints (approve once; then progress updates)
 
-- **Explainer:** brief → `SCRIPT.md` + `FACTS.md` (every claim with its source) **✓ you approve** →
+- **Explainer:** brief → `SCRIPT.md` + `FACTS.md` (every claim with its source) → de-AI pass
+  (`speak-human-tw` for 繁中, `humanizer` for English; zh-TW fixes listed for you to pick) **✓ you approve** →
   demo voice → (final paid voice: **✓ you OK the demo**, blind A/B, quoted batch) → design treatment
   + look tests (stills shown) → storyboard → build → compose → verify + independent review rounds.
 - **MV:** (original song: lyrics **✓ you approve** → you generate takes in Suno → **✓ you pick the

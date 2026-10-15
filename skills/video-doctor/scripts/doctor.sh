@@ -58,6 +58,14 @@ for s in opus-video-pipeline hyperframes music-to-video faceless-explainer remot
   [[ -f "$HOME/.claude/skills/$s/SKILL.md" ]] && P "skill $s" || F "skill $s missing"
 done
 
+echo "== de-AI script pass"
+# speak-human-tw syncs from claude.ai; humanizer is a directory plugin.
+if compgen -G "$HOME/.claude/skills/synced/*/speak-human-tw/SKILL.md" >/dev/null || [[ -f "$HOME/.claude/skills/speak-human-tw/SKILL.md" ]]; then
+  P "skill speak-human-tw (Traditional Chinese)"
+else W "speak-human-tw missing — enable it on claude.ai (Settings → Capabilities → Skills)"; fi
+if compgen -G "$HOME/.claude/plugins/cache/*/humanizer*/*/SKILL.md" >/dev/null; then P "plugin humanizer (English)"
+else W "humanizer missing — run: claude plugin install humanizer-blader@anthropic-plugin-directory"; fi
+
 if [[ $SMOKE -eq 1 && $fail -eq 0 ]]; then
   echo "== smoke test (offline)"
   T=$(mktemp -d "${TMPDIR:-/tmp}/video-smoke.XXXX"); mkdir -p "$T/work" "$T/renders"

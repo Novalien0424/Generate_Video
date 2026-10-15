@@ -63,9 +63,10 @@ song, the design stage runs after M0.
 ## Explainer mode
 
 **E1 Script + facts (checkpoint).** Write `$P/SCRIPT.md` in the format in references/explainer.md:
-one idea, second-person, flowing sentences, no Claude-isms; zh-TW scripts go through `speak-human-tw`
-if that skill exists. Write `$P/FACTS.md`: every factual claim, number and formula with its source
-or derivation; flag anything uncertain. `narrate.py --script $P/SCRIPT.md --work $P/work --dry-run`
+one idea, second-person, flowing sentences, no Claude-isms. Write `$P/FACTS.md`: every factual
+claim, number and formula with its source or derivation; flag anything uncertain. Then run the
+de-AI pass (references/explainer.md): `speak-human-tw` for Traditional Chinese, `humanizer` for
+English, re-checked against FACTS.md. `narrate.py --script $P/SCRIPT.md --work $P/work --dry-run`
 for the length estimate. Present script + facts; wait for approval. Never narrate unapproved text.
 
 **E2 Voice.** Demo voice first: `narrate.py --script $P/SCRIPT.md --work $P/work --engine say|edge-tts|cmd [--voice …]`

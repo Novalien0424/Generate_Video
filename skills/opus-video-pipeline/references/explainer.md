@@ -16,6 +16,30 @@ VISUAL:
 Target 120–180 s for a first video (≈ 550–800 CJK characters or 300–450 English words).
 `narrate.py --dry-run` estimates duration before any voice is generated.
 
+## De-AI pass (before the script approval)
+
+Every script gets a de-AI pass on the text people hear or read: NARRATION, on-screen titles and
+labels, and the delivered transcript. VISUAL directions are instructions to the builder; skip them.
+
+| Script language | Skill |
+|---|---|
+| Traditional Chinese (incl. English terms inside zh-TW lines) | `speak-human-tw` (claude.ai synced: `anthropic-skills:speak-human-tw`) |
+| English | `humanizer` (plugin `humanizer-blader@anthropic-plugin-directory`) |
+| Both languages | each skill on its own lines |
+
+1. Write the draft and FACTS.md first.
+2. Run the skill. speak-human-tw returns a numbered list (original / why / suggested fix) and
+   writes nothing until the user picks; humanizer runs in embedded mode and returns the final text.
+3. Check the rewrite against FACTS.md: no number, term, unit or claim added, dropped or softened.
+   Read narration as speech: keep sentences a narrator can say in one breath, and spell numbers and
+   symbols the way they should be voiced.
+4. Present the de-AI'd script + FACTS.md (+ the speak-human-tw list, for zh-TW) in one message.
+   The user's script approval covers the picked fixes; this adds no separate gate.
+
+Re-run the pass on any scene whose narration changes after approval. In a sub-agent or other
+non-interactive run, speak-human-tw applies its fixes and reports a summary instead of asking.
+If a skill is missing, say so and run `video-doctor`; do not skip the pass silently.
+
 ## Voice (demo free; final per audio.md)
 
 | Need | Command |
