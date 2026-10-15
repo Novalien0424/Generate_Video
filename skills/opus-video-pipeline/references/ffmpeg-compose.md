@@ -9,10 +9,17 @@ edge case.
   ducked under speech, faded) → `<out>.mix.wav`, which then becomes the audio of record. verify.py
   finds it via `<out>.compose.json`, so `--master` can be omitted.
 
-- **Audio of record**: the delivered audio is `work/master.wav` (Suno), never the engine's track.
+- **Effects**: repeat `--sfx work/sfx.wav` for effects-only stems on the master's clock
+  (leading silence included). Optional `--sfx-db` applies gain to every stem. Stems are
+  padded/trimmed, not looped; `<out>.mix.wav` becomes the audio of record. Do not supply a
+  full engine mix containing the same narration/song. Export effects separately.
+- **Audio of record**: the master or explicit voice/bed/SFX mix; the engine track is only
+  an offset reference. `final.compose.json` records the mix, source clock and SFX inputs.
 - **Offset**: if the render has audio, its onset envelope is cross-correlated with the master
   (±2 s window, 5 ms resolution). A confident lag ≥ ½ frame shifts the master to match the picture.
   Tested: a 100 ms engine lead-in was detected as exactly +0.100 s.
+  Detection uses the master/voice-bed before SFX mixing. The offset shifts the whole mix.
+  If engine audio contains only unrelated effects, pass `--offset 0` or a measured offset.
 - **Loudness**: two-pass EBU R128 `loudnorm` (default −14 LUFS, −1 dBTP), then the AAC is
   encoded and its true peak re-measured; gain is trimmed until it is under the ceiling (AAC adds
   inter-sample overshoot — +1.9 dB on the transient-heavy test track). A quieter-than-target
@@ -28,6 +35,7 @@ edge case.
 |---|---|
 | MV delivery | `--video renders/raw.mp4 --audio work/master.wav --out renders/final.mp4` |
 | Explainer delivery | `--video renders/raw.mp4 --voice work/narration.wav [--music input/bed.wav --music-db -20] --out renders/final.mp4` |
+| Preserve designed effects | Add `--sfx work/sfx.wav` (repeat for multiple stems), optionally `--sfx-db -6` |
 | HyperFrames beat bias measured | `--offset 0.022` (value from beat_bias.py) |
 | Lyrics as selectable captions | `--subs work/lyrics.srt --subs-mode soft` (mov_text in MP4) |
 | Simple burned lyrics (no kinetic type) | `--subs work/lyrics.ass --subs-mode burn [--fonts-dir fonts/]` |

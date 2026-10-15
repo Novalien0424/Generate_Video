@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Stage 7 — compose the deliverable with FFmpeg.
 
-The render engine (HyperFrames / Remotion) produces the picture. Its audio track, if any, is
-only a reference: the delivered audio is always the Suno master (work/master.wav), so the
-song never goes through an engine's mp3/aac round-trip.
+The render engine produces the picture. Its audio track is only a sync reference.
+Pass effects separately with repeatable --sfx: full-timeline stems, starting at master t=0,
+containing no duplicate narration/music. Effects are padded/trimmed, never looped. The
+master plus effects becomes <out>.mix.wav; the same offset moves the entire final mix.
 
   1. probe        video (fps, size, duration, has audio) and master
   2. offset       if the render carries audio, cross-correlate it with the master to catch an
@@ -25,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import shutil
 import subprocess
@@ -71,6 +73,8 @@ def envelope(path: Path, seconds: float, rate: int = 8000, hop: int = 40):
                           "-ac", "1", "-ar", str(rate), "-f", "s16le", "-"], capture_output=True, check=True).stdout
     x = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
     n = len(x) // hop
+    if n == 0:
+        return np.empty(0, dtype=np.float32), rate / hop
     env = np.sqrt((x[: n * hop].reshape(n, hop) ** 2).mean(axis=1) + 1e-12)
     env = np.log(env)
     onset = np.maximum(np.diff(env, prepend=env[0]), 0)  # rising edges are what align
@@ -85,8 +89,10 @@ def detect_offset(render: Path, master: Path, max_lag: float = 2.0, seconds: flo
         return {"lag_sec": 0.0, "confident": False, "note": "numpy missing; offset check skipped"}
     a, hz = envelope(render, seconds)
     v, _ = envelope(master, seconds)
-    L = int(max_lag * hz)
     n = min(len(a), len(v))
+    if n < 4:
+        return {"lag_sec": 0.0, "confident": False, "note": "audio too short for offset detection"}
+    L = min(int(max_lag * hz), n // 2)
     a, v = a[:n], v[:n]
     scores = []
     for k in range(-L, L + 1):
@@ -158,6 +164,23 @@ def mix_voice_bed(voice: Path, music: Path | None, dst: Path, music_db: float, d
         "-map", "[o]", "-t", f"{vd:.3f}", "-c:a", "pcm_s24le", str(dst)])
 
 
+def mix_effects(master: Path, effects: list[Path], dst: Path, gain_db: float) -> None:
+    """Add master-clock stems without changing the master duration or gain."""
+    duration = probe(master)["duration"]
+    inputs = ["-i", str(master)]
+    chains = ["[0:a:0]asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo[a0]"]
+    for i, effect in enumerate(effects, 1):
+        inputs += ["-i", str(effect)]
+        chains.append(f"[{i}:a:0]asetpts=PTS-STARTPTS,"
+                      f"aformat=sample_rates=48000:channel_layouts=stereo,volume={gain_db}dB,"
+                      f"apad,atrim=duration={duration:.9f}[a{i}]")
+    labels = "".join(f"[a{i}]" for i in range(len(effects) + 1))
+    chains.append(f"{labels}amix=inputs={len(effects) + 1}:normalize=0:duration=first[o]")
+    # Float PCM retains headroom until the complete mix is loudness/peak normalized.
+    ff([*inputs, "-filter_complex", ";".join(chains), "-map", "[o]", "-t", f"{duration:.9f}",
+        "-c:a", "pcm_f32le", str(dst)])
+
+
 # ---------------------------------------------------------------- main
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -167,6 +190,9 @@ def main() -> None:
     ap.add_argument("--music", type=Path, help="explainer mode: music bed under the voice (looped/trimmed)")
     ap.add_argument("--music-db", type=float, default=-20.0, help="bed level relative to full scale before ducking")
     ap.add_argument("--no-duck", action="store_true", help="explainer mode: don't side-chain duck the bed")
+    ap.add_argument("--sfx", type=Path, action="append", default=[],
+                    help="repeatable effects-only stem aligned to master t=0; no narration/music")
+    ap.add_argument("--sfx-db", type=float, default=0.0, help="gain applied to each SFX stem before final normalization")
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--subs", type=Path, help="lyrics.ass or lyrics.srt")
     ap.add_argument("--subs-mode", choices=["burn", "soft", "none"], default="none")
@@ -182,7 +208,26 @@ def main() -> None:
     need("ffmpeg"); need("ffprobe")
     if bool(args.audio) == bool(args.voice):
         sys.exit("[compose] pass exactly one of --audio (MV mode) or --voice (explainer mode)")
+    if not math.isfinite(args.sfx_db):
+        ap.error("--sfx-db must be finite")
+    if args.music and not args.voice:
+        ap.error("--music requires --voice")
     video, out = args.video.resolve(), args.out.resolve()
+    effects = [p.resolve() for p in args.sfx]
+    # Reject destructive aliases before creating any output or intermediate file.
+    sources = [video, (args.voice or args.audio).resolve(), *effects]
+    if args.music:
+        sources.append(args.music.resolve())
+    destinations = [out, out.with_suffix(".compose.json")]
+    if args.voice or effects:
+        destinations.append(out.with_suffix(".mix.wav"))
+    if args.vertical:
+        destinations.append(args.vertical.resolve())
+    if len(set(destinations)) != len(destinations) or set(sources) & set(destinations):
+        ap.error("output paths must be distinct from each other and all inputs")
+    for effect in effects:
+        if not effect.is_file() or not probe(effect)["has_audio"]:
+            ap.error(f"SFX input has no readable audio: {effect}")
     out.parent.mkdir(parents=True, exist_ok=True)
     if args.voice:
         audio = out.with_suffix(".mix.wav")
@@ -220,9 +265,27 @@ def main() -> None:
             report["actions"].append(f"manual offset {lag:+.3f}s")
 
     report["applied_offset_sec"] = lag
+    if not math.isfinite(lag) or ai["duration"] + lag <= 0:
+        ap.error("offset must be finite and leave a positive output duration")
+    report["timing_source"] = str((args.voice or args.audio).resolve())
+    report["sfx"] = [{"path": str(p), "gain_db": args.sfx_db, "clock": "master"} for p in effects]
 
     with tempfile.TemporaryDirectory() as td:
         tdir = Path(td)
+        if effects:
+            mixed = out.with_suffix(".mix.wav")
+            # Voice mode already owns .mix.wav; read a temporary copy while replacing it.
+            base = audio
+            if audio == mixed:
+                base = tdir / "voice_bed.wav"
+                shutil.copyfile(audio, base)
+            mix_effects(base, effects, mixed, args.sfx_db)
+            audio = mixed
+            report["audio_of_record"] = str(audio)
+            report["audio_info"] = probe(audio)
+            report["actions"].append(f"mixed {len(effects)} effects-only stem(s) at {args.sfx_db} dB")
+        if vi["has_audio"]:
+            report["actions"].append("engine audio used only for sync; export desired effects separately with --sfx")
         # 3. loudness
         a_src = audio
         if not args.no_normalize:
