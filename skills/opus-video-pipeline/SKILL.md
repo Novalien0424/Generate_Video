@@ -5,6 +5,10 @@ description: Produce videos from code with Claude Code + Opus 5.5 at zero extra 
 
 # Opus video pipeline
 
+In Generate_Video, read [the project contract](references/project-contract.md) before engine
+skills. It owns approval, brief/audio handoffs, providers and pinned versions; conflicting
+installed workflow defaults do not add gates or replace this project's timing.
+
 You are the producer. Two modes share one toolchain:
 
 | Mode | Clock (what everything is timed to) | Typical request |
@@ -30,9 +34,10 @@ If `.venv-mv/` or engine skills are missing: `bash SKILL_DIR/scripts/setup.sh --
 
 ## Stage 1 — Brief (human checkpoint)
 
-Read references/opus55-playbook.md once per session. Create `$P` (HyperFrames MV projects: run
-`npx hyperframes init "$P" --non-interactive --example=blank --skill=music-to-video` first — it
-refuses non-empty folders), then `mkdir -p $P/input $P/work $P/renders`. Write `$P/input/brief.md`
+Read references/opus55-playbook.md once per session. Create `$P`; HyperFrames init requires an
+empty engine directory, so use `$P/hf` when inputs already exist. Select a pinned CLI and set
+`HYPERFRAMES_SKIP_SKILLS=1` for init, then link its brief per the project contract.
+Create `$P/input`, `$P/work`, `$P/renders`. Write the single canonical `$P/BRIEF.md`
 from the user's answers; ask only what's missing, in one message: audience and level, the one concept
 to teach (explainer) or the song files (mv), length, aspect/platform, language and voice, look
 (references, palette), captions on/off.
@@ -47,12 +52,12 @@ for the length estimate. Present script + facts; wait for approval. Never narrat
 
 **E2 Voice.** `narrate.py --script $P/SCRIPT.md --work $P/work --engine say|edge-tts|cmd [--voice …]`
 → `narration.wav`, `scenes.json` (each scene's `span_start`/`span_sec`), `captions.srt/json`.
-Let the user listen to one scene before voicing all if the voice is new. Pronunciation fixes: edit
+Check one scene before voicing all if the voice is new; pause only if the user requested review. Pronunciation fixes: edit
 the scene text (spell numbers/terms as spoken) and re-run with `--scene <id>`.
 
-**E3 Storyboard (checkpoint).** Table per scene: span, what is on screen while each sentence is
+**E3 Storyboard.** Table per scene: span, what is on screen while each sentence is
 spoken, motion, transition, engine (Manim for formulas/graphs; HyperFrames for diagrams/typography/
-Chinese text; Remotion if requested). Wait for approval.
+Chinese text; Remotion if requested). Continue under the existing script/story approval.
 
 **E4 Build.** Follow references/explainer.md. Each scene must last exactly its `span_sec`; build and
 check scenes one at a time (stills/draft renders), then render the delivery `$P/renders/raw.mp4`
@@ -69,7 +74,7 @@ re-analyze for cuts. Remotion: `analyze_music.py … --out $P/work/timeline.json
 its NOTES.
 **M3 Lyrics.** `align_lyrics.py --lyrics $P/input/lyrics.txt --work $P/work --language <xx>`; show
 lines marked `<-- check`; never change lyrics to match the transcript.
-**M4 Storyboard (checkpoint)** one scene per musical section; **M5 Build & render** per the engine
+**M4 Storyboard** one scene per musical section (approve a new MV story once); **M5 Build & render** per the engine
 guide; **M6 Compose** `compose.py --video $P/renders/raw.mp4 --audio $P/work/master.wav --out $P/renders/final.mp4 [--offset <beat_bias>]`.
 
 ## Verify and deliver (both modes)
@@ -90,7 +95,8 @@ Manim media, `*.blend1` and old TTS takes. Project-specific leftovers (guide pac
 ## Rules that prevent the classic failures
 
 - One clock per video: narration (explainer) or song (mv). Visuals conform to it, never the reverse.
-- Delivered audio comes only from compose.py's audio of record, never the engine's track.
+- Delivered audio is the master/voice mix plus explicit `--sfx` effects-only stems; engine
+  audio is a sync reference. See the compose reference for stem timing and offset handling.
 - One caption/lyric layer on screen (engine typography **or** burned subtitles); soft subtitles are fine.
 - Fix a scene, not the video: re-voice with `--scene`, re-render that scene, re-concat.
 - Sync problems: re-render or one global `--offset`; never stretch audio.
