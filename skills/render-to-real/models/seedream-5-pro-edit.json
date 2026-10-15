@@ -1,0 +1,36 @@
+{
+  "id": "seedream-5-pro-edit",
+  "endpoint": "bytedance/seedream/v5/pro/edit",
+  "kind": "image",
+  "verified": {
+    "date": "2026-10-04",
+    "source": "https://fal.ai/models/bytedance/seedream/v5/pro/edit/llms.txt read 2026-10-04 via gstack browse: $0.0675 per output image <=1536x1536 area + $0.0045 per extra input image"
+  },
+  "role": "look development alternative: strongest photoreal push; always set image_size",
+  "refs": {
+    "max_images": 4
+  },
+  "sizes": {
+    "landscape": {
+      "width": 2048,
+      "height": 1152
+    },
+    "portrait": {
+      "width": 1152,
+      "height": 1536
+    }
+  },
+  "payload": {
+    "prompt": "$prompt",
+    "image_urls": "$images",
+    "image_size": "$size",
+    "num_images": 4,
+    "output_format": "png",
+    "enhance_prompt_mode": "standard"
+  },
+  "pricing": {
+    "kind": "per_image_plus_inputs",
+    "usd_per_image": 0.0675,
+    "usd_per_extra_input": 0.0045
+  }
+}

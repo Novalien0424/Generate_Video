@@ -60,6 +60,10 @@ def main():
             "inv_depth_lo": float(lo), "inv_depth_hi": float(hi), "head_blur": blur_heads}
     (dst / "meta.json").write_text(json.dumps(meta))
     print(json.dumps(meta))
+    if "--keep-raw" not in sys.argv:
+        import shutil
+        shutil.copy2(src / "heads.json", dst / "heads.json") if (src / "heads.json").exists() else None
+        shutil.rmtree(src)      # cleanup rule: raw 16-bit depth is re-renderable in ~1 min
 
 
 if __name__ == "__main__":

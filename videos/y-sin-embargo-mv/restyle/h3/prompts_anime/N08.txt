@@ -1,0 +1,26 @@
+subject_definitions:
+<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): an oval face with soft full cheeks and a softly pointed chin, dark brown almond-shaped eyes that smile at the outer corners, natural straight dark brows, a small nose and a gentle closed-lip smile. Her long dark brown hair with soft layers and long side-swept bangs, worn down past her shoulders and her plain dark green sleeveless knee-length dress with a small keyhole neckline and black ballet flats come from <Picture 3>.
+<Subject 2> is the location: an old Taipei apartment block and its covered arcade: iron-grille balconies with air-conditioner boxes and hanging laundry, rooftop water tanks, parked scooters, tiled walls, wet pavement, illegible neon; Uncle Hai's corner is a small triangular plaza with one streetlamp, a shuttered shop and a wooden stool.
+
+summary:
+[reference generation] One continuous 2.33-second shot of a Japanese anime film: <Subject 1> in <Subject 2>. Close, static: her face watching him off-screen left in the same amber light, rain on her lashes; the fear leaves her face by degrees; her lips part; she rises and stands up out of the top of the frame.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - her face from <Picture 1> and <Picture 2>, her dark almond eyes that smile at the outer corners, her long dark brown hair with soft layers and long side-swept bangs, worn down past her shoulders and her plain dark green sleeveless knee-length dress with a small keyhole neckline are retained exactly.
+<Subject 2> (appears in [Shot 1]): weak_reference - the location as described.
+
+detailed_description:
+The target video is a high-detail Japanese anime feature film in theatrical 2D animation: hand-drawn characters with clean, fine, even line art and two-tone cel shading with soft painted gradients on faces and hair; richly detailed hand-painted background art with dense architectural detail; wet streets that mirror every light; rain drawn as fine bright streaks catching the light; cinematic composition, gentle bloom around lamps and neon, 16:9.
+[Shot 1] A close shot, 85 mm lens, three-quarter, eyeline to frame left, camera at kneeling rising to standing eye level; camera move: tilt. In this shot: <Subject 1>, the 17-year-old woman with the face of <Picture 1>, her dark almond eyes that smile at the outer corners, her long layered dark brown hair and the plain dark green sleeveless dress. Close, static: her face watching him off-screen left in the same amber light, rain on her lashes; the fear leaves her face by degrees; her lips part; she rises and stands up out of the top of the frame.
+Time of day: night, rain. Palette: amber, teal rim.
+Lighting: Amber key, rain-lit; the neon rim.
+Atmosphere: rain on lashes.
+The action continues in one take to the last frame at 00:02.292.
+Everyone in the shot stays silent; lips rest closed, moving only with breath.
+Faces keep the clean anime character design of the pictures from the first frame to the last: the same eye shape, eye colour and highlights, line weight and hair colour; every person keeps the same face, hair and clothes for the whole shot. Signs, neon and posters are soft and unreadable; the image is a clean anime film frame.
+
+overall_soundscape:
+Rain on the arcade roof and the wet pavement, tyres hissing past in the distance, the low buzz of a streetlamp.
+
+non_diegetic_music:
+A slow Argentine tango: bandoneon, piano, double bass and strings with a wordless female vocalise, slow tempo with sudden swells.

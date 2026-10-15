@@ -1,0 +1,12 @@
+{
+  "finals": ["renders/final.mp4", "renders/final_4k.mp4", "renders/final_v3.mp4", "renders/final_portrait.mp4"],
+  "delete": {
+    "work/up/": "upscale scratch; the chosen photos live in hf/assets/img",
+    "work/voice/*.wav": "noise-reduced/split narration takes; work/narration.wav is the audio of record",
+    "work/samples/": "voice audition samples"
+  },
+  "keep": {
+    "work/narration.wav": "audio of record",
+    "input/": "the user's recordings, music bed and site photos"
+  }
+}

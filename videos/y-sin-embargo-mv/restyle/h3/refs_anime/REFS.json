@@ -1,0 +1,100 @@
+{
+ "hy17club_face_front": {
+  "master": "master_anime/hsiaoyun_ANIME_MASTER.png",
+  "prompt": "Keep this exact anime character: the same face, eyes, eyebrows, hair, line art and colours. Head-and-shoulders anime character illustration, facing the camera straight on, neutral relaxed expression, lips closed. Long dark brown hair with soft layers and long side-swept bangs, worn down past her shoulders; wearing plain dark green sleeveless knee-length dress with a small keyhole neckline. Plain mid-grey background, soft even light, high-detail Japanese anime feature-film character art: clean fine even line art, two-tone cel shading with soft painted gradients on skin and hair, detailed hair strands, layered eye highlights.",
+  "seeds": [
+   1,
+   2
+  ],
+  "scores": {
+   "hy17club_face_front_seed_1.png": 0.942,
+   "hy17club_face_front_seed_2.png": 0.94
+  },
+  "chosen": "hy17club_face_front_seed_1.png",
+  "score": 0.942
+ },
+ "hy17club_face_34": {
+  "master": "master_anime/hsiaoyun_ANIME_MASTER.png",
+  "prompt": "Keep this exact anime character: the same face, eyes, eyebrows, hair, line art and colours. Head-and-shoulders anime character illustration, head turned three-quarters to the left of the image, eyes following the turn, neutral expression, lips closed. Long dark brown hair with soft layers and long side-swept bangs, worn down past her shoulders; wearing plain dark green sleeveless knee-length dress with a small keyhole neckline. Plain mid-grey background, soft even light, high-detail Japanese anime feature-film character art: clean fine even line art, two-tone cel shading with soft painted gradients on skin and hair, detailed hair strands, layered eye highlights.",
+  "seeds": [
+   1,
+   2
+  ],
+  "scores": {
+   "hy17club_face_34_seed_1.png": 0.691,
+   "hy17club_face_34_seed_2.png": 0.718
+  },
+  "chosen": "hy17club_face_34_seed_2.png",
+  "score": 0.718
+ },
+ "hy17club_body": {
+  "master": "master_anime/hsiaoyun_ANIME_MASTER.png",
+  "prompt": "Keep this exact anime character: the same face, eyes, eyebrows, hair, line art and colours. Knees-up anime character illustration, standing facing the camera, arms relaxed at the sides, showing the full outfit. Long dark brown hair with soft layers and long side-swept bangs, worn down past her shoulders; wearing plain dark green sleeveless knee-length dress with a small keyhole neckline and black ballet flats. Plain mid-grey background, soft even light, high-detail Japanese anime feature-film character art: clean fine even line art, two-tone cel shading with soft painted gradients on skin and hair, detailed hair strands, layered eye highlights.",
+  "seeds": [
+   1,
+   2
+  ],
+  "scores": {
+   "hy17club_body_seed_1.png": 0.887,
+   "hy17club_body_seed_2.png": 0.859
+  },
+  "chosen": "hy17club_body_seed_1.png",
+  "score": 0.887
+ },
+ "hy17club_back": {
+  "master": "master_anime/hsiaoyun_ANIME_MASTER.png",
+  "prompt": "Keep this exact anime character: the same face, eyes, eyebrows, hair, line art and colours. Knees-up anime character illustration of her seen from directly behind, standing, showing the back of her head and hair and the back of the full outfit. Long dark brown hair with soft layers and long side-swept bangs, worn down past her shoulders; wearing plain dark green sleeveless knee-length dress with a small keyhole neckline and black ballet flats. Plain mid-grey background, soft even light, high-detail Japanese anime feature-film character art: clean fine even line art, two-tone cel shading with soft painted gradients on skin and hair, detailed hair strands, layered eye highlights.",
+  "seeds": [
+   1,
+   2
+  ],
+  "scores": {
+   "hy17club_back_seed_1.png": null,
+   "hy17club_back_seed_2.png": null
+  },
+  "chosen": "hy17club_back_seed_1.png",
+  "score": null
+ },
+ "hai_face_front": {
+  "master": "master_anime/hai_ANIME_MASTER.png",
+  "prompt": "Keep this exact anime character: the same face, eyes, stubble, grey-white hair, scar, line art and colours. Head-and-shoulders anime character illustration, facing the camera straight on, neutral relaxed expression, lips closed. Lean build with a straight back; wearing dark red wool scarf. Plain mid-grey background, soft even light, high-detail Japanese anime feature-film character art: clean fine even line art, two-tone cel shading with soft painted gradients on skin and hair, detailed hair strands, layered eye highlights.",
+  "seeds": [
+   1,
+   2
+  ],
+  "scores": {
+   "hai_face_front_seed_1.png": 0.968,
+   "hai_face_front_seed_2.png": 0.968
+  },
+  "chosen": "hai_face_front_seed_1.png",
+  "score": 0.968
+ },
+ "hai_face_34": {
+  "master": "master_anime/hai_ANIME_MASTER.png",
+  "prompt": "Keep this exact anime character: the same face, eyes, stubble, grey-white hair, scar, line art and colours. Head-and-shoulders anime character illustration, head turned three-quarters to the left of the image, eyes following the turn, neutral expression, lips closed. Lean build with a straight back; wearing dark red wool scarf. Plain mid-grey background, soft even light, high-detail Japanese anime feature-film character art: clean fine even line art, two-tone cel shading with soft painted gradients on skin and hair, detailed hair strands, layered eye highlights.",
+  "seeds": [
+   1,
+   2
+  ],
+  "scores": {
+   "hai_face_34_seed_1.png": 0.748,
+   "hai_face_34_seed_2.png": 0.673
+  },
+  "chosen": "hai_face_34_seed_1.png",
+  "score": 0.748
+ },
+ "hai_body": {
+  "master": "master_anime/hai_ANIME_MASTER.png",
+  "prompt": "Keep this exact anime character: the same face, eyes, stubble, grey-white hair, scar, line art and colours. Knees-up anime character illustration, standing facing the camera, arms relaxed at the sides, showing the full outfit. Lean build with a straight back; wearing dark red wool scarf, worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes and his battered black bandoneon: a square button instrument held between both hands, two small black wooden end boxes covered in rows of mother-of-pearl buttons, with a folded black bellows between them. Plain mid-grey background, soft even light, high-detail Japanese anime feature-film character art: clean fine even line art, two-tone cel shading with soft painted gradients on skin and hair, detailed hair strands, layered eye highlights.",
+  "seeds": [
+   1,
+   2
+  ],
+  "scores": {
+   "hai_body_seed_1.png": 0.871,
+   "hai_body_seed_2.png": 0.879
+  },
+  "chosen": "hai_body_seed_2.png",
+  "score": 0.879
+ }
+}

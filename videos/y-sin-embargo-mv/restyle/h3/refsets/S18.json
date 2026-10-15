@@ -24,11 +24,6 @@
    "kind": "face_34"
   },
   {
-   "file": "refs/hy17_sing.png",
-   "look": "hy17",
-   "kind": "sing"
-  },
-  {
    "file": "refs/hy17_body.png",
    "look": "hy17",
    "kind": "body"

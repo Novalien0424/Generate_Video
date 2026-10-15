@@ -1,0 +1,5 @@
+source: master/hai_MASTER.png
+style ref: master_anime/hsiaoyun_ANIME_MASTER.png
+seeds: [1, 2, 3]
+
+Turn the man in the first picture into a hand-drawn Japanese anime character, drawn in exactly the art style of the second picture: the same clean line art, two-tone cel shading with soft painted gradients, the same colouring and level of detail. Keep his face: the same lean face with a few drawn wrinkle lines, heavy-lidded eyes, nose and mouth, light grey stubble drawn as fine dots, short grey-white hair and a thin pale scar across his throat; a 62-year-old man. Head-and-shoulders portrait facing the viewer, dark red wool scarf and worn navy windbreaker, plain mid-grey background, soft even light.

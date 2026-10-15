@@ -1,0 +1,74 @@
+{
+  "id": "wan-2.7-edit",
+  "endpoint": "fal-ai/wan/v2.7/edit-video",
+  "kind": "video",
+  "verified": {
+    "date": "2026-10-04",
+    "source": "restyle/research/MODELS_2026-10-04.md and PROMPTING_SEGMENTATION_2026-10-04.md (captured 2026-10-04 14:17-14:37 UTC); OpenAPI schema saved in restyle/schemas",
+    "unverified": [
+      "output fps and exact frame count",
+      "cut handling in multi-shot input"
+    ]
+  },
+  "role": "cheap 1080p cross-check, one reference image",
+  "multi_shot": false,
+  "timing_locked": true,
+  "seed": true,
+  "out_shortfall_s": 0,
+  "input": {
+    "min_s": 2.0,
+    "max_s": 10.0,
+    "max_cuts": 0,
+    "max_mb": 100
+  },
+  "guide": {
+    "fps": 24,
+    "frame_grid": null,
+    "roll_s": 0.25,
+    "min_tail_frames": 0
+  },
+  "resolutions": [
+    "720p",
+    "1080p"
+  ],
+  "plan_resolution": "1080p",
+  "output_size": {
+    "720p": [
+      1280,
+      720
+    ],
+    "1080p": [
+      1920,
+      1080
+    ]
+  },
+  "refs": {
+    "max_images": 1,
+    "per_look": 0,
+    "identity_policy": "photoreal_required",
+    "look_plate": true
+  },
+  "prompt_style": "plain_edit",
+  "prompt": {
+    "max_chars": null
+  },
+  "payload": {
+    "prompt": "$prompt",
+    "video_url": "$guide",
+    "reference_image_url": "$ref_image_first",
+    "duration": 0,
+    "resolution": "$resolution",
+    "aspect_ratio": "16:9",
+    "audio_setting": "origin",
+    "seed": "$seed"
+  },
+  "pricing": {
+    "kind": "per_output_second",
+    "usd_per_s": {
+      "720p": 0.1,
+      "1080p": 0.15
+    },
+    "min_billed_s": 2
+  },
+  "output_has_audio": true
+}

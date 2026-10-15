@@ -1,0 +1,4 @@
+# Copy to ~/.codex/nova-yolo.config.toml, then run: codex -p nova-yolo
+# YOLO: no command approval prompts and no command sandbox.
+approval_policy = "never"
+sandbox_mode = "danger-full-access"

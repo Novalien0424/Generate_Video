@@ -12,6 +12,7 @@
  "width": 864,
  "height": 480,
  "length": 73,
+ "style": "photo",
  "pictures": [
   {
    "file": "refs/hy17club_face_front.png",
@@ -22,11 +23,6 @@
    "file": "refs/hy17club_face_34.png",
    "look": "hy17club",
    "kind": "face_34"
-  },
-  {
-   "file": "refs/hy17club_sing.png",
-   "look": "hy17club",
-   "kind": "sing"
   },
   {
    "file": "refs/hy17club_body.png",

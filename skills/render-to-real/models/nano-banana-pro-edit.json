@@ -1,0 +1,39 @@
+{
+  "id": "nano-banana-pro-edit",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "kind": "image",
+  "verified": {
+    "date": "2026-10-04",
+    "source": "https://fal.ai/models/fal-ai/nano-banana-pro/edit/llms.txt read 2026-10-04 via gstack browse: $0.15 per image, 4K double"
+  },
+  "role": "look development default: best instruction following on 'image 1 is the only source of truth'",
+  "refs": {
+    "max_images": 4
+  },
+  "sizes": {
+    "landscape": "16:9",
+    "portrait": "3:4"
+  },
+  "payload": {
+    "prompt": "$prompt",
+    "image_urls": "$images",
+    "aspect_ratio": "$size",
+    "resolution": "2K",
+    "num_images": 4,
+    "output_format": "png",
+    "seed": "$seed"
+  },
+  "pricing": {
+    "kind": "per_image",
+    "usd_per_image": {
+      "*": 0.15
+    },
+    "live_check": {
+      "unit_price": 0.15,
+      "unit": "images",
+      "matches": "usd_per_image[*]",
+      "checked_at": "2026-10-04T22:40:17+00:00",
+      "source": "https://api.fal.ai/v1/models/pricing?endpoint_id=fal-ai%2Fnano-banana-pro%2Fedit"
+    }
+  }
+}

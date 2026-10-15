@@ -1,0 +1,94 @@
+{
+  "id": "seedance-2.5-edit",
+  "endpoint": "bytedance/seedance-2.5/reference-to-video",
+  "kind": "video",
+  "verified": {
+    "date": "2026-10-04",
+    "source": "restyle/research/MODELS_2026-10-04.md and PROMPTING_SEGMENTATION_2026-10-04.md (captured 2026-10-04 14:17-14:37 UTC); OpenAPI schema saved in restyle/schemas",
+    "unverified": [
+      "output length on fal in editing mode (BytePlus: = input, up to 0.4 s shorter)",
+      "edit sources under 4 s on fal",
+      "whether internal cuts stay on the source frames",
+      "1080p output size (1920x1080 assumed)",
+      "whether MPFB stylized faces pass the photoreal-face filter (bisect first)"
+    ]
+  },
+  "role": "hero shots and fallback; stylized identity refs only (fal refuses photoreal faces in references)",
+  "multi_shot": true,
+  "timing_locked": false,
+  "seed": true,
+  "out_shortfall_s": 0.4,
+  "draft": true,
+  "input": {
+    "min_s": 4.0,
+    "max_s": 30.0,
+    "soft_max_s": 10.0,
+    "max_cuts": 31,
+    "max_mb": 200
+  },
+  "guide": {
+    "fps": 24,
+    "frame_grid": null,
+    "roll_s": 0.25,
+    "min_tail_frames": 10
+  },
+  "resolutions": [
+    "480p",
+    "720p",
+    "1080p"
+  ],
+  "plan_resolution": "720p",
+  "output_size": {
+    "480p": [
+      864,
+      496
+    ],
+    "720p": [
+      1280,
+      720
+    ],
+    "1080p": [
+      1920,
+      1080
+    ]
+  },
+  "refs": {
+    "max_images": 30,
+    "recommended": 4,
+    "per_look": 2,
+    "identity_policy": "no_photoreal_faces",
+    "look_plate": false,
+    "plate_role": "face_free_plate"
+  },
+  "prompt_style": "seedance_edit",
+  "prompt": {
+    "max_chars": null
+  },
+  "payload": {
+    "prompt": "$prompt",
+    "task": "editing",
+    "video_urls": "$guide_list",
+    "image_urls": "$ref_images",
+    "resolution": "$resolution",
+    "generate_audio": false,
+    "seed": "$seed"
+  },
+  "pricing": {
+    "kind": "seedance_tokens",
+    "formula": "H*W*(in_s+out_s)*24/1024 tokens x rate/1k x 0.6 with a video input",
+    "token_usd_per_1k": {
+      "480p": 0.0214,
+      "720p": 0.0214,
+      "1080p": 0.0234
+    },
+    "video_ref_factor": 0.6,
+    "live_check": {
+      "unit_price": 0.0214,
+      "unit": "1000 tokens",
+      "matches": "token_usd_per_1k[480p]",
+      "checked_at": "2026-10-04T22:40:16+00:00",
+      "source": "https://api.fal.ai/v1/models/pricing?endpoint_id=bytedance%2Fseedance-2.5%2Freference-to-video"
+    }
+  },
+  "output_has_audio": true
+}

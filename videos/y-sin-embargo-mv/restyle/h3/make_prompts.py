@@ -11,6 +11,7 @@ look, light, action beats and timing; it never mentions depth or Blender.
 
   python3 restyle/h3/make_prompts.py            # all shots -> restyle/h3/prompts/<ID>.txt + refs/<ID>.json
   python3 restyle/h3/make_prompts.py N04 N05    # some shots
+  python3 restyle/h3/make_prompts.py --style anime N04 N05   # anime -> prompts_anime/, refsets_anime/ (refs_anime/)
 """
 import json
 import math
@@ -22,7 +23,22 @@ PROJ = H3.parent.parent
 FPS = 24
 MAX_PICTURES = 9                     # MiniMaxH3ReferenceToVideo limit
 USE_PLATE = False                    # look plate per shot: off until a face-free plate stage exists
+STAGING = json.loads((Path(__file__).resolve().parent / "staging.json").read_text()) \
+    if (Path(__file__).resolve().parent / "staging.json").exists() else {}
 ORDER = ["hsiaoyun", "hai", "mother", "father"]
+REFS = "refs"
+STYLE = "photo"                      # set by --style; "anime" swaps the look sentences and the identity overrides
+ANIME = {
+    "look": ("The target video is a high-detail Japanese anime feature film in theatrical 2D animation: hand-drawn "
+             "characters with clean, fine, even line art and two-tone cel shading with soft painted gradients on "
+             "faces and hair; richly detailed hand-painted background art with dense architectural detail; wet "
+             "streets that mirror every light; rain drawn as fine bright streaks catching the light; cinematic "
+             "composition, gentle bloom around lamps and neon, 16:9."),
+    "faces": ("Faces keep the clean anime character design of the pictures from the first frame to the last: the same "
+              "eye shape, eye colour and highlights, line weight and hair colour"),
+    "film": "Japanese anime film",
+    "frame": "the image is a clean anime film frame",
+}
 
 
 def load():
@@ -31,6 +47,10 @@ def load():
     bible = json.loads((PROJ / "restyle/bible.json").read_text())
     beats = json.loads((PROJ / "restyle/beats.json").read_text())
     ident = json.loads((H3 / "identity.json").read_text())
+    over = ident.get("styles", {}).get(STYLE, {})
+    for grp in ("people", "looks"):
+        for k, v in over.get(grp, {}).items():
+            ident[grp][k] = {**ident[grp][k], **v}
     return {s["id"]: s for s in shots}, [s["id"] for s in shots], bible, beats, ident
 
 
@@ -105,7 +125,10 @@ def build(sid, shots, bible, beats, ident):
     plan = []                                   # (cid, look, [kinds])
     for cid in ORDER:
         for look in looks.get(cid, []):
-            plan.append([cid, look, list(ident["looks"][look]["kinds"])])
+            kinds = [k for k in ident["looks"][look]["kinds"]
+                     if k != "sing" or "none" not in (shot.get("sing") or "none").lower()]
+            kinds += [k for k in STAGING.get(sid, {}).get("extra_kinds", {}).get(cid, []) if k not in kinds]
+            plan.append([cid, look, kinds])
     use_plate = USE_PLATE
     drop_order = ["plate", ("father", "face_34"), ("mother", "face_34"), ("hai", "face_34"),
                   ("hsiaoyun", "sing"), ("hsiaoyun", "face_34")]
@@ -127,11 +150,13 @@ def build(sid, shots, bible, beats, ident):
         lk, pp = ident["looks"][look], ident["people"][cid]
         lab = {}
         for kind in kinds:
-            pics.append({"file": f"refs/{look}_{kind}.png", "look": look, "kind": kind})
+            pics.append({"file": f"{REFS}/{look}_{kind}.png", "look": look, "kind": kind})
             lab[kind] = f"<Picture {len(pics)}>"
         faces = [f"{lab[k]} ({ident['kind_label'][k]})" for k in ("face_front", "face_34") if k in lab]
         line = (f"<Subject {s_idx}> is {pp['name']}, a {lk['age']}-year-old {pp['kind']}. "
                 f"{pp['pron'][0]} face is exactly the face in {' and '.join(faces)}: {pp['face']}.")
+        if "back" in lab:
+            line += f" {lab['back']} shows {pp['pron'][1]} from behind: the back of the head, the hair and the outfit."
         if "sing" in lab:
             line += f" {lab['sing']} shows {pp['pron'][1]} face singing with the mouth open."
         if "body" in lab:
@@ -174,6 +199,11 @@ def build(sid, shots, bible, beats, ident):
                 cast_txt += "Also in the shot: " + "; ".join(others) + ". "
         else:
             cast_txt = "In this shot: " + "; ".join(inline(*c) for c in cast) + ". "
+    stg = STAGING.get(sid, {}).get("staging")
+    if stg:
+        for cid, look, k in cast:
+            stg = stg.replace(f"<S:{cid}>", f"<Subject {k}>")
+        cast_txt += stg + " "
 
     # ---- timed events (song seconds -> clip seconds)
     ev = []
@@ -207,10 +237,14 @@ def build(sid, shots, bible, beats, ident):
     if "text" in bible["shots"].get(sid, {}).get("flags", []):
         text_rule = ("The back of the postcard is plain cream card; signs are soft and unreadable; the image is a "
                      "clean film frame.")
+    if STYLE == "anime":
+        text_rule = text_rule.replace("the image is a clean film frame", ANIME["frame"])
 
-    desc = [
+    look_line = ANIME["look"] if STYLE == "anime" else (
         "The target video is real live-action feature-film footage, " + style["block"].split(", ", 1)[1]
-        .replace(", 16:9, no text.", ", 16:9."),
+        .replace(", 16:9, no text.", ", 16:9."))
+    desc = [
+        look_line,
         f"[Shot 1] {camera_sentence(shot.get('camera', {}))} {cast_txt}{beat_txt}",
     ]
     if proxies:
@@ -227,14 +261,16 @@ def build(sid, shots, bible, beats, ident):
     keep = ("every person keeps the same face, hair and clothes for the whole shot" if not trans else
             "her face stays exactly the same through the whole shot; only her age, hair and clothes change, and "
             "only at the marked moment")
-    desc.append(f"Faces keep real skin texture with pores, fine hair and natural colour from the first frame to "
-                f"the last; {keep}. {text_rule}")
+    faces = (ANIME["faces"] if STYLE == "anime" else
+             "Faces keep real skin texture with pores, fine hair and natural colour from the first frame to the last")
+    desc.append(f"{faces}; {keep}. {text_rule}")
 
     loc_key = shot["location"]
     sound = ident["soundscape"].get(loc_key, ident["soundscape"]["default"])
     if "rain" in (shot.get("time_of_day", "") + fx + light).lower() and "rain" not in sound.lower():
         sound = "Steady rain on pavement and awnings; " + sound
-    summary = (f"[reference generation] One continuous {dur:.2f}-second shot of a live-action film: "
+    film = ANIME["film"] if STYLE == "anime" else "live-action film"
+    summary = (f"[reference generation] One continuous {dur:.2f}-second shot of a {film}: "
                + (", ".join(f"<Subject {k}>" for _, _, k in cast) + " in " if cast else "")
                + f"<Subject {env_idx}>. {beat_txt.split('.')[0]}.")
 
@@ -246,26 +282,35 @@ def build(sid, shots, bible, beats, ident):
         "overall_soundscape:", sound, "",
         "non_diegetic_music:", ident["music"],
     ])
-    refs = {"sid": sid, "window": win, "width": 864, "height": 480, "length": win["grid"],
+    w, h = (1024, 576) if STYLE == "anime" else (864, 480)
+    refs = {"sid": sid, "window": win, "width": w, "height": h, "length": win["grid"], "style": STYLE,
             "pictures": pics, "looks": looks}
     return prompt, refs
 
 
 def main():
+    global STYLE, REFS
+    argv = sys.argv[1:]
+    if "--style" in argv:
+        i = argv.index("--style")
+        STYLE = argv[i + 1]
+        del argv[i:i + 2]
+    sfx = "" if STYLE == "photo" else f"_{STYLE}"
+    REFS = f"refs{sfx}"
     shots, order, bible, beats, ident = load()
-    want = sys.argv[1:] or order
-    (H3 / "prompts").mkdir(exist_ok=True)
-    (H3 / "refsets").mkdir(exist_ok=True)
+    want = argv or order
+    (H3 / f"prompts{sfx}").mkdir(exist_ok=True)
+    (H3 / f"refsets{sfx}").mkdir(exist_ok=True)
     md = ["# H3 prompts, all shots (generated by make_prompts.py; edit identity.json / beats.json, not these)\n"]
     for sid in want:
         p, r = build(sid, shots, bible, beats, ident)
-        (H3 / "prompts" / f"{sid}.txt").write_text(p + "\n")
-        (H3 / "refsets" / f"{sid}.json").write_text(json.dumps(r, indent=1, ensure_ascii=False))
+        (H3 / f"prompts{sfx}" / f"{sid}.txt").write_text(p + "\n")
+        (H3 / f"refsets{sfx}" / f"{sid}.json").write_text(json.dumps(r, indent=1, ensure_ascii=False))
         md += [f"## {sid}  ({r['window']['n']} cut frames -> {r['length']} generated; "
                f"pictures: {', '.join(Path(x['file']).name for x in r['pictures'])})\n", "```text", p, "```\n"]
         print(sid, r["length"], len(p.split()), "words", len(r["pictures"]), "pictures")
-    if len(want) == len(order):
-        (H3 / "PROMPTS.md").write_text("\n".join(md))
+    if len(want) == len(order) or sfx:
+        (H3 / f"PROMPTS{sfx.upper()}.md").write_text("\n".join(md))
 
 
 if __name__ == "__main__":

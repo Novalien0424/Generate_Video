@@ -1,0 +1,61 @@
+{
+ "sid": "N05",
+ "window": {
+  "n": 91,
+  "grid": 107,
+  "pre": 8,
+  "post": 8,
+  "blend_first": 5,
+  "blend_last": 111,
+  "song_start": 131.66666666666666
+ },
+ "width": 1024,
+ "height": 576,
+ "length": 107,
+ "style": "anime",
+ "pictures": [
+  {
+   "file": "refs_anime/hy17club_face_front.png",
+   "look": "hy17club",
+   "kind": "face_front"
+  },
+  {
+   "file": "refs_anime/hy17club_face_34.png",
+   "look": "hy17club",
+   "kind": "face_34"
+  },
+  {
+   "file": "refs_anime/hy17club_body.png",
+   "look": "hy17club",
+   "kind": "body"
+  },
+  {
+   "file": "refs_anime/hy17club_back.png",
+   "look": "hy17club",
+   "kind": "back"
+  },
+  {
+   "file": "refs_anime/hai_face_front.png",
+   "look": "hai",
+   "kind": "face_front"
+  },
+  {
+   "file": "refs_anime/hai_face_34.png",
+   "look": "hai",
+   "kind": "face_34"
+  },
+  {
+   "file": "refs_anime/hai_body.png",
+   "look": "hai",
+   "kind": "body"
+  }
+ ],
+ "looks": {
+  "hsiaoyun": [
+   "hy17club"
+  ],
+  "hai": [
+   "hai"
+  ]
+ }
+}

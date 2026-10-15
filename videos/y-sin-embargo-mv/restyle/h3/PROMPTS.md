@@ -30,12 +30,12 @@ non_diegetic_music:
 A slow Argentine tango: bandoneon, piano, double bass and strings with a wordless female vocalise, slow tempo with sudden swells.
 ```
 
-## S02  (131 cut frames -> 141 generated; pictures: hy17_face_front.png, hy17_face_34.png, hy17_sing.png, hy17_body.png, mother_face_front.png, mother_body.png)
+## S02  (131 cut frames -> 141 generated; pictures: hy17_face_front.png, hy17_face_34.png, hy17_body.png, mother_face_front.png, mother_body.png)
 
 ```text
 subject_definitions:
-<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. <Picture 3> shows her face singing with the mouth open. Her long straight black hair in a low ponytail and her white cotton school blouse with the sleeves pushed up, navy box-pleat school skirt and flat black school shoes come from <Picture 4>.
-<Subject 2> is Mrs. Lin, Hsiao-yun's mother, a 52-year-old Taiwanese woman. Her face is exactly the face in <Picture 5> (front close-up): a small woman with a tired, kind face. Her short permed black hair and her plain pale-blue apron over a grey cardigan come from <Picture 6>.
+<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. Her long straight black hair in a low ponytail and her white cotton school blouse with the sleeves pushed up, navy box-pleat school skirt and flat black school shoes come from <Picture 3>.
+<Subject 2> is Mrs. Lin, Hsiao-yun's mother, a 52-year-old Taiwanese woman. Her face is exactly the face in <Picture 4> (front close-up): a small woman with a tired, kind face. Her short permed black hair and her plain pale-blue apron over a grey cardigan come from <Picture 5>.
 <Subject 3> is the location: a small old Taipei apartment: a dinner table under a cold fluorescent ring light, a rice cooker, a narrow hallway, a study desk with a white LED desk lamp and stacks of workbooks, an iron-grille window; a cramped kitchen with a steel sink and a range hood with one small warm bulb.
 
 summary:
@@ -43,12 +43,12 @@ summary:
 
 retention_analysis:
 <Subject 1> (appears in [Shot 1]): fully_preserved - her face from <Picture 1> and <Picture 2>, the small mole below her left eye, her long straight black hair in a low ponytail and her white cotton school blouse with the sleeves pushed up, navy box-pleat school skirt are retained exactly.
-<Subject 2> (appears in [Shot 1]): fully_preserved - her face from <Picture 5>, her tired, kind face, her short permed black hair and her plain pale-blue apron over a grey cardigan are retained exactly.
+<Subject 2> (appears in [Shot 1]): fully_preserved - her face from <Picture 4>, her tired, kind face, her short permed black hair and her plain pale-blue apron over a grey cardigan are retained exactly.
 <Subject 3> (appears in [Shot 1]): weak_reference - the location as described.
 
 detailed_description:
 The target video is real live-action feature-film footage, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9.
-[Shot 1] A wide shot, 24 mm lens, frontal through the door gap, camera at her seated eye level; the camera is locked off. In this shot: <Subject 1>, the 17-year-old woman with the face of <Picture 1>, the small mole below her left eye, her low black ponytail and white school blouse; <Subject 2>, the 52-year-old woman with the face of <Picture 5>, her tired, kind face, her short permed hair and pale-blue apron. Seen from a dark hallway through a half-open door: the 17-year-old girl sits small at her study desk under a white LED lamp behind a wall of workbooks, her foot tapping under the desk. Her mother's hand enters the foreground, sets a plate of cut fruit on the workbooks, touches the girl's shoulder once and leaves; the foot stops tapping.
+[Shot 1] A wide shot, 24 mm lens, frontal through the door gap, camera at her seated eye level; the camera is locked off. In this shot: <Subject 1>, the 17-year-old woman with the face of <Picture 1>, the small mole below her left eye, her low black ponytail and white school blouse; <Subject 2>, the 52-year-old woman with the face of <Picture 4>, her tired, kind face, her short permed hair and pale-blue apron. Seen from a dark hallway through a half-open door: the 17-year-old girl sits small at her study desk under a white LED lamp behind a wall of workbooks, her foot tapping under the desk. Her mother's hand enters the foreground, sets a plate of cut fruit on the workbooks, touches the girl's shoulder once and leaves; the foot stops tapping.
 Time of day: night. Palette: cold white pool in dark, blue window.
 Lighting: One cold-white desk lamp as the only key; dark hallway foreground; blue rain light through the grille.
 Atmosphere: rain on the glass, lamp dust.
@@ -63,12 +63,12 @@ non_diegetic_music:
 A slow Argentine tango: bandoneon, piano, double bass and strings with a wordless female vocalise, slow tempo with sudden swells.
 ```
 
-## S03  (59 cut frames -> 73 generated; pictures: hy17_face_front.png, hy17_face_34.png, hy17_sing.png, hy17_body.png, father_face_front.png, father_body.png)
+## S03  (59 cut frames -> 73 generated; pictures: hy17_face_front.png, hy17_face_34.png, hy17_body.png, father_face_front.png, father_body.png)
 
 ```text
 subject_definitions:
-<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. <Picture 3> shows her face singing with the mouth open. Her long straight black hair in a low ponytail and her white cotton school blouse with the sleeves pushed up, navy box-pleat school skirt and flat black school shoes come from <Picture 4>.
-<Subject 2> is Mr. Lin, Hsiao-yun's father, a 54-year-old Taiwanese man. His face is exactly the face in <Picture 5> (front close-up): a stocky man with a broad face. His thinning hair combed back, reading glasses pushed up on his forehead and his white singlet under an open plain olive shirt come from <Picture 6>.
+<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. Her long straight black hair in a low ponytail and her white cotton school blouse with the sleeves pushed up, navy box-pleat school skirt and flat black school shoes come from <Picture 3>.
+<Subject 2> is Mr. Lin, Hsiao-yun's father, a 54-year-old Taiwanese man. His face is exactly the face in <Picture 4> (front close-up): a stocky man with a broad face. His thinning hair combed back, reading glasses pushed up on his forehead and his white singlet under an open plain olive shirt come from <Picture 5>.
 <Subject 3> is the location: a small old Taipei apartment: a dinner table under a cold fluorescent ring light, a rice cooker, a narrow hallway, a study desk with a white LED desk lamp and stacks of workbooks, an iron-grille window; a cramped kitchen with a steel sink and a range hood with one small warm bulb.
 
 summary:
@@ -76,12 +76,12 @@ summary:
 
 retention_analysis:
 <Subject 1> (appears in [Shot 1]): fully_preserved - her face from <Picture 1> and <Picture 2>, the small mole below her left eye, her long straight black hair in a low ponytail and her white cotton school blouse with the sleeves pushed up, navy box-pleat school skirt are retained exactly.
-<Subject 2> (appears in [Shot 1]): fully_preserved - his face from <Picture 5>, his reading glasses pushed up on his forehead, his thinning hair combed back, reading glasses pushed up on his forehead and his white singlet under an open plain olive shirt are retained exactly.
+<Subject 2> (appears in [Shot 1]): fully_preserved - his face from <Picture 4>, his reading glasses pushed up on his forehead, his thinning hair combed back, reading glasses pushed up on his forehead and his white singlet under an open plain olive shirt are retained exactly.
 <Subject 3> (appears in [Shot 1]): weak_reference - the location as described.
 
 detailed_description:
 The target video is real live-action feature-film footage, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9.
-[Shot 1] A medium close shot, 85 mm lens, three-quarter, slightly high, camera at father's eye level; the camera is locked off. In this shot: <Subject 1>, the 17-year-old woman with the face of <Picture 1>, the small mole below her left eye, her low black ponytail and white school blouse; <Subject 2>, the 54-year-old man with the face of <Picture 5>, his reading glasses pushed up on his forehead, his reading glasses on his forehead and open olive shirt. Medium close from slightly above: the girl at the dinner table over an open exam workbook; her father's dark shoulder fills the foreground, his phone glowing in his other hand; twice his two fingers tap the workbook beside her bowl.
+[Shot 1] A medium close shot, 85 mm lens, three-quarter, slightly high, camera at father's eye level; the camera is locked off. In this shot: <Subject 1>, the 17-year-old woman with the face of <Picture 1>, the small mole below her left eye, her low black ponytail and white school blouse; <Subject 2>, the 54-year-old man with the face of <Picture 4>, his reading glasses pushed up on his forehead, his reading glasses on his forehead and open olive shirt. Medium close from slightly above: the girl at the dinner table over an open exam workbook; her father's dark shoulder fills the foreground, his phone glowing in his other hand; twice his two fingers tap the workbook beside her bowl.
 Time of day: night. Palette: fluorescent green-white, blue phone glow.
 Lighting: Hard cold fluorescent top light, no fill; the phone's blue on his hand.
 Atmosphere: none.
@@ -129,11 +129,11 @@ non_diegetic_music:
 A slow Argentine tango: bandoneon, piano, double bass and strings with a wordless female vocalise, slow tempo with sudden swells.
 ```
 
-## S05  (70 cut frames -> 73 generated; pictures: hy17_face_front.png, hy17_face_34.png, hy17_sing.png, hy17_body.png)
+## S05  (70 cut frames -> 73 generated; pictures: hy17_face_front.png, hy17_face_34.png, hy17_body.png)
 
 ```text
 subject_definitions:
-<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. <Picture 3> shows her face singing with the mouth open. Her long straight black hair in a low ponytail and her white cotton school blouse with the sleeves pushed up, navy box-pleat school skirt and flat black school shoes come from <Picture 4>.
+<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. Her long straight black hair in a low ponytail and her white cotton school blouse with the sleeves pushed up, navy box-pleat school skirt and flat black school shoes come from <Picture 3>.
 <Subject 2> is the location: a cram-school classroom at night: rows of students at desks under fluorescent tubes, a rain-streaked window wall.
 
 summary:
@@ -161,11 +161,11 @@ non_diegetic_music:
 A slow Argentine tango: bandoneon, piano, double bass and strings with a wordless female vocalise, slow tempo with sudden swells.
 ```
 
-## S06  (88 cut frames -> 90 generated; pictures: hy17_face_front.png, hy17_face_34.png, hy17_sing.png, hy17_body.png)
+## S06  (88 cut frames -> 90 generated; pictures: hy17_face_front.png, hy17_face_34.png, hy17_body.png)
 
 ```text
 subject_definitions:
-<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. <Picture 3> shows her face singing with the mouth open. Her long straight black hair in a low ponytail and her white cotton school blouse with the sleeves pushed up, navy box-pleat school skirt and flat black school shoes come from <Picture 4>.
+<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. Her long straight black hair in a low ponytail and her white cotton school blouse with the sleeves pushed up, navy box-pleat school skirt and flat black school shoes come from <Picture 3>.
 <Subject 2> is the location: an old Taipei apartment block and its covered arcade: iron-grille balconies with air-conditioner boxes and hanging laundry, rooftop water tanks, parked scooters, tiled walls, wet pavement, illegible neon; Uncle Hai's corner is a small triangular plaza with one streetlamp, a shuttered shop and a wooden stool.
 
 summary:
@@ -293,7 +293,7 @@ A slow Argentine tango: bandoneon, piano, double bass and strings with a wordles
 ```text
 subject_definitions:
 <Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. <Picture 3> shows her face singing with the mouth open. Her long straight black hair in a low ponytail and her white cotton school blouse with the sleeves pushed up, navy box-pleat school skirt and flat black school shoes come from <Picture 4>.
-<Subject 2> is Uncle Hai, a 62-year-old Taiwanese man. His face is exactly the face in <Picture 5> (front close-up) and <Picture 6> (three-quarter close-up): a lined, weathered brown face, short grey-white hair, light grey stubble, heavy-lidded eyes and a thin pale scar across his throat. His lean build with a straight back and his dark red wool scarf, worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes and the battered black bandoneon with mother-of-pearl buttons come from <Picture 7>.
+<Subject 2> is Uncle Hai, a 62-year-old Taiwanese man. His face is exactly the face in <Picture 5> (front close-up) and <Picture 6> (three-quarter close-up): a lined, weathered brown face, short grey-white hair, light grey stubble, heavy-lidded eyes and a thin pale scar across his throat. His lean build with a straight back and his dark red wool scarf, worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes and his battered black bandoneon: a square button instrument held between both hands, two small black wooden end boxes covered in rows of mother-of-pearl buttons, with a folded black bellows between them come from <Picture 7>.
 <Subject 3> is the location: a Taipei pedestrian underpass at night: a long tiled corridor under fluorescent tubes, a wide staircase with rain running down the steps, a big ventilation fan grille, one corner with a wooden stool, an open instrument case and a small amber clip lamp.
 
 summary:
@@ -306,7 +306,7 @@ retention_analysis:
 
 detailed_description:
 The target video is real live-action feature-film footage, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9.
-[Shot 1] A wide shot, 35 mm lens, from behind, centred on the corridor's vanishing point, camera at her eye level; the camera is locked off. In this shot: <Subject 1>, the 17-year-old woman with the face of <Picture 1>, the small mole below her left eye, her low black ponytail and white school blouse; <Subject 2>, the 62-year-old man with the face of <Picture 5>, the thin pale scar across his throat, his red wool scarf, navy windbreaker and battered black bandoneon. A nearly empty Taipei pedestrian underpass at night, a big ventilation fan turning in the foreground; from behind, the girl stands on the mid-landing of the stairs, half hidden by the rail, a trash bag at her feet, and sings softly down the long tiled corridor; far away at the corridor's end an old man sits beside an instrument case.
+[Shot 1] A wide shot, 35 mm lens, from behind, centred on the corridor's vanishing point, camera at her eye level; the camera is locked off. In this shot: <Subject 1>, the 17-year-old woman with the face of <Picture 1>, the small mole below her left eye, her low black ponytail and white school blouse; <Subject 2>, the 62-year-old man with the face of <Picture 5>, the thin pale scar across his throat, his red wool scarf, navy windbreaker and square black button bandoneon with mother-of-pearl buttons. A nearly empty Taipei pedestrian underpass at night, a big ventilation fan turning in the foreground; from behind, the girl stands on the mid-landing of the stairs, half hidden by the rail, a trash bag at her feet, and sings softly down the long tiled corridor; far away at the corridor's end an old man sits beside an instrument case.
 The tiny far figure is Uncle Hai.
 Time of day: night. Palette: fluorescent white-green, blue, one far amber pool.
 Lighting: Cold fluorescent tubes; a blue night slab down the stairs; one amber pool far at the end.
@@ -326,7 +326,7 @@ A slow Argentine tango: bandoneon, piano, double bass and strings with a wordles
 
 ```text
 subject_definitions:
-<Subject 1> is Uncle Hai, a 62-year-old Taiwanese man. His face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): a lined, weathered brown face, short grey-white hair, light grey stubble, heavy-lidded eyes and a thin pale scar across his throat. His lean build with a straight back and his dark red wool scarf, worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes and the battered black bandoneon with mother-of-pearl buttons come from <Picture 3>.
+<Subject 1> is Uncle Hai, a 62-year-old Taiwanese man. His face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): a lined, weathered brown face, short grey-white hair, light grey stubble, heavy-lidded eyes and a thin pale scar across his throat. His lean build with a straight back and his dark red wool scarf, worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes and his battered black bandoneon: a square button instrument held between both hands, two small black wooden end boxes covered in rows of mother-of-pearl buttons, with a folded black bellows between them come from <Picture 3>.
 <Subject 2> is the location: a Taipei pedestrian underpass at night: a long tiled corridor under fluorescent tubes, a wide staircase with rain running down the steps, a big ventilation fan grille, one corner with a wooden stool, an open instrument case and a small amber clip lamp.
 
 summary:
@@ -338,7 +338,7 @@ retention_analysis:
 
 detailed_description:
 The target video is real live-action feature-film footage, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9.
-[Shot 1] A medium close shot, 85 mm lens, three-quarter on his hands and profile, camera at his seated eye level; camera move: slow dolly in. In this shot: <Subject 1>, the 62-year-old man with the face of <Picture 1>, the thin pale scar across his throat, his red wool scarf, navy windbreaker and battered black bandoneon. Slow push in on Uncle Hai at the far end of the underpass corridor: his hands stop on the latches of his instrument case; he lifts his head, listening; his hand goes into the case and presses the red button of an old cassette recorder; the reels turn and a tiny red light comes on.
+[Shot 1] A medium close shot, 85 mm lens, three-quarter on his hands and profile, camera at his seated eye level; camera move: slow dolly in. In this shot: <Subject 1>, the 62-year-old man with the face of <Picture 1>, the thin pale scar across his throat, his red wool scarf, navy windbreaker and square black button bandoneon with mother-of-pearl buttons. Slow push in on Uncle Hai at the far end of the underpass corridor: his hands stop on the latches of his instrument case; he lifts his head, listening; his hand goes into the case and presses the red button of an old cassette recorder; the reels turn and a tiny red light comes on.
 Time of day: night. Palette: amber, charcoal, one red point.
 Lighting: Amber clip lamp as his key; cold fluorescent behind; the recorder's red light.
 Atmosphere: haze.
@@ -416,12 +416,12 @@ non_diegetic_music:
 A slow Argentine tango: bandoneon, piano, double bass and strings with a wordless female vocalise, slow tempo with sudden swells.
 ```
 
-## S14  (92 cut frames -> 107 generated; pictures: hy17_face_front.png, hy17_face_34.png, hy17_sing.png, hy17_body.png, hai_face_front.png, hai_face_34.png, hai_body.png)
+## S14  (92 cut frames -> 107 generated; pictures: hy17_face_front.png, hy17_face_34.png, hy17_body.png, hai_face_front.png, hai_face_34.png, hai_body.png)
 
 ```text
 subject_definitions:
-<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. <Picture 3> shows her face singing with the mouth open. Her long straight black hair in a low ponytail and her white cotton school blouse with the sleeves pushed up, navy box-pleat school skirt and flat black school shoes come from <Picture 4>.
-<Subject 2> is Uncle Hai, a 62-year-old Taiwanese man. His face is exactly the face in <Picture 5> (front close-up) and <Picture 6> (three-quarter close-up): a lined, weathered brown face, short grey-white hair, light grey stubble, heavy-lidded eyes and a thin pale scar across his throat. His lean build with a straight back and his dark red wool scarf, worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes and the battered black bandoneon with mother-of-pearl buttons come from <Picture 7>.
+<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. Her long straight black hair in a low ponytail and her white cotton school blouse with the sleeves pushed up, navy box-pleat school skirt and flat black school shoes come from <Picture 3>.
+<Subject 2> is Uncle Hai, a 62-year-old Taiwanese man. His face is exactly the face in <Picture 4> (front close-up) and <Picture 5> (three-quarter close-up): a lined, weathered brown face, short grey-white hair, light grey stubble, heavy-lidded eyes and a thin pale scar across his throat. His lean build with a straight back and his dark red wool scarf, worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes and his battered black bandoneon: a square button instrument held between both hands, two small black wooden end boxes covered in rows of mother-of-pearl buttons, with a folded black bellows between them come from <Picture 6>.
 <Subject 3> is the location: a Taipei pedestrian underpass at night: a long tiled corridor under fluorescent tubes, a wide staircase with rain running down the steps, a big ventilation fan grille, one corner with a wooden stool, an open instrument case and a small amber clip lamp.
 
 summary:
@@ -429,12 +429,12 @@ summary:
 
 retention_analysis:
 <Subject 1> (appears in [Shot 1]): fully_preserved - her face from <Picture 1> and <Picture 2>, the small mole below her left eye, her long straight black hair in a low ponytail and her white cotton school blouse with the sleeves pushed up, navy box-pleat school skirt are retained exactly.
-<Subject 2> (appears in [Shot 1]): fully_preserved - his face from <Picture 5> and <Picture 6>, the thin pale scar across his throat, his lean build with a straight back and his dark red wool scarf, worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes are retained exactly.
+<Subject 2> (appears in [Shot 1]): fully_preserved - his face from <Picture 4> and <Picture 5>, the thin pale scar across his throat, his lean build with a straight back and his dark red wool scarf, worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes are retained exactly.
 <Subject 3> (appears in [Shot 1]): weak_reference - the location as described.
 
 detailed_description:
 The target video is real live-action feature-film footage, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9.
-[Shot 1] A wide shot, 35 mm lens, low, from his corner up the stairs, camera at his seated eye level; the camera is locked off. In this shot: <Subject 1>, the 17-year-old woman with the face of <Picture 1>, the small mole below her left eye, her low black ponytail and white school blouse; <Subject 2>, the 62-year-old man with the face of <Picture 5>, the thin pale scar across his throat, his red wool scarf, navy windbreaker and battered black bandoneon. Wide from the corridor floor looking up the stairs: the girl hurries up the stairs right to left with the trash bag and is gone; in the soft foreground Uncle Hai has turned on his stool and watches the empty stairs, his hand on the recorder.
+[Shot 1] A wide shot, 35 mm lens, low, from his corner up the stairs, camera at his seated eye level; the camera is locked off. In this shot: <Subject 1>, the 17-year-old woman with the face of <Picture 1>, the small mole below her left eye, her low black ponytail and white school blouse; <Subject 2>, the 62-year-old man with the face of <Picture 4>, the thin pale scar across his throat, his red wool scarf, navy windbreaker and square black button bandoneon with mother-of-pearl buttons. Wide from the corridor floor looking up the stairs: the girl hurries up the stairs right to left with the trash bag and is gone; in the soft foreground Uncle Hai has turned on his stool and watches the empty stairs, his hand on the recorder.
 Time of day: night. Palette: amber FG, white-green, blue.
 Lighting: His amber lamp in FG; fluorescent corridor; blue stair slab.
 Atmosphere: haze.
@@ -449,11 +449,11 @@ non_diegetic_music:
 A slow Argentine tango: bandoneon, piano, double bass and strings with a wordless female vocalise, slow tempo with sudden swells.
 ```
 
-## S15  (98 cut frames -> 107 generated; pictures: hy17_face_front.png, hy17_face_34.png, hy17_sing.png, hy17_body.png)
+## S15  (98 cut frames -> 107 generated; pictures: hy17_face_front.png, hy17_face_34.png, hy17_body.png)
 
 ```text
 subject_definitions:
-<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. <Picture 3> shows her face singing with the mouth open. Her long straight black hair in a low ponytail and her white cotton school blouse with the sleeves pushed up, navy box-pleat school skirt and flat black school shoes come from <Picture 4>.
+<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. Her long straight black hair in a low ponytail and her white cotton school blouse with the sleeves pushed up, navy box-pleat school skirt and flat black school shoes come from <Picture 3>.
 <Subject 2> is the location: a small old Taipei apartment: a dinner table under a cold fluorescent ring light, a rice cooker, a narrow hallway, a study desk with a white LED desk lamp and stacks of workbooks, an iron-grille window; a cramped kitchen with a steel sink and a range hood with one small warm bulb.
 
 summary:
@@ -481,12 +481,12 @@ non_diegetic_music:
 A slow Argentine tango: bandoneon, piano, double bass and strings with a wordless female vocalise, slow tempo with sudden swells.
 ```
 
-## S16  (109 cut frames -> 124 generated; pictures: hy17_face_front.png, hy17_face_34.png, hy17_sing.png, hy17_body.png, mother_face_front.png, mother_body.png)
+## S16  (109 cut frames -> 124 generated; pictures: hy17_face_front.png, hy17_face_34.png, hy17_body.png, mother_face_front.png, mother_body.png)
 
 ```text
 subject_definitions:
-<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. <Picture 3> shows her face singing with the mouth open. Her long straight black hair in a low ponytail and her white cotton school blouse with the sleeves pushed up, navy box-pleat school skirt and flat black school shoes come from <Picture 4>.
-<Subject 2> is Mrs. Lin, Hsiao-yun's mother, a 52-year-old Taiwanese woman. Her face is exactly the face in <Picture 5> (front close-up): a small woman with a tired, kind face. Her short permed black hair and her plain pale-blue apron over a grey cardigan come from <Picture 6>.
+<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. Her long straight black hair in a low ponytail and her white cotton school blouse with the sleeves pushed up, navy box-pleat school skirt and flat black school shoes come from <Picture 3>.
+<Subject 2> is Mrs. Lin, Hsiao-yun's mother, a 52-year-old Taiwanese woman. Her face is exactly the face in <Picture 4> (front close-up): a small woman with a tired, kind face. Her short permed black hair and her plain pale-blue apron over a grey cardigan come from <Picture 5>.
 <Subject 3> is the location: a small old Taipei apartment: a dinner table under a cold fluorescent ring light, a rice cooker, a narrow hallway, a study desk with a white LED desk lamp and stacks of workbooks, an iron-grille window; a cramped kitchen with a steel sink and a range hood with one small warm bulb.
 
 summary:
@@ -494,12 +494,12 @@ summary:
 
 retention_analysis:
 <Subject 1> (appears in [Shot 1]): fully_preserved - her face from <Picture 1> and <Picture 2>, the small mole below her left eye, her long straight black hair in a low ponytail and her white cotton school blouse with the sleeves pushed up, navy box-pleat school skirt are retained exactly.
-<Subject 2> (appears in [Shot 1]): fully_preserved - her face from <Picture 5>, her tired, kind face, her short permed black hair and her plain pale-blue apron over a grey cardigan are retained exactly.
+<Subject 2> (appears in [Shot 1]): fully_preserved - her face from <Picture 4>, her tired, kind face, her short permed black hair and her plain pale-blue apron over a grey cardigan are retained exactly.
 <Subject 3> (appears in [Shot 1]): weak_reference - the location as described.
 
 detailed_description:
 The target video is real live-action feature-film footage, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9.
-[Shot 1] A medium shot, 50 mm lens, frontal two-shot, camera at eye level; the camera is locked off. In this shot: <Subject 1>, the 17-year-old woman with the face of <Picture 1>, the small mole below her left eye, her low black ponytail and white school blouse; <Subject 2>, the 52-year-old woman with the face of <Picture 5>, her tired, kind face, her short permed hair and pale-blue apron. Medium two-shot at eye level: the mother comes in with a thermos of soup, sets it on the desk and notices the flyer's corner under the workbook; she draws it out, looks at it, looks at her daughter, who does not look up; she folds the flyer smaller and puts it in her own apron pocket.
+[Shot 1] A medium shot, 50 mm lens, frontal two-shot, camera at eye level; the camera is locked off. In this shot: <Subject 1>, the 17-year-old woman with the face of <Picture 1>, the small mole below her left eye, her low black ponytail and white school blouse; <Subject 2>, the 52-year-old woman with the face of <Picture 4>, her tired, kind face, her short permed hair and pale-blue apron. Medium two-shot at eye level: the mother comes in with a thermos of soup, sets it on the desk and notices the flyer's corner under the workbook; she draws it out, looks at it, looks at her daughter, who does not look up; she folds the flyer smaller and puts it in her own apron pocket.
 Time of day: night. Palette: cold white, grey, steel.
 Lighting: Cold desk lamp; the thermos catches it; the mother half in darkness.
 Atmosphere: steam from the thermos.
@@ -514,12 +514,12 @@ non_diegetic_music:
 A slow Argentine tango: bandoneon, piano, double bass and strings with a wordless female vocalise, slow tempo with sudden swells.
 ```
 
-## S17  (107 cut frames -> 107 generated; pictures: hy17_face_front.png, hy17_face_34.png, hy17_sing.png, hy17_body.png, father_face_front.png, father_body.png)
+## S17  (107 cut frames -> 107 generated; pictures: hy17_face_front.png, hy17_face_34.png, hy17_body.png, father_face_front.png, father_body.png)
 
 ```text
 subject_definitions:
-<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. <Picture 3> shows her face singing with the mouth open. Her long straight black hair in a low ponytail and her white cotton school blouse with the sleeves pushed up, navy box-pleat school skirt and flat black school shoes come from <Picture 4>.
-<Subject 2> is Mr. Lin, Hsiao-yun's father, a 54-year-old Taiwanese man. His face is exactly the face in <Picture 5> (front close-up): a stocky man with a broad face. His thinning hair combed back, reading glasses pushed up on his forehead and his white singlet under an open plain olive shirt come from <Picture 6>.
+<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. Her long straight black hair in a low ponytail and her white cotton school blouse with the sleeves pushed up, navy box-pleat school skirt and flat black school shoes come from <Picture 3>.
+<Subject 2> is Mr. Lin, Hsiao-yun's father, a 54-year-old Taiwanese man. His face is exactly the face in <Picture 4> (front close-up): a stocky man with a broad face. His thinning hair combed back, reading glasses pushed up on his forehead and his white singlet under an open plain olive shirt come from <Picture 5>.
 <Subject 3> is the location: a small old Taipei apartment: a dinner table under a cold fluorescent ring light, a rice cooker, a narrow hallway, a study desk with a white LED desk lamp and stacks of workbooks, an iron-grille window; a cramped kitchen with a steel sink and a range hood with one small warm bulb.
 
 summary:
@@ -527,12 +527,12 @@ summary:
 
 retention_analysis:
 <Subject 1> (appears in [Shot 1]): fully_preserved - her face from <Picture 1> and <Picture 2>, the small mole below her left eye, her long straight black hair in a low ponytail and her white cotton school blouse with the sleeves pushed up, navy box-pleat school skirt are retained exactly.
-<Subject 2> (appears in [Shot 1]): fully_preserved - his face from <Picture 5>, his reading glasses pushed up on his forehead, his thinning hair combed back, reading glasses pushed up on his forehead and his white singlet under an open plain olive shirt are retained exactly.
+<Subject 2> (appears in [Shot 1]): fully_preserved - his face from <Picture 4>, his reading glasses pushed up on his forehead, his thinning hair combed back, reading glasses pushed up on his forehead and his white singlet under an open plain olive shirt are retained exactly.
 <Subject 3> (appears in [Shot 1]): weak_reference - the location as described.
 
 detailed_description:
 The target video is real live-action feature-film footage, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9.
-[Shot 1] A medium wide shot, 35 mm lens, three-quarter along the hallway, camera at eye level; the camera is locked off. In this shot: <Subject 1>, the 17-year-old woman with the face of <Picture 1>, the small mole below her left eye, her low black ponytail and white school blouse; <Subject 2>, the 54-year-old man with the face of <Picture 5>, his reading glasses pushed up on his forehead, his reading glasses on his forehead and open olive shirt. From the hallway: the father asleep at the dinner table over the tuition envelope, glasses on his forehead, phone face-down; the girl, jacket on and shoes in hand, comes along the hallway, stops beside him, reaches up and switches off the fluorescent light above him, and goes on toward the door.
+[Shot 1] A medium wide shot, 35 mm lens, three-quarter along the hallway, camera at eye level; the camera is locked off. In this shot: <Subject 1>, the 17-year-old woman with the face of <Picture 1>, the small mole below her left eye, her low black ponytail and white school blouse; <Subject 2>, the 54-year-old man with the face of <Picture 4>, his reading glasses pushed up on his forehead, his reading glasses on his forehead and open olive shirt. From the hallway: the father asleep at the dinner table over the tuition envelope, glasses on his forehead, phone face-down; the girl, jacket on and shoes in hand, comes along the hallway, stops beside him, reaches up and switches off the fluorescent light above him, and goes on toward the door.
 Time of day: night. Palette: green-white to near black, one orange point.
 Lighting: Fluorescent ring over the table, then off; the hallway's cold spill; the rice-cooker pilot light stays.
 Atmosphere: none.
@@ -547,11 +547,11 @@ non_diegetic_music:
 A slow Argentine tango: bandoneon, piano, double bass and strings with a wordless female vocalise, slow tempo with sudden swells.
 ```
 
-## S18  (96 cut frames -> 107 generated; pictures: hy17_face_front.png, hy17_face_34.png, hy17_sing.png, hy17_body.png)
+## S18  (96 cut frames -> 107 generated; pictures: hy17_face_front.png, hy17_face_34.png, hy17_body.png)
 
 ```text
 subject_definitions:
-<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. <Picture 3> shows her face singing with the mouth open. Her long straight black hair in a low ponytail and her white cotton school blouse with the sleeves pushed up, navy box-pleat school skirt and flat black school shoes come from <Picture 4>.
+<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. Her long straight black hair in a low ponytail and her white cotton school blouse with the sleeves pushed up, navy box-pleat school skirt and flat black school shoes come from <Picture 3>.
 <Subject 2> is the location: a small old Taipei apartment: a dinner table under a cold fluorescent ring light, a rice cooker, a narrow hallway, a study desk with a white LED desk lamp and stacks of workbooks, an iron-grille window; a cramped kitchen with a steel sink and a range hood with one small warm bulb.
 
 summary:
@@ -578,11 +578,11 @@ non_diegetic_music:
 A slow Argentine tango: bandoneon, piano, double bass and strings with a wordless female vocalise, slow tempo with sudden swells.
 ```
 
-## S19  (71 cut frames -> 73 generated; pictures: hy17_face_front.png, hy17_face_34.png, hy17_sing.png, hy17_body.png)
+## S19  (71 cut frames -> 73 generated; pictures: hy17_face_front.png, hy17_face_34.png, hy17_body.png)
 
 ```text
 subject_definitions:
-<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. <Picture 3> shows her face singing with the mouth open. Her long straight black hair in a low ponytail and her white cotton school blouse with the sleeves pushed up, navy box-pleat school skirt and flat black school shoes come from <Picture 4>.
+<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. Her long straight black hair in a low ponytail and her white cotton school blouse with the sleeves pushed up, navy box-pleat school skirt and flat black school shoes come from <Picture 3>.
 <Subject 2> is the location: an old Taipei apartment block and its covered arcade: iron-grille balconies with air-conditioner boxes and hanging laundry, rooftop water tanks, parked scooters, tiled walls, wet pavement, illegible neon; Uncle Hai's corner is a small triangular plaza with one streetlamp, a shuttered shop and a wooden stool.
 
 summary:
@@ -640,11 +640,11 @@ non_diegetic_music:
 A slow Argentine tango: bandoneon, piano, double bass and strings with a wordless female vocalise, slow tempo with sudden swells.
 ```
 
-## S21  (93 cut frames -> 107 generated; pictures: hy17club_face_front.png, hy17club_face_34.png, hy17club_sing.png, hy17club_body.png)
+## S21  (93 cut frames -> 107 generated; pictures: hy17club_face_front.png, hy17club_face_34.png, hy17club_body.png)
 
 ```text
 subject_definitions:
-<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. <Picture 3> shows her face singing with the mouth open. Her long straight black hair worn down past her shoulders and her plain dark green sleeveless knee-length dress with a small keyhole neckline and black ballet flats come from <Picture 4>.
+<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. Her long straight black hair worn down past her shoulders and her plain dark green sleeveless knee-length dress with a small keyhole neckline and black ballet flats come from <Picture 3>.
 <Subject 2> is the location: a basement livehouse in Taipei: a tiny low-ceilinged stage with a microphone stand, a brick wall, string lights, one hard white spotlight, about twenty people at small tables lit by phone screens, a pianist and a cellist at the stage edge.
 
 summary:
@@ -672,11 +672,11 @@ non_diegetic_music:
 A slow Argentine tango: bandoneon, piano, double bass and strings with a wordless female vocalise, slow tempo with sudden swells.
 ```
 
-## S22  (115 cut frames -> 124 generated; pictures: hy17club_face_front.png, hy17club_face_34.png, hy17club_sing.png, hy17club_body.png)
+## S22  (115 cut frames -> 124 generated; pictures: hy17club_face_front.png, hy17club_face_34.png, hy17club_body.png)
 
 ```text
 subject_definitions:
-<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. <Picture 3> shows her face singing with the mouth open. Her long straight black hair worn down past her shoulders and her plain dark green sleeveless knee-length dress with a small keyhole neckline and black ballet flats come from <Picture 4>.
+<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. Her long straight black hair worn down past her shoulders and her plain dark green sleeveless knee-length dress with a small keyhole neckline and black ballet flats come from <Picture 3>.
 <Subject 2> is the location: a basement livehouse in Taipei: a tiny low-ceilinged stage with a microphone stand, a brick wall, string lights, one hard white spotlight, about twenty people at small tables lit by phone screens, a pianist and a cellist at the stage edge.
 
 summary:
@@ -919,11 +919,11 @@ non_diegetic_music:
 A slow Argentine tango: bandoneon, piano, double bass and strings with a wordless female vocalise, slow tempo with sudden swells.
 ```
 
-## N01  (42 cut frames -> 56 generated; pictures: hy17club_face_front.png, hy17club_face_34.png, hy17club_sing.png, hy17club_body.png)
+## N01  (42 cut frames -> 56 generated; pictures: hy17club_face_front.png, hy17club_face_34.png, hy17club_body.png)
 
 ```text
 subject_definitions:
-<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. <Picture 3> shows her face singing with the mouth open. Her long straight black hair worn down past her shoulders and her plain dark green sleeveless knee-length dress with a small keyhole neckline and black ballet flats come from <Picture 4>.
+<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. Her long straight black hair worn down past her shoulders and her plain dark green sleeveless knee-length dress with a small keyhole neckline and black ballet flats come from <Picture 3>.
 <Subject 2> is the location: a basement livehouse in Taipei: a tiny low-ceilinged stage with a microphone stand, a brick wall, string lights, one hard white spotlight, about twenty people at small tables lit by phone screens, a pianist and a cellist at the stage edge.
 
 summary:
@@ -951,11 +951,11 @@ non_diegetic_music:
 A slow Argentine tango: bandoneon, piano, double bass and strings with a wordless female vocalise, slow tempo with sudden swells.
 ```
 
-## N02  (74 cut frames -> 90 generated; pictures: hy17club_face_front.png, hy17club_face_34.png, hy17club_sing.png, hy17club_body.png)
+## N02  (74 cut frames -> 90 generated; pictures: hy17club_face_front.png, hy17club_face_34.png, hy17club_body.png)
 
 ```text
 subject_definitions:
-<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. <Picture 3> shows her face singing with the mouth open. Her long straight black hair worn down past her shoulders and her plain dark green sleeveless knee-length dress with a small keyhole neckline and black ballet flats come from <Picture 4>.
+<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. Her long straight black hair worn down past her shoulders and her plain dark green sleeveless knee-length dress with a small keyhole neckline and black ballet flats come from <Picture 3>.
 <Subject 2> is the location: a basement livehouse in Taipei: a tiny low-ceilinged stage with a microphone stand, a brick wall, string lights, one hard white spotlight, about twenty people at small tables lit by phone screens, a pianist and a cellist at the stage edge.
 
 summary:
@@ -982,11 +982,11 @@ non_diegetic_music:
 A slow Argentine tango: bandoneon, piano, double bass and strings with a wordless female vocalise, slow tempo with sudden swells.
 ```
 
-## N03  (163 cut frames -> 175 generated; pictures: hy17club_face_front.png, hy17club_face_34.png, hy17club_sing.png, hy17club_body.png)
+## N03  (163 cut frames -> 175 generated; pictures: hy17club_face_front.png, hy17club_face_34.png, hy17club_body.png)
 
 ```text
 subject_definitions:
-<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. <Picture 3> shows her face singing with the mouth open. Her long straight black hair worn down past her shoulders and her plain dark green sleeveless knee-length dress with a small keyhole neckline and black ballet flats come from <Picture 4>.
+<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. Her long straight black hair worn down past her shoulders and her plain dark green sleeveless knee-length dress with a small keyhole neckline and black ballet flats come from <Picture 3>.
 <Subject 2> is the location: an old Taipei apartment block and its covered arcade: iron-grille balconies with air-conditioner boxes and hanging laundry, rooftop water tanks, parked scooters, tiled walls, wet pavement, illegible neon; Uncle Hai's corner is a small triangular plaza with one streetlamp, a shuttered shop and a wooden stool.
 
 summary:
@@ -1013,12 +1013,12 @@ non_diegetic_music:
 A slow Argentine tango: bandoneon, piano, double bass and strings with a wordless female vocalise, slow tempo with sudden swells.
 ```
 
-## N04  (57 cut frames -> 73 generated; pictures: hy17club_face_front.png, hy17club_face_34.png, hy17club_sing.png, hy17club_body.png, hai_face_front.png, hai_face_34.png, hai_body.png)
+## N04  (57 cut frames -> 73 generated; pictures: hy17club_face_front.png, hy17club_face_34.png, hy17club_body.png, hai_face_front.png, hai_face_34.png, hai_body.png)
 
 ```text
 subject_definitions:
-<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. <Picture 3> shows her face singing with the mouth open. Her long straight black hair worn down past her shoulders and her plain dark green sleeveless knee-length dress with a small keyhole neckline and black ballet flats come from <Picture 4>.
-<Subject 2> is Uncle Hai, a 62-year-old Taiwanese man. His face is exactly the face in <Picture 5> (front close-up) and <Picture 6> (three-quarter close-up): a lined, weathered brown face, short grey-white hair, light grey stubble, heavy-lidded eyes and a thin pale scar across his throat. His lean build with a straight back and his dark red wool scarf, worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes and the battered black bandoneon with mother-of-pearl buttons come from <Picture 7>.
+<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. Her long straight black hair worn down past her shoulders and her plain dark green sleeveless knee-length dress with a small keyhole neckline and black ballet flats come from <Picture 3>.
+<Subject 2> is Uncle Hai, a 62-year-old Taiwanese man. His face is exactly the face in <Picture 4> (front close-up) and <Picture 5> (three-quarter close-up): a lined, weathered brown face, short grey-white hair, light grey stubble, heavy-lidded eyes and a thin pale scar across his throat. His lean build with a straight back and his dark red wool scarf, worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes and his battered black bandoneon: a square button instrument held between both hands, two small black wooden end boxes covered in rows of mother-of-pearl buttons, with a folded black bellows between them come from <Picture 6>.
 <Subject 3> is the location: an old Taipei apartment block and its covered arcade: iron-grille balconies with air-conditioner boxes and hanging laundry, rooftop water tanks, parked scooters, tiled walls, wet pavement, illegible neon; Uncle Hai's corner is a small triangular plaza with one streetlamp, a shuttered shop and a wooden stool.
 
 summary:
@@ -1026,12 +1026,12 @@ summary:
 
 retention_analysis:
 <Subject 1> (appears in [Shot 1]): fully_preserved - her face from <Picture 1> and <Picture 2>, the small mole below her left eye, her long straight black hair worn down past her shoulders and her plain dark green sleeveless knee-length dress with a small keyhole neckline are retained exactly.
-<Subject 2> (appears in [Shot 1]): fully_preserved - his face from <Picture 5> and <Picture 6>, the thin pale scar across his throat, his lean build with a straight back and his dark red wool scarf, worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes are retained exactly.
+<Subject 2> (appears in [Shot 1]): fully_preserved - his face from <Picture 4> and <Picture 5>, the thin pale scar across his throat, his lean build with a straight back and his dark red wool scarf, worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes are retained exactly.
 <Subject 3> (appears in [Shot 1]): weak_reference - the location as described.
 
 detailed_description:
 The target video is real live-action feature-film footage, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9.
-[Shot 1] A wide shot, 35 mm lens, frontal from the plaza, slightly low, camera at knee height; the camera is locked off. In this shot: <Subject 1>, the 17-year-old woman with the face of <Picture 1>, the small mole below her left eye, her long loose black hair and the plain dark green sleeveless dress; <Subject 2>, the 62-year-old man with the face of <Picture 5>, the thin pale scar across his throat, his red wool scarf, navy windbreaker and battered black bandoneon. Low wide from the plaza where the arcade meets a side street: Uncle Hai stands under the streetlamp with his bandoneon strapped on, playing softly over a cassette recorder in his open case on a stool; a few people under umbrellas listen. He turns at the sound of running; she rounds the pillar at speed and slams into his shoulder; he staggers but keeps the bandoneon; the stool and case go over, the recorder tumbles onto the wet pavement, a postcard slides face up into a puddle, and she goes down on her knees. The listeners do not move.
+[Shot 1] A wide shot, 35 mm lens, frontal from the plaza, slightly low, camera at knee height; the camera is locked off. In this shot: <Subject 1>, the 17-year-old woman with the face of <Picture 1>, the small mole below her left eye, her long loose black hair and the plain dark green sleeveless dress; <Subject 2>, the 62-year-old man with the face of <Picture 4>, the thin pale scar across his throat, his red wool scarf, navy windbreaker and square black button bandoneon with mother-of-pearl buttons. Low wide from the plaza where the arcade meets a side street: Uncle Hai stands under the streetlamp with his bandoneon strapped on, playing softly over a cassette recorder in his open case on a stool; a few people under umbrellas listen. He turns at the sound of running; she rounds the pillar at speed and slams into his shoulder; he staggers but keeps the bandoneon; the stool and case go over, the recorder tumbles onto the wet pavement, a postcard slides face up into a puddle, and she goes down on her knees. The listeners do not move.
 The umbrella figures are real passers-by at night in the rain.
 Time of day: night, rain. Palette: amber pool, wet black, teal edge.
 Lighting: One streetlamp as an amber pool in rain; the shop's illegible neon buzzes behind; cold neon beyond the pillar.
@@ -1047,12 +1047,12 @@ non_diegetic_music:
 A slow Argentine tango: bandoneon, piano, double bass and strings with a wordless female vocalise, slow tempo with sudden swells.
 ```
 
-## N05  (91 cut frames -> 107 generated; pictures: hy17club_face_front.png, hy17club_face_34.png, hy17club_sing.png, hy17club_body.png, hai_face_front.png, hai_face_34.png, hai_body.png)
+## N05  (91 cut frames -> 107 generated; pictures: hy17club_face_front.png, hy17club_face_34.png, hy17club_body.png, hy17club_back.png, hai_face_front.png, hai_face_34.png, hai_body.png)
 
 ```text
 subject_definitions:
-<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. <Picture 3> shows her face singing with the mouth open. Her long straight black hair worn down past her shoulders and her plain dark green sleeveless knee-length dress with a small keyhole neckline and black ballet flats come from <Picture 4>.
-<Subject 2> is Uncle Hai, a 62-year-old Taiwanese man. His face is exactly the face in <Picture 5> (front close-up) and <Picture 6> (three-quarter close-up): a lined, weathered brown face, short grey-white hair, light grey stubble, heavy-lidded eyes and a thin pale scar across his throat. His lean build with a straight back and his dark red wool scarf, worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes and the battered black bandoneon with mother-of-pearl buttons come from <Picture 7>.
+<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. <Picture 4> shows her from behind: the back of the head, the hair and the outfit. Her long straight black hair worn down past her shoulders and her plain dark green sleeveless knee-length dress with a small keyhole neckline and black ballet flats come from <Picture 3>.
+<Subject 2> is Uncle Hai, a 62-year-old Taiwanese man. His face is exactly the face in <Picture 5> (front close-up) and <Picture 6> (three-quarter close-up): a lined, weathered brown face, short grey-white hair, light grey stubble, heavy-lidded eyes and a thin pale scar across his throat. His lean build with a straight back and his dark red wool scarf, worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes and his battered black bandoneon: a square button instrument held between both hands, two small black wooden end boxes covered in rows of mother-of-pearl buttons, with a folded black bellows between them come from <Picture 7>.
 <Subject 3> is the location: an old Taipei apartment block and its covered arcade: iron-grille balconies with air-conditioner boxes and hanging laundry, rooftop water tanks, parked scooters, tiled walls, wet pavement, illegible neon; Uncle Hai's corner is a small triangular plaza with one streetlamp, a shuttered shop and a wooden stool.
 
 summary:
@@ -1065,7 +1065,7 @@ retention_analysis:
 
 detailed_description:
 The target video is real live-action feature-film footage, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9.
-[Shot 1] A medium shot, 50 mm lens, over her shoulder, low, camera at her kneeling eye level; the camera is locked off. In this shot: <Subject 1>, the 17-year-old woman with the face of <Picture 1>, the small mole below her left eye, her long loose black hair and the plain dark green sleeveless dress; <Subject 2>, the 62-year-old man with the face of <Picture 5>, the thin pale scar across his throat, his red wool scarf, navy windbreaker and battered black bandoneon. Over her shoulder from behind, low: she kneels on the wet pavement; in front of her the postcard of a grand theatre lies face up in a puddle beside the fallen recorder; Uncle Hai crouches to her eye level, picks up the recorder and taps it once with a finger.
+[Shot 1] A medium shot, 50 mm lens, over her shoulder, low, camera at her kneeling eye level; the camera is locked off. In this shot: <Subject 1>, the 17-year-old woman with the face of <Picture 1>, the small mole below her left eye, her long loose black hair and the plain dark green sleeveless dress; <Subject 2>, the 62-year-old man with the face of <Picture 5>, the thin pale scar across his throat, his red wool scarf, navy windbreaker and square black button bandoneon with mother-of-pearl buttons. Exactly two people are in the foreground. On the left, kneeling with her back to the camera, is <Subject 1>, the young woman: we see only the back of her head with her long straight black hair falling down her back, her bare shoulders and the back of her dark green sleeveless dress; her face is turned away from the lens toward him. On the right, crouching and facing her and the camera, is <Subject 2>, the older man with grey-white hair, the red wool scarf and the navy windbreaker. They are two different people: a young woman and an older man. Over her shoulder from behind, low: she kneels on the wet pavement; in front of her the postcard of a grand theatre lies face up in a puddle beside the fallen recorder; Uncle Hai crouches to her eye level, picks up the recorder and taps it once with a finger.
 Time of day: night, rain. Palette: amber faces, wet black, teal rim.
 Lighting: Streetlamp amber as key on both; cold neon rim from the arcade; rain lit from above.
 Atmosphere: rain, puddle rings.
@@ -1080,11 +1080,11 @@ non_diegetic_music:
 A slow Argentine tango: bandoneon, piano, double bass and strings with a wordless female vocalise, slow tempo with sudden swells.
 ```
 
-## N06  (57 cut frames -> 73 generated; pictures: hy17club_face_front.png, hy17club_face_34.png, hy17club_sing.png, hy17club_body.png)
+## N06  (57 cut frames -> 73 generated; pictures: hy17club_face_front.png, hy17club_face_34.png, hy17club_body.png)
 
 ```text
 subject_definitions:
-<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. <Picture 3> shows her face singing with the mouth open. Her long straight black hair worn down past her shoulders and her plain dark green sleeveless knee-length dress with a small keyhole neckline and black ballet flats come from <Picture 4>.
+<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. Her long straight black hair worn down past her shoulders and her plain dark green sleeveless knee-length dress with a small keyhole neckline and black ballet flats come from <Picture 3>.
 <Subject 2> is the location: an old Taipei apartment block and its covered arcade: iron-grille balconies with air-conditioner boxes and hanging laundry, rooftop water tanks, parked scooters, tiled walls, wet pavement, illegible neon; Uncle Hai's corner is a small triangular plaza with one streetlamp, a shuttered shop and a wooden stool.
 
 summary:
@@ -1115,7 +1115,7 @@ A slow Argentine tango: bandoneon, piano, double bass and strings with a wordles
 
 ```text
 subject_definitions:
-<Subject 1> is Uncle Hai, a 62-year-old Taiwanese man. His face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): a lined, weathered brown face, short grey-white hair, light grey stubble, heavy-lidded eyes and a thin pale scar across his throat. His lean build with a straight back and his dark red wool scarf, worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes and the battered black bandoneon with mother-of-pearl buttons come from <Picture 3>.
+<Subject 1> is Uncle Hai, a 62-year-old Taiwanese man. His face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): a lined, weathered brown face, short grey-white hair, light grey stubble, heavy-lidded eyes and a thin pale scar across his throat. His lean build with a straight back and his dark red wool scarf, worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes and his battered black bandoneon: a square button instrument held between both hands, two small black wooden end boxes covered in rows of mother-of-pearl buttons, with a folded black bellows between them come from <Picture 3>.
 <Subject 2> is the location: an old Taipei apartment block and its covered arcade: iron-grille balconies with air-conditioner boxes and hanging laundry, rooftop water tanks, parked scooters, tiled walls, wet pavement, illegible neon; Uncle Hai's corner is a small triangular plaza with one streetlamp, a shuttered shop and a wooden stool.
 
 summary:
@@ -1127,7 +1127,7 @@ retention_analysis:
 
 detailed_description:
 The target video is real live-action feature-film footage, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9.
-[Shot 1] A medium wide shot, 24 mm lens, extreme low, frontal, camera at ground level looking up; camera move: slow dolly in. In this shot: <Subject 1>, the 62-year-old man with the face of <Picture 1>, the thin pale scar across his throat, his red wool scarf, navy windbreaker and battered black bandoneon. Extreme low angle from the wet pavement: Uncle Hai rises, pulls his red scarf loose so the thin scar across his throat shows, and plays flat out, bellows stretched to their limit, eyes shut, his whole body in it; the streetlamp haloed in rain above him, his reflection in the puddles.
+[Shot 1] A medium wide shot, 24 mm lens, extreme low, frontal, camera at ground level looking up; camera move: slow dolly in. In this shot: <Subject 1>, the 62-year-old man with the face of <Picture 1>, the thin pale scar across his throat, his red wool scarf, navy windbreaker and square black button bandoneon with mother-of-pearl buttons. Extreme low angle from the wet pavement: Uncle Hai rises, pulls his red scarf loose so the thin scar across his throat shows, and plays flat out, bellows stretched to their limit, eyes shut, his whole body in it; the streetlamp haloed in rain above him, his reflection in the puddles.
 Time of day: night, rain. Palette: amber, red scarf, charcoal, wet black.
 Lighting: Streetlamp amber from directly above, rain in the cone; neon rim; the mother-of-pearl buttons catching light.
 Atmosphere: rain in the lamp cone, breath of spray off the bellows.
@@ -1142,11 +1142,11 @@ non_diegetic_music:
 A slow Argentine tango: bandoneon, piano, double bass and strings with a wordless female vocalise, slow tempo with sudden swells.
 ```
 
-## N08  (46 cut frames -> 56 generated; pictures: hy17club_face_front.png, hy17club_face_34.png, hy17club_sing.png, hy17club_body.png)
+## N08  (46 cut frames -> 56 generated; pictures: hy17club_face_front.png, hy17club_face_34.png, hy17club_body.png)
 
 ```text
 subject_definitions:
-<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. <Picture 3> shows her face singing with the mouth open. Her long straight black hair worn down past her shoulders and her plain dark green sleeveless knee-length dress with a small keyhole neckline and black ballet flats come from <Picture 4>.
+<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. Her long straight black hair worn down past her shoulders and her plain dark green sleeveless knee-length dress with a small keyhole neckline and black ballet flats come from <Picture 3>.
 <Subject 2> is the location: an old Taipei apartment block and its covered arcade: iron-grille balconies with air-conditioner boxes and hanging laundry, rooftop water tanks, parked scooters, tiled walls, wet pavement, illegible neon; Uncle Hai's corner is a small triangular plaza with one streetlamp, a shuttered shop and a wooden stool.
 
 summary:
@@ -1173,12 +1173,12 @@ non_diegetic_music:
 A slow Argentine tango: bandoneon, piano, double bass and strings with a wordless female vocalise, slow tempo with sudden swells.
 ```
 
-## N09  (36 cut frames -> 39 generated; pictures: hy17club_face_front.png, hy17club_face_34.png, hy17club_sing.png, hy17club_body.png, hai_face_front.png, hai_face_34.png, hai_body.png)
+## N09  (36 cut frames -> 39 generated; pictures: hy17club_face_front.png, hy17club_face_34.png, hy17club_body.png, hai_face_front.png, hai_face_34.png, hai_body.png)
 
 ```text
 subject_definitions:
-<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. <Picture 3> shows her face singing with the mouth open. Her long straight black hair worn down past her shoulders and her plain dark green sleeveless knee-length dress with a small keyhole neckline and black ballet flats come from <Picture 4>.
-<Subject 2> is Uncle Hai, a 62-year-old Taiwanese man. His face is exactly the face in <Picture 5> (front close-up) and <Picture 6> (three-quarter close-up): a lined, weathered brown face, short grey-white hair, light grey stubble, heavy-lidded eyes and a thin pale scar across his throat. His lean build with a straight back and his dark red wool scarf, worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes and the battered black bandoneon with mother-of-pearl buttons come from <Picture 7>.
+<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. Her long straight black hair worn down past her shoulders and her plain dark green sleeveless knee-length dress with a small keyhole neckline and black ballet flats come from <Picture 3>.
+<Subject 2> is Uncle Hai, a 62-year-old Taiwanese man. His face is exactly the face in <Picture 4> (front close-up) and <Picture 5> (three-quarter close-up): a lined, weathered brown face, short grey-white hair, light grey stubble, heavy-lidded eyes and a thin pale scar across his throat. His lean build with a straight back and his dark red wool scarf, worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes and his battered black bandoneon: a square button instrument held between both hands, two small black wooden end boxes covered in rows of mother-of-pearl buttons, with a folded black bellows between them come from <Picture 6>.
 <Subject 3> is the location: an old Taipei apartment block and its covered arcade: iron-grille balconies with air-conditioner boxes and hanging laundry, rooftop water tanks, parked scooters, tiled walls, wet pavement, illegible neon; Uncle Hai's corner is a small triangular plaza with one streetlamp, a shuttered shop and a wooden stool.
 
 summary:
@@ -1186,12 +1186,12 @@ summary:
 
 retention_analysis:
 <Subject 1> (appears in [Shot 1]): fully_preserved - her face from <Picture 1> and <Picture 2>, the small mole below her left eye, her long straight black hair worn down past her shoulders and her plain dark green sleeveless knee-length dress with a small keyhole neckline are retained exactly.
-<Subject 2> (appears in [Shot 1]): fully_preserved - his face from <Picture 5> and <Picture 6>, the thin pale scar across his throat, his lean build with a straight back and his dark red wool scarf, worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes are retained exactly.
+<Subject 2> (appears in [Shot 1]): fully_preserved - his face from <Picture 4> and <Picture 5>, the thin pale scar across his throat, his lean build with a straight back and his dark red wool scarf, worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes are retained exactly.
 <Subject 3> (appears in [Shot 1]): weak_reference - the location as described.
 
 detailed_description:
 The target video is real live-action feature-film footage, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9.
-[Shot 1] A wide shot, 35 mm lens, from behind the crowd, slightly high, camera at head height over the umbrellas; the camera is locked off. In this shot: <Subject 1>, the 17-year-old woman with the face of <Picture 1>, the small mole below her left eye, her long loose black hair and the plain dark green sleeveless dress; <Subject 2>, the 62-year-old man with the face of <Picture 5>, the thin pale scar across his throat, his red wool scarf, navy windbreaker and battered black bandoneon. Wide from behind the crowd: people with umbrellas form a ring under the streetlamp, more stepping in from the edges; Uncle Hai plays at the centre; she stands soaked at the inner edge of the ring, the only lit face, the postcard still in the puddle at her feet.
+[Shot 1] A wide shot, 35 mm lens, from behind the crowd, slightly high, camera at head height over the umbrellas; the camera is locked off. In this shot: <Subject 1>, the 17-year-old woman with the face of <Picture 1>, the small mole below her left eye, her long loose black hair and the plain dark green sleeveless dress; <Subject 2>, the 62-year-old man with the face of <Picture 4>, the thin pale scar across his throat, his red wool scarf, navy windbreaker and square black button bandoneon with mother-of-pearl buttons. Wide from behind the crowd: people with umbrellas form a ring under the streetlamp, more stepping in from the edges; Uncle Hai plays at the centre; she stands soaked at the inner edge of the ring, the only lit face, the postcard still in the puddle at her feet.
 The ring of dark figures are real people with umbrellas at night.
 Time of day: night, rain. Palette: amber ring in black, teal.
 Lighting: Streetlamp amber ring on wet ground; silhouettes black; neon beyond.
@@ -1207,12 +1207,12 @@ non_diegetic_music:
 A slow Argentine tango: bandoneon, piano, double bass and strings with a wordless female vocalise, slow tempo with sudden swells.
 ```
 
-## N10  (61 cut frames -> 73 generated; pictures: hy17club_face_front.png, hy17club_face_34.png, hy17club_sing.png, hy17club_body.png, hai_face_front.png, hai_face_34.png, hai_body.png)
+## N10  (61 cut frames -> 73 generated; pictures: hy17club_face_front.png, hy17club_face_34.png, hy17club_body.png, hai_face_front.png, hai_face_34.png, hai_body.png)
 
 ```text
 subject_definitions:
-<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. <Picture 3> shows her face singing with the mouth open. Her long straight black hair worn down past her shoulders and her plain dark green sleeveless knee-length dress with a small keyhole neckline and black ballet flats come from <Picture 4>.
-<Subject 2> is Uncle Hai, a 62-year-old Taiwanese man. His face is exactly the face in <Picture 5> (front close-up) and <Picture 6> (three-quarter close-up): a lined, weathered brown face, short grey-white hair, light grey stubble, heavy-lidded eyes and a thin pale scar across his throat. His lean build with a straight back and his dark red wool scarf, worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes and the battered black bandoneon with mother-of-pearl buttons come from <Picture 7>.
+<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. Her long straight black hair worn down past her shoulders and her plain dark green sleeveless knee-length dress with a small keyhole neckline and black ballet flats come from <Picture 3>.
+<Subject 2> is Uncle Hai, a 62-year-old Taiwanese man. His face is exactly the face in <Picture 4> (front close-up) and <Picture 5> (three-quarter close-up): a lined, weathered brown face, short grey-white hair, light grey stubble, heavy-lidded eyes and a thin pale scar across his throat. His lean build with a straight back and his dark red wool scarf, worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes and his battered black bandoneon: a square button instrument held between both hands, two small black wooden end boxes covered in rows of mother-of-pearl buttons, with a folded black bellows between them come from <Picture 6>.
 <Subject 3> is the location: an old Taipei apartment block and its covered arcade: iron-grille balconies with air-conditioner boxes and hanging laundry, rooftop water tanks, parked scooters, tiled walls, wet pavement, illegible neon; Uncle Hai's corner is a small triangular plaza with one streetlamp, a shuttered shop and a wooden stool.
 
 summary:
@@ -1220,12 +1220,12 @@ summary:
 
 retention_analysis:
 <Subject 1> (appears in [Shot 1]): fully_preserved - her face from <Picture 1> and <Picture 2>, the small mole below her left eye, her long straight black hair worn down past her shoulders and her plain dark green sleeveless knee-length dress with a small keyhole neckline are retained exactly.
-<Subject 2> (appears in [Shot 1]): fully_preserved - his face from <Picture 5> and <Picture 6>, the thin pale scar across his throat, his lean build with a straight back and his dark red wool scarf, worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes are retained exactly.
+<Subject 2> (appears in [Shot 1]): fully_preserved - his face from <Picture 4> and <Picture 5>, the thin pale scar across his throat, his lean build with a straight back and his dark red wool scarf, worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes are retained exactly.
 <Subject 3> (appears in [Shot 1]): weak_reference - the location as described.
 
 detailed_description:
 The target video is real live-action feature-film footage, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9.
-[Shot 1] An extreme close shot, 85 mm lens, top-down over her hands, camera at waist height; the camera is locked off. In this shot: <Subject 1>, the 17-year-old woman with the face of <Picture 1>, the small mole below her left eye, her long loose black hair and the plain dark green sleeveless dress; <Subject 2>, the 62-year-old man with the face of <Picture 5>, the thin pale scar across his throat, his red wool scarf, navy windbreaker and battered black bandoneon. Top-down insert over her hands: an old man's hand picks the postcard out of the puddle, wipes it on his sleeve and turns it over into her open palm; the back of the card is plain cream; he closes her fingers over the card, and his other hand points back down the arcade the way she came.
+[Shot 1] An extreme close shot, 85 mm lens, top-down over her hands, camera at waist height; the camera is locked off. In this shot: <Subject 1>, the 17-year-old woman with the face of <Picture 1>, the small mole below her left eye, her long loose black hair and the plain dark green sleeveless dress; <Subject 2>, the 62-year-old man with the face of <Picture 4>, the thin pale scar across his throat, his red wool scarf, navy windbreaker and square black button bandoneon with mother-of-pearl buttons. Top-down insert over her hands: an old man's hand picks the postcard out of the puddle, wipes it on his sleeve and turns it over into her open palm; the back of the card is plain cream; he closes her fingers over the card, and his other hand points back down the arcade the way she came.
 Time of day: night, rain. Palette: cream card, faded blue ink, amber, water beads.
 Lighting: Streetlamp amber on the wet card; cold rim.
 Atmosphere: rain drops hitting the card.
@@ -1240,11 +1240,11 @@ non_diegetic_music:
 A slow Argentine tango: bandoneon, piano, double bass and strings with a wordless female vocalise, slow tempo with sudden swells.
 ```
 
-## N11  (48 cut frames -> 56 generated; pictures: hy17club_face_front.png, hy17club_face_34.png, hy17club_sing.png, hy17club_body.png)
+## N11  (48 cut frames -> 56 generated; pictures: hy17club_face_front.png, hy17club_face_34.png, hy17club_body.png)
 
 ```text
 subject_definitions:
-<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. <Picture 3> shows her face singing with the mouth open. Her long straight black hair worn down past her shoulders and her plain dark green sleeveless knee-length dress with a small keyhole neckline and black ballet flats come from <Picture 4>.
+<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. Her long straight black hair worn down past her shoulders and her plain dark green sleeveless knee-length dress with a small keyhole neckline and black ballet flats come from <Picture 3>.
 <Subject 2> is the location: an old Taipei apartment block and its covered arcade: iron-grille balconies with air-conditioner boxes and hanging laundry, rooftop water tanks, parked scooters, tiled walls, wet pavement, illegible neon; Uncle Hai's corner is a small triangular plaza with one streetlamp, a shuttered shop and a wooden stool.
 
 summary:
@@ -1271,12 +1271,12 @@ non_diegetic_music:
 A slow Argentine tango: bandoneon, piano, double bass and strings with a wordless female vocalise, slow tempo with sudden swells.
 ```
 
-## N12  (49 cut frames -> 56 generated; pictures: hy17club_face_front.png, hy17club_face_34.png, hy17club_sing.png, hy17club_body.png, hy20_face_front.png, hy20_face_34.png, hy20_body.png)
+## N12  (49 cut frames -> 56 generated; pictures: hy17club_face_front.png, hy17club_face_34.png, hy17club_body.png, hy20_face_front.png, hy20_face_34.png, hy20_body.png)
 
 ```text
 subject_definitions:
-<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. <Picture 3> shows her face singing with the mouth open. Her long straight black hair worn down past her shoulders and her plain dark green sleeveless knee-length dress with a small keyhole neckline and black ballet flats come from <Picture 4>.
-<Subject 2> is Hsiao-yun, a 20-year-old Taiwanese woman. Her face is exactly the face in <Picture 5> (front close-up) and <Picture 6> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. Her chin-length straight black bob and her cream cable-knit fisherman sweater, long dark charcoal skirt and black flats come from <Picture 7>.
+<Subject 1> is Hsiao-yun, a 17-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. Her long straight black hair worn down past her shoulders and her plain dark green sleeveless knee-length dress with a small keyhole neckline and black ballet flats come from <Picture 3>.
+<Subject 2> is Hsiao-yun, a 20-year-old Taiwanese woman. Her face is exactly the face in <Picture 4> (front close-up) and <Picture 5> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. Her chin-length straight black bob and her cream cable-knit fisherman sweater, long dark charcoal skirt and black flats come from <Picture 6>.
 <Subject 3> is the location: an old Taipei apartment block and its covered arcade: iron-grille balconies with air-conditioner boxes and hanging laundry, rooftop water tanks, parked scooters, tiled walls, wet pavement, illegible neon; Uncle Hai's corner is a small triangular plaza with one streetlamp, a shuttered shop and a wooden stool.
 
 summary:
@@ -1284,12 +1284,12 @@ summary:
 
 retention_analysis:
 <Subject 1> (appears in [Shot 1]): fully_preserved - her face from <Picture 1> and <Picture 2>, the small mole below her left eye, her long straight black hair worn down past her shoulders and her plain dark green sleeveless knee-length dress with a small keyhole neckline are retained exactly.
-<Subject 2> (appears in [Shot 1]): fully_preserved - her face from <Picture 5> and <Picture 6>, the small mole below her left eye, her chin-length straight black bob and her cream cable-knit fisherman sweater, long dark charcoal skirt are retained exactly.
+<Subject 2> (appears in [Shot 1]): fully_preserved - her face from <Picture 4> and <Picture 5>, the small mole below her left eye, her chin-length straight black bob and her cream cable-knit fisherman sweater, long dark charcoal skirt are retained exactly.
 <Subject 3> (appears in [Shot 1]): weak_reference - the location as described.
 
 detailed_description:
 The target video is real live-action feature-film footage, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9.
-[Shot 1] A medium wide shot, 35 mm lens, frontal, down the arcade, camera at eye level; the camera is locked off. The woman starts the shot as <Subject 1>, the 17-year-old woman with the face of <Picture 1>, the small mole below her left eye, her long loose black hair and the plain dark green sleeveless dress, and becomes <Subject 2>, the 20-year-old woman with the face of <Picture 5>, the small mole below her left eye, her chin-length black bob and cream fisherman sweater at the moment marked below: one and the same person, older, with a new haircut and new clothes. She walks toward the lens under the arcade at night in the rain in the green dress; a foreground pillar hides her for an instant and she emerges changed, older: a chin-length bob, a cream fisherman sweater, a long dark skirt, walking on in grey morning light.
+[Shot 1] A medium wide shot, 35 mm lens, frontal, down the arcade, camera at eye level; the camera is locked off. The woman starts the shot as <Subject 1>, the 17-year-old woman with the face of <Picture 1>, the small mole below her left eye, her long loose black hair and the plain dark green sleeveless dress, and becomes <Subject 2>, the 20-year-old woman with the face of <Picture 4>, the small mole below her left eye, her chin-length black bob and cream fisherman sweater at the moment marked below: one and the same person, older, with a new haircut and new clothes. She walks toward the lens under the arcade at night in the rain in the green dress; a foreground pillar hides her for an instant and she emerges changed, older: a chin-length bob, a cream fisherman sweater, a long dark skirt, walking on in grey morning light.
 The pillar is a real tiled arcade pillar close to the lens.
 Time of day: night rain turning to morning. Palette: teal/magenta night -> morning grey.
 Lighting: Before the wipe: night neon and rain. After: flat morning grey, wet ground drying, the neon switched off.
@@ -1339,11 +1339,11 @@ non_diegetic_music:
 A slow Argentine tango: bandoneon, piano, double bass and strings with a wordless female vocalise, slow tempo with sudden swells.
 ```
 
-## N14  (93 cut frames -> 107 generated; pictures: hy26_face_front.png, hy26_face_34.png, hy26_sing.png, hy26_body.png)
+## N14  (93 cut frames -> 107 generated; pictures: hy26_face_front.png, hy26_face_34.png, hy26_body.png)
 
 ```text
 subject_definitions:
-<Subject 1> is Hsiao-yun, a 26-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. <Picture 3> shows her face singing with the mouth open. Her black hair swept up loosely with a few strands falling at the temples and her plain deep red fitted sleeveless dress with a full skirt and ballet flats come from <Picture 4>.
+<Subject 1> is Hsiao-yun, a 26-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. Her black hair swept up loosely with a few strands falling at the temples and her plain deep red fitted sleeveless dress with a full skirt and ballet flats come from <Picture 3>.
 <Subject 2> is the location: a grand Buenos Aires opera house: a gilt horseshoe of six tiers, red velvet seats, a vast red curtain, a deep stage with a tango orchestra backlit in silhouette, haze in golden beams.
 
 summary:
@@ -1370,11 +1370,11 @@ non_diegetic_music:
 A slow Argentine tango: bandoneon, piano, double bass and strings with a wordless female vocalise, slow tempo with sudden swells.
 ```
 
-## N15  (38 cut frames -> 39 generated; pictures: hy26_face_front.png, hy26_face_34.png, hy26_sing.png, hy26_body.png)
+## N15  (38 cut frames -> 39 generated; pictures: hy26_face_front.png, hy26_face_34.png, hy26_body.png)
 
 ```text
 subject_definitions:
-<Subject 1> is Hsiao-yun, a 26-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. <Picture 3> shows her face singing with the mouth open. Her black hair swept up loosely with a few strands falling at the temples and her plain deep red fitted sleeveless dress with a full skirt and ballet flats come from <Picture 4>.
+<Subject 1> is Hsiao-yun, a 26-year-old Taiwanese woman. Her face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): round-oval face, large dark eyes tilting slightly down at the outer corners, straight dark brows, a small dark mole just below her left eye (on the right side of the image when she faces the lens), pale warm skin. Her black hair swept up loosely with a few strands falling at the temples and her plain deep red fitted sleeveless dress with a full skirt and ballet flats come from <Picture 3>.
 <Subject 2> is the location: a grand Buenos Aires opera house: a gilt horseshoe of six tiers, red velvet seats, a vast red curtain, a deep stage with a tango orchestra backlit in silhouette, haze in golden beams.
 
 summary:
@@ -1879,7 +1879,7 @@ A slow Argentine tango: bandoneon, piano, double bass and strings with a wordles
 
 ```text
 subject_definitions:
-<Subject 1> is Uncle Hai, a 62-year-old Taiwanese man. His face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): a lined, weathered brown face, short grey-white hair, light grey stubble, heavy-lidded eyes and a thin pale scar across his throat. His lean build with a straight back and his dark red wool scarf, worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes and the battered black bandoneon with mother-of-pearl buttons come from <Picture 3>.
+<Subject 1> is Uncle Hai, a 62-year-old Taiwanese man. His face is exactly the face in <Picture 1> (front close-up) and <Picture 2> (three-quarter close-up): a lined, weathered brown face, short grey-white hair, light grey stubble, heavy-lidded eyes and a thin pale scar across his throat. His lean build with a straight back and his dark red wool scarf, worn navy windbreaker over a grey vest, loose grey trousers, black cloth shoes and his battered black bandoneon: a square button instrument held between both hands, two small black wooden end boxes covered in rows of mother-of-pearl buttons, with a folded black bellows between them come from <Picture 3>.
 <Subject 2> is the location: an old Taipei apartment block and its covered arcade: iron-grille balconies with air-conditioner boxes and hanging laundry, rooftop water tanks, parked scooters, tiled walls, wet pavement, illegible neon; Uncle Hai's corner is a small triangular plaza with one streetlamp, a shuttered shop and a wooden stool.
 
 summary:
@@ -1891,7 +1891,7 @@ retention_analysis:
 
 detailed_description:
 The target video is real live-action feature-film footage, shot on 35 mm Kodak Vision3 500T with spherical lenses, natural skin with visible pores and fine facial hair, real fabric weave and folds, practical light sources only, gentle halation on highlights, soft haze where light beams pass, shallow depth of field, fine film grain, 16:9.
-[Shot 1] A medium shot, 50 mm lens, frontal, slightly low, camera at his seated eye level; the camera is locked off. In this shot: <Subject 1>, the 62-year-old man with the face of <Picture 1>, the thin pale scar across his throat, his red wool scarf, navy windbreaker and battered black bandoneon. Morning after rain at the corner plaza: Uncle Hai plays on his stool under the unlit streetlamp as passers-by stream across; one stops to listen; inside his open case lid a pale rectangle marks where the postcard used to be taped; the cassette recorder's red light is on.
+[Shot 1] A medium shot, 50 mm lens, frontal, slightly low, camera at his seated eye level; the camera is locked off. In this shot: <Subject 1>, the 62-year-old man with the face of <Picture 1>, the thin pale scar across his throat, his red wool scarf, navy windbreaker and square black button bandoneon with mother-of-pearl buttons. Morning after rain at the corner plaza: Uncle Hai plays on his stool under the unlit streetlamp as passers-by stream across; one stops to listen; inside his open case lid a pale rectangle marks where the postcard used to be taped; the cassette recorder's red light is on.
 The passers-by are real people in daylight.
 Time of day: morning (Taipei). Palette: daylight grey-gold, washed teal, red scarf.
 Lighting: Morning daylight after rain, the streetlamp off, wet pavement reflecting a pale sky; the shop's neon off.

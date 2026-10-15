@@ -2,8 +2,8 @@
 
 3:34.76 wordless tango MV. Story by Fable (`story/STORY.md`, approved, revision 2); Opus builds and renders it in
 Blender. The photoreal pass runs on fal through the `render-to-real` skill (`restyle/`), only with the user's
-own approval of a quoted batch with a USD cap; the per-shot AI package in `deliverables/ai_shots/` stays for
-manual restyles.
+own approval of a quoted batch with a USD cap; the per-shot AI package is on Drive
+(`ai_shots/`; locally only its prompts remain).
 Start sessions from this folder, or open this file first: a CLAUDE.md in a subfolder only loads when a file
 here is read.
 
@@ -23,6 +23,10 @@ here is read.
   `~/.claude/skills/opus-video-pipeline/scripts/`, Python `~/Projects/Generate_Video/.venv-mv/bin/python`).
 - Cut-by-cut review: `tools/transition_audit.py --src shots` → `renders/review/transitions_*.jpg`.
 - AI hand-off: `tools/export_clips.py` → `deliverables/ai_shots/`; `deliverables/tools/reassemble_ai.py` rebuilds.
+- Cleanup (2026-10-08): only `renders/final.mp4` and records stay. The PNG renders in `renders/shots/` were removed
+  (frame ranges in `renders/meta/blender_frames.json`); H3 audits read the Drive `ai_shots/<ID>/<ID>_handles.mp4`
+  through `restyle/h3/tools/blender_ref.py`. Re-render with `render_queue.py --only <IDs>` when a shot changes or
+  `assemble.py` needs Blender frames. End every job with the pipeline's `tidy.py` (leftovers listed in `tidy.json`).
 
 ## Build rules
 - Edit `blender/shots/<ID>.py` and `blender/sets/<location>.py`, then regenerate. Never hand-patch a `.blend`.
