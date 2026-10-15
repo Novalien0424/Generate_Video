@@ -117,9 +117,10 @@ step "3/8 Homebrew tools"
 # ffmpeg-full     libass (burned subtitles), rubberband, soxr, vidstab, zimg; keg-only (step 6 → PATH)
 # tesseract-lang  OCR incl. chi_tra: lets Claude read rendered frames and check on-screen text
 # espeak-ng       phonemizer Kokoro needs for non-English voices (zh, ja, …)
+# whisper-cpp     whisper-cli for `hyperframes transcribe` (doctor.sh and hyperframes doctor check it)
 # sox mediainfo imagemagick fd gifski  audio inspection, media metadata, image QA/montage,
 #                 fast file search, high-quality GIF export of renders
-for f in ffmpeg-full tesseract-lang espeak-ng sox mediainfo imagemagick fd gifski; do
+for f in ffmpeg-full tesseract-lang espeak-ng whisper-cpp sox mediainfo imagemagick fd gifski; do
   if brew list --formula "$f" >/dev/null 2>&1; then ok "$f (already installed)"
   elif brew install "$f" >"$WORK/brew-$f.log" 2>&1; then ok "$f"
   else warn "$f failed — see $WORK/brew-$f.log"; fi
@@ -304,7 +305,7 @@ step "8/8 verification"
 ffmpeg -hide_banner -filters 2>/dev/null | grep -c " subtitles " >/dev/null && ok "ffmpeg on PATH has libass" || warn "ffmpeg on PATH lacks libass"
 tesseract --list-langs 2>/dev/null | grep -c '^chi_tra$' >/dev/null && ok "tesseract chi_tra" || warn "tesseract chi_tra missing"
 command -v dvisvgm >/dev/null && ok "dvisvgm" || warn "dvisvgm missing"
-TOOLS="espeak-ng sox mediainfo magick fd gifski scenedetect auto-editor hf audio-separator parakeet-mlx mflux-generate realesrgan-ncnn-vulkan"
+TOOLS="espeak-ng whisper-cli sox mediainfo magick fd gifski scenedetect auto-editor hf audio-separator parakeet-mlx mflux-generate realesrgan-ncnn-vulkan"
 [[ $LTX -eq 1 ]] && TOOLS="$TOOLS ltx-2-mlx"
 for c in $TOOLS; do
   command -v "$c" >/dev/null && ok "$c on PATH" || warn "$c not on PATH"
