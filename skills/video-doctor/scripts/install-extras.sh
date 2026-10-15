@@ -258,7 +258,7 @@ whisperx.load_model("large-v3", "cpu", compute_type="int8")
 for lang in ("zh", "en"):
     whisperx.load_align_model(language_code=lang, device="cpu")
 EOF
-  hf_prefetch "MusicGen small (local BGM; CC-BY-NC, demo only)" facebook/musicgen-small
+  # MusicGen (HyperFrames BGM) is not prefetched: CC-BY-NC weights; ACE-Step / Tone.js cover local demos (2026-10-15)
   if [[ $ACESTEP -eq 1 && -d "$ACE_DIR" ]]; then
     ( cd "$ACE_DIR" && uv run acestep-download && uv run acestep-download --model acestep-5Hz-lm-0.6B --skip-main ) \
       >"$WORK/acestep-models.log" 2>&1 && ok "ACE-Step weights (2B turbo + LM 0.6B/1.7B)" || warn "ACE-Step weights failed — see $WORK/acestep-models.log"

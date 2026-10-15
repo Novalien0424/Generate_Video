@@ -78,9 +78,18 @@ Suno has no public API (the partner programme is invite-only). The user generate
 
 When the user wants to hear a direction before spending Suno downloads:
 
-- **Vocal demo.** ACE-Step 1.5 (MIT; on 16 GB use the 2B turbo model with the 0.6B/1.7B LM), in
-  its own environment.
-  - Mandarin vocal quality is unverified: treat it as a sketch of melody and pacing, not a master.
+- **Vocal demo.** ACE-Step 1.5 (MIT), installed at `~/.local/share/ACE-Step-1.5` with its own uv env,
+  2B turbo DiT and the 0.6B LM on MLX (`install-extras.sh` sets it up).
+  - Start: `cd ~/.local/share/ACE-Step-1.5 && ACESTEP_LM_BACKEND=mlx uv run acestep-api --host 127.0.0.1 --port 8001 --lm-model-path acestep-5Hz-lm-0.6B`.
+  - Submit: `POST /release_task` with `{"prompt": "<style>", "lyrics": "[Verse]\n…", "audio_duration": 90,
+    "vocal_language": "zh", "audio_format": "wav", "thinking": true}`.
+  - Poll: `POST /query_result {"task_id_list": [id]}` until `status` is 1. The WAVs land in `.cache/acestep/tmp/api_audio/`.
+  - Stop the server afterwards to free memory.
+  - Measured 2026-10-15 on the M4 (16 GB): two 20 s takes per request in 74 s, i.e. ~37 s per take.
+  - Mandarin lyric match was 0.59 / 0.42 mean confidence. Line 1 was clear on one take and missed on
+    the other. A 20 s duration cut off the chorus.
+  - Set `audio_duration` to cover the lyrics plus the intro (≥ 60–90 s). Treat the output as a sketch of
+    melody, pacing and mood; the final is Suno.
 - **Instrumental demo or bed.** Tone.js rendered offline in headless Chrome. It is code, deterministic
   and free.
 - MusicGen output (HyperFrames BGM) is CC-BY-NC: demo only, never in a delivered video.

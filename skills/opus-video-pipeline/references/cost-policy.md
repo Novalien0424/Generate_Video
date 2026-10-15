@@ -4,7 +4,7 @@
 |---|---|---|
 | **Visuals** | Code-rendered locally: HyperFrames, Remotion, Manim, p5/p5.brush, Three.js, Blender | Paid video generation (fal, Higgsfield; models such as Seedance, hosted H3, Veo, Kling, LTX) only on the user's explicit instruction naming the service, plus a quoted batch with a USD cap |
 | **Voice** | Demo: macOS `say`, edge-tts, Kokoro, local TTS via `narrate.py --engine cmd` | Final: ElevenLabs / Azure TTS after the user OKs the demo and a blind A/B (references/audio.md) |
-| **Music / song** | Demo: code (Tone.js) or local models (ACE-Step, Stable Audio Open); MusicGen is CC-BY-NC, demo only | Final: Suno (user's plan) / ElevenLabs Music after the user OKs the demo |
+| **Music / song** | Demo: code (Tone.js) or local models (ACE-Step); MusicGen is CC-BY-NC and not installed | Final: Suno (user's plan) / ElevenLabs Music after the user OKs the demo |
 | **SFX** | Local files or local models | Final: ElevenLabs SFX |
 | **Never** | Local video generation (H3/ComfyUI, LTX, any local video model): retired 2026-10-15, it did not pass the quality round. media-use `resolve --type video` / `hyperframes videogen` (their ladders reach local LTX) | — |
 

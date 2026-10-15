@@ -8,7 +8,7 @@ needs the user's OK of the demo and is called explicitly.
 | zh-TW narration | `edge-tts` HsiaoChen / YunJhe / HsiaoYu: the only free voices with a real Taiwan accent; unofficial, so demo only. Offline: macOS `say` Meijia. Local neural: BreezyVoice (MediaTek's Taiwan CosyVoice; inline bopomofo fixes `好[:ㄏㄠ3]`; needs a ~5 s reference clip; own Python 3.10 env, CPU) or VoxCPM2 clone (~8 GB, MPS) | Azure TTS with the same zh-TW neural voices (licensed, no accent surprise vs the demo), or ElevenLabs `eleven_v4` with a Taiwan-accent voice. Pick by the blind A/B below |
 | English narration | Kokoro (installed, via HyperFrames `tts`) or `say` | ElevenLabs `eleven_v4` (~$0.08 / 1k chars ≈ $0.07/min) |
 | Song with vocals | ACE-Step 1.5 sketch (references/songwriting.md §3) | Suno v6 on the user's plan (exported by hand) |
-| Instrumental bed | Tone.js rendered offline (`Tone.Offline` in headless Chrome); Stable Audio 3 Small (Mac support unverified). MusicGen = CC-BY-NC, demo only | Suno v6 instrumental or ElevenLabs Music |
+| Instrumental bed | Tone.js rendered offline (`Tone.Offline` in headless Chrome); Stable Audio 3 Small (Mac support unverified). MusicGen (CC-BY-NC) is not installed | Suno v6 instrumental or ElevenLabs Music |
 | SFX | Local libraries / Stable Audio 3 Small | ElevenLabs SFX v2 |
 
 Prices and model ids change: confirm them on the provider's pricing/docs page before quoting a batch.
