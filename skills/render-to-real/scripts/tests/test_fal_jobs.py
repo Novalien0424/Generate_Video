@@ -325,12 +325,18 @@ class FalJobsTest(unittest.TestCase):
 
     def test_models_override_needs_test_mode(self):
         from r2r_common import load_profile
+        real_path = HERE.parent.parent / "models" / "h3-max-3d2v.json"
+        override_path = Path(self.models) / "h3-max-3d2v.json"
         host = os.environ.pop("R2R_FAL_TEST_HOST")
         try:
-            self.assertNotIn("live_check", load_profile("h3-max-3d2v")["pricing"])   # real profile, override ignored
+            # A real profile may already be calibrated. Check the selected source,
+            # not the incidental presence of calibration data in its pricing.
+            profile = load_profile("h3-max-3d2v")
+            self.assertEqual(Path(profile["_path"]).resolve(), real_path.resolve())
+            self.assertEqual(profile["pricing"], json.loads(real_path.read_text())["pricing"])
         finally:
             os.environ["R2R_FAL_TEST_HOST"] = host
-        self.assertIn("live_check", load_profile("h3-max-3d2v")["pricing"])
+        self.assertEqual(Path(load_profile("h3-max-3d2v")["_path"]).resolve(), override_path.resolve())
 
     def test_env_file_reading(self):
         fj = self.fj
