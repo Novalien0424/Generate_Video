@@ -2,13 +2,12 @@
 # One-shot installer for every free/local tool the video skills can use on this Mac, including the
 # steps that need sudo. Run it as yourself (NOT with sudo); it asks for your password once.
 #
-#   bash ~/.claude/skills/video-doctor/scripts/install-extras.sh [--no-models] [--with-ltx] [--switch-clt]
+#   bash ~/.claude/skills/video-doctor/scripts/install-extras.sh [--no-models] [--switch-clt]
 #
 #   (default)     TeX for Manim (sudo) · ffmpeg-full (libass) · OCR/audio/media CLIs · fonts ·
 #                 local AI tools (Parakeet ASR, FLUX image gen, upscaler, scene/silence cutters) ·
 #                 model pre-downloads (~25 GB) · settings · verification
 #   --no-models   skip model pre-downloads (they then happen on first use, mid-session)
-#   --with-ltx    also install LTX-2 local video generation (~60 GB model; slow, optional)
 #   --switch-clt  sudo xcode-select --switch to the Command Line Tools: fixes native builds
 #                 ("ld: tapi error") but xcodebuild/iOS then need DEVELOPER_DIR. Prefer updating
 #                 Xcode to 27 from the App Store.
@@ -17,13 +16,12 @@
 # Safe to re-run: steps are idempotent, downloads are checksum-verified, a failed step only warns.
 set -uo pipefail
 
-MODELS=1; LTX=0; SWITCH_CLT=0
+MODELS=1; SWITCH_CLT=0
 for a in "$@"; do
   case "$a" in
     --no-models)  MODELS=0 ;;
-    --with-ltx)   LTX=1 ;;
     --switch-clt) SWITCH_CLT=1 ;;
-    -h|--help)    sed -n '2,19p' "$0"; exit 0 ;;
+    -h|--help)    sed -n '2,16p' "$0"; exit 0 ;;
     *) echo "unknown option: $a"; exit 2 ;;
   esac
 done
@@ -76,7 +74,7 @@ command -v uv >/dev/null || die "uv missing (brew install uv)"
 [[ -x "$TEXBIN/tlmgr" ]] || die "BasicTeX missing — brew install --cask basictex"
 ok "macOS $(sw_vers -productVersion), brew, uv, venv, BasicTeX"
 FREE_GB=$(df -g "$HOME" | awk 'NR==2 {print $4}')
-NEED_GB=$(( 30 + LTX * 70 ))
+NEED_GB=30
 [[ $FREE_GB -ge $NEED_GB ]] && ok "${FREE_GB} GB free" || warn "only ${FREE_GB} GB free; this run wants ~${NEED_GB} GB"
 
 echo "  sudo is needed for: TeX packages; Rosetta (only if the upscaler needs it)$([[ $SWITCH_CLT -eq 1 ]] && echo "; xcode-select")"
@@ -196,16 +194,6 @@ for t in "scenedetect[opencv]" "auto-editor" "huggingface_hub[cli]"; do
   else warn "$name failed — see $WORK/uvtool-$name.log"; fi
 done
 
-if [[ $LTX -eq 1 ]]; then
-  # LTX-2.3 on MLX: media-use's local text-to-video ladder (~19 min for 33 frames at 512x320)
-  LTX_DIR="$LOCAL_SHARE/ltx-2-mlx"
-  if { if [[ -d "$LTX_DIR/.git" ]]; then git -C "$LTX_DIR" pull -q; else git clone -q https://github.com/dgrauet/ltx-2-mlx "$LTX_DIR"; fi; } >"$WORK/ltx.log" 2>&1 \
-     && (cd "$LTX_DIR" && uv sync -q --all-extras) >>"$WORK/ltx.log" 2>&1 \
-     && [[ -x "$LTX_DIR/.venv/bin/ltx-2-mlx" ]]; then
-    link_bin "$LTX_DIR/.venv/bin/ltx-2-mlx"; ok "ltx-2-mlx ($LTX_DIR)"
-  else warn "ltx-2-mlx failed — see $WORK/ltx.log"; fi
-fi
-
 # ---------------------------------------------------------------------------------------------
 step "6/8 shell PATH + Claude Code settings"
 FFBIN="$(brew --prefix)/opt/ffmpeg-full/bin"
@@ -260,7 +248,6 @@ EOF
   hf_prefetch "MusicGen small (local BGM)" facebook/musicgen-small
   hf_prefetch "Parakeet TDT 0.6B v3, MLX (parakeet-mlx)" mlx-community/parakeet-tdt-0.6b-v3
   hf_prefetch "FLUX.1 schnell int4 (mflux, ~8.7 GB)" dhairyashil/FLUX.1-schnell-mflux-4bit
-  [[ $LTX -eq 1 ]] && hf_prefetch "LTX-2.3 int4 (~60 GB)" dgrauet/ltx-2.3-mlx-q4
 
   # audio-separator's default model; original on GitHub (TRvlvr/model_repo, 639,331,213 bytes).
   # Mirror verified 2026-10-02: same size, identical bytes at 0–2 MB and 300–302 MB.
@@ -306,7 +293,6 @@ ffmpeg -hide_banner -filters 2>/dev/null | grep -c " subtitles " >/dev/null && o
 tesseract --list-langs 2>/dev/null | grep -c '^chi_tra$' >/dev/null && ok "tesseract chi_tra" || warn "tesseract chi_tra missing"
 command -v dvisvgm >/dev/null && ok "dvisvgm" || warn "dvisvgm missing"
 TOOLS="espeak-ng whisper-cli sox mediainfo magick fd gifski scenedetect auto-editor hf audio-separator parakeet-mlx mflux-generate realesrgan-ncnn-vulkan"
-[[ $LTX -eq 1 ]] && TOOLS="$TOOLS ltx-2-mlx"
 for c in $TOOLS; do
   command -v "$c" >/dev/null && ok "$c on PATH" || warn "$c not on PATH"
 done

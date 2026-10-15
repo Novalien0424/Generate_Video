@@ -28,8 +28,8 @@ run `/video-doctor` (add `--smoke` for a test render).
 | Montage / sizzle reel | — | HyperFrames | `/general-video` |
 | Slide deck (navigable, not MP4) | — | HyperFrames | `/slideshow` |
 
-**Not available at zero cost:** realistic AI footage or avatar presenters (HeyGen is paid; local LTX
-is not installed — `install-extras.sh --with-ltx` adds it), music generated inside the pipeline by
+**Not used here:** generated AI footage or avatar presenters (visuals are code-rendered; HeyGen is
+paid), music generated inside the pipeline by
 Suno (you export it), sound effects (HyperFrames' SFX library is HeyGen-hosted; supply your own files).
 
 ## Example requests
