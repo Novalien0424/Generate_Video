@@ -12,13 +12,13 @@ Outputs (in --work):
   captions.srt/.json    sentence-level captions estimated inside each scene's speech
   narration_text.txt    sentences tagged [S01]… — feed to align_lyrics.py for word-level timing
 
-Zero-cost voice backends (no Anthropic usage, no paid API):
+Voice backends (demo tier is free; a paid final voice goes through cmd — references/audio.md):
   say        macOS built-in, offline. zh-TW: Meijia; en: Samantha (install Enhanced voices in
              System Settings → Accessibility → Spoken Content for better quality)
   edge-tts   pip install edge-tts. Free, online (Microsoft Edge read-aloud). Best zh-TW voices:
              zh-TW-HsiaoChenNeural, zh-TW-HsiaoYuNeural, zh-TW-YunJheNeural. Unofficial service.
-  cmd        any local model via a shell template, e.g. CosyVoice / Qwen3-TTS / mlx-audio / your
-             own sherpa-onnx TTS. Placeholders: {text_file} {text} {out} {voice}
+  cmd        any local model or explicitly chosen API via a shell template, e.g. BreezyVoice /
+             VoxCPM / mlx-audio / sherpa-onnx, or ElevenLabs for an approved final. Placeholders: {text_file} {text} {out} {voice}
              --cmd-template 'my-tts --in {text_file} --voice {voice} --out {out}'
 
 SCRIPT.md format — one "## <id> | <title>" heading per scene; the narration is the text after a

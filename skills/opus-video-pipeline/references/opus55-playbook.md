@@ -1,13 +1,13 @@
-# Opus 5.5 video playbook — what the community converged on (checked 2026-10-02)
+# Opus 5.5 video playbook — what the community converged on (checked 2026-10-02, updated 2026-10-15)
 
 Opus 5.5 does not emit pixels or audio. It writes programs that draw frames, scripts and
 storyboards, and it directs tools. Every rule below comes from public write-ups of the first three
 weeks after launch; sources at the end.
 
 1. **Work in Claude Code, not the chat app.** Long agentic runs, files on disk, sub-agents, skills.
-2. **Words before pixels.** Script → fact check → timestamped storyboard (narration, on-screen
-   text, visual, motion, transition per scene) → user approval → build. Give the approved narration
-   to the build step; never let the build invent narration.
+2. **Words before pixels.** Script → fact check → user approval (once) → design treatment →
+   timestamped storyboard (narration, on-screen text, visual, motion, transition per scene) → build.
+   Give the approved narration to the build step; never let the build invent narration.
 3. **Narration is the clock in explainers.** Generate and measure the voice first; build each scene
    to the duration the voice actually took (`narrate.py` → `scenes.json`). Music videos invert this:
    the song is the clock.
@@ -16,8 +16,9 @@ weeks after launch; sources at the end.
    encodes. This is what makes re-renders identical and fixes surgical.
 5. **Preview cheaply, then render.** Stills / snapshot sheets / draft-quality renders first; full
    delivery render once. Each full render of a long video spends real subscription usage.
-6. **Critic loop.** After rendering, look at frames at scene starts and key moments and check the
-   audio against the script (`verify.py` contact sheet + report). Fix the scene, not the whole video.
+6. **Independent critic.** Self-review misses what fresh eyes see. A new reviewer sub-agent per
+   round scores a stills-only pack against a rubric; cap the rounds (review.md). Fix the scene, not
+   the whole video.
 7. **Narration style.** Ask for flowing, explanatory sentences — "narrate like a university
    professor" — and ban "Claude-isms": strings of short punchy sentences, number stacking, hype. For
    Traditional Chinese, run the script through the user's `speak-human-tw` skill if installed.
@@ -29,7 +30,17 @@ weeks after launch; sources at the end.
 10. **Effort is a budget.** `/effort` high/max helps on script, storyboard and tricky scenes; routine
     scene code doesn't need max. On a subscription this is usage, not money — but limits are real.
 11. **Separate what Opus made from what other tools made.** Viral demos often hide a TTS voice or a
-    video model; this skill keeps every non-Claude component local and free unless the user asks.
+    video model (e.g. one viral MV used fal/Seedance base clips). Here the visuals are code. Audio is
+    local for demos and paid only for approved finals (cost-policy.md).
+12. **The song is the lever (MVs).** No shared "secret songwriting skill" exists: creators rework
+    lyrics with LLMs and by hand, then generate in Suno, and only then animate (songwriting.md).
+13. **Decide the look once.** A per-film style bible: palette tokens, one signal colour, one rare
+    accent, type roles, one motif, and per-section idioms within a shared language. Pick it with
+    ~20 s look tests of the hook (design-spec.md). Per-scene improvisation is what looks
+    AI-generated.
+14. **Lyrics follow the voice.** Highlighting never runs ahead of the singer. Hooks slam, verses run
+    as karaoke, and the chorus escalates on each repeat; mexicat's P(doom) used CTC forced alignment
+    plus hand anchors for this.
 
 Typical educational stacks seen in reviewed cases: Manim + edge-tts (calculus lesson); Remotion +
 React/SVG + local CosyVoice (six-minute language lesson); diagrams + Qwen3-TTS (VAE explainer).
@@ -40,3 +51,9 @@ explainer pipelines (2026-09-28); @aj_dev_smith (/effort max, ~700k tokens per M
 awesome-opus-5-5-videos (1,242 posts, 160 reviewed cases, snapshot 2026-09-25);
 zhuyansen/awesome-claude-video-skills (180 repos, security-graded, updated 2026-09-30);
 notpritam/forge ("one concept, second-person narration").
+2026-10-15 additions (all MIT unless noted; methods ported, no code copied): talsiach/take-one
+(director → independent critic → animators, gates; "Just Circling Back"); Leonxlnx/cinetic (P0–P2
+critics, rubric thresholds); mexicat/pdoom-video (TREATMENT.md, karaoke rules, adaptive blur);
+JohnHeibel/ClaudeAnimationBase (p5.brush, storyboard by reads); alchaincyf/huashu-art-motion (shot
+table, camera as punctuation, delivery gates); Tejashmakwana/motionmaxxing (Apache-2.0, measured
+motion rules); yihui-dev/awesome-opus5-5-videos (703 entries, 2026-10-13).

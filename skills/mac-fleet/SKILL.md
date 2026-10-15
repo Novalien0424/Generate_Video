@@ -73,7 +73,7 @@ finish together.
 - Blender depth (and rain) passes for upcoming shots; ffmpeg encodes, audit videos, reports/QA.
 
 ## Rules
-- Zero extra cost: everything local over the tailnet; no hosted render services.
+- Local compute only: everything over the tailnet; no hosted render services.
 - Record time and memory: comfy_staged.py writes the usage CSV on the remote; pull it with the frames.
 - `job stop` kills by pid file / process group. Never `pkill -f` (it kills unrelated shells: a known gotcha).
 - Disk surveys over SSH: `du` on ~ blocks for minutes on privacy-protected folders (Documents, Downloads,

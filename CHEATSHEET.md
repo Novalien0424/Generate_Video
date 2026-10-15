@@ -1,13 +1,15 @@
 # Video pipeline cheat sheet
 
 How to ask Claude Code for a video in this workspace, what you get, and how audio is handled.
-Everything renders locally at zero extra cost (only Claude subscription usage).
+Visuals render locally from code. Demos use free local audio; paid voices or music (ElevenLabs, Suno)
+only for a final you approved. Video-generation APIs only when you name one.
 
 ## Start a session
 
 ```bash
 cd ~/Projects/Generate_Video
-bash ~/.claude/skills/opus-video-pipeline/scripts/safe-claude.sh   # strips API keys from Claude Code only
+bash skills/opus-video-pipeline/scripts/safe-claude.sh                     # demo session: strips API keys
+bash skills/opus-video-pipeline/scripts/safe-claude.sh --with-audio-keys   # final-audio session
 ```
 
 Then type `/status` and check it shows your subscription, not an API key. If anything looks broken,
@@ -18,7 +20,7 @@ run `/video-doctor` (add `--smoke` for a test render).
 | Kind | Clock (everything is timed to it) | Engine | Skill |
 |---|---|---|---|
 | **Explainer / lesson** (教學解說) | the narration | Manim (formulas, graphs, physics) · HyperFrames (diagrams, typography, Chinese text) · Remotion (React, 3D, charts) | `opus-video-pipeline` |
-| **Music / lyric video** (MV、歌詞影片) | your Suno song | HyperFrames (kinetic type, default) · Remotion (photo / illustrated, coded) | `opus-video-pipeline` |
+| **Music / lyric video** (MV、歌詞影片) | your Suno song, or one Claude writes with you first | HyperFrames (kinetic type, default) · Remotion · p5.brush (hand-drawn) | `opus-video-pipeline` |
 | Short English explainer | Kokoro voice (offline) | HyperFrames | `/faceless-explainer` |
 | Motion graphic, under ~30 s | — | HyperFrames | `/motion-graphics` |
 | Overlays on your footage | your clip | HyperFrames | `/talking-head-recut` |
@@ -28,9 +30,9 @@ run `/video-doctor` (add `--smoke` for a test render).
 | Montage / sizzle reel | — | HyperFrames | `/general-video` |
 | Slide deck (navigable, not MP4) | — | HyperFrames | `/slideshow` |
 
-**Not used here:** generated AI footage or avatar presenters (visuals are code-rendered; HeyGen is
-paid), music generated inside the pipeline by
-Suno (you export it), sound effects (HyperFrames' SFX library is HeyGen-hosted; supply your own files).
+**Not used unless you name the service:** generated AI footage or avatar presenters (visuals are
+code-rendered). Suno has no public API: Claude writes the lyrics and style prompt, you generate and
+export. Sound effects: supply files or a local model (HyperFrames' SFX library is HeyGen-hosted).
 
 ## Example requests
 
@@ -39,9 +41,12 @@ Explainer:
 > 台灣華語旁白用 edge-tts，16:9，字幕 soft，配樂用 input/bed.wav。
 
 > Use opus-video-pipeline to make a 3-minute explainer on the chain rule for first-year students,
-> English voice via edge-tts, Manim for the formulas, 16:9, burned-in captions, no music.
+> English voice via edge-tts, Manim for the formulas, 16:9, soft captions, no music.
 
 Music video:
+> Write a Mandarin pop song about leaving home with me, then make its lyric video
+> (I'll generate it in Suno). Elegant, warm, 16:9.
+
 > Make a lyric video for videos/neon-rain/input/song.wav with stems in input/stems and
 > input/lyrics.txt. 16:9 and a 9:16 version, kinetic typography, neon blue/magenta palette.
 
@@ -64,13 +69,14 @@ Short pieces:
 
 Each video lives in `videos/<slug>/` with `input/`, `work/`, `renders/`.
 
-## Approval checkpoints
+## Approval checkpoints (approve once; then progress updates)
 
 - **Explainer:** brief → `SCRIPT.md` + `FACTS.md` (every claim with its source) **✓ you approve** →
-  voice (hear one scene first if the voice is new) → storyboard **✓ you approve** → build scene by
-  scene → compose → QA contact sheet.
-- **MV:** brief → audio prep → lyric timing (lines marked `<-- check` **✓ you review**) → storyboard
-  **✓ you approve** → build → compose → QA.
+  demo voice → (final paid voice: **✓ you OK the demo**, blind A/B, quoted batch) → design treatment
+  + look tests (stills shown) → storyboard → build → compose → verify + independent review rounds.
+- **MV:** (original song: lyrics **✓ you approve** → you generate takes in Suno → **✓ you pick the
+  take**) → audio prep → lyric timing (`<-- check` lines) → design + look tests → storyboard → build
+  → compose → verify + review.
 
 Handy follow-ups: "re-voice S03 with 'H₂O' spelled as 水", "re-render only scene S05",
 "make a 9:16 version", "word-level captions", "louder for podcast (−16 LUFS)".
@@ -82,7 +88,8 @@ Handy follow-ups: "re-voice S03 with 'H₂O' spelled as 水", "re-render only sc
 | `say` (Meijia zh-TW / Samantha en) | ok | offline | Better with the Enhanced voice (System Settings → Accessibility → Spoken Content) |
 | `edge-tts` (zh-TW-HsiaoChenNeural / HsiaoYu / YunJhe) | best free zh-TW | online | Unofficial use of a Microsoft service |
 | Kokoro (inside HyperFrames) | good English | offline | Chinese voices exist but sound mainland Mandarin |
-| `cmd` (CosyVoice, Qwen3-TTS, mlx-audio…) | varies | offline | Any local model via a command template; not installed by default |
+| `cmd` (BreezyVoice Taiwan accent, VoxCPM, mlx-audio…) | varies | offline | Any local model via a command template; not installed by default |
+| ElevenLabs / Azure (final only) | best | online, paid | After you OK the demo and pick by blind A/B — see `references/audio.md` |
 
 ## How audio is handled
 
@@ -99,8 +106,8 @@ from the render engine's own audio track. Audio is never time-stretched to fit p
 4. Pronunciation fix: edit the scene text (write numbers/terms as spoken), re-voice with `--scene S03`.
 5. Music bed (optional): `compose.py --music bed.wav` loops/trims it to the voice, sets it to
    −20 dB (`--music-db`), side-chain ducks it under speech, fades it out (`--no-duck` to disable).
-   Sources: a Suno instrumental you export, or local MusicGen-small (installed; weights are
-   non-commercial CC-BY-NC — fine for personal use).
+   Sources: demo — Tone.js or a local model (MusicGen-small is CC-BY-NC: demo only); final — a
+   Suno instrumental you export or ElevenLabs Music.
 
 ### Music video — the song is the clock
 
@@ -121,35 +128,38 @@ from the render engine's own audio track. Audio is never time-stretched to fit p
 | Sync | Render audio (if any) cross-correlated with the master; fixed by one global offset |
 | Loudness | Two-pass EBU R128: −14 LUFS, −1 dBTP (YouTube). True peak re-checked after AAC encode. `--lufs -16` podcasts · `--no-normalize` keeps Suno's level |
 | Length | Audio is the truth: long render trimmed, short render holds its last frame (warns if > 1 s) |
-| Encode | Video stream-copied when untouched, else x264 CRF 18; AAC 320k; `+faststart` |
+| Encode | Video stream-copied when untouched, else x264 CRF 16 tagged BT.709; AAC 320k; `+faststart` |
 | Subtitles | `--subs-mode soft` (selectable track) or `burn` (libass, Noto Sans CJK TC). One text layer on screen |
-| Vertical | `--vertical out_9x16.mp4` blur-pad copy (re-rendering at 1080×1920 looks better) |
 
-`verify.py` then checks: one H.264 + one audio stream, durations match, A/V sync within one frame,
-loudness within ±1 LU, no black frames > 1 s or frozen picture > 3 s, and writes
-`renders/qa/contact_sheet.jpg`, which Claude looks at before delivering.
+`verify.py` then checks: one H.264 + one audio stream, size/fps match the brief, durations match,
+A/V sync within one frame, loudness within ±1 LU, no black frames > 1 s, frozen picture > 3 s or
+one-frame flashes, and writes `renders/qa/` stills. A fresh reviewer sub-agent then scores a
+stills-only review pack (up to 3 rounds) before delivery.
+
+9:16 versions are a second project rendered at 1080×1920 — never a crop of the 16:9 film.
 
 ## Delivery targets
 
 | Platform | Size | Loudness |
 |---|---|---|
-| YouTube | 1920×1080 (or 4K), 30/60 fps | −14 LUFS |
+| YouTube | 1920×1080 at 30 fps (60 for fast kinetic MVs; 4K on request) | −14 LUFS |
 | Reels / TikTok / Shorts | 1080×1920, keep text in the centre safe area | ≈ −14 LUFS |
 | Podcast / Apple Music style | — | −16 LUFS |
 
-## Zero-cost rules
+## Cost rules (full policy: `skills/opus-video-pipeline/references/cost-policy.md`)
 
 - Launch with `safe-claude.sh`; `/status` must show the subscription. Keep "extra usage" off on your plan.
-- Never: HeyGen sign-in, `hyperframes cloud`/`lambda`, Remotion Lambda, ElevenLabs, fal, Gemini TTS/Lyria —
-  unless you ask for that specific service. When a tool offers sign-in, choose offline/local.
-- Approve script and storyboard before any frame code; iterate per scene; one delivery render at the end.
+- Visuals: code only. Video-generation APIs (fal, Seedance, Veo, HeyGen video…) only when you name one.
+  Never LTX.
+- Audio: local for demos. Final voice/music may be paid after you OK the demo; metered APIs are quoted first.
+- Approve script/lyrics once; iterate per scene; one delivery render at the end.
 
 ## Where things live
 
 | What | Path |
 |---|---|
-| Pipeline skill + scripts | `~/.claude/skills/opus-video-pipeline/` |
-| Health check / installer | `~/.claude/skills/video-doctor/` (`doctor.sh [--smoke]`, `install-extras.sh`) |
+| Pipeline skill + scripts | `skills/opus-video-pipeline/` (installed copy in `~/.claude/skills/` via `skills/sync.sh install`) |
+| Health check / installer | `skills/video-doctor/` (`doctor.sh [--smoke]`, `install-extras.sh`) |
 | Python env (torch 2.8 pinned for WhisperX) | `.venv-mv/` |
 | Videos | `videos/<slug>/{input,work,renders}` |
 | Global instructions | `~/.claude/CLAUDE.md` |

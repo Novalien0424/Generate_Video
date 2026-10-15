@@ -6,8 +6,11 @@ Checks
   duration    video ≈ audio ≈ master (within one frame + AAC padding)
   sync        final audio cross-correlated against the master: lag within one frame
   loudness    integrated LUFS within ±1 LU of target, true peak ≤ ceiling + 0.5
+  format      --expect-size WxH / --expect-fps N from the brief (FAIL on mismatch)
   black/freeze black frames > 1 s or frozen picture > 3 s away from the ends (WARN)
-  contact     one still per musically important moment → <qa>/contact_sheet.jpg + frames/
+  flashes     one-frame flashes/pops: luma jumps away and straight back (WARN; --skip-flashes)
+  contact     one still (≤ --frame-width px) per important moment → <qa>/frames/, tiled into
+              <qa>/contact_sheet.jpg (review pack input, references/review.md)
 
 Moments come from timeline.json (this skill), HyperFrames' audiomap.json, or lyrics.json —
 whatever is passed — else every 10 s.
@@ -44,6 +47,34 @@ def spans(path: Path, filt: str, start_key: str, end_key: str) -> list[list[floa
     starts = [float(x) for x in re.findall(rf"{start_key}:\s*([\d.]+)", err)]
     ends = [float(x) for x in re.findall(rf"{end_key}:\s*([\d.]+)", err)]
     return [[s, e] for s, e in zip(starts, ends + [None] * (len(starts) - len(ends))) if s is not None]
+
+
+def one_frame_flashes(ydif: list[float], floor: float = 12.0, ratio: float = 6.0) -> list[int]:
+    """Frame indices where the picture jumps away and straight back (a 1-frame flash or pop).
+
+    ydif[i] = mean |Y(i) - Y(i-1)|. A hard cut is one isolated spike; a flash is two consecutive
+    spikes (in, then out) whose neighbours are calm. Spikes are > max(floor, ratio x median)."""
+    if len(ydif) < 4:
+        return []
+    med = sorted(ydif)[len(ydif) // 2]
+    hi = max(floor, ratio * med)
+    calm = hi / 2
+    out = []
+    for i in range(1, len(ydif) - 1):
+        before = ydif[i - 1]
+        after = ydif[i + 2] if i + 2 < len(ydif) else 0.0
+        if ydif[i] > hi and ydif[i + 1] > hi and before < calm and after < calm:
+            out.append(i)
+    return out
+
+
+def luma_diffs(path: Path) -> tuple[list[float], list[float]]:
+    err = ff_stderr(["-i", str(path), "-map", "0:v:0", "-vf",
+                     "signalstats,metadata=mode=print:key=lavfi.signalstats.YDIF", "-f", "null", "-"])
+    times = [float(x) for x in re.findall(r"pts_time:([\d.]+)", err)]
+    ydif = [float(x) for x in re.findall(r"lavfi\.signalstats\.YDIF=([\d.]+)", err)]
+    n = min(len(times), len(ydif))
+    return times[:n], ydif[:n]
 
 
 def moments(args, duration: float) -> list[tuple[float, str]]:
@@ -87,6 +118,11 @@ def main() -> None:
     ap.add_argument("--lufs", type=float, default=-14.0); ap.add_argument("--tp", type=float, default=-1.0)
     ap.add_argument("--skip-loudness", action="store_true", help="when compose ran with --no-normalize")
     ap.add_argument("--max-frames", type=int, default=24)
+    ap.add_argument("--expect-size", help="WxH from the brief, e.g. 1920x1080")
+    ap.add_argument("--expect-fps", type=float, help="fps from the brief, e.g. 30 or 60")
+    ap.add_argument("--frame-width", type=int, default=960, help="max width of qa/frames/*.jpg (readable type, bounded review cost)")
+    ap.add_argument("--sheet-width", type=int, default=640, help="tile width in contact_sheet.jpg")
+    ap.add_argument("--skip-flashes", action="store_true", help="skip the full-decode flash scan")
     args = ap.parse_args()
     if shutil.which("ffmpeg") is None:
         sys.exit("[verify] ffmpeg missing")
@@ -109,6 +145,11 @@ def main() -> None:
     check("video stream", fi["has_video"] and fi.get("vcodec") == "h264" and fi.get("pix_fmt") == "yuv420p",
           f"{fi.get('vcodec')} {fi.get('pix_fmt')} {fi.get('width')}x{fi.get('height')} @ {fps:.3g}")
     check("audio stream", fi["has_audio"], "present" if fi["has_audio"] else "missing")
+    if args.expect_size:
+        got = f"{fi.get('width')}x{fi.get('height')}"
+        check("size vs brief", got == args.expect_size.lower(), f"{got}, brief {args.expect_size}")
+    if args.expect_fps:
+        check("fps vs brief", abs(fps - args.expect_fps) < 0.01, f"{fps:.3g}, brief {args.expect_fps:g}")
     comp = args.final.with_suffix(".compose.json")
     lag = float(json.loads(comp.read_text()).get("applied_offset_sec", 0.0)) if comp.exists() else 0.0
     vd, ad, md = fi.get("vduration", fi["duration"]), fi.get("aduration", 0.0), mi["duration"] + lag
@@ -137,6 +178,10 @@ def main() -> None:
     freezes = [f for f in spans(args.final, "freezedetect=n=0.003:d=3", "freeze_start", "freeze_end")
                if f[0] > end_zone and (f[1] or vd) < vd - end_zone]
     check("frozen picture", not freezes, f"{len(freezes)} freeze(s) > 3 s mid-video: {freezes[:5]}", warn_only=True)
+    if not args.skip_flashes:
+        times, ydif = luma_diffs(args.final)
+        flashes = [round(times[i], 3) for i in one_frame_flashes(ydif)]
+        check("one-frame flashes", not flashes, f"{len(flashes)} at {flashes[:8]} s" if flashes else "none", warn_only=True)
 
     # contact sheet
     pts = moments(args, vd)
@@ -146,14 +191,16 @@ def main() -> None:
     for n, (t, lab) in enumerate(pts):
         jpg = qa / "frames" / f"{n:03d}.jpg"
         subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-ss", f"{t:.3f}", "-i", str(args.final),
-                        "-frames:v", "1", "-vf", "scale=480:-2", "-q:v", "3", str(jpg)], check=False)
+                        "-frames:v", "1", "-vf", f"scale='min({args.frame_width},iw)':-2", "-q:v", "2", str(jpg)],
+                       check=False)
         if jpg.exists():
             index.append({"frame": jpg.name, "t": t, "label": lab})
     if index:
         cols = 4
         rows = (len(index) + cols - 1) // cols
         subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-framerate", "1", "-i", str(qa / "frames" / "%03d.jpg"),
-                        "-vf", f"tile={cols}x{rows}:padding=6:margin=6", "-frames:v", "1", str(qa / "contact_sheet.jpg")],
+                        "-vf", f"scale={args.sheet_width}:-2,tile={cols}x{rows}:padding=6:margin=6", "-frames:v", "1",
+                        str(qa / "contact_sheet.jpg")],
                        check=False)
 
     report = {"final": str(args.final), "results": results, "contact_sheet": str(qa / "contact_sheet.jpg"),

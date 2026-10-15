@@ -1,6 +1,6 @@
 ---
 name: render-to-real
-description: Prepare, quote, submit, recover or verify paid fal.ai restyles of CG shots using this repository's job ledger. Use for paid video or image restyling; local H3 uses h3-local-restyle.
+description: Prepare, quote, submit, recover or verify paid fal.ai restyles of CG shots using this repository's job ledger. Use only when the user explicitly asks for a paid fal run (video-generation APIs are opt-in); local H3 uses h3-local-restyle.
 ---
 
 # Paid render to real

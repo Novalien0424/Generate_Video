@@ -40,7 +40,7 @@ edge case.
 | Lyrics as selectable captions | `--subs work/lyrics.srt --subs-mode soft` (mov_text in MP4) |
 | Simple burned lyrics (no kinetic type) | `--subs work/lyrics.ass --subs-mode burn [--fonts-dir fonts/]` |
 | Keep Suno's loudness | `--no-normalize` (then `verify.py --skip-loudness`) |
-| Quick vertical cut from 16:9 | `--vertical renders/final_9x16.mp4` (blur-pad; re-rendering at 1080×1920 looks better) |
+| 9:16 version | Render a second project at 1080×1920 (portrait-vertical.md). `--vertical` (blur-pad) is a last resort for a throwaway preview only |
 
 CJK burn-in needs a CJK font visible to libass: install Noto Sans CJK TC (or pass `--fonts-dir`
 with the .otf/.ttf). `align_lyrics.py --font` sets the ASS font name; `--karaoke` adds word fill.

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Zero-extra-cost preflight. Run before every video session:  bash <skill>/scripts/cost_guard.sh
-# FAIL = something would bill outside your Claude subscription. Never prints secret values.
+# Cost preflight (references/cost-policy.md). Run before every video session:  bash <skill>/scripts/cost_guard.sh
+# FAIL = Claude Code itself would bill outside your subscription. Never prints secret values.
 set -uo pipefail
-fail=0; warn=0
+fail=0; warn=0; info=0
 F() { printf '  \033[31mFAIL\033[0m %s\n' "$*"; fail=1; }
 W() { printf '  \033[33mWARN\033[0m %s\n' "$*"; warn=1; }
 P() { printf '  \033[32m ok \033[0m %s\n' "$*"; }
@@ -20,11 +20,14 @@ for f in ~/.zshrc ~/.zprofile ~/.zshenv ~/.bashrc ~/.bash_profile ~/.profile ~/.
 done
 
 echo "== paid media providers visible to tools (auto-detected by some skills)"
-for v in OPENAI_API_KEY OPENROUTER_API_KEY FAL_KEY FAL_API_KEY HEYGEN_API_KEY ELEVENLABS_API_KEY GEMINI_API_KEY GOOGLE_API_KEY REPLICATE_API_TOKEN RUNWAYML_API_SECRET KIE_API_KEY SUNO_API_KEY AWS_ACCESS_KEY_ID; do
-  [[ -n "${!v:-}" ]] && W "$v is set — e.g. a Gemini key makes HyperFrames generate BGM via Lyria; AWS keys enable Lambda rendering. safe-claude.sh hides these."
+for v in OPENAI_API_KEY OPENROUTER_API_KEY FAL_KEY FAL_API_KEY HEYGEN_API_KEY GEMINI_API_KEY GOOGLE_API_KEY REPLICATE_API_TOKEN RUNWAYML_API_SECRET KIE_API_KEY SUNO_API_KEY AWS_ACCESS_KEY_ID; do
+  [[ -n "${!v:-}" ]] && W "$v is set — video/image generation, unofficial Suno or auto-routed providers (a Gemini key makes HyperFrames use Lyria; AWS keys enable Lambda). Explicit instruction only; safe-claude.sh hides these."
+done
+for v in ELEVENLABS_API_KEY AZURE_SPEECH_KEY; do
+  [[ -n "${!v:-}" ]] && info=1 && printf '  \033[36mINFO\033[0m %s\n' "$v is set — FINALS session: media-use/Remotion skills auto-route TTS to it. Demos stay local; call the provider explicitly after the user OKs the demo (references/cost-policy.md)"
 done
 [[ -d ~/.heygen ]] && W "~/.heygen credentials exist — HyperFrames prefers HeyGen providers when signed in; this pipeline does not need them (choose offline/local)."
-[[ $warn -eq 0 && $fail -eq 0 ]] && P "no paid provider keys in this environment"
+[[ $warn -eq 0 && $info -eq 0 ]] && P "no paid provider keys in this environment"
 
 echo "== local toolchain (free)"
 command -v ffmpeg >/dev/null && P "ffmpeg" || F "ffmpeg missing"

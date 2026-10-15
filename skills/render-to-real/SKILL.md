@@ -1,6 +1,6 @@
 ---
 name: render-to-real
-description: Use when Blender or other 3D renders, animatics or previz shots should become photoreal live-action video through fal.ai video models (MiniMax H3 Max 3d-to-video, Seedance 2.5, LTX render-to-real, Wan, Kling), when a cut film must be split into model-legal requests and cut back frame-exactly, when preparing restyle prompts or reference images, or when quoting, submitting, recovering, conforming, lip-syncing or checking paid fal video jobs.
+description: Use ONLY when the user explicitly asks for a paid fal.ai run (video-generation APIs are opt-in per the 2026-10-15 policy) to turn Blender or other 3D renders, animatics or previz shots into photoreal live-action video through fal.ai video models (MiniMax H3 Max 3d-to-video, Seedance 2.5, LTX render-to-real, Wan, Kling), when a cut film must be split into model-legal requests and cut back frame-exactly, when preparing restyle prompts or reference images, or when quoting, submitting, recovering, conforming, lip-syncing or checking paid fal video jobs.
 ---
 
 # Render to real

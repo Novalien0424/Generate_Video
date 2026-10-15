@@ -6,9 +6,9 @@ Use `skills/sync.sh install` to put the reviewed repo versions on a new Mac.
 
 | skill | what it does |
 |---|---|
-| `opus-video-pipeline` | entry point: explainers and music/lyric videos with HyperFrames, Remotion and Manim, zero extra cost |
+| `opus-video-pipeline` | entry point: explainers and music/lyric videos (incl. songwriting for Suno) with HyperFrames, Remotion and Manim; design treatment and independent review |
 | `video-doctor` | health check and installer for the local video toolchain |
-| `render-to-real` | paid fal.ai 3D-to-video restyle (quote, approval, one POST, recover); only with a capped approval |
+| `render-to-real` | paid fal.ai 3D-to-video restyle (quote, approval, one POST, recover); only on the user's explicit instruction with a capped approval |
 | `h3-local-restyle` | free local MiniMax H3 restyle on Apple Silicon (ComfyUI on MPS, Blender depth control, anime/photo refs); `comfyui/` holds the custom node, launcher and requirements |
 | `mac-fleet` | split work across the Mac minis over Tailscale (`scripts/fleet.py`: check, jobs, H3 shot hand-off, remote upscale, cleanup) |
 

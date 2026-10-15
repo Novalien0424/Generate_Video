@@ -1,6 +1,6 @@
 ---
 name: video-doctor
-description: Health check for the local video toolchain behind opus-video-pipeline — Python venv, edge-tts, Manim, WhisperX, HyperFrames, Remotion skills, FFmpeg, zero-cost guard — with an optional offline end-to-end smoke render. Use when a video pipeline step fails (narrate/compose/verify, manim, hyperframes render, pip build errors like "tapi error"), after upgrading tools or macOS/Xcode, or when asked to check, repair or re-install the video setup.
+description: Health check for the local video toolchain behind opus-video-pipeline — Python venv, edge-tts, Manim, WhisperX, HyperFrames, Remotion skills, FFmpeg, cost guard — with an optional offline end-to-end smoke render. Use when a video pipeline step fails (narrate/compose/verify, manim, hyperframes render, pip build errors like "tapi error"), after upgrading tools or macOS/Xcode, or when asked to check, repair or re-install the video setup.
 ---
 
 # Video doctor
@@ -25,7 +25,7 @@ bash ~/.claude/skills/video-doctor/scripts/doctor.sh --smoke   # + 2-scene say�
 | venv missing | `uv venv --python 3.12 .venv-mv` first; Python 3.13+ lacks wheels for torch/whisperx/manim deps |
 | Skill missing | same setup command; it reinstalls HyperFrames and Remotion skills into `~/.claude/skills` |
 | hyperframes doctor issues | `HYPERFRAMES_PYTHON=$VIDEO_HOME/.venv-mv/bin/python npx hyperframes doctor` and follow its hints; choose local/offline options only. `whisper-cpp` missing → `brew install whisper-cpp`. `Docker running` ✗ only matters for Docker renders; Docker here is OrbStack: `open -a OrbStack` |
-| cost guard FAIL | an API key or routing variable is set; relaunch Claude Code with `bash ~/.claude/skills/opus-video-pipeline/scripts/safe-claude.sh` |
+| cost guard FAIL | an Anthropic API key or routing variable is set; relaunch Claude Code with `bash ~/.claude/skills/opus-video-pipeline/scripts/safe-claude.sh` (add `--with-audio-keys` only for a final-audio session) |
 | LaTeX packages / libass / whisper-cpp / OCR / local AI tools (parakeet-mlx, mflux, upscaler) missing | the user runs `brew install --cask basictex` (if `/Library/TeX/texbin/tlmgr` is absent), then `bash ~/.claude/skills/video-doctor/scripts/install-extras.sh` (needs their password; `--help` for options). Neither prompts reliably inside a `!` command: have them use a separate Terminal |
 | Meijia Enhanced voice | manual: System Settings → Accessibility → Spoken Content → Manage Voices |
 
