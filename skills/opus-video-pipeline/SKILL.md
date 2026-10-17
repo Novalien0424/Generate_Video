@@ -1,6 +1,6 @@
 ---
 name: opus-video-pipeline
-description: Produce high-quality videos whose visuals Opus 5.5 renders with code — educational explainers (narrated lessons, concept breakdowns, math/science animations, 教學影片, 知識解說) and music videos / lyric videos (MV, 歌詞影片), including writing an original song for Suno — rendered locally with HyperFrames, Remotion or Manim, styled from a per-film design treatment, voiced with local TTS for demos (paid voices/music only for approved finals), mixed, verified and independently reviewed with FFmpeg. Use this whenever the user wants to make any explainer, lesson, tutorial video, animated explanation, music video, lyric video, song for a video or audio-reactive animation, or mentions a Suno track plus video, even if they just say "make a video about X".
+description: Produce high-quality videos whose visuals Opus 5.5 renders with code — educational explainers (narrated lessons, concept breakdowns, math/science animations, 教學影片, 知識解說), music videos / lyric videos (MV, 歌詞影片), including writing an original song for Suno, short motion films (launch film, teaser, logo sting, loop), and hand-painted or art-style character shorts (動畫短片, 水彩, 莫內, 像素) — rendered locally with HyperFrames, Remotion or Manim, styled from a per-film design treatment, voiced with local TTS for demos (paid voices/music only for approved finals), mixed, verified and independently reviewed with FFmpeg. Use this whenever the user wants to make any explainer, lesson, tutorial video, animated explanation, music video, lyric video, song for a video or audio-reactive animation, or mentions a Suno track plus video, even if they just say "make a video about X".
 ---
 
 # Opus video pipeline
@@ -16,6 +16,9 @@ once (design stage), build to it, and have it reviewed by fresh eyes. Two modes 
 |---|---|---|
 | **explainer** (default for teaching) | the narration you generate | "Explain why the sky is blue in 2 minutes" |
 | **mv** | the song (supplied, or written in M0 and generated in Suno) | "Make a lyric video for this track" / "Write a song about X and make the MV" |
+
+Short motion films and character shorts (style-menu.md) run in mv mode when a song or track is the
+clock, explainer mode when narrated, and with the toolkit's own code score when the picture leads.
 
 `SKILL_DIR` = this folder · `P` = `videos/<slug>` (one folder per video, kebab-case) · run Python
 with `.venv-mv/bin/python` · every script has `--help` · times stay float seconds until a renderer
@@ -42,13 +45,22 @@ Read references/opus55-playbook.md once per session. Create `$P`. HyperFrames in
 empty engine directory, so use `$P/hf` when inputs already exist. Select a pinned CLI, set
 `HYPERFRAMES_SKIP_SKILLS=1` for init, then link its brief per the project contract.
 Create `$P/input`, `$P/work`, `$P/renders`. Write the single canonical `$P/BRIEF.md` from the user's
-answers. Ask only what's missing, in one message:
+answers.
+
+Ask **what type of video and what style** (and the audio source if unstated) with the menu in
+[references/style-menu.md](references/style-menu.md), skipping what the request already says. One
+AskUserQuestion round when the type is clear (style, audio and the most important missing items
+below); at most two rounds otherwise. The answer picks the route: ours (HyperFrames/Remotion/Manim) or a
+pinned toolkit (Take One, cinetic, claude-animation-base, huashu-art-motion; `scripts/toolkits.sh
+install <name>` if missing). Record `type`, `style`, `route` and the toolkit pin in BRIEF.md. A
+toolkit replaces design and picture rendering only; this skill keeps approval, audio, compose,
+verify, review and tidy. Ask only what's still missing, in the same round where possible:
 
 - Audience and level.
 - The one concept to teach (explainer), or the song: supplied, or to be written (mv).
 - Length, aspect/platform, and size + fps (default 1920×1080 at 30 fps; references/design-spec.md §4).
 - Language and voice.
-- Look: references, mood, brand palette.
+- Look within the chosen style: references, mood, brand palette.
 - Captions on/off.
 
 ## Stage 2 — Design (every film)
@@ -58,7 +70,8 @@ tokens with one signal colour and one rare accent, type roles, one motif, sectio
 language, texture, a "Don't" list). Then build three ~20 s look tests of the hook moment plus a plain
 baseline, review them (references/review.md, 1 round), pick one and record it in BRIEF.md. Show the
 user stills as progress, not as a gate, unless they asked to choose. For an MV with an original
-song, the design stage runs after M0.
+song, the design stage runs after M0. On a toolkit route, seed TREATMENT.md from that toolkit's
+style file (style-menu.md §4) and build the look tests with its renderer.
 
 ## Explainer mode
 
@@ -160,6 +173,7 @@ every intermediate file, artifact and video goes.
 | File | Read when |
 |---|---|
 | references/opus55-playbook.md | start of every session: current Opus 5.5 video practice |
+| references/style-menu.md | Stage 1: type + style menu, route to ours or a pinned toolkit, each toolkit's overrides |
 | references/cost-policy.md | Stage 0, or whenever a tool offers a paid/hosted option |
 | references/design-spec.md | Stage 2: TREATMENT.md template, look tests, motion/colour/CJK type/lyric rules, render spec |
 | references/review.md | look tests and final: gates, review pack, reviewer rubric, round caps |

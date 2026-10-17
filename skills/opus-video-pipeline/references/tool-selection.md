@@ -22,7 +22,7 @@
 | Higgsfield | official API (`api.higgsfield.ai`, `HF_API_KEY`+`HF_API_SECRET`), prepaid balance | Paid route on explicit instruction (render-to-real notes) |
 | ACE-Step 1.5 | installed in `~/.local/share/ACE-Step-1.5` (own uv env, MLX), REST API on :8001 | Local song demo (songwriting.md §3) |
 | BreezyVoice | CPU-only on Mac, pins torch 2.3.1 and Linux-only wheels | Not installed; edge-tts is the zh-TW demo voice |
-| Survey MV skills | Take One, cinetic, ClaudeAnimationBase, huashu-art-motion: methods ported (review.md, design-spec.md); HiAPI skill ignored (reseller proxy) | Not installed |
+| Survey MV skills | Take One, cinetic, ClaudeAnimationBase, huashu-art-motion: methods ported (review.md, design-spec.md); HiAPI skill ignored (reseller proxy) | 2026-10-16: pinned local clones as selectable routes (`scripts/toolkits.sh`, style-menu.md); pdoom-video kept as a method reference |
 
 
 Why each piece of the pipeline was chosen. Re-verify before big decisions:
