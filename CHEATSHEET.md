@@ -30,6 +30,22 @@ run `/video-doctor` (add `--smoke` for a test render).
 | Montage / sizzle reel | — | HyperFrames | `/general-video` |
 | Slide deck (navigable, not MP4) | — | HyperFrames | `/slideshow` |
 
+**Pick by type and style.** Claude starts by asking what kind of video and which style, then picks
+the route (`skills/opus-video-pipeline/references/style-menu.md`). Besides our own engines, five
+surveyed toolkits are pinned locally (`bash skills/opus-video-pipeline/scripts/toolkits.sh list`):
+
+| Toolkit | Use it for | Audio |
+|---|---|---|
+| Take One | style-led MVs and shorts: 21 looks (watercolour, crayon, paper cut-out, pixel, ink wash, kinetic lyric…) | Suno for vocals; its code score for instrumentals |
+| cinetic | launch films, loops, logo stings: premium motion design locked to the beat (Remotion/HyperFrames) | synthesised score, or your track |
+| claude-animation-base | hand-painted watercolour character cartoons (the P(doom) paper look), p5.brush | your song |
+| huashu-art-motion | painted art styles (Monet, Van Gogh, ink, pixel… 36) and explainer grammars (3b1b, Kurzgesagt, Vox) | code score, or your voice/song |
+| pdoom-video | reference film for karaoke lyrics and cinematic three.js plates | (method only) |
+
+The HiAPI hand-painted skill isn't installed: it runs through a reseller proxy. Its route (Claude
+writes the lyrics → a sung song → p5.brush animation) runs here as songwriting → Suno → claude-animation-base.
+Whatever the route, our pipeline keeps the approval, the audio clock, compose, verify and review.
+
 **Not used unless you name the service:** generated AI footage or avatar presenters (visuals are
 code-rendered). Suno has no public API: Claude writes the lyrics and style prompt, you generate and
 export. Sound effects: supply files or a local model (HyperFrames' SFX library is HeyGen-hosted).

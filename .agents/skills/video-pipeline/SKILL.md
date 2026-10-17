@@ -23,6 +23,11 @@ before the storyboard; capped independent review per
 [review.md](../../../skills/opus-video-pipeline/references/review.md) before delivery; voice/music
 tiers in [audio.md](../../../skills/opus-video-pipeline/references/audio.md).
 
+For a new video, first ask the type and style (offer the options in
+[style-menu.md](../../../skills/opus-video-pipeline/references/style-menu.md) as a numbered list) and
+route to our engines or a pinned toolkit (`skills/opus-video-pipeline/scripts/toolkits.sh`); a toolkit
+replaces design and picture rendering only, with the overrides listed there.
+
 Read existing brief, approvals and timing data to resume the unfinished stage. Capture missing
 creative requirements in the single canonical `BRIEF.md`; reuse a legacy `input/brief.md`
 on resume as described in the contract. Use reasonable defaults for reversible choices.
