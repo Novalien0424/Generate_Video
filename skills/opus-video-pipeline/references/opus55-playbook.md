@@ -1,4 +1,4 @@
-# Opus 5.5 video playbook — what the community converged on (checked 2026-10-02, updated 2026-10-15)
+# Opus 5.5 video playbook — what the community converged on (checked 2026-10-02, updated 2026-10-15 and 2026-10-23)
 
 Opus 5.5 does not emit pixels or audio. It writes programs that draw frames, scripts and
 storyboards, and it directs tools. Every rule below comes from public write-ups of the first three
@@ -16,6 +16,9 @@ weeks after launch; sources at the end.
    encodes. This is what makes re-renders identical and fixes surgical.
 5. **Preview cheaply, then render.** Stills / snapshot sheets / draft-quality renders first; full
    delivery render once. Each full render of a long video spends real subscription usage.
+   On HyperFrames ≥0.8.185, `snapshot --review` writes the scene, cut-strip and phone-width
+   sheets in one run. After every edit, snapshot what changed before replying: HyperFrames'
+   maintainers measured Opus 5.5 skipping this in 22 of 38 eval runs (#5651, 2026-10-21).
 6. **Independent critic.** Self-review misses what fresh eyes see. A new reviewer sub-agent per
    round scores a stills-only pack against a rubric; cap the rounds (review.md). Fix the scene, not
    the whole video.
@@ -38,12 +41,31 @@ weeks after launch; sources at the end.
     accent, type roles, one motif, and per-section idioms within a shared language. Pick it with
     ~20 s look tests of the hook (design-spec.md). Per-scene improvisation is what looks
     AI-generated.
+    Ban the generated-film defaults by name in TREATMENT.md (HyperFrames spec.md): dark void
+    with floating elements; glow/particles; purple-blue or mesh gradients, glass cards; the
+    cream-paper serif-and-mono look; everything centred or fading-and-sliding up; text that
+    moves while read; three cards in a row; a title over a dimmed screenshot. Ease by role
+    (arrive `expo.out`, camera `power2.inOut`, exit `power3.in`), exits 40–50% shorter than
+    entrances, 3–5 transition kinds per film, each caused by something on screen.
 14. **Lyrics follow the voice.** Highlighting never runs ahead of the singer. Hooks slam, verses run
     as karaoke, and the chorus escalates on each repeat; mexicat's P(doom) used CTC forced alignment
     plus hand anchors for this.
+15. **Long films are several films.** Past ~6 scenes, build in chapters: each chapter is its own
+    HyperFrames project with a beat sheet, `check` and review, rendered separately and joined
+    frame-exactly. Upstream measured ~9 min for five scenes in one context vs ~21 min split
+    across sub-agents, and a second wave nearly doubles the time (film.md).
+16. **Timestamps, not estimates.** Narrated text lands on the word that says it. ElevenLabs
+    `/with-timestamps` returns per-character `alignment`; audio tags appear inside it, so map
+    captions and cues from the clean script and snap every time to a frame. The `elevenlabs-v4`
+    skill does the mapping (`clean_timing`) and stitches segments with request ids.
 
 Typical educational stacks seen in reviewed cases: Manim + edge-tts (calculus lesson); Remotion +
 React/SVG + local CosyVoice (six-minute language lesson); diagrams + Qwen3-TTS (VAE explainer).
+
+2026-10-23 additions: HyperFrames skill references at main d1aeb31 (motion.md, review.md,
+spec.md, story.md, captions.md, sound.md, film.md) and commit 688229314 (#5651, Opus 5.5 eval
+notes, 2026-10-21); ElevenLabs convert-with-timestamps and v4 prompting docs; dsebastien.net
+(2026-10-14). Code2Video Bench claims are second-hand only (unverified).
 
 Sources: @deedydas workflow thread (2026-09-29); magiccreator.ai "How to use Claude Opus 5.5 to make
 videos with code" (2026-09-28); @stretchcloud on seek(t) determinism (2026-09-28); @KevinK1v2 on

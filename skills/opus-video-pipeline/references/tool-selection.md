@@ -1,4 +1,20 @@
-# Tool selection — research snapshot (2026-10-02, delta 2026-10-15)
+# Tool selection — research snapshot (2026-10-02, deltas 2026-10-15 and 2026-10-23)
+
+## Delta 2026-10-23
+
+| Area | Change | Action |
+|---|---|---|
+| HyperFrames | 0.8.186 latest on npm (2026-10-22); 0.8.187 is in the docs changelog, not yet on npm. 0.8.183: check/snapshot stills read CJK as UTF-8 (older stills could show mojibake). 0.8.184: multi-worker mp4 encodes during capture (byte-identical). 0.8.185: `snapshot --review` sheets; craft warnings in `check` (`text_below_floor` 28 px at 1080, `film_silent`, `dead_stretch`, `line_unread`, `first_frame_empty`); opt-in `data-motion-blur` (~1.7× render). 0.8.186: whisper keeps CJK tokens as separate words | New projects pin 0.8.186 |
+| HyperFrames long renders | `HF_SEGMENTED_CAPTURE=true` (+ `HF_SEGMENT_FRAMES`, default 3000) with `render --resume`; mp4/mov, not shader transitions. No local cross-machine chunking (distributed = lambda / cloudrun / cloud) | Split long films into chapter projects; one chapter per Mac (`mac-fleet`) |
+| HyperFrames open bugs | #5415: fast drawElement capture (macOS default) drops sub-compositions with `data-start` > 0 in ≥700-frame renders, silently. #5685: segmented + drawElement fails on flat frames. #5959 (unconfirmed): static image-clip tweens in render | Delivery renders `--experimental-fast-capture=false`; QA diffs render frames against snapshots |
+| HyperFrames skills | 0.8.185 (#5651) publishes 7 skills and retires the workflow skills (music-to-video, faceless-explainer, general-video, …); `skills update` prunes them. Repo pin `cfdddd8` predates this | Keep `HYPERFRAMES_SKIP_SKILLS=1`; migration is its own toolchain task |
+| HyperFrames CJK | Bundled fonts include Noto Sans JP only | Ship Noto Sans TC woff2 via `@font-face` |
+| Remotion | 4.0.538. 4.0.537: `pageTurn()`, `lensBlur()`, `parseVtt()`. 4.0.538: `preservePitch`, `longShadows()`, perf. `@remotion/elevenlabs` reads Scribe STT, not TTS alignment | Pin 4.0.538 if used. Licence: free for individuals and personal projects — this user's videos are personal use (2026-10-23), so Remotion stays a full option; a Company License matters only for companies over 3 people |
+| ElevenLabs | `eleven_v4` `/with-timestamps` alignment confirmed on V4 takes; audio tags appear inside the alignment arrays | Captions map from clean text |
+```
+
+Sources: npm registry and release notes for hyperframes/remotion, GitHub issues #5415/#5685/#5959,
+commit 688229314 (#5651), local V4 ElevenLabs takes; verified 2026-10-23 (production: videos/ai-collab-course-v5).
 
 ## Delta 2026-10-15 (full audit: docs/video-stack-audit-2026-10-15.md)
 
@@ -32,9 +48,9 @@ Why each piece of the pipeline was chosen. Re-verify before big decisions:
 
 | Role | Project | ★ | Last push | Licence | Why |
 |---|---|---|---|---|---|
-| Render engine (default) | heygen-com/hyperframes | 55.4k | 2026-10-02 | Apache-2.0 | HTML→deterministic MP4, built for agents; ships a `music-to-video` skill (beat analyzer → storyboard → one sub-agent per frame → assemble → render). No licence fee for company use. Needs Node ≥22. |
-| Render engine (alt) | remotion-dev/remotion | 61.5k | 2026-10-01 | Remotion License | Most mature code-video framework (React). Free for personal use (individuals / companies ≤3 people). |
-| Agent knowledge (Remotion) | remotion-dev/skills | 4.8k | 2026-10-01 | — | Official Remotion Agent Skills (timing, audio, captions, rendering). |
+| Render engine (default) | heygen-com/hyperframes | 70.2k | 2026-10-23 | Apache-2.0 | HTML→deterministic MP4, built for agents; its `music-to-video` skill (retired upstream in 0.8.185, kept here via the pinned pack) (beat analyzer → storyboard → one sub-agent per frame → assemble → render). No licence fee for company use. Needs Node ≥22. |
+| Render engine (alt) | remotion-dev/remotion | 66.5k | 2026-10-23 | Remotion License | Most mature code-video framework (React). Free for personal use (individuals / companies ≤3 people). |
+| Agent knowledge (Remotion) | remotion-dev/skills | 5.5k | 2026-10-22 | — | Official Remotion Agent Skills (timing, audio, captions, rendering). |
 | Beat-sync method reference | Vincentwei1021/video-shotcraft | 10.2k | 2026-09-28 | Apache-2.0 | Remotion skill with a documented beat-grid method (least-squares grid, band-split drums); ideas reused in analyze_music.py. 152 shot recipes worth borrowing. |
 | Analysis | librosa/librosa | 8.6k | 2026-09-29 | ISC | Beat tracking, onsets, features (v1.0: keyword-only args). |
 | Lyric timing | m-bain/whisperX | 24.3k | 2026-09-26 | BSD-2 | Word timestamps via forced alignment; used only as a clock. |

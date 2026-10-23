@@ -35,12 +35,13 @@ Keychain), so the key never sits in Claude Code's environment, where skills coul
 Never run `secret.sh` bare: it prints the key. The output may be MP3: narrate re-encodes `{out}` to
 WAV. JSON braces are doubled because the template goes through Python `str.format`.
 
-ElevenLabs (untested here: costs money; check the model id in the current docs):
-
-```bash
-narrate.py --script $P/SCRIPT.md --work $P/work --engine cmd --voice <voice_id> --cmd-template \
- 'jq -Rs "{{text: ., model_id: \"eleven_v4\"}}" {text_file} | curl -sf -X POST "https://api.elevenlabs.io/v1/text-to-speech/{voice}?output_format=mp3_44100_192" -H "xi-api-key: $(bash skills/opus-video-pipeline/scripts/secret.sh ELEVENLABS_API_KEY)" -H "Content-Type: application/json" -d @- -o {out}'
-```
+ElevenLabs: use the `elevenlabs-v4` skill (verified in production 2026-10-23,
+videos/ai-collab-course-v5). It searches the Voice Library (`--accent "taiwan mandarin"`), plans and
+caps spend, generates stitched segments with `/with-timestamps`, maps the alignment to tag-free text
+for captions and cues, and directs emotion with inline tags plus return tags (its `references/emotion.md`).
+Measure each take (ASR, peaks) and place takes by their first character on the master timeline
+instead of running them through `narrate.py`; the old one-shot `narrate.py --engine cmd` curl
+template had no timestamps, stitching or ledger.
 
 Azure TTS needs SSML with XML-escaped text. When it is first chosen, write a 20-line wrapper
 (`scripts/tts_azure.py --text-file --voice --out`, getting `AZURE_SPEECH_KEY` / `AZURE_SPEECH_REGION` via `secret.sh`)

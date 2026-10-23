@@ -10,6 +10,7 @@ Use `skills/sync.sh install` to put the reviewed repo versions on a new Mac.
 | `video-doctor` | health check and installer for the local video toolchain |
 | `render-to-real` | paid fal.ai 3D-to-video restyle (quote, approval, one POST, recover); only on the user's explicit instruction with a capped approval |
 | `mac-fleet` | split work across the Mac minis over Tailscale (`scripts/fleet.py`: check, jobs, remote upscale, cleanup, `retire-h3`) |
+| `elevenlabs-v4` | ElevenLabs Eleven v4 narration: voice audition, emotion tags at key lines only, request stitching, character timestamps for captions/timing, spend ledger; paid calls need `--max-usd` and `--authorized-by` |
 
 Third-party packs (gstack, HyperFrames, Remotion, media skills) come from their own installers and are not kept here.
 Secrets never live in skills: keys stay in the git-ignored `.env`.

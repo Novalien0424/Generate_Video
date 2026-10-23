@@ -1,0 +1,17 @@
+{
+ "voice_id": "fQj4gJSexpu8RDE2Ii5m",
+ "model_id": "eleven_v4",
+ "language_code": "zh",
+ "output_format": "mp3_44100_128",
+ "voice_settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75
+ },
+ "stitch": false,
+ "segments": [
+  {
+   "id": "aud-yu",
+   "text": "[curious] 你也用 AI 了嗎？[warm] 我一開始，只給了一句話，沒有對象、沒有期限，也沒有任何資料。[excited] 結果，第一版一口氣做了十二頁！[thoughtful] 但仔細看，投資三百萬、回收約二點七年，全都是示範數字。[warm] 我們使用的工具是 Microsoft Copilot。對了，我把 HVAC 打成了 HEVC。"
+  }
+ ]
+}

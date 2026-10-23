@@ -28,6 +28,7 @@ import argparse
 import json
 import math
 import re
+import os
 import shutil
 import subprocess
 import sys
@@ -41,8 +42,25 @@ def need(b: str) -> None:
         sys.exit(f"[compose] missing dependency: {b}")
 
 
+FFMPEG = os.environ.get("VIDEO_FFMPEG", "ffmpeg")
+
+
+def has_libass(binary: str) -> bool:
+    out = subprocess.run([binary, "-hide_banner", "-filters"], capture_output=True, text=True).stdout
+    return any(line.split()[1:2] == ["subtitles"] for line in out.splitlines() if len(line.split()) > 1)
+
+
+def pick_ffmpeg_for_burn() -> str:
+    """Homebrew's default ffmpeg 9 ships without libass; burning needs the `subtitles` filter
+    (verified 2026-10-23). Fall back to ffmpeg-full when the default lacks it."""
+    for cand in (FFMPEG, "/opt/homebrew/opt/ffmpeg-full/bin/ffmpeg", "/usr/local/opt/ffmpeg-full/bin/ffmpeg"):
+        if shutil.which(cand) and has_libass(cand):
+            return cand
+    sys.exit("[compose] no ffmpeg with libass (subtitles filter) found: brew install ffmpeg-full, or set VIDEO_FFMPEG")
+
+
 def ff(args: list[str], cwd: Path | None = None) -> subprocess.CompletedProcess:
-    cmd = ["ffmpeg", "-hide_banner", "-nostdin", "-y", *args]
+    cmd = [FFMPEG, "-hide_banner", "-nostdin", "-y", *args]
     p = subprocess.run(cmd, text=True, capture_output=True, cwd=cwd)
     if p.returncode != 0:
         sys.exit(f"[compose] ffmpeg failed:\n  {' '.join(cmd)}\n{p.stderr[-2500:]}")
@@ -328,6 +346,9 @@ def main() -> None:
             if not args.subs.exists():
                 sys.exit(f"[compose] subtitles not found: {args.subs}")
             if args.subs_mode == "burn":
+                global FFMPEG
+                FFMPEG = pick_ffmpeg_for_burn()
+                report["actions"].append(f"burn uses {FFMPEG}")
                 local = tdir / ("subs" + args.subs.suffix.lower())
                 shutil.copy(args.subs, local)  # run in tdir so the filter path needs no escaping
                 fd = ""
