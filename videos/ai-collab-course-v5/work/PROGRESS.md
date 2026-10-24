@@ -66,3 +66,10 @@ Rebuild everything from sources, in order (all from `scripts/`, Python = repo `.
   only ch08 changed length (58.67 → 88.20 s). Music act 3 extended by 16 repeated bars (extend_act.py, seam measured clean).
 - el.py fix: --max-usd now caps the run (it compared against the project's ledger total). voice_qa.py takes section ids.
 - check: ch06/ch08 clean after moving the S22 notes off the input bar and enlarging the S30 cards. Full re-render running.
+- Render 4 → final 13:46.0 (826.0 s, 24,780 frames), 213,593,308 B. compose: new 4x-oversampled pre-limiter (1.5 dB under
+  the TP ceiling) before AAC — the codec overshoot on page-flip SFX had forced a −2.9 dB whole-mix trim (−17.1 LUFS).
+  verify all PASS: −14.3 LUFS, TP −1.8 dBTP, 0 freezes/black/flashes. QA: flips 7/7, captions 53/53, ASR 46/46, snap 50/50.
+- Drive replaced in place (same IDs): video 1NNcHFtVv4kHV3viic5Nu25xs0z4nlTSV 213,593,308 B; transcript
+  1sl1zAz_1jxCez1puQKNvAD9oMC2gECOv 18,205 B (contains the speak-human-tw link). The transcript was an online-only
+  placeholder: this session can't download Drive files, so it was opened in TextEdit (background) to fetch it first.
+- tidy now keeps renders/chapters/ until sign-off (user 2026-10-24: re-render only what changed).

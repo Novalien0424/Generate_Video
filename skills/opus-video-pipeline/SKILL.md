@@ -141,6 +141,8 @@ every intermediate file, artifact and video goes.
   scripts, assets and timing data.
 - Deletes: raw/preview/mix renders, frame folders, qa frames, old version folders, HyperFrames
   snapshot scratch, Manim media, `*.blend1` and old TTS takes.
+- Keeps per-part renders (`renders/chapters|scenes|shots|segments/`) until the user signs off, so a
+  revision re-renders only the parts it changes (user, 2026-10-24); `tidy.py $P --signoff --apply` then.
 - Project-specific leftovers (guide packs, stems, retired shots) go in `$P/tidy.json` (`finals`,
   `delete`, `keep`, with a reason each). Remote Macs: `fleet.py clean HOST --scratch`.
 

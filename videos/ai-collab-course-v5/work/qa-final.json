@@ -247,7 +247,7 @@
   {
    "t": 43.12,
    "expect_caption": true,
-   "band_diff": 4.08,
+   "band_diff": 4.09,
    "ok": true
   },
   {
@@ -259,13 +259,13 @@
   {
    "t": 93.91,
    "expect_caption": true,
-   "band_diff": 4.73,
+   "band_diff": 4.72,
    "ok": true
   },
   {
    "t": 115.14,
    "expect_caption": true,
-   "band_diff": 4.93,
+   "band_diff": 4.94,
    "ok": true
   },
   {
@@ -337,19 +337,19 @@
   {
    "t": 416.09,
    "expect_caption": true,
-   "band_diff": 5.5,
+   "band_diff": 5.49,
    "ok": true
   },
   {
    "t": 454.62,
    "expect_caption": true,
-   "band_diff": 2.97,
+   "band_diff": 2.98,
    "ok": true
   },
   {
    "t": 476.59,
    "expect_caption": true,
-   "band_diff": 5.2,
+   "band_diff": 5.19,
    "ok": true
   },
   {
@@ -367,73 +367,85 @@
   {
    "t": 558.84,
    "expect_caption": true,
-   "band_diff": 5.78,
+   "band_diff": 5.8,
    "ok": true
   },
   {
-   "t": 585.62,
+   "t": 585.22,
    "expect_caption": true,
-   "band_diff": 5.01,
+   "band_diff": 2.62,
    "ok": true
   },
   {
-   "t": 616.89,
+   "t": 601.5,
    "expect_caption": true,
-   "band_diff": 3.33,
+   "band_diff": 5.28,
    "ok": true
   },
   {
-   "t": 640.95,
+   "t": 623.51,
    "expect_caption": true,
-   "band_diff": 8.38,
+   "band_diff": 2.92,
    "ok": true
   },
   {
-   "t": 661.88,
+   "t": 653.84,
    "expect_caption": true,
-   "band_diff": 4.01,
+   "band_diff": 3.64,
    "ok": true
   },
   {
-   "t": 695.66,
+   "t": 679.94,
    "expect_caption": true,
-   "band_diff": 4.46,
+   "band_diff": 5.73,
    "ok": true
   },
   {
-   "t": 714.62,
+   "t": 700.14,
    "expect_caption": true,
-   "band_diff": 3.02,
+   "band_diff": 3.07,
    "ok": true
   },
   {
-   "t": 730.84,
+   "t": 732.44,
    "expect_caption": true,
-   "band_diff": 4.85,
+   "band_diff": 4.22,
    "ok": true
   },
   {
-   "t": 756.09,
+   "t": 750.83,
    "expect_caption": true,
-   "band_diff": 7.43,
+   "band_diff": 5.49,
    "ok": true
   },
   {
-   "t": 778.26,
+   "t": 768.31,
    "expect_caption": true,
-   "band_diff": 5.55,
+   "band_diff": 6.16,
+   "ok": true
+  },
+  {
+   "t": 796.22,
+   "expect_caption": true,
+   "band_diff": 3.83,
+   "ok": true
+  },
+  {
+   "t": 814.89,
+   "expect_caption": true,
+   "band_diff": 4.98,
    "ok": true
   },
   {
    "t": 50.22,
    "expect_caption": false,
-   "band_diff": 0.04,
+   "band_diff": 0.03,
    "ok": true
   },
   {
    "t": 70.91,
    "expect_caption": false,
-   "band_diff": 0.06,
+   "band_diff": 0.05,
    "ok": true
   },
   {
@@ -487,13 +499,13 @@
   {
    "t": 431.75,
    "expect_caption": false,
-   "band_diff": 0.1,
+   "band_diff": 0.09,
    "ok": true
   },
   {
    "t": 451.53,
    "expect_caption": false,
-   "band_diff": 0.06,
+   "band_diff": 0.05,
    "ok": true
   },
   {
@@ -515,27 +527,27 @@
    "ok": true
   },
   {
-   "t": 603.74,
+   "t": 627.51,
    "expect_caption": false,
    "band_diff": 0.04,
    "ok": true
   },
   {
-   "t": 634.56,
-   "expect_caption": false,
-   "band_diff": 0.0,
-   "ok": true
-  },
-  {
-   "t": 687.37,
+   "t": 642.78,
    "expect_caption": false,
    "band_diff": 0.05,
    "ok": true
   },
   {
-   "t": 744.85,
+   "t": 707.94,
    "expect_caption": false,
-   "band_diff": 0.0,
+   "band_diff": 0.05,
+   "ok": true
+  },
+  {
+   "t": 728.47,
+   "expect_caption": false,
+   "band_diff": 0.04,
    "ok": true
   }
  ],
@@ -637,7 +649,7 @@
   },
   {
    "id": "S16",
-   "cer": 0.049,
+   "cer": 0.037,
    "ok": true
   },
   {
@@ -652,7 +664,7 @@
   },
   {
    "id": "S19",
-   "cer": 0.0,
+   "cer": 0.025,
    "ok": true
   },
   {
@@ -677,7 +689,7 @@
   },
   {
    "id": "S24",
-   "cer": 0.0,
+   "cer": 0.034,
    "ok": true
   },
   {
@@ -703,6 +715,11 @@
   {
    "id": "S29",
    "cer": 0.038,
+   "ok": true
+  },
+  {
+   "id": "S30",
+   "cer": 0.021,
    "ok": true
   },
   {
@@ -732,7 +749,7 @@
   },
   {
    "id": "S36",
-   "cer": 0.038,
+   "cer": 0.0,
    "ok": true
   },
   {
@@ -767,9 +784,9 @@
   }
  ],
  "loudness": {
-  "integrated_lufs": -16.0,
-  "true_peak_dbtp": -1.5,
-  "ok": false
+  "integrated_lufs": -14.3,
+  "true_peak_dbtp": -1.8,
+  "ok": true
  },
  "render_vs_snapshot": [
   {
@@ -811,7 +828,7 @@
   {
    "chapter": "ch02",
    "t": 24.01,
-   "mae": 1.81,
+   "mae": 1.8,
    "ok": true
   },
   {
@@ -889,7 +906,7 @@
   {
    "chapter": "ch04",
    "t": 67.19,
-   "mae": 2.62,
+   "mae": 2.6,
    "ok": true
   },
   {
@@ -937,7 +954,7 @@
   {
    "chapter": "ch06",
    "t": 58.43,
-   "mae": 1.77,
+   "mae": 1.78,
    "ok": true
   },
   {
@@ -973,7 +990,7 @@
   {
    "chapter": "ch07",
    "t": 53.89,
-   "mae": 2.55,
+   "mae": 2.54,
    "ok": true
   },
   {
@@ -984,32 +1001,32 @@
   },
   {
    "chapter": "ch08",
-   "t": 9.78,
-   "mae": 1.89,
+   "t": 14.7,
+   "mae": 2.16,
    "ok": true
   },
   {
    "chapter": "ch08",
-   "t": 19.56,
+   "t": 29.4,
+   "mae": 2.41,
+   "ok": true
+  },
+  {
+   "chapter": "ch08",
+   "t": 44.1,
+   "mae": 1.95,
+   "ok": true
+  },
+  {
+   "chapter": "ch08",
+   "t": 58.8,
    "mae": 2.01,
    "ok": true
   },
   {
    "chapter": "ch08",
-   "t": 29.33,
-   "mae": 2.0,
-   "ok": true
-  },
-  {
-   "chapter": "ch08",
-   "t": 39.11,
-   "mae": 2.04,
-   "ok": true
-  },
-  {
-   "chapter": "ch08",
-   "t": 48.89,
-   "mae": 2.06,
+   "t": 73.5,
+   "mae": 2.21,
    "ok": true
   },
   {
@@ -1027,7 +1044,7 @@
   {
    "chapter": "ch09",
    "t": 43.22,
-   "mae": 1.99,
+   "mae": 2.0,
    "ok": true
   },
   {
@@ -1039,7 +1056,7 @@
   {
    "chapter": "ch09",
    "t": 72.03,
-   "mae": 4.06,
+   "mae": 3.99,
    "ok": true
   },
   {
@@ -1063,7 +1080,7 @@
   {
    "chapter": "ch10",
    "t": 51.09,
-   "mae": 2.42,
+   "mae": 2.43,
    "ok": true
   },
   {

@@ -1,6 +1,6 @@
 ---
 title: 用 AI 協作投影片：從一句要求，到能開會的提案（V5 動態版）
-status: revision-4-rendering
+status: delivered
 language: zh-TW
 engine: hyperframes
 engine_pin: hyperframes@0.8.186

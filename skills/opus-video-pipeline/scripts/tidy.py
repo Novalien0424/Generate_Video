@@ -11,6 +11,8 @@ Run it as the last step of every job, after verify.py passes and the export is c
 KEEP   finals: renders/final*.mp4|mov at the top of renders/ (or the "finals" globs in tidy.json)
        records anywhere: *.json *.md *.txt *.csv *.srt *.vtt *.ass, renders/**/contact_sheet.jpg
        sources and code: input/, story/, scripts, compositions, assets, prompts, refs, work/ timing data
+       part renders: renders/chapters|scenes|shots|segments/ (what the join needs) stay until the user signs
+                    off, so a revision re-renders only the parts it changes; --signoff deletes them
 DELETE renders/**   every other file: raw/preview/mix renders, frame sequences, stills, qa frames, logs,
                     older version folders (renders/v1/...)
        engine caches: .hyperframes/ snapshot folders and images (glyph lists stay), hf*/snapshots/,
@@ -97,11 +99,15 @@ def git_tracked(proj: Path) -> set[Path]:
     return {root / rel for rel in out.stdout.decode().split("\0") if rel}
 
 
-def plan(proj: Path, cfg: dict) -> tuple[list[Path], list[tuple[Path, str]]]:
+# per-part renders that the join is built from: an edit to one chapter/scene re-renders only that part
+PART_RENDERS = ["renders/chapters/", "renders/scenes/", "renders/shots/", "renders/segments/"]
+
+
+def plan(proj: Path, cfg: dict, signoff: bool = False) -> tuple[list[Path], list[tuple[Path, str]]]:
     finals_globs = cfg.get("finals") or ["renders/final*.mp4", "renders/final*.mov"]
     finals = sorted({p for g in finals_globs for p in proj.glob(g) if p.is_file()})
     final_set = set(finals)
-    keep_globs = list(cfg.get("keep", {})) + ["input/", "story/"]
+    keep_globs = list(cfg.get("keep", {})) + ["input/", "story/"] + ([] if signoff else PART_RENDERS)
     tracked = git_tracked(proj)
 
     def protected(p: Path) -> bool:
@@ -170,12 +176,14 @@ def main() -> int:
     ap.add_argument("projects", nargs="+", type=Path, help="videos/<slug> folder(s)")
     ap.add_argument("--apply", action="store_true", help="delete (default: dry run)")
     ap.add_argument("--verbose", "-v", action="store_true", help="list every path, not a per-rule summary")
+    ap.add_argument("--signoff", action="store_true",
+                    help="the user signed off: also delete per-part renders (renders/chapters/ etc.)")
     a = ap.parse_args()
     status = 0
     for proj in (p.resolve() for p in a.projects):
         cfg_path = proj / "tidy.json"
         cfg = json.loads(cfg_path.read_text()) if cfg_path.exists() else {}
-        finals, doomed = plan(proj, cfg)
+        finals, doomed = plan(proj, cfg, a.signoff)
         print(f"== {proj.name}")
         if not finals:
             print("   no final video found (renders/final*.mp4 or tidy.json finals): nothing delivered, skipped")

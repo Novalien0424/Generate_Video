@@ -151,9 +151,15 @@ def measure_tp(path: Path) -> float:
 
 
 def encode_aac(src: Path, dst: Path, filters: list[str], tp_ceiling: float | None, bitrate: str = "320k") -> dict:
-    """Encode the delivery AAC, then re-encode with less gain until its TRUE peak (after the codec's
-    inter-sample overshoot, typically +0.3…2 dB) sits under the ceiling. Clipping beats loudness."""
+    """Encode the delivery AAC with an oversampled pre-limiter, then (fallback) re-encode with less gain until
+    its TRUE peak (after the codec's inter-sample overshoot, typically +0.3…2 dB) sits under the ceiling."""
     gain = 0.0
+    if tp_ceiling is not None:
+        # catch the rare sharp transients (page-flip SFX, plosives) with a 4x-oversampled limiter 1.5 dB under
+        # the ceiling, so codec overshoot doesn't force a whole-mix trim (2026-10-24: -2.9 dB, -17.1 LUFS);
+        # after dynamic loudnorm (TP <= ceiling) it acts on few blocks by at most 1.5 dB
+        lim = 10 ** ((tp_ceiling - 1.5) / 20)
+        filters = filters + [f"aresample=192000,alimiter=limit={lim:.4f}:attack=0.5:release=20:level=0,aresample=48000"]
     for _ in range(4):
         chain = filters + ([f"volume={gain:.2f}dB"] if gain else [])
         ff(["-i", str(src), "-af", ",".join(chain) if chain else "anull", "-c:a", "aac", "-b:a", bitrate,
