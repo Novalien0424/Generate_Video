@@ -276,6 +276,12 @@ NARRATION:
 ## R6 | 第六輪：套上 Delta 範本
 TYPE: title
 
+## S30 | Delta 技能怎麼來的
+TYPE: diagram
+EMOTION: baseline
+NARRATION:
+先補充一下，Delta Visual Explainer 是一個自訂技能。做法是把台達的投影片範本交給 Copilot，請它把配色、字型、版面，還有每種頁面怎麼用，整理成一份技能檔。接著在 PowerPoint 的 Copilot 按加號、選擇技能，到管理技能裡新增，把這份檔案傳上去。之後在對話裡輸入小老鼠，加上它的名字，就能叫它出來。
+
 ## S31 | 內容保持這個內容
 TYPE: chat
 EMOTION: emphatic

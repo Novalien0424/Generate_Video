@@ -26,6 +26,8 @@ rendered in `input/slides-hd/`), checked against the page images on 2026-10-23.
 | p15 pause or restore if work or feedback suffers (S25) | V4 p15 row 3 |
 | Reason moved before goal; merge; long-term plan; this overturned the earlier order (S26–S27) | V11 畫面26–27 |
 | V5 12 pages; p2 why, p3 goal, p9 tracking, p11 long-term; dark green and warm white (F5, S29) | V5 titles; V11 畫面29–30 |
+| Delta Visual Explainer is a custom skill made by giving Copilot the Delta slide template and asking it to write the skill; added via ＋ → 選擇技能 → 管理技能 → 新增技能; stored in the user's OneDrive 技能 folder, personal use; called with an @mention (S30) | User instruction 2026-10-24; Microsoft Support 「搭配 Copilot in PowerPoint 使用自訂技能」 (support.microsoft.com/zh-tw/powerpoint/copilot/copilot-in-powerpoint-skills, read 2026-10-24): SKILL.md folder with name/description frontmatter, Add skill upload/paste, @mention; skills need a Microsoft 365 Copilot licence and org settings. On-screen footnote states this |
+| 說人話 skill source link (S22 on-screen note) | github.com/Raymondhou0917/speak-human-tw, given by the user 2026-10-24 |
 | V6 applies Delta Visual Explainer; 「內容保持這個內容」; same 12 pages and order; images labelled 情境示意 (S31–S33) | V11 畫面31–33; V6 p2/p7 captions |
 | V6/V5 p3 mixes goal, process and scope (S34) | V11 畫面34; V5 p3, V6 p3 |
 | V7 13 pages; Agenda; 「為電價調整做好準備」→「節能計畫緣起」; p4 three steps; scope on p5; p10 bills = usage × rate, three-layer comparison (F7, S36–S38) | V7 p2–p5, p10; V11 畫面36–38 |

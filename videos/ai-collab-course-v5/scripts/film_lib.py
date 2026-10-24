@@ -349,8 +349,8 @@ def chat_scene(ctx, sid, messages, last_in_chapter=False, enter="push", exit_="p
     if long_text:
         ctx.html.append('<div class="pause-hint">⏸ 全文可暫停閱讀</div>')
     ctx.html.append("</div>")
-    for text, xy, t, cls in notes:
-        label(ctx, text, xy, t, cls=cls)
+    for text, xy, t, cls, *size in notes:
+        label(ctx, text, xy, t, cls=cls, size=size[0] if size else 30, sfx="pop" if not size else None)
     close_scene(ctx)
     ctx.tw(f"#{pre}-cp", {"scale": 0.965}, {"scale": 1, "duration": 0.7, "ease": "expo.out"}, start)
     span = ctx.le(sid) - start

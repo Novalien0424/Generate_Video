@@ -7,6 +7,13 @@ CHAT = {"S02": [("02", 0)], "S04": [("04", 0)], "S05": [("05", 0)], "S06": [("06
         "S17": [("17", 0)], "S20": [("20", 0)], "S22": [("22", 0)], "S27": [("27", 0)], "S28": [("28", 0)],
         "S31": [("31", 0)], "S35": [("35", 0), ("35", 1)]}
 ROLE = {"AI 提問": "Copilot", }
+# on-screen notes worth keeping in the transcript (links, availability caveats)
+NOTES = {"S22": ["＊說人話、子代理為自訂技能，請依公司 Copilot 實際開放的功能操作",
+                 "＊說人話 Skill：https://github.com/Raymondhou0917/speak-human-tw（這邊細節不多說，請大家可以自行研究）"],
+         "S30": ["01 交給 Copilot：台達投影片範本 .pptx ＋「請整理成一個技能」",
+                 "02 新增技能：＋ → 選擇技能 → 管理技能 → 新增技能",
+                 "03 @ 叫出來：@Delta Visual Explainer",
+                 "＊技能存在自己的 OneDrive「技能」資料夾，僅供個人使用；能否使用依公司 Copilot 授權與設定而定"]}
 
 
 def mmss(t):
@@ -32,6 +39,7 @@ def main():
             who = "Copilot" if "AI" in block["label"] else "我"
             text = block["text"].replace("**", "").replace("\n", "\n        ")
             out.append(f"    〔畫面・{who}〕{text}")
+        out += [f"    〔畫面註記〕{n}" for n in NOTES.get(s["id"], [])]
     (ROOT / "TRANSCRIPT.txt").write_text("\n".join(out) + "\n")
     print(len(out), "lines")
 

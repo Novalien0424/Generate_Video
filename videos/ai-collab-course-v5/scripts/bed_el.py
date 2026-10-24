@@ -27,7 +27,10 @@ def main():
     sec = {s["id"]: s for s in tl["sections"]}
     total = tl["total_f"] / 30
     cuts = [0.0, sec["R3"]["start"], sec["R6"]["start"], total]
-    acts = [load(ROOT / f"work/music/act{k}.mp3") for k in (1, 2, 3)]
+    # extend_act.py writes act<k>-ext.wav (bars repeated) when an act must cover a longer span
+    src = [ROOT / f"work/music/act{k}-ext.wav" if (ROOT / f"work/music/act{k}-ext.wav").exists()
+           else ROOT / f"work/music/act{k}.mp3" for k in (1, 2, 3)]
+    acts = [load(p) for p in src]
     # if the film grew after the music was composed, slow an act slightly (pitch kept) to cover its span
     for k in range(3):
         need = (cuts[k + 1] - cuts[k]) + (0.75 if k else 0) + (0.75 if k < 2 else 0) + 0.05
@@ -35,7 +38,7 @@ def main():
         if have < need:
             ratio = have / need
             assert ratio > 0.97, f"act{k + 1} too short ({have:.1f}s for {need:.1f}s); compose a longer act"
-            raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(ROOT / f"work/music/act{k + 1}.mp3"), "-af", f"atempo={ratio:.5f}",
+            raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(src[k]), "-af", f"atempo={ratio:.5f}",
                                   "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
             acts[k] = np.frombuffer(raw, np.float32).reshape(-1, 2).astype(np.float64)
             print(f"act{k + 1}: stretched {have:.2f}s -> {len(acts[k]) / SR:.2f}s (atempo {ratio:.4f})")

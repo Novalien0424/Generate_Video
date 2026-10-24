@@ -1,11 +1,38 @@
 {
-  "provider": "ElevenLabs (API, pay-as-you-go account)",
-  "authorization": "User 2026-10-23: \"I auth you to use eleven Labs API to generate audio\"; personal use confirmed",
-  "tts": {"model": "eleven_v4", "voice": "Yu - Taiwan Mandarin (fQj4gJSexpu8RDE2Ii5m)", "requests": 56,
-          "planned_chars": 4867, "estimate_usd_at_0.08_per_1k": "0.389", "billed_char_headers_total": "~1000"},
-  "music": {"model": "music_v2_5", "tracks": 3, "length_ms": [289000, 284700, 220300], "estimate_usd_at_0.15_per_min": "1.985"},
-  "account_character_count": {"before_session": 1871, "after": 8391, "used_credits": 6520, "limit": 40219, "overage_usd": "0"},
-  "estimated_total_usd": "2.37 (upper bound; billing is per the account, not this estimate)",
-  "free_calls": "subscription, voices, add-voice, music/plan, history",
-  "not_used": "video generation APIs, SFX API (SFX synthesized in code), forced alignment"
+ "provider": "ElevenLabs (API, pay-as-you-go account)",
+ "authorization": "User 2026-10-23: \"I auth you to use eleven Labs API to generate audio\"; personal use confirmed",
+ "tts": {
+  "model": "eleven_v4",
+  "voice": "Yu - Taiwan Mandarin (fQj4gJSexpu8RDE2Ii5m)",
+  "requests": 56,
+  "planned_chars": 4867,
+  "estimate_usd_at_0.08_per_1k": "0.389",
+  "billed_char_headers_total": "~1000",
+  "revision_4": {
+   "segment": "S30",
+   "chars": 176,
+   "estimate_usd": "0.014",
+   "authorized_by": "S30 narration approved 2026-10-24"
+  }
+ },
+ "music": {
+  "model": "music_v2_5",
+  "tracks": 3,
+  "length_ms": [
+   289000,
+   284700,
+   220300
+  ],
+  "estimate_usd_at_0.15_per_min": "1.985"
+ },
+ "account_character_count": {
+  "before_session": 1871,
+  "after": 8391,
+  "used_credits": 6520,
+  "limit": 40219,
+  "overage_usd": "0"
+ },
+ "estimated_total_usd": "2.39 (upper bound; billing is per the account, not this estimate)",
+ "free_calls": "subscription, voices, add-voice, music/plan, history",
+ "not_used": "video generation APIs, SFX API (SFX synthesized in code), forced alignment"
 }

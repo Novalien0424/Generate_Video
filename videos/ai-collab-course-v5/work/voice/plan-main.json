@@ -279,6 +279,13 @@
       "estimated_usd": "0.007440"
     },
     {
+      "id": "S30",
+      "text": "[warm] 先補充一下，Delta Visual Explainer 是一個自訂技能。做法是把台達的投影片範本交給 Copilot，請它把配色、字型、版面，還有每種頁面怎麼用，整理成一份技能檔。接著在 PowerPoint 的 Copilot 按加號、選擇技能，到管理技能裡新增，把這份檔案傳上去。之後在對話裡輸入小老鼠，加上它的名字，就能叫它出來。",
+      "clean_text": "先補充一下，Delta Visual Explainer 是一個自訂技能。做法是把台達的投影片範本交給 Copilot，請它把配色、字型、版面，還有每種頁面怎麼用，整理成一份技能檔。接著在 PowerPoint 的 Copilot 按加號、選擇技能，到管理技能裡新增，把這份檔案傳上去。之後在對話裡輸入小老鼠，加上它的名字，就能叫它出來。",
+      "chars": 176,
+      "estimated_usd": "0.014080"
+    },
+    {
       "id": "S31",
       "text": "[warm] 到第六版，我才指定 Delta Visual Explainer。最重要的是這句：[excited] 「內容保持這個內容。」 [warm] 前面好幾輪確認的東西，套版時都要留下來。",
       "clean_text": "到第六版，我才指定 Delta Visual Explainer。最重要的是這句：「內容保持這個內容。」前面好幾輪確認的東西，套版時都要留下來。",
@@ -377,7 +384,7 @@
       "estimated_usd": "0.006960"
     }
   ],
-  "total_chars": 4163,
-  "estimated_usd": "0.3330",
-  "plan_sha256": "4fc77b375a0faf217c02c4c3329805435feab03d4c8df5602bc9c50b55cc2cd1"
+  "total_chars": 4339,
+  "estimated_usd": "0.3471",
+  "plan_sha256": "759bfd5acaa16307a1e01fc16587b8f0dc91c06870fc7a0d7ae2978ae733089b"
 }

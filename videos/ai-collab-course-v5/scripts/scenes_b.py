@@ -228,6 +228,66 @@ def S33(ctx, last):
     f.done()
 
 
+def S30(ctx, last):
+    """How the Delta Visual Explainer skill is made: template -> Copilot writes the skill -> add it -> @ it."""
+    a = ctx.at
+    open_scene(ctx, "S30", None, "push", last)  # the round card lifts away to uncover it
+    s = ctx.ls("S30")
+    kt(ctx, '小補充：<span class="ac">Delta Visual Explainer</span> 怎麼來的？', (120, 80), 60, s + 0.15)
+    x0, top, w, h, gap = 120, 230, 540, 500, 30
+    body = "margin-top:24px;font-size:28px;font-weight:700;color:var(--ink);line-height:1.4"
+    cards = []
+    for k, (n, title) in enumerate((("01", "交給 Copilot"), ("02", "新增技能"), ("03", "@ 叫出來"))):
+        cid = ctx.uid("sk")
+        cards.append(cid)
+        if k == 0:
+            inner = (f'<div id="{cid}a" style="{body};display:flex;align-items:center;gap:14px"><span class="ppt">P</span>台達投影片範本.pptx</div>'
+                     f'<div id="{cid}b" style="margin-top:18px;display:inline-block;padding:12px 20px;border-radius:16px;background:#eef3f8;'
+                     f'font-size:30px;font-weight:500;opacity:0">「請整理成一個技能」</div>'
+                     f'<div id="{cid}c" style="{body};color:var(--blue);opacity:0">→ <span style="background:var(--ink);color:#fff;'
+                     f'padding:6px 16px;border-radius:12px">SKILL.md</span></div>')
+        elif k == 1:
+            steps = "".join(f'<div id="{cid}s{j}" style="margin-top:12px;font-size:30px;font-weight:700;color:var(--ink);opacity:0">'
+                            f'{"" if j == 0 else "→ "}<span style="padding:4px 14px;border:2px solid var(--blue);border-radius:12px">{esc(t)}</span></div>'
+                            for j, t in enumerate(("＋", "選擇技能", "管理技能", "新增技能")))
+            inner = (f'<div style="margin-top:18px">{steps}</div>'
+                     f'<div id="{cid}o" style="margin-top:18px;font-size:24px;font-weight:500;color:var(--ink2);opacity:0">上傳後存進 OneDrive「技能」資料夾</div>')
+        else:
+            inner = (f'<div id="{cid}f" style="margin-top:34px;border:2px solid #cfd8e3;border-radius:18px;padding:18px 22px;background:#fff;'
+                     f'font-size:32px;font-weight:700;color:var(--blue);white-space:nowrap;clip-path:inset(0 100% 0 0)">@Delta Visual Explainer</div>'
+                     f'<div style="margin-top:16px;font-size:24px;font-weight:500;color:var(--ink2)">對話裡輸入 @，或從「選擇技能」點選</div>')
+        ctx.html.append(f'<div class="qcard" id="{cid}" style="left:{x0 + k * (w + gap)}px;top:{top}px;width:{w}px;height:{h}px;opacity:0">'
+                        f'<div class="n">{n}</div><div class="t" style="font-size:46px">{esc(title)}</div>{inner}</div>')
+    pop = {"opacity": 0, "y": 60}, {"opacity": 1, "y": 0, "duration": 0.5, "ease": "expo.out"}
+    c1, c2, c3 = cards
+    t1 = a("S30", "投影片範本交給")
+    ctx.tw(f"#{c1}", *pop, t1)
+    ctx.fx("pop", t1, -6)
+    ctx.tw(f"#{c1}b", {"opacity": 0, "y": 16}, {"opacity": 1, "y": 0, "duration": 0.4, "ease": "expo.out"}, a("S30", "請它把配色"))
+    ctx.tw(f"#{c1}c", {"opacity": 0, "x": -20}, {"opacity": 1, "x": 0, "duration": 0.45, "ease": "back.out(1.8)"}, a("S30", "整理成一份技能檔"))
+    ctx.fx("hit", a("S30", "整理成一份技能檔"), -6)
+    t2 = a("S30", "按加號") - 0.5
+    ctx.tw(f"#{c2}", *pop, t2)
+    ctx.fx("pop", t2, -6)
+    for j, ph in enumerate(("按加號", "選擇技能", "管理技能", "裡新增")):
+        tj = a("S30", ph)
+        ctx.tw(f"#{c2}s{j}", {"opacity": 0, "x": -24}, {"opacity": 1, "x": 0, "duration": 0.35, "ease": "expo.out"}, tj)
+        ctx.fx("tick", tj, -10)
+    ctx.tw(f"#{c2}o", {"opacity": 0}, {"opacity": 1, "duration": 0.4}, a("S30", "傳上去"))
+    t3 = a("S30", "之後在對話裡")
+    ctx.tw(f"#{c3}", *pop, t3)
+    ctx.fx("pop", t3, -6)
+    tm = a("S30", "小老鼠")
+    ctx.tw(f"#{c3}f", {"clipPath": "inset(0 100% 0 0)"}, {"clipPath": "inset(0 0% 0 0)", "duration": 1.1, "ease": "none"}, tm)
+    ctx.fx("key", tm, -10)
+    tc = a("S30", "就能叫它出來")
+    ctx.tw(f"#{c3}", None, {"y": -24, "boxShadow": "0 0 0 8px #0087dc, 0 30px 60px rgba(11,27,43,.22)", "duration": 0.45, "ease": "back.out(1.8)"}, tc)
+    ctx.fx("ding", tc, -8)
+    chip(ctx, "＊技能存在自己的 OneDrive「技能」資料夾，僅供個人使用；能否使用依公司 Copilot 授權與設定而定",
+         (120, 772), a("S30", "傳上去"), cls="chip ghost", size=26, sfx=None)
+    close_scene(ctx)
+
+
 # =================================================================== chapter 9 · round 7
 
 def S34(ctx, last):
@@ -454,7 +514,7 @@ BUILDERS = {
     "R4": R("第 4 輪", "拿掉 AI 的自言自語", ("V4", "說人話")), "S19": S19, "S20": S20, "S21": S21, "S22": S22,
     "F4": make_flip("F4", "V4"), "S23": S23, "S24": S24, "S25": S25,
     "R5": R("第 5 輪", "整份從頭讀一遍", ("V4", "V5")), "S26": S26, "S27": S27, "S28": S28, "F5": make_flip("F5", "V5"), "S29": S29,
-    "R6": R("第 6 輪", "套上 Delta 範本", ("V5", "V6")), "S31": S31, "F6": make_flip("F6", "V6"), "S32": S32, "S33": S33,
+    "R6": R("第 6 輪", "套上 Delta 範本", ("V5", "V6")), "S30": S30, "S31": S31, "F6": make_flip("F6", "V6"), "S32": S32, "S33": S33,
     "R7": R("第 7 輪", "漂亮了，再讀一次", ("V6", "V7")), "S34": S34, "S35": S35, "F7": make_flip("F7", "V7"),
     "S36": S36, "S37": S37, "S38": S38,
     "S40": S40, "R8": R("最後", "回到你的報告", None), "S41": S41, "S42": S42, "S43": S43,

@@ -54,3 +54,15 @@ Rebuild everything from sources, in order (all from `scripts/`, Python = repo `.
   TREATMENT amended for the flip progress rail. Chat typos (不識, 大鋼) are what the user actually typed; kept verbatim.
 - Delivered: Drive transcript 1sl1zAz_1jxCez1puQKNvAD9oMC2gECOv; video copied via Drive for desktop (see HANDOVER).
 - Drive video 1NNcHFtVv4kHV3viic5Nu25xs0z4nlTSV, 207,743,186 B = local. tidy applied (~776 MB intermediates freed).
+
+## 2026-10-24 — revision 4 (user content request)
+- User: (1) 說人話 appears unexplained → on-screen link github.com/Raymondhou0917/speak-human-tw + 「這邊細節不多說，請大家可以自行研究」;
+  (2) Delta Visual Explainer appears unexplained → research how Copilot makes a template into a skill, add a short section.
+- Research (Microsoft Support, read 2026-10-24): Copilot in PowerPoint custom skills = SKILL.md folder (name/description
+  frontmatter + instructions); ＋ → 選擇技能 → 管理技能 → 新增技能 (upload .md/.zip or paste); stored in the user's OneDrive
+  技能 folder, personal; @mention to call; Brand kit can share skills org-wide; needs a Copilot licence and org settings.
+- User approved: S30 narration as written; S22 note on-screen only; replace V5 on Drive in place.
+- S30 voiced alone (el.py tts --only S30, stitched; est. US$0.014), ASR CER 0.021. Timeline 826.0 s (24,780 frames);
+  only ch08 changed length (58.67 → 88.20 s). Music act 3 extended by 16 repeated bars (extend_act.py, seam measured clean).
+- el.py fix: --max-usd now caps the run (it compared against the project's ledger total). voice_qa.py takes section ids.
+- check: ch06/ch08 clean after moving the S22 notes off the input bar and enlarging the S30 cards. Full re-render running.

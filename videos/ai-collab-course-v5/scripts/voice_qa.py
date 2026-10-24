@@ -14,9 +14,13 @@ def norm(s):
     s = s.lower().translate(NUM)
     return re.sub(r"[\W_]+", "", s)
 
-rows = []
+only = set(sys.argv[1:])  # optional section ids: re-check just these, keep the other rows
+QA = ROOT / "work/voice/voice-qa.json"
+rows = [r for r in json.loads(QA.read_text()) if r["id"] not in only] if only and QA.exists() else []
 for seg in plan["segments"]:
     sid = seg["id"]
+    if only and sid not in only:
+        continue
     wav = WAV / f"{sid}.wav"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(TAKES / f"{sid}.mp3"), "-ac", "1", "-ar", "48000",
                     "-c:a", "pcm_s24le", str(wav)], check=True)
@@ -40,5 +44,7 @@ for seg in plan["segments"]:
                  "cer": round(cer, 3), "spoken_tags": spoken_tags, "asr": hyp})
     flag = "  <-- CHECK" if cer > 0.08 or spoken_tags or peak > 0.99 else ""
     print(f"{sid:5} dur {len(y)/sr:6.2f}s cer {cer:.3f} tags {spoken_tags}{flag}", flush=True)
-(ROOT / "work/voice/voice-qa.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1))
+order = [s["id"] for s in plan["segments"]]
+rows.sort(key=lambda r: order.index(r["id"]))
+QA.write_text(json.dumps(rows, ensure_ascii=False, indent=1))
 print("total", round(sum(r["dur"] for r in rows), 1), "s")

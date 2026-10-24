@@ -286,6 +286,10 @@
   "id": "S29",
   "kind": "focus"
  },
+ "S30": {
+  "id": "S30",
+  "kind": "diagram"
+ },
  "S31": {
   "id": "S31",
   "kind": "chat"

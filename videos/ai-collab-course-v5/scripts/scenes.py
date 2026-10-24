@@ -632,5 +632,8 @@ def S22(ctx, last):
                      ("套用說人話", a("S22", "說人話")),
                      ("subagent 才負責依照大綱產出", a("S22", "交給子代理"))]},
             {"role": "file", "deck": "V4", "pages": 16, "at": ctx.voice_end("S22") + 0.15}]
-    notes = [("＊說人話、子代理為自訂技能，請依公司 Copilot 實際開放的功能操作", (300, 690), a("S22", "說人話") + 0.3, "chip ghost")]
+    tn = a("S22", "說人話")
+    notes = [("＊說人話、子代理為自訂技能，請依公司 Copilot 實際開放的功能操作", (300, 600), tn + 0.3, "chip ghost"),
+             ("＊說人話 Skill：github.com/Raymondhou0917/speak-human-tw", (300, 656), tn + 0.8, "chip ghost", 26),
+             ("　這邊細節不多說，請大家可以自行研究", (300, 704), tn + 1.0, "chip ghost", 26)]
     chat_scene(ctx, "S22", msgs, last, enter="push", exit_="zoom", notes=notes)

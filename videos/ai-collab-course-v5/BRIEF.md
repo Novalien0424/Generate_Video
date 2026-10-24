@@ -1,6 +1,6 @@
 ---
 title: 用 AI 協作投影片：從一句要求，到能開會的提案（V5 動態版）
-status: delivered
+status: revision-4-rendering
 language: zh-TW
 engine: hyperframes
 engine_pin: hyperframes@0.8.186
@@ -59,3 +59,8 @@ Captions: `work/captions.srt/json` from the ElevenLabs character alignment (jieb
 **Delivery (2026-10-23):** user chose "Add V5 next to V4" in Drive `2026_Internal_Course`
 (1piQnQUcjPEGbQV9wevfvhSdYwcs4kGDX): `AI協作思考_V5動態版.mp4` + `AI協作思考_V5動態版_逐字稿.txt`; the V4 pair is
 untouched. Video copied through Google Drive for desktop (installed and signed in by the user on 2026-10-23).
+
+**Revision 4 (2026-10-24):** user asked to explain two names that appear without context: an on-screen
+link note for 說人話 in S22, and a new section S30 (after the 第六輪 card) on how Delta Visual Explainer is
+made — give Copilot the Delta template, ask for a skill, add it via 選擇技能 → 管理技能 → 新增技能, call it with @.
+Narration approved as written; V5 on Drive to be replaced in place.

@@ -386,6 +386,7 @@ def cmd_tts(args) -> None:
                                          "max_usd": str(cap), "authorized_by": args.authorized_by})
         dump(ledger_path, ledger)
         key = None
+        run_spent = Decimal(0)  # --max-usd caps this run; the ledger keeps the project total
         segs = plan["segments"]
         for n, seg in enumerate(segs):
             entry = ledger["entries"].get(seg["id"])
@@ -401,8 +402,9 @@ def cmd_tts(args) -> None:
                                  "recover it with `history` before any retry")
             spent = Decimal(ledger["spent_estimate_usd"])
             cost = Decimal(seg["estimated_usd"])
-            if spent + cost > cap:
-                raise SystemExit(f"stop: {seg['id']} would take the estimate to {spent + cost} > cap {cap}")
+            if run_spent + cost > cap:
+                raise SystemExit(f"stop: {seg['id']} would take this run's estimate to {run_spent + cost} > cap {cap}")
+            run_spent += cost
             key = key or load_key(args.env_file)
             payload = tts_payload(plan, seg, *neighbours(ledger, segs, n, args.no_stitch_ids))
             if entry and entry.get("status") == "complete":  # --retake: keep the old take
