@@ -1,11 +1,13 @@
 # Roles and handoff — the main session directs, an Opus sub-agent builds (user rule 2026-11-13)
 
+Contents: roles · §1 order of work · §2 the animation map · §3 the implementer brief ·
+§4 accepting work · §5 several builders at once
+
 The main Claude Code session (the user's top model) owns the words and the direction: brief,
 script, facts, voice direction, treatment, the storyboard with its animation map, review verdicts
 and delivery. Frame code is written by `video-implementer` sub-agents (Opus at xhigh effort).
-Renders and measurements are run by `tester`. This split exists because a build agent that also
-decides what to show drifts from the script, and a director who also writes every tween runs out
-of context on a long film.
+This split exists because a build agent that also decides what to show drifts from the script,
+and a director who also writes every tween runs out of context on a long film.
 
 | Work | Who |
 |---|---|
@@ -13,39 +15,48 @@ of context on a long film.
 | Voice: emotion map, batch, every paid call (ElevenLabs), take QA decisions | main session; agents never call a paid API |
 | TREATMENT.md; choosing among look tests | main session (an implementer builds the looks) |
 | Project scaffold, shared library, timeline/cue builder, fonts | first `video-implementer` brief |
+| Shared kit: recurring objects, characters and cards, with a stills sheet | one `video-implementer`, before the fan-out |
 | STORYBOARD.md + animation map (§2) | main session |
 | Chapter / scene builds, their `check` and snapshot sheets | `video-implementer`, one per chapter |
-| Draft and delivery renders, `verify.py`, review packs, ASR checks | `tester` (reports facts only) |
+| Render → join → sound → compose → verify | the project's scripts, chained in one background shell job; no agent |
+| Checks whose output has to be read (voice QA, reproductions, review packs) | `tester` (reports facts only) |
 | Review | a fresh sub-agent with no model override (it inherits the main model) scores the stills; the main session reads the stills itself and decides |
-| Compose, deliver, tidy | main session |
+| Deliver, tidy | main session |
 
-Spawn `video-implementer` (`.claude/agents/video-implementer.md` in this repo: `model: opus`,
-`effort: xhigh`). In a session started before that file existed, spawn `implementer` with
-`effort: "xhigh"` and paste the agent file's rules into the brief. Model aliases only; never a
-versioned model id. Effort must be set in the agent file or the call: since Claude Code 2.1.317 a
-sub-agent on another model does not inherit the session's level. Anthropic's Opus guide reserves
-xhigh for a measured gain; xhigh is the user's choice here, and a high-vs-xhigh comparison on one
-scene is worth running if usage limits start to bite.
+Spawn `video-implementer` (`.claude/agents/video-implementer.md`: `model: opus`, `effort: xhigh`).
+Model aliases only; never a versioned model id. Effort lives in the agent file: a sub-agent on
+another model does not inherit the session's level. xhigh is the user's choice. Anthropic's Opus
+guide starts at medium and reserves xhigh for a measured gain, and on 2026-11-14 six parallel
+builders stopped on the weekly Opus limit, so a high-vs-xhigh comparison on one scene is the next
+thing to measure if limits bite again.
 
 ## 1. Order of work (explainer)
 
-1. Script + facts approved → final voice generated and placed → `work/timeline.json` with each
-   section's frames, `clean_text` and per-character times (`elevenlabs-v4` `clean_timing`).
+1. Script + facts approved → final voice generated, measured and placed → `work/timeline.json`
+   with each section's frames, `clean_text` and per-character times (`elevenlabs-v4`).
    The voice is final before any cue gets a time: a retake moves every cue after it.
 2. TREATMENT.md and the chosen look.
 3. The main session writes STORYBOARD.md with the animation map, one section per scene.
 4. Brief 1 (one implementer): scaffold, shared library, cue builder and the first chapter. Look at
    its stills before fanning out; conventions set here are copied by every later chapter.
-5. Remaining chapters in parallel, all started in one message (a second wave nearly doubles the
-   wall time; HyperFrames film.md). Up to ~6 short scenes: one implementer builds them all.
-6. `tester` renders drafts and builds the pack; review (review.md); fixes go back to the **same**
+   Later units of a series: objects that recur go into the shared kit first, so parallel
+   builders draw the same thing. Show that a kit change leaves delivered parts unchanged
+   (re-snapshot a sample of their frames; pixel difference 0).
+5. Remaining parts in parallel, all started in one message (a second wave nearly doubles the
+   wall time). One builder per part of about two minutes (3–4 scenes); up to ~6 short scenes can
+   go to one builder.
+6. Per part: read the builder's sheets → one fix list → delivery render → freeze scan
+   (review.md §1) → join, sound, compose, verify → review. Fixes go back to the **same**
    implementer with SendMessage so it keeps its context; re-render only what changed.
 
-Reference implementation (13-minute narrated film, 10 chapter projects):
-`videos/ai-collab-course-v5/scripts/` — `timeline.py` (voice takes → frames, char times, captions),
-`film_lib.py` + `scenes.py` (cue lookup by spoken text, chapter HTML generated from the timeline),
-`check_all.sh`, `render_all.sh`, `join_chapters.sh`, `review_pack.py`. Copy and adapt; promote a
-script into this skill only after a second film uses it unchanged.
+Reference implementations (copy and adapt; promote a script into this skill only after a second
+film uses it unchanged):
+- `videos/ai-collab-course-v5/scripts/`: one project per chapter, 13 minutes. `timeline.py`,
+  `film_lib.py` + `scenes.py`, `check_all.sh`, `render_all.sh`, `join_chapters.sh`, `review_pack.py`.
+- `videos/cloud-course/scripts/` + `shared/`: a series with a shared kit. `timeline.py` (groups,
+  scenes inserted into a finished film without re-rendering the rest), `hfgroup.py`
+  (build / check / review / stills / render per group), `deliver.py` (render, stream-copy join,
+  compose, verify), `sound.py` (code-made bed and effects from the builders' event files).
 
 ## 2. The animation map (what the main session hands over)
 
@@ -79,22 +90,28 @@ Rules for writing it:
   missing or ambiguous is an error to fix in the map, never a guessed time. Quote enough words to be
   unique inside the scene.
 - **Land on the word.** A move finishes as its word starts: start = word time − move length
-  (0.1–0.3 s for most moves; a hard hit is a 0-frame `set` on the word).
-- **Reveal across the scene.** Each element arrives when the voice names it. Everything on screen
-  in the first quarter and then frozen reads as a slideshow. No stretch ≥ 0.5 s where nothing
-  changes unless the map declares a hold; a hold longer than ~2 s gets a slow push.
+  (0.1–0.3 s for most moves; a hard hit is a 0-frame `set` on the word). A name (a label, a term,
+  a logo) lands on the word that says it; if the cue quote starts earlier, the lead-in takes the
+  cue and the name waits for its word.
+- **Reveal across the scene.** Each element arrives when the voice names it; everything on screen
+  in the first quarter and then frozen reads as a slideshow. Aim for a change with every clause.
+  The measured gate is no still picture for more than 2.5 s outside a declared hold (review.md
+  §1); a hold longer than ~2 s gets a slow push.
+- **Hold a new name.** A scene that ends on a newly introduced term keeps it readable for at
+  least 1.2 s after the last word (a scene pad in the script), or the cut eats it.
 - **One read at a time**, in the order of `reads`; on-screen text ≤ 8 Chinese characters per beat
   and never a second copy of the narration. One treatment goes stale after ~6 s: change the
   treatment, never slow the tweens.
 - **Say the purpose.** One line per scene on what the viewer must understand lets the implementer
   make the small calls the map does not cover.
-- **Mark the peaks.** The scene that carries a narration emotion peak (elevenlabs-v4 emotion map)
-  gets the film's bigger moves: the signature move, the rare accent, a camera punctuation.
-  Baseline scenes stay calm.
+- **Mark the peaks.** A line the voice turns on (elevenlabs-v4 emotion map) gets a visible answer:
+  a character's reaction, the signature move, a camera punctuation. Baseline lines stay calm.
 - **Plan the fun.** Each chapter carries at least one beat that exists to delight: a visual joke,
   an unexpected reveal, the motif doing something playful. Put it on a narration peak or right
   after a dense stretch, keep it true to the facts, and say in the map what should make the viewer
   smile so the implementer can build toward it.
+- **Parts start finished.** The first frame of each separately rendered part is a complete
+  picture, and seams between parts are hard cuts, so parts join by stream copy.
 - Narration, on-screen wording, facts and the treatment are fixed inputs. A beat that cannot be
   built as written comes back as a question, not as a silent change.
 
@@ -106,25 +123,42 @@ The agent file carries the standing rules, so a brief holds only what is specifi
 Goal: build chapter <N> (scenes S..–S..) of videos/<slug> to the animation map. Done = `check`
 passes with --strict and the snapshot sheets exist.
 Read: videos/<slug>/BRIEF.md, TREATMENT.md, STORYBOARD.md (your scenes), work/timeline.json,
-work/cues.json, hf/shared/ (library + conventions from chapter 1), and <engine reference>.
+work/cues.json, hf/shared/ (library + conventions from chapter 1), and <engine reference section>.
 Write only: videos/<slug>/hf/ch<NN>/ (+ scripts/scenes_<NN>.py if scenes are generated).
+Scratch: <scratchpad>/<part>/ (yours alone).
 Engine pin: hyperframes@<pin from BRIEF.md>.
 Already decided / ruled out: <e.g. captions are burned at compose, keep the band clear; no
 registry blocks; fonts are subset in hf/shared/fonts>.
 Avoid by name: <TREATMENT.md's Don't list, plus what earlier chapters' reviews caught>.
-Report: files changed; check result (errors, warnings, any waiver and why); paths of the snapshot
-sheets; each beat you changed from the map and why; open questions.
+Report: as the agent file lists, plus <anything specific>.
 ```
 
-Send one brief per chapter in a single message. Do not have the implementer render the full film,
-call TTS, fetch music or review its own look: those belong to the roles above.
+With two or more builders, write the part they share once as a file in the project (what the film
+is, the read list, rules, checks, report) and send each builder a few lines: its part, its frame
+count, its scratch folder, and that file's path. Briefs stay identical and the main session does
+not retype them. Keep the read list to what the part needs: every file is read by every builder.
+Do not have the implementer render the full film, call TTS, fetch music or review its own look.
 
-## 4. What comes back, and what the main session does with it
+## 4. Accepting work
 
-- Read the snapshot sheets (they are images) before accepting a chapter: reads in order, type
+- Read the snapshot sheets (they are images) before accepting a part: reads in order, type
   readable at phone width, nothing in the caption band, the treatment held.
-- An implementer's "check passes" is evidence. The main session still judges whether the scene
-  says what the script says.
-- Changes to the map go back as a short SendMessage to the same agent, naming the scene and beat.
-- Log each chapter's state in `work/PROGRESS.md` (built / checked / rendered / reviewed) so a
-  later session resumes without re-briefing.
+- First builds most often miss, in this order: text under 40 px at 1080p, mostly empty framings,
+  an element cut by the frame edge in a settled frame, and still stretches. Look for these first.
+- Accept the structure, then send one consolidated fix list (scene and beat per item) with
+  SendMessage to the same agent. An implementer's "check passes" is evidence; the main session
+  still judges whether the scene says what the script says.
+- A builder's draft render can pass a freeze scan that its delivery render fails. Scan every
+  delivery render (review.md §1).
+- Keep the project's PROGRESS.md resumable: it opens with the current state and the next
+  command; per-part state (built / checked / rendered / reviewed) follows.
+
+## 5. Several builders at once
+
+- Each builder writes only its own folder and its own scratch sub-folder, and stops only
+  processes it started, by PID. A pattern kill (`pkill -f`) has taken down other builders' checks.
+- More than two renders at once on one Mac slow each other (four at once: over 27 min for a
+  two-minute part). A quiet builder is usually waiting on a render: check the newest file times
+  in its folder and its processes before treating it as stuck.
+- A builder stopped by a usage limit keeps its context: resume it with SendMessage after the
+  reset instead of starting a replacement.

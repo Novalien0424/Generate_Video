@@ -11,7 +11,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[3]
 SCRIPTS = ROOT / "skills/opus-video-pipeline/scripts"
-CLAUDE_SKILLS = ("mac-fleet", "render-to-real", "opus-video-pipeline", "video-doctor")
+CLAUDE_SKILLS = ("mac-fleet", "render-to-real", "opus-video-pipeline", "video-doctor", "elevenlabs-v4")
 BLOCKED = (
     "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL",
     "CLAUDE_CODE_USE_BEDROCK", "CLAUDE_CODE_USE_VERTEX", "CLAUDE_CODE_USE_FOUNDRY",
@@ -83,7 +83,7 @@ class ClaudeCompatibilityTests(unittest.TestCase):
         self.assertNotIn(sentinel, result.stdout + result.stderr)
 
     @unittest.skipUnless(shutil.which("zsh") and shutil.which("rsync"), "Claude sync needs zsh and rsync")
-    def test_claude_sync_installs_only_its_four_skills_in_temporary_home(self):
+    def test_claude_sync_installs_only_its_own_skills_in_temporary_home(self):
         subprocess.run(
             ["zsh", str(ROOT / "skills/sync.sh"), "install"], cwd=self.workspace,
             env=self.environment, text=True, capture_output=True, check=True,

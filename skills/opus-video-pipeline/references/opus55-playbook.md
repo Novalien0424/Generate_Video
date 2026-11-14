@@ -1,5 +1,8 @@
 # Opus 5.5 video playbook — what the community converged on (checked 2026-10-02, updated 2026-10-15, 2026-10-23 and 2026-11-13)
 
+Background, not a per-session read: SKILL.md and the other references already carry the rules
+that came out of this. Read it when starting a new kind of film or auditing the toolchain.
+
 Opus 5.5 does not emit pixels or audio. It writes programs that draw frames, scripts and
 storyboards, and it directs tools. Every rule below comes from public write-ups of the first three
 weeks after launch; sources at the end.

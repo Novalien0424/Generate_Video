@@ -13,7 +13,8 @@ count). Then:
 
 - **In-plan credits** the user already pays for (Suno downloads): say what you'll use, then proceed.
 - **Metered APIs** (ElevenLabs characters, Azure TTS): quote the batch (characters × rate) and ask
-  first.
+  first. Where BRIEF.md records the user's standing OK for that provider on this project, state
+  the estimate, proceed and record the spend. A series keeps its approved voice without a new demo.
 - **Call the provider explicitly**: `narrate.py --engine cmd` with the provider's script, or a
   resolver's explicit `--provider`. Never rely on auto-detection: media-use picks ElevenLabs by
   itself when `ELEVENLABS_API_KEY` is set and the `elevenlabs` package imports, and Remotion's
@@ -23,7 +24,7 @@ A key in the environment is never permission by itself; a demo never uses a paid
 
 | Component | Runs | Cost |
 |---|---|---|
-| Claude Code + Opus 5.5 (planning, code, sub-agents) | Anthropic, via your Pro/Max login | Counts toward plan usage limits; no per-token bill while /status shows the subscription |
+| Claude Code (planning, code, sub-agents) | Anthropic, via your Pro/Max login | Counts toward plan usage limits; no per-token bill while /status shows the subscription |
 | HyperFrames CLI + local render | your Mac (Chrome + FFmpeg) | Free, Apache-2.0 |
 | Remotion | your Mac | Free for personal use (individuals / ≤3-person companies) |
 | Manim CE, p5.js, Three.js | your Mac | Free, open source |

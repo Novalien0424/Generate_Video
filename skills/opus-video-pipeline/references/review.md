@@ -17,8 +17,10 @@ from them is copied.
   - Black/frozen spans.
   - One-frame flashes (WARN; a legitimate hard cut is a single spike and is not flagged).
   - Stills in `qa/frames/`.
-- **Dead air:** a stretch ≥ 0.5 s where the picture barely changes, outside a hold declared in the
-  storyboard. Fix it or declare it.
+- **Still picture:** on the delivery render of every part (a draft render can pass where the
+  delivery render fails):
+  `ffmpeg -i <part.mp4> -vf "freezedetect=n=-50dB:d=2.5" -map 0:v -f null -`
+  Each span it lists is either a hold declared in the storyboard or goes back to the builder.
 
 ## 2. Review pack (stills only, never video)
 
@@ -32,13 +34,16 @@ from them is copied.
 - **Phone check:** the sheet at 360 px per tile.
 - `qa/report.json` from verify.py.
 - `timing.md`: hook words against their beats, from lyrics.json/captions.json.
-- `BRIEF.md`, `TREATMENT.md`, the storyboard; `FACTS.md` for explainers.
+- `BRIEF.md`, `TREATMENT.md`, the storyboard; `SCRIPT.md` and `FACTS.md` for explainers (wording
+  and order-of-explanation issues only show against the script).
 
 ## 3. Reviewer — one fresh sub-agent per round
 
 A new sub-agent each round, with no history and no model override (it runs on the main session's
 model; a cheaper model's pass is evidence, not a verdict). It reads only the pack, never the code
-or earlier reviews. The main session reads the same stills and makes the call. It scores 0–10 on these axes, with timestamps for every issue:
+or earlier reviews, and may pull up to 40 more frames from the final file where the pack leaves a
+doubt. The main session reads the same stills and makes the call. The reviewer scores 0–10 on
+these axes, with timestamps for every issue:
 
 1. **Hook:** frame 0 and the first 3 s pull you in.
 2. **Readability:** every word is readable at phone size and is on screen long enough to read.
@@ -54,12 +59,15 @@ or earlier reviews. The main session reads the same stills and makes the call. I
 
 It returns JSON: `{"scores": {...}, "issues": [{"p": "P0|P1|P2", "t": 12.4, "axis": "...", "problem": "...", "fix": "..."}]}`.
 
-Fix the P0/P1 issues and re-check them with the scripts in §1, not with another agent. Fix P2 issues
-when cheap.
+Fix the P0/P1 issues and re-check them with the scripts in §1 and the main session's own read of
+frames from the final file, not with another agent. Fix P2 issues when cheap.
 
 - **Pass:** every axis ≥ 8 and no P0.
-- **Round caps:** look test or demo ≤ 1 round; final ≤ 3 rounds. After the last round, deliver with
-  an honest residual list for the user; don't loop.
+- **Round caps:** look test or demo ≤ 1 round; final ≤ 3 rounds; each unit of a series ≤ 2, the
+  second limited to confirming the first round's fixes and the scenes they changed. After the last
+  round, deliver with an honest residual list for the user; don't loop.
+- **A reviewer cannot listen.** Voice is checked by measurement (`elevenlabs-v4` `voice_qa.py`);
+  the delivery report says so and lists the lines a human ear should check.
 
 ## 4. Budget
 

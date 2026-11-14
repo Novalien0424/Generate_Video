@@ -18,9 +18,9 @@ written in, not added in post: a hook worth staying for, and planned beats of su
 **Roles (user rule 2026-11-13, [references/delegation.md](references/delegation.md)).** The main
 session writes and directs: script, facts, voice direction, treatment, the storyboard with its
 animation map, review verdicts, every spend decision. Frame code is built by `video-implementer`
-sub-agents (Opus, xhigh effort), one per chapter; `tester` runs renders and checks. Do not write
-scene code in the main session beyond a small fix, and do not let a build agent change words,
-timing or look.
+sub-agents (Opus, xhigh effort), one per chapter; scripted render chains run as a background shell
+job and `tester` runs the checks whose output must be read. Do not write scene code in the main
+session beyond a small fix, and do not let a build agent change words, timing or look.
 
 Two modes share one toolchain:
 
@@ -40,20 +40,16 @@ converts them to frames.
 
 Run `bash SKILL_DIR/scripts/cost_guard.sh`. On FAIL, stop and tell the user how to fix it (usually:
 relaunch with `bash SKILL_DIR/scripts/safe-claude.sh`), and ask them to confirm `/status` shows their
-subscription. Hold [references/cost-policy.md](references/cost-policy.md) for the whole session:
-- Visuals are code-rendered. Paid video generation (fal, Higgsfield; Seedance, Veo, hosted H3,
-  Kling, LTX, HeyGen video…) only on the user's explicit instruction naming the service. No
-  local video generation (retired); never media-use `resolve --type video` / `videogen`.
-- Audio: local/code for demos. A paid final voice or music only after the user OKs the demo:
-  quote metered APIs and ask, and call the provider explicitly (never via key auto-detection).
-- When a HyperFrames skill offers sign-in or a hosted provider, choose offline/local. Stay
-  interactive (no `claude -p` loops).
+subscription. The spend rules in AGENTS.md and [references/cost-policy.md](references/cost-policy.md)
+hold for the whole session: code-rendered visuals, paid audio only in an approved final, every
+provider called explicitly (never through key auto-detection). When an engine skill offers a
+sign-in or a hosted provider, choose offline/local. Stay interactive (no `claude -p` loops).
 If `.venv-mv/` or engine skills are missing: `bash SKILL_DIR/scripts/setup.sh --engine hyperframes --tts`
 (+ `--manim` for math, `--lyrics` for word timing, `--engine both` for Remotion).
 
 ## Stage 1 — Brief (human checkpoint)
 
-Read references/opus55-playbook.md once per session. Create `$P`. HyperFrames init requires an
+Create `$P`. HyperFrames init requires an
 empty engine directory, so use `$P/hf` when inputs already exist. Select a pinned CLI, set
 `HYPERFRAMES_SKIP_SKILLS=1` for init, then link its brief per the project contract.
 Create `$P/input`, `$P/work`, `$P/renders`. Write the single canonical `$P/BRIEF.md` from the user's
@@ -102,7 +98,9 @@ Pronunciation fixes: edit the scene text (spell numbers and terms as spoken) and
 
 If the final should use a paid voice, settle it **before E4**: a different voice changes every span.
 The user OKs the demo, then picks by blind A/B, then approves the quoted batch
-([references/audio.md](references/audio.md)). Then re-run narrate with the final voice.
+([references/audio.md](references/audio.md)). Then re-run narrate with the final voice. A series
+keeps its approved voice: no new demo or A/B. Check every final take by measurement
+(`elevenlabs-v4` `voice_qa.py`) before any cue gets a time.
 
 **E3 Storyboard + animation map** (main session). Write `$P/STORYBOARD.md` in the format in
 delegation.md §2: per scene its purpose, reads, declared holds, sound, and a beat table whose cues
@@ -113,8 +111,9 @@ text; Remotion if requested. Continue under the existing script/story approval.
 **E4 Build** (delegated). Follow references/explainer.md and TREATMENT.md. Each scene lasts exactly
 its `span_sec`. Brief `video-implementer` agents per delegation.md §1 and §3: the first one sets up
 the scaffold, shared library and chapter 1; look at its stills, then start the remaining chapters
-together. Read each chapter's snapshot sheets before accepting it. `tester` then renders the
-delivery `$P/renders/raw.mp4` at full length, at the brief's size and fps.
+together. Read each chapter's snapshot sheets before accepting it. Then render the delivery
+`$P/renders/raw.mp4` at the brief's size and fps (per part when the film is built in parts) and
+run the freeze scan on each delivery render (review.md §1).
 
 **E5 Compose.** `compose.py --video $P/renders/raw.mp4 --voice $P/work/narration.wav [--music $P/input/bed.wav] --out $P/renders/final.mp4 [--subs $P/work/captions.srt --subs-mode soft]`
 
@@ -178,6 +177,7 @@ every intermediate file, artifact and video goes.
 
 | You have | Continue at |
 |---|---|
+| a project PROGRESS.md | its state block and the next command it names |
 | brief only | E1 / M0 (no song) / M1 (song supplied) |
 | approved lyrics, no song file | M0 Suno step |
 | approved SCRIPT.md + FACTS.md | E2 |
@@ -192,8 +192,8 @@ every intermediate file, artifact and video goes.
 
 | File | Read when |
 |---|---|
-| references/opus55-playbook.md | start of every session: current code-rendered video practice |
-| references/delegation.md | before the storyboard and before any build: who does what, the animation map, the implementer brief |
+| references/delegation.md | before the storyboard and before any build: who does what, the animation map, the implementer brief, several builders at once |
+| references/opus55-playbook.md | a new kind of film, or a toolchain audit: the community practice these rules came from |
 | references/style-menu.md | Stage 1: type + style menu, route to ours or a pinned toolkit, each toolkit's overrides |
 | references/cost-policy.md | Stage 0, or whenever a tool offers a paid/hosted option |
 | references/design-spec.md | Stage 2: TREATMENT.md template, look tests, motion/colour/CJK type/lyric rules, render spec |

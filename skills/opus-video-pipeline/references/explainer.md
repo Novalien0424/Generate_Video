@@ -16,6 +16,21 @@ VISUAL:
 Target 120–180 s for a first video (≈ 550–800 CJK characters or 300–450 English words).
 `narrate.py --dry-run` estimates duration before any voice is generated.
 
+Teaching rules that reviews of delivered lessons enforced:
+
+- **Idea first, name last.** Show the problem and what solves it, then give the term as the last
+  thing in its passage. A name that arrives before its idea, or with "we'll explain later", is not
+  learnt.
+- **A demonstration shows only what the tool does.** Nothing recovers, restarts or connects by
+  itself on screen unless the thing being taught does that.
+- **Claim what the source supports.** State confirmed facts plainly and word the rest as what the
+  source shows ("the diagram has…"). Keep each simplification in FACTS.md as a decision.
+- **Local vocabulary.** Check technical terms against the audience's usage; for zh-TW avoid
+  mainland terms (`secret` is 機密, not 密鑰).
+- **Hold a new name.** A scene that ends on a new term gets a pad of at least 1.2 s after it.
+- **Direct the voice per scene:** one baseline and one or two turns the picture can answer
+  (`elevenlabs-v4` emotion map).
+
 ## De-AI pass (before the script approval)
 
 Every script gets a de-AI pass on the text people hear or read: NARRATION, on-screen titles and

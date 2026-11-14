@@ -40,18 +40,33 @@ under 50; film/TV excluded. For a company video, compose music in code or get th
 4. `plan`, then `tts --plan … --out-dir takes --max-usd N --authorized-by "<user's words>"`. Requests
    run in order with `previous_request_ids` (last 3, < 2 h old) so prosody carries across segments;
    `--only ID --retake` redoes one segment with neighbours on both sides.
-5. QA every take: transcribe it (e.g. `faster_whisper` large-v3 with `language="zh"`, decoding the
-   mp3 to a 16 kHz array first) and compare to `clean_text`; listen for read-aloud tags, clipped or
-   doubled words. Fix the text (spell numbers as spoken), retake only that segment.
+5. QA every take by measurement: `.venv-mv/bin/python SKILL_DIR/scripts/voice_qa.py takes/*.mp3
+   --hint "<the English terms>"` (free, local; `--help` for the rest). It transcribes each take
+   twice (plain and with the hint), diffs against `clean_text`, flags a tag read aloud, a stray
+   sound after the last word, and takes that are flat, overdone or uneven in pace. Read the report
+   before building a timeline:
+   - A term wrong only in the plain pass is an ASR limit, not a TTS error. One wrong in both
+     passes (`CHECK`) is usually a homophone the ASR prefers ("cache" → "cash", "Valkey" →
+     "Valky"): it goes on the listen list. A real error: fix the text (spell numbers as spoken)
+     and retake only that segment.
+   - Stray tail sound (`TAIL`; 3 of about 45 takes in 2026-11): fade it out with the printed
+     `afade` command, keep the original beside it, and rebuild the timeline. The report also
+     prints the tail's noise floor (a clean take is near −87 dBFS).
+   - Flat take: retake at `stability` 0.4 with one more directed turn in the text, then
+     `--against` the earlier take; keep the retake only if it measures more varied (3 of 4 did).
+   - Give the user a listen list: the lines measurement cannot judge (very quiet, very fast,
+     unusual terms). Say that the voice was measured, not heard.
 
 ## Emotion (energy only where it matters)
 
 Read [references/emotion.md](references/emotion.md). In short: tags are English, in square brackets,
 placed before the words; a tag's emotion **carries forward until the next tag**, so every peak is
 followed by a return tag: the scene's baseline (`[warm]` when explaining, `[thoughtful]` before a
-caveat). Baseline `[warm]`/`[thoughtful]` for ~85–90 % of the film;
-4–8 peaks per 10–15 minutes, one at most in a short clip (`[curious]`, `[playful]`, `[excited]`, `[confident]`, `[optimistic]`, `[thoughtful, serious]`).
-Write the peak into the words too (question, short line). Avoid SFX/reaction tags.
+caveat). The narration should feel alive and hold attention without overacting (user, 2026-11-14):
+each scene gets one baseline and one or two directed turns (`[curious]`, `[playful]`,
+`[confident]`, `[optimistic]`, `[thoughtful, serious]`; `[excited]` sparingly), and the picture
+answers each turn. Write the turn into the words too (a question, a short line). Avoid
+SFX/reaction tags.
 
 ## Timing and captions
 

@@ -10,8 +10,10 @@ intensity, ellipses add weight or hesitation, line breaks and `[pause]` add paus
 ## The emotion map method
 
 1. Mark every scene with one baseline (`warm` explaining, `thoughtful` for caveats).
-2. Choose 4–8 peaks for a 10–15 minute film, roughly one every 2 minutes: the hook, the first "aha",
-   the main warning, one playful moment, the reversal, and the close.
+2. Give each scene (30–60 s) one or two turns: the hook question, the "aha", the warning, a
+   playful moment, the reversal, the close. Mark them in the script (a PEAK line) so the
+   storyboard can answer each with a visible reaction. A film with a turn only every two minutes
+   measured flat and the user asked for more feeling, without exaggeration (2026-11-14).
 3. Put the peak tag before the exact phrase and a **return tag right after it**; otherwise the energy
    leaks into the next sentences (and, through request stitching, into the next segment).
 4. Open every segment with its own baseline tag so a stitched request does not inherit the last peak.
@@ -43,3 +45,12 @@ median pitch on the `[excited]` sentence vs the `[thoughtful]` one, and RMS leve
 All four read "Microsoft Copilot", "HVAC", "HEVC" correctly; no tag was spoken aloud in 52 production
 segments using `[warm] [playful] [curious] [thoughtful] [thoughtful, serious] [confident]
 [optimistic] [excited] [pause]`. These are measurements, not a listening test.
+
+## What was measured (2026-11-14, Yu, per-scene turns, about 45 takes of 30–60 s)
+
+- No tag read aloud; no take overdone (largest turn +5.7 st against the take's median; the
+  overdone line is +8 st or +12 dB).
+- The four least varied takes (sentence pitch range 3.4–4.3 st) were re-recorded at stability 0.4
+  with one more directed turn: one became clearly more varied (6.4 st, level range 5.3 vs 3.0 dB),
+  two modestly, one not at all (the earlier take was kept).
+- Three takes ended with a stray sound in the last 200 ms (−11 to −60 dB): faded out, originals kept.

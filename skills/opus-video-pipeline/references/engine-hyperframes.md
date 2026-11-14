@@ -1,5 +1,8 @@
 # Engine: HyperFrames (default)
 
+Contents: the MV workflow (division of labour, layout, steps, test notes), then
+`## Narrated long-form explainer`, the only section a narrated film's builder needs.
+
 HyperFrames' own `music-to-video` skill does the creative middle of the pipeline: beat analysis,
 storyboard, one frame-worker sub-agent per scene, assembly, render. This skill wraps it: it
 prepares the Suno audio and lyrics before, and replaces the audio, verifies and packages after.
@@ -113,3 +116,17 @@ Paths below written `$P/assets`, `$P/audiomap.json` mean the engine root (`$P/hf
   caption fix needs no re-render; keep the band clear with `check --caption-zone`.
 - QA: `check --json --no-browser-gpu` per chapter, `snapshot --review` sheets, then render-vs-snapshot
   spot diffs (silent-drop bugs #5415, #5959).
+
+Measured on 0.9.41 (videos/cloud-course, 2026-11; the full list is in its `shared/README.md`):
+
+- A render is ceil(duration × fps) frames: floor durations and starts so a part renders exactly
+  its frame count and parts join by stream copy.
+- A `<template>` sub-composition loses its `<head>`: declare fonts inside each scene file.
+- CSS overrides SVG presentation attributes (`stroke-linecap` and the like): set them in `style`.
+- `--frame-check` samples the part's midpoint frame and flags any SVG more than 120 px outside the
+  frame, even with `data-layout-allow-overflow`: hide what is off camera at that frame.
+- A move cannot start before its scene's frame 0: start it in the previous scene's tail or make
+  it a hard change on the word.
+- FFmpeg stills need the stream's BT.709 matrix stated, or their colours drift from the render.
+- A draft render can hide a still stretch that the delivery render shows: run the freeze scan
+  (review.md §1) on delivery renders.

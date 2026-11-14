@@ -14,7 +14,9 @@ tools requiring newer torch (audio-separator) use separate environments.
 - Audio: code/local tools for the first demo. Paid audio is allowed for the final mix after the
   user has explicitly OK'd the local demo (agent review does not count). Credits inside a
   plan the user named (e.g. Suno downloads): state the use and proceed. Metered APIs (ElevenLabs,
-  Azure TTS): quote the batch and ask first. A credential alone is never spending permission.
+  Azure TTS): quote the batch and ask first; where the project's BRIEF.md records the user's
+  standing OK for that provider, state the estimate, proceed and record the spend. A series keeps
+  its approved voice without a new demo. A credential alone is never spending permission.
 - For new videos, get script/facts or story approval once. Existing approval carries forward:
   continue through voice, build, local render, composition and visual/audio QA without extra
   storyboard or pre-render pauses. Ask again for changes to the approved story or spend.
@@ -22,7 +24,9 @@ tools requiring newer torch (audio-separator) use separate environments.
   is fine, with only one visible lyric layer.
 - Keep narration or the original song as the timing source. Do not stretch audio to fit visuals.
 - Finish with the requested deliverable and inspected QA evidence, not a still-running job.
-  Long local jobs use `caffeinate -i`; preserve resumable state in `work/PROGRESS.md`.
+  Long local jobs use `caffeinate -i`. Keep the project's PROGRESS.md resumable: it opens with
+  the current state and the next command; once a part is delivered, cut its history down to
+  decisions and measured lessons.
 - Clean generated scratch only after outputs are verified and any required export is confirmed.
   Preserve source media, chosen references, prompts, records, queued inputs and model weights.
   Ask before deleting project renders or user assets. Never print `.env` or credentials.
@@ -36,12 +40,13 @@ tools requiring newer torch (audio-separator) use separate environments.
 
 ## Load only what the task needs
 
-**Claude Code:** use maintained skills in `skills/` (`opus-video-pipeline`, `video-doctor`,
-`render-to-real`, `mac-fleet`) and its existing installed engine/polish skills. Keep Claude's
+**Claude Code:** use maintained skills in `skills/` (`opus-video-pipeline`, `elevenlabs-v4`,
+`video-doctor`, `render-to-real`, `mac-fleet`) and its existing installed engine/polish skills. Keep Claude's
 model settings, hooks, cost guard and launcher; Codex-specific exemptions do not apply.
 The main session writes the script, voice direction and animation map and judges the result;
-`video-implementer` sub-agents (Opus, xhigh; `.claude/agents/`) build the frames and `tester` runs
-renders and checks (`skills/opus-video-pipeline/references/delegation.md`).
+`video-implementer` sub-agents (Opus, xhigh; `.claude/agents/`) build the frames; scripted
+render chains run as one background shell job, and `tester` runs checks whose output must be
+read (`skills/opus-video-pipeline/references/delegation.md`).
 
 **Codex:** repo skills are in `.agents/skills/`: `video-pipeline` (production), `video-doctor` (repair),
 `render-to-real` (fal quotes/recovery and authorized paid jobs), `mac-fleet` (remote compute),

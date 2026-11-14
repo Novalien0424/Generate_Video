@@ -10,7 +10,7 @@ Use `skills/sync.sh install` to put the reviewed repo versions on a new Mac.
 | `video-doctor` | health check and installer for the local video toolchain |
 | `render-to-real` | paid fal.ai 3D-to-video restyle (quote, approval, one POST, recover); only on the user's explicit instruction with a capped approval |
 | `mac-fleet` | split work across the Mac minis over Tailscale (`scripts/fleet.py`: check, jobs, remote upscale, cleanup, `retire-h3`) |
-| `elevenlabs-v4` | ElevenLabs Eleven v4 narration: voice audition, emotion tags at key lines only, request stitching, character timestamps for captions/timing, spend ledger; paid calls need `--max-usd` and `--authorized-by` |
+| `elevenlabs-v4` | ElevenLabs Eleven v4 narration: voice audition, per-scene emotion direction, request stitching, character timestamps for captions/timing, take QA by measurement (`voice_qa.py`), spend ledger; paid calls need `--max-usd` and `--authorized-by` |
 
 Third-party packs come from their own sources. Codex engine references are restored into the
 ignored `skills/vendor/` cache from reviewed commits and content hashes.
@@ -18,7 +18,7 @@ Secrets never live in skills: keys stay in the git-ignored `.env`.
 
 ## Claude Code
 
-Keep using `CLAUDE.md`, the four maintained skill folders above and the existing installed
+Keep using `CLAUDE.md`, the five maintained skill folders above and the existing installed
 engine/polish skills. Claude's launcher, cost guard, model settings and hooks are unchanged.
 The Codex entrypoints, configuration, reference cache and smoke dependencies are separate;
 `sync.sh` never installs them into Claude. Shared root working agreements still apply.
@@ -39,7 +39,7 @@ read its skill for model-specific controls and approval/QA requirements. No live
 is implied by the offline tests.
 
 Edit Codex instructions in `.agents/skills/` and project `AGENTS.md` files directly.
-`sync.sh pull` refreshes only the four legacy Claude folders and uses `rsync --delete`:
+`sync.sh pull` refreshes only the five legacy Claude folders and uses `rsync --delete`:
 review differences first so it cannot erase uninstalled repo script changes. It never syncs
 the Codex entrypoints. The two engine routers load the pinned upstream references on demand;
 all 21 HyperFrames skill directories and Remotion's comprehensive bundle remain available.
