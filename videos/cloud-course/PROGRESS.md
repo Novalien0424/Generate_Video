@@ -27,8 +27,9 @@ For the audit:
 - Residual P2s not taken: unit 3 title hold 4.7 s, Docker Hub and ECR on the staging as built,
   smallest labels about 40–48 px in the one-shot ECS framing, term card names about 30 px when
   shown whole; unit 4 Compose sheet rows about 38 px in its wide shot, a few half-empty frames.
-- Nothing is committed (ask branch + PR vs main first; the working tree has about 100 changed or
-  new paths). Kept until sign-off: all group renders and `parts/`, draft renders, superseded
+- Committed to main on 2026-11-15 at the user's instruction (23d53ed course, d79e9a8 harness
+  review); not pushed. `input/` is untracked on purpose (internal source documents).
+  Kept until sign-off: all group renders and `parts/`, draft renders, superseded
   takes, review packs, earlier Drive versions. Stray scratch tree from a path typo under
   `/private/tmp/claude-501/-Users-novalien0024-…` can go when tidying.
 
