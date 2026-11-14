@@ -3,10 +3,10 @@ format: 1920x1080
 fps: 30
 mode: autonomous
 message: 一個雲端產品由前端、後端、資料庫、儲存空間四種角色組成；知道一次操作走過的路，才問得出卡在哪一段
-arc: 冷開場（三秒鐘）→ 課程與例子 → 四個角色 → 機器在哪裡 → 示範（跟著訂單走）→ 路徑的用處 → 帶走三句話
+arc: 冷開場（三秒鐘）→ 課程與例子 → 四個角色（前端之後插入研發術語）→ 機器在哪裡 → 研發術語：雲端廠商、後端、資料庫、儲存 → 示範（跟著訂單走）→ 路徑的用處 → 帶走三句話
 audience: 需要和研發協作的 Sales Engineer 與 Technical PM（不寫程式）
 clock: work/timeline.json (narration); cue times come from work/cues.json, never typed here
-groups: A = S01–S03 · B = S04–S07 · C = S08–S10 (one HyperFrames project per group)
+groups: A = S01–S03 · T1 = S03T · B = S04–S07 · T2 = S07T–S07U · C = S08–S09 · T3 = S09T · C = S10 (one HyperFrames project per group; T1–T3 are the 研發術語 cutaways added 2026-11-14, C is one project and one render used in two parts)
 ---
 
 # 第 1 集｜一個雲端產品，實際由什麼組成？ — storyboard and animation map
@@ -79,6 +79,32 @@ step markers ①–⑥ · the `示意` badge · the takeaway card · the 問研�
 | 9 | 「再往後送」 | 小單 | slides toward the back of the shop, out of the counter area | exits toward the back | — |
 | 10 | 「它跑在你自己的手機或瀏覽器裡」 | chip | `跑在：你的手機、瀏覽器` under the label | from the label | — |
 | 11 | 「櫃檯不做飲料，也不決定價錢」 | two glyphs | a shaker and a price tag appear over the counter and are handed to the back (the next scene's subject) | — / leave toward the back | follows them a little to set up S04 |
+
+## Scene S03T — 研發術語：前端
+- group: T1
+- pad_after: 0.6
+- purpose: give 前端 its English name, the three framework names a PM will hear, iOS / Android, and one Vortex reference; the story then resumes untouched
+- reads: the tag 研發術語 → 前端 = Front end → frameworks are ready-made → React, Vue, Angular → iOS and Android → Vortex has both → what 「這個要改 React」 points at
+- transition_in: 研發術語 cutaway (TREATMENT.md `## 研發術語`): the scene's first frame is the plate `assets/plates/before.png` (the story's last frame); a flap wipe takes the frame to the canvas within 8 frames and the tag `研發術語` lands top-left
+- transition_out: a flap wipe back to the plate `assets/plates/after.png` (the story's next frame), finished on the scene's last frame
+- sound: flap wipe in and out; one flip per sign; three chip pops rising; a soft stamp when the Vortex plate docks
+
+| # | cue | element | does | arrives / leaves | camera |
+|---|---|---|---|---|---|
+| 1 | 「往下走之前」 | cutaway | the story frame holds as a plate, then the flap wipe opens the canvas; tag `研發術語` (ink tag, same family as `示意`); the order line runs across the lower third and 小單 walks in on it carrying a blank sign plate | flap wipe / tag from the left edge | wide |
+| 2 | 「英文是 front end」 | station sign | 小單 plants the plate: it flips to a two-line station sign, `前端` over `Front end` (the bilingual sign every term in this course gets) | flip | push to the sign |
+| 3 | 「很少從零開始寫」 | blank page | an empty web page outline; a pen starts one wobbly line and stops | from the right edge | — |
+| 4 | 「現成的框架」 | frame | a ready-made page skeleton (header bar, menu column, three photo slots: the Vortex 茶鋪 menu as a wireframe) drops onto the blank page in one piece; row label `常見的框架` | drops in whole | — |
+| 5 | 「最常聽到的三個是 React」 | chip | `React` | pops on the row | — |
+| 6 | 「Vue」 | chip | `Vue` | pops | — |
+| 7 | 「Angular」 | chip | `Angular` | pops | — |
+| 8 | 「手機 App 則分成」 | two phones | two phone outlines side by side, name plates `iOS` and `Android`; the frameworks row slides up to make room | from the bottom edge | widen |
+| 9 | 「我們真正的產品 Vortex」 | Vortex reference plate | a plate `Vortex 參考` with the official Vortex by VIVOTEK lockup on plain canvas docks at the right (this plate marks every Vortex reference in the course; it is never the tea shop's sign) | slides in from the right edge | — |
+| 10 | 「有網頁版」 | plate row 1 | `網頁版` with the browser client icon | typed on | — |
+| 11 | 「也有手機 App」 | plate row 2 | `手機 App` with the mobile client icon; small caption under both: `Browser & App` | typed on | — |
+| 12 | 「這個要改 React」 | speech mark | a speech mark tagged `研發` says `這個要改 React`; the `React` chip lights and a short line ties it to the `前端` sign | from the top edge | — |
+| 13 | 「他講的是畫面這一邊」 | 小單 | points at the sign, `happy`; the term card peeks in at the bottom with its `前端` column lit (first slot filled: `Browser & App`) | card rises from the bottom edge | pull back |
+| 14 | (pad) | cutaway | the flap wipe closes back onto the plate `after.png` | flap wipe | — |
 
 ## Scene S04 — 後端：做決定的人
 - group: B
@@ -169,6 +195,72 @@ step markers ①–⑥ · the `示意` badge · the takeaway card · the 問研�
 | 13 | 「方塊畫的是分工」 | chip | `方塊是分工` | from the edge | — |
 | 14 | 「可以比方塊少，也可以比方塊多」 | comparison | left: several blocks on one machine, tag `方塊 2・機器 1`; right: one block on several machines, tag `方塊 1・機器 3`; idle machines leave so the two groups stand apart | both sides settle; left tag on 「少」, right tag on 「多」 | hold |
 
+## Scene S07T — 研發術語：雲端廠商與後端
+- group: T2
+- pad_after: 0.4
+- purpose: name who rents out the machines (雲端廠商; AWS, Azure, Google Cloud), say Vortex is on AWS, then give 後端 its English name, common languages, the word 運算 and the three compute names on the Vortex diagram
+- reads: who rents out machines → 雲端廠商 → three names → Vortex uses AWS → so the names are AWS names → 後端 = Back end → languages → code needs a place to run → 運算 → EKS, ECS, Lambda → all three are where the back end runs
+- transition_in: 研發術語 cutaway (TREATMENT.md `## 研發術語`): the scene's first frame is the plate `assets/plates/before.png` (the story's last frame); a flap wipe takes the frame to the canvas within 8 frames and the tag `研發術語` lands top-left
+- transition_out: none: the next scene continues on the same cutaway
+- sound: three door-plate flips; a latch when the Vortex plate docks on AWS; one flip per sign; three tile clicks rising
+
+| # | cue | element | does | arrives / leaves | camera |
+|---|---|---|---|---|---|
+| 1 | 「那機器是跟誰租的」 | cutaway | plate, then the flap wipe opens the canvas; tag `研發術語`; three shuttered machine-room doors on the line (the 機房 racks of S07 behind each), a hanging sign `出租`; 小單 looks from door to door, `curious` | flap wipe | wide |
+| 2 | 「叫雲端廠商」 | station sign | sign `雲端廠商` over `Cloud provider` flips down above the doors | flip | — |
+| 3 | 「最常聽到三家」 | door 1 | name plate `AWS` (small `Amazon`) | flip | — |
+| 4 | 「Azure」 | door 2 | name plate `Azure` (small `Microsoft`) | flip | — |
+| 5 | 「Google Cloud」 | door 3 | name plate `Google Cloud` (small `Google`) | flip | — |
+| 6 | 「我們真正的產品 Vortex」 | Vortex reference plate | the `Vortex 參考` plate (official lockup on plain canvas) comes in | from the right edge | — |
+| 7 | 「用的是 AWS」 | plate, door 1 | the plate docks beside the `AWS` door; that door's shutter rolls up, the other two doors step back and grey | plate slides / shutter rolls | push toward the AWS door |
+| 8 | 「幾乎都是 AWS 的」 | term card | through the door: the term card, large and mostly empty: column headers `前端` `入口` `後端` `資料庫` `儲存` `登入` `訊息`, the `前端` column already holds `Browser & App` (from the first aside), every other slot a faint outline (future-network grey) | revealed as the camera goes through the door | through the door |
+| 9 | 「一個一個對回去」 | four station pictures | the four tea-shop station pictures (counter, bar, ledger, shelves) line up on the order line under the card; 小單 sets off toward the bar | pop in order along the line | tracks 小單 |
+| 10 | 「英文是 back end」 | station sign | the bar's sign flips to two lines: `後端` over `Back end` | flip | push to the bar station |
+| 11 | 「Java、Go 或 Python」 | chips | row label `常用的語言`; chips `Java` `Go` `Python`, one on each word | pop | — |
+| 12 | 「用的全是 Go」 | chip, mark | the `Go` chip lights tangerine and the small `Vortex 參考` mark lands beside it (added 2026-11-14: the user confirmed Vortex's back end is written entirely in Go) | mark snaps in | — |
+| 13 | 「寫好之後要有地方跑」 | program slip | a slip of code lines (a finished program) hops off the bar and looks for somewhere to stand; 小單 `curious` | — | — |
+| 14 | 「雲端上統稱運算」 | sub-sign | `運算` over `Compute` flips down beside the bar; the program slip steps under it | flip | — |
+| 15 | 「EKS」 | AWS tile | official icon tile `EKS` lands in the card's `後端` column | snaps into its slot | widen to bar + card column |
+| 16 | 「ECS」 | AWS tile | `ECS` | snaps in | — |
+| 17 | 「裝進一個一個的容器裡跑」 | program slip | the program slip is packed into a small box (a container); a second identical box follows; both run on a small treadmill under the two tiles | the box closes around the slip | — |
+| 18 | 「第三集會講」 | tag | a small tag `第 3 集` hangs from the boxes | from the boxes | — |
+| 19 | 「Lambda 更省事」 | AWS tile | official icon tile `Lambda` lands in the same column; under it a small worker asleep on a stool, no treadmill | snaps in | — |
+| 20 | 「有事情進來才跑一小段程式」 | worker | a token arrives on the line; the worker wakes, runs a few quick steps, and sits back down asleep | — | — |
+| 21 | 「它們都是後端跑的地方」 | bracket | one bracket ties the three tiles to the `後端` sign; the `Vortex 參考` plate sits small beside the column | bracket draws | hold |
+
+## Scene S07U — 研發術語：資料庫與儲存
+- group: T2
+- pad_after: 1.0
+- purpose: 資料庫 = DB, in two families (關聯式: MySQL, PostgreSQL, Aurora; NoSQL: DynamoDB, where Vortex keeps users, organisations and devices); 儲存空間 = 物件儲存, S3; every name maps back to one of the four roles
+- reads: DB → two families → relational: a tidy table → MySQL, PostgreSQL → Aurora → NoSQL: fields not fixed, grows easily → DynamoDB → Vortex's user / org / device data → object storage → S3 → big files → do not memorise → four roles
+- transition_in: none: continues S07T's cutaway on the same canvas (no plate, no wipe; the tag `研發術語` is already up)
+- transition_out: a flap wipe back to the plate `assets/plates/after.png` (the story's next frame), finished on the scene's last frame
+- sound: ledger pages flick; a tidy snap when the table aligns; soft drops for the loose cards; tile clicks; crates sliding; a light flap cascade on the card
+
+| # | cue | element | does | arrives / leaves | camera |
+|---|---|---|---|---|---|
+| 1 | 「研發常簡稱 DB」 | station sign | 小單 reaches the ledger station; its sign flips to `資料庫` over `Database・DB` | flip | tracks to the ledger station |
+| 2 | 「分成兩大類」 | the ledger | opens and its two pages part into two pictures, left and right | splits | push in |
+| 3 | 「關聯式資料庫」 | left sub-sign | `關聯式資料庫` over `SQL` | flip | — |
+| 4 | 「排得整整齊齊」 | table | loose ledger rows snap into a grid with column heads `誰` `哪家店` `點了什麼` `金額` (the S05 ledger, now with ruled columns) | rows snap to the grid | — |
+| 5 | 「MySQL」 | chip | row label `常見的`; chip `MySQL` | pop | — |
+| 6 | 「PostgreSQL」 | chip | `PostgreSQL` | pop | — |
+| 7 | 「Aurora」 | AWS tile | official icon tile `Aurora` lands in the card's `資料庫` column; small `Vortex 參考` mark | snaps into its slot | — |
+| 8 | 「另一類叫 NoSQL」 | right sub-sign | `NoSQL` flips down on the right page | flip | pan to the right page |
+| 9 | 「欄位不用先定死」 | loose cards | record cards of different shapes (one with two lines, one with five) drop into an open box; none has to match | drop in | — |
+| 10 | 「資料再多也容易擴充」 | boxes | the box becomes a row of identical boxes (replica grammar), cards keep arriving | new boxes slide in from the right edge | widen |
+| 11 | 「DynamoDB」 | AWS tile | official icon tile `DynamoDB` lands in the `資料庫` column under `Aurora` | snaps in | — |
+| 12 | 「使用者、組織和設備資料」 | three record cards | `使用者` `組織` `設備` slide into the DynamoDB box, each on its word; the `Vortex 參考` plate beside them | from the left | — |
+| 13 | 「至於倉庫」 | 小單 | walks on to the shelves station | — | tracks to the shelves |
+| 14 | 「正式的名字是物件儲存」 | station sign | the sign flips to `儲存空間` over `物件儲存 Object storage` | flip | — |
+| 15 | 「整包當成一個物件」 | parcel | a tea photo is wrapped whole into one parcel (one object); nothing is cut up or put into columns | wraps | — |
+| 16 | 「貼上一個位址」 | address label | a label `A-12` is stuck on the parcel (the same shelf tag as S06) and it slides onto the shelf | label slaps on | — |
+| 17 | 「AWS 的物件儲存叫 S3」 | AWS tile | official icon tile `S3` lands in the card's `儲存` column | snaps in | — |
+| 18 | 「照片、影片這類大檔案」 | crates | a photo crate and a video crate slide onto the shelf beside the tile | slide in | — |
+| 19 | 「名字很多，不用背」 | term card, 小單 | the whole card: `後端` holds EKS, ECS, Lambda; `資料庫` holds Aurora, DynamoDB; `儲存` holds S3; 小單 `alarmed` at the wall of names for a beat, then shrugs into `happy` | — | pull back to the whole card |
+| 20 | 「每個名字都對得回這四個角色」 | column headers | the headers `前端` `後端` `資料庫` `儲存` light one by one; as each lights, its tea-shop station picture (counter, bar, ledger, shelves) pops in beside that header rail, so every band shows role picture + names | pictures pop beside the rails | hold |
+| 21 | (pad) | cutaway | the flap wipe closes back onto the plate `after.png` | flap wipe | — |
+
 ## Scene S08 — 示範：跟著一張訂單走
 - group: C
 - pad_after: 1.0
@@ -223,9 +315,46 @@ step markers ①–⑥ · the `示意` badge · the takeaway card · the 問研�
 | 10 | 「卡在哪一段」 | pin | drops on that segment: `卡在這一段` | drop with settle | — |
 | 11 | 「App 壞了」 | speech bubble | a vague `App 壞了` bubble appears, sags, and is replaced by `第 ④ 步沒回應` pointing at the pin | — | hold |
 
+## Scene S09T — 研發術語：路上的三個名字
+- group: T3
+- pad_after: 1.0
+- purpose: three more names along the paths the viewer has just learned: CDN (CloudFront) on the photo path, firewall (WAF) at the door of the order path, authentication (Cognito) behind step ②; then the episode's names as one simplified cloud architecture card
+- reads: the two paths → a CDN stop on the photo line → copies near you → CloudFront → a firewall at the door → bad traffic bounced → WAF → login = 身分驗證 → 你是誰 → Cognito → all names on one card → empty slots for later
+- transition_in: 研發術語 cutaway (TREATMENT.md `## 研發術語`): the scene's first frame is the plate `assets/plates/before.png` (the story's last frame); a flap wipe takes the frame to the canvas within 8 frames and the tag `研發術語` lands top-left
+- transition_out: a flap wipe back to the plate `assets/plates/after.png` (the story's next frame), finished on the scene's last frame
+- sound: station chime per new stop; a quick whoosh for the copies; two dull bounces at the firewall; a stamp on the pass; flap cascade when the card fills
+
+| # | cue | element | does | arrives / leaves | camera |
+|---|---|---|---|---|---|
+| 1 | 「先對兩個英文」 | cutaway | plate, then the flap wipe opens the canvas; tag `研發術語`; a schematic of the map just used: phone at left, `後端` centre, `資料庫` and `儲存空間` at right, the tangerine order line and the blue photo line already drawn | flap wipe | wide |
+| 2 | 「研發說 request」 | station sign | 小單, wrapped as the `請求` parcel at the phone end of the order line, gets a two-line sign: `請求` over `Request` | flip | push to the phone end |
+| 3 | 「是 response」 | station sign | on the return stretch of the line, a second sign: `回覆` over `Response`; an arrow runs back to the phone | flip | — |
+| 4 | 「這條路上」 | both lines | both lines pulse once along their whole length; 小單 unwraps and looks down the line | — | pull back to the schematic |
+| 5 | 「照片那條路上」 | blue line | the photo line lights; the order line dims a little | — | push toward the photo line |
+| 6 | 「常會多一站 CDN」 | new stop | a stop pops on the blue line between `儲存空間` and the phone; its sign flips down: `CDN` over `內容傳遞網路` | pop, then flip | — |
+| 7 | 「複製到離你比較近的據點」 | photo copies | the tea photo copies itself from the shelves to three small depots along the line; the nearest depot sits right beside the phone | copies fan out along the line | widen |
+| 8 | 「下載就快」 | phone | the menu photo on the phone fills at once from the nearest depot (a short hop, not the long line) | — | — |
+| 9 | 「CloudFront」 | AWS tile | official icon tile `CloudFront` lands on the CDN stop | snaps in | — |
+| 10 | 「訂單這條路的門口」 | tangerine line | the order line lights again; 小單 stands at its start with two other parcels | — | pan to the door of the order line |
+| 11 | 「站著防火牆」 | gate | a gate drops across the line in front of `後端`; its sign: `防火牆` over `Firewall` | drops from the top edge | — |
+| 12 | 「把惡意的流量擋在外面」 | parcels | two parcels marked with a red cross bounce off the gate (failure red, struck); 小單 walks through | — | — |
+| 13 | 「這一關叫 WAF」 | AWS tile | official icon tile `WAF` lands on the gate; small `Vortex 參考` mark | snaps in | — |
+| 14 | 「專門保護網站的防火牆」 | gate sign | the gate sign's second line changes from `Firewall` to `Web Application Firewall`, its three initials lighting as they land under the `WAF` tile | retypes | — |
+| 15 | 「還有登入」 | checkpoint | a small booth just inside the gate | pops on the line | push in |
+| 16 | 「研發會說身分驗證」 | station sign | the booth's sign: `登入` over `身分驗證 Authentication` | flip | — |
+| 17 | 「你是誰」 | booth, badge ② | the booth asks `你是誰？`; the tangerine step badge `②` from the demonstration sits on it; 小單 holds up a pass | typed on | — |
+| 18 | 「交給專門的服務來回答」 | pass | the pass goes into the booth and comes back stamped | there and back | — |
+| 19 | 「Cognito」 | AWS tile | official icon tile `Cognito` lands on the booth; `Vortex 參考` plate beside it | snaps in | — |
+| 20 | 「排在一起」 | term card | every tile of the episode flies to its slot on the card: `前端` Browser & App · `入口` CloudFront, WAF · `後端` EKS, ECS, Lambda · `資料庫` Aurora, DynamoDB · `儲存` S3 · `登入` Cognito | tiles travel along short lines | pull back to the whole card |
+| 21 | 「簡化的雲端架構圖」 | card title | a title plate flips down over the card: `簡化的雲端架構圖`; small line under it: `Vortex 參考・AWS` | flip | — |
+| 22 | 「空著的格子」 | empty slots | the empty slots (one in `前端`, three in `入口`, three in `資料庫`, the whole `訊息` column) pulse once in faint grey; a tag on the `訊息` column: `第 2 集` | — | hold |
+| 23 | (pad) | cutaway | the flap wipe closes back onto the plate `after.png` | flap wipe | — |
+
 ## Scene S10 — 帶走三句話
 - group: C
 - pad_after: 4.0
+- lead_in: 1.1
+- boundary: S09|S10 sits 1.1 s (33 frames) earlier than the narration gives it, at C render frame 2469, so T3 cuts away from the still map before the pull-back; S10 opens on the pull-back and its take starts 1.1 s in
 - purpose: three lines to keep, one question to ask, and a reason to watch the next episode
 - reads: three takeaways, one at a time → the question card → 後端 overloaded → the next-episode card
 - hold: the next-episode card for the last 2.5 s (end hold; the bed resolves)

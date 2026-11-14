@@ -1,0 +1,136 @@
+<template>
+  <style>
+@font-face { font-family: "NotoTC"; font-weight: 500; src: url("assets/fonts/NotoTC-Medium.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 700; src: url("assets/fonts/NotoTC-Bold.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 900; src: url("assets/fonts/NotoTC-Black.otf") format("opentype"); }
+#root { position: absolute; inset: 0; overflow: hidden; background: #FAFAF7; font-family: "NotoTC", sans-serif; color: #111827;
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+
+  </style>
+  <div id="root" data-composition-id="s04" data-width="1920" data-height="1080">
+    <i class="clip beat" id="s04-bt00" data-beat="S04-b01" data-start="0" data-duration="0.5"></i>
+    <i class="clip beat" id="s04-bt01" data-beat="S04-b02" data-start="4.45" data-duration="0.5"></i>
+    <i class="clip beat" id="s04-bt02" data-beat="S04-b03" data-start="5.8833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s04-bt03" data-beat="S04-b04" data-start="7.0833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s04-bt04" data-beat="S04-b05" data-start="8.85" data-duration="0.5"></i>
+    <i class="clip beat" id="s04-bt05" data-beat="S04-b06" data-start="12.3833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s04-bt06" data-beat="S04-b07" data-start="14.05" data-duration="0.5"></i>
+    <i class="clip beat" id="s04-bt07" data-beat="S04-b08" data-start="14.85" data-duration="0.5"></i>
+    <i class="clip beat" id="s04-bt08" data-beat="S04-b09" data-start="17.3166666666" data-duration="0.5"></i>
+    <i class="clip beat" id="s04-bt09" data-beat="S04-b10" data-start="19.65" data-duration="0.5"></i>
+    <i class="clip beat" id="s04-bt10" data-beat="S04-b11" data-start="22.5166666666" data-duration="0.5"></i>
+    <i class="clip beat" id="s04-bt11" data-beat="S04-b12" data-start="25.8833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s04-bt12" data-beat="S04-b13" data-start="31.4833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s04-bt13" data-beat="S04-b14" data-start="35.0833333333" data-duration="0.5"></i>
+    <div class="bb-stage" id="s04-stage" style="background: #FAFAF7">
+      <div class="bb-screen" id="s04-screen"><div class="bb-cam" id="s04-cam" data-layout-allow-overflow></div></div>
+    <div class="bb-brand"><img class="bb-brand-logo" src="assets/bobo/vortexcloud-logo.svg" alt="Vortex by VIVOTEK" width="209.32" height="40"></div>
+      <div class="bb-top" id="s04-top"></div>
+      <div class="bb-hud" id="s04-hud"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = Bobo.scene("s04", tl, { dur: 1140 });
+      const CUE = {"b01": 4, "b02": 141, "b03": 184, "b04": 220, "b05": 273, "b06": 379, "b07": 429, "b08": 453, "b09": 527, "b10": 597, "b11": 683, "b12": 784, "b13": 952, "b14": 1060};
+      const L = {"Y": 720, "G": 708, "shelf": [20, 490, 500], "crate": [230, 250], "cup": 440, "dan0": 465, "t1": 760, "wall": 1021, "t2": 1225, "bw": 120, "bin": [230, 220], "isign": [372, 330], "csign": [736, 748], "m1": [60, 110], "m2": [820, 110], "m3": [560, 80], "x2": [1021, 380], "tools": [640, 250]}, P = {"Y": 720, "G": 708, "shelf": [30, 420, 450], "crate": [200, 300], "bin": [200, 250], "t1": 700, "t2": 1190, "bw": 128, "plateDy": 147, "phase2": 2.385, "phone": [1490, 190, 480], "dan": 420, "dan2": 445, "eraser": [540, 470], "lineA": [[675, 390], [675, 310], [1570, 310]], "lineB": [[1165, 390], [1165, 362], [1570, 362]], "notice": [1130, 200], "desk": [40, 896], "board": [1150, 24], "counter": [548, 300], "x2": [460, 784]}, X0 = 2200, CAM = {"c0": {"cx": 330, "cy": 500, "z": 2.2}, "c1": {"cx": 550, "cy": 590, "z": 1.55}, "c2": {"cx": 555, "cy": 439, "z": 1.75}, "c4": {"cx": 700, "cy": 520, "z": 1.2}, "c4d": {"cx": 706, "cy": 525, "z": 1.22}, "c5": {"cx": 380, "cy": 380, "z": 1.5}, "c6": {"cx": 760, "cy": 482, "z": 1.2}, "c7": {"cx": 741, "cy": 326, "z": 1.28}, "cp": {"cx": 3080, "cy": 505, "z": 1.1}}, W = {"bei": 69, "yin": 74, "zhao": 103, "rq": 199, "cn": 247, "ying": 273, "huo": 357, "pao": 386, "ting": 405, "rq1": 504, "rq2": 520, "ge": 547, "ge2": 571, "ban": 684, "ying2": 739, "ji": 806, "fen": 811, "rq3": 844, "feng": 892, "qi": 912, "dk": 981, "dk2": 1081}, F = {"stop0": 374, "take": 429, "spill0": 575, "spill1": 600, "p1a": 689, "p1b": 708, "m1out": 772, "p2a": 790, "p2b": 811, "m2out": 936, "m3in": 1052, "type1": 1092, "hold": 1095, "tagout": 1104, "badge": 1116, "pan0": 1117, "pan1": 1139, "walk1": 1137};
+      S.future({"x0": -400, "y0": -260, "x1": 2050, "y1": 1300, "seed": 34, "n": 11}); S.future({"x0": 2000, "y0": -260, "x1": 4350, "y1": 1300, "seed": 35, "n": 11});
+      S.line({pts: [[-400, 720], [4600, 720]], z: 2}).full(0);
+      S.cam.cut(0, CAM.c0);
+      // ---- on screen at the cut (group A ends on the press): the sealed, padlocked crate on its shelf; an empty cup beside it
+      S.shelf({x: L.shelf[0], y: L.shelf[1], w: L.shelf[2]});
+      const cr = S.crate({x: L.crate[0], y: L.shelf[1], w: L.crate[1], sealed: true, lock: true, labels: ["v1.2"], z: 9});
+      const cup = GB.cup(S, {x: L.cup, y: L.shelf[1], h: 150});
+      const ST = GB.stage(S, X0, P);                       // the demo stage further along the line (in shot only in the pad)
+      const D = S.dan({x: L.dan0, y: L.Y - 12, h: 160, pose: "curious", seed: 41});
+      D.look(0, -8, -7, 1).lean(0, -5, 1);
+      // b01 小單 looks from the crate up to the cup: 還不是一杯飲料 (the dotted cup wobbles: nothing in it), a small head shake
+      D.blink(22).look(W.bei - 10, -2, -10).lean(W.bei - 10, -9, 8);
+      cup.wobble(W.bei);
+      D.lean(W.yin + 2, -3, 4).lean(W.yin + 7, -13, 5).lean(W.yin + 13, -6, 5);
+      // b02 照著它做出來: the cup outline wipes away, a treadmill rolls in, the camera widens; a box unfolds out of the crate
+      cup.out(W.zhao + 6, "mask");
+      const t1 = S.runbox({x: L.t1, y: L.G, bw: L.bw, empty: true, z: 4});
+      t1.belt.in(CUE.b02 - 20, "right", {dist: 900});
+      S.cam.move(W.zhao - 4, CUE.b02, CAM.c1);
+      t1.unfold(CUE.b02, {from: cr}); t1.run(CUE.b02);
+      D.look(CUE.b02 - 28, 9, -4).lean(CUE.b02 - 28, 5, 8).pose(CUE.b02, "happy").hop(CUE.b02 + 2, CUE.b02 + 12, {x: L.dan0, y: L.Y - 12}, {peak: 30});
+      // b03 the tag slides in; the treadmill's station sign lands on 容器; b04 its English line, last letter on "container"
+      const tag = S.termTag({z: 50}); tag.in(CUE.b03);
+      const cs = S.termSign({zh: "容器", en: "Container", x: 0, y: L.csign[1], size: 56, state: "one", z: 7});
+      cs.el.style.left = (L.csign[0] - cs.size("two").w / 2).toFixed(1) + "px";
+      cs.in(W.rq, "flip"); cs.second(W.cn);
+      D.pose(CUE.b03 - 6, "curious").look(W.rq - 6, 9, 7).lean(W.rq - 6, 4, 8);
+      // b05 the crate's sign: 映像檔 / Image (S03's name), dead still while the belt keeps running
+      const is = S.termSign({zh: "映像檔", en: "Image", x: L.isign[0], y: L.isign[1], size: 56, state: "two", z: 7});   // beside the crate
+      is.in(W.ying, "flip");
+      D.look(W.ying - 4, -9, -8).lean(W.ying - 4, -6, 8).blink(W.ying + 26);
+      // 小單 turns to the box: it is alive, the crate is not
+      D.pose(F.stop0 - 70, "neutral").look(F.stop0 - 60, 9, -5).lean(F.stop0 - 60, 5, 8).hop(F.stop0 - 44, F.stop0 - 32, {x: L.dan0, y: L.Y - 12}, {peak: 40});
+      // b06 容器是活的，會跑、會停: lamp pulse on 活; it stops a beat before 跑, runs on 跑, stops on 停; push to the box
+      S.cam.move(W.huo, CUE.b06, CAM.c2);
+      t1.box.lampPulse(W.huo);
+      t1.stop(F.stop0); t1.run(W.pao); t1.box.lampPulse(W.pao); t1.stop(W.ting);
+      // b07 整個丟掉: a bin rolls in under the shelf and the box tips into it, back over 小單's head
+      const bin = S.bin({x: L.bin[0], y: L.G, w: L.bin[1], z: 5}); bin.in(F.take - 18, "left", {dist: 700});
+      bin.take(F.take, t1.box, {dur: 14});
+      D.pose(F.take - 12, "squeezed").pose(F.take + 4, "happy").look(F.take + 4, -9, 2);
+      // b08 再做一份新的: an identical box unfolds out of the crate onto the same treadmill; the camera widens
+      const t1b = S.runbox({x: L.t1, y: L.G, bw: L.bw, empty: true, post: false, z: 4});
+      t1b.belt.hide(); t1b.unfold(CUE.b08, {from: cr}); t1b.run(CUE.b08); t1.belt.run(CUE.b08);
+      S.cam.move(CUE.b08 - 28, CUE.b08, CAM.c1);
+      D.look(CUE.b08 - 26, -9, -6).look(CUE.b08 + 4, -9, -2).pose(CUE.b08 + 4, "curious");
+      // b09 容器跟容器之間是隔開的: a second treadmill drops in, a second box unfolds on it; the wall drops between them
+      const t2 = S.runbox({x: L.t2, y: L.G, bw: L.bw, empty: true, z: 4, phase: 1.1});
+      t2.belt.in(W.rq1, "drop", {dist: 260});
+      t2.unfold(W.rq2, {from: cr}); t2.run(W.rq2);
+      const wall = S.wall({x: L.wall, y: L.G, h: 250, z: 5}); wall.drop(W.ge);
+      S.cam.move(CUE.b09 - 30, CUE.b09, CAM.c4);
+      S.cam.move(CUE.b09 + 4, CUE.b11 - 22, CAM.c4d, {ease: "sine"});   // a slow drift while the two boxes run side by side
+      // 各用各的: each lamp in turn; b10 不會互相弄亂: sheets spill out of one box and stop at the wall
+      t2.box.lampPulse(W.ge2 + 4); t1b.box.lampPulse(W.ge2 + 14);
+      t1b.box.spill(F.spill0, F.spill1, {to: L.wall - 19, n: 3, dir: 1});
+      t2.box.lampPulse(CUE.b10 + 10);
+      D.look(F.spill0, 9, -2).lean(F.spill0, 6, 8).look(CUE.b10 + 8, 9, -6).lean(CUE.b10 + 20, 0, 8);
+      D.pose(F.spill1 + 2, "curious").hop(F.spill1 + 4, F.spill1 + 16, {x: L.dan0, y: L.Y - 12}, {peak: 54}).pose(F.spill1 + 30, "happy").hop(F.spill1 + 40, F.spill1 + 50, {x: L.dan0, y: L.Y - 12}, {peak: 40});
+      // b11 版本是哪一個: a 研發 speech mark from the top edge; a pointer runs to the crate's label and v1.2 slaps on
+      const m1 = GB.say(S, {text: "版本是哪一個？", tag: "研發", x: L.m1[0], y: L.m1[1], at: 0.6, len: 46}); m1.in(CUE.b11, "top", {dist: 500});
+      const p1 = S.pointer({pts: [[L.m1[0] + 241, L.m1[1] + 152], [L.m1[0] + 241, 416]], z: 9}); p1.draw(F.p1a, F.p1b - 6);
+      cr.label(F.p1b, "v1.2");
+      is.pulse(W.ying2);
+      D.look(CUE.b11 - 4, -7, -10).lean(CUE.b11 - 4, -4, 8);
+      m1.out(F.m1out, "top"); p1.out(F.m1out, "mask");
+      // b12 現在跑了幾份: the second mark; its pointer runs down between the boxes; ×2 lands on 份
+      const m2 = GB.say(S, {text: "現在跑了幾份？", tag: "研發", x: L.m2[0], y: L.m2[1], at: 0.55, len: 46}); m2.in(CUE.b12, "top", {dist: 500});
+      const p2 = S.pointer({pts: [[L.x2[0], 226], [L.x2[0], 322]], z: 9}); p2.draw(F.p2a, F.p2b - 6);
+      const x2 = S.chip({text: "×2", x: L.x2[0], y: L.x2[1], kind: "ink", size: 56, anchor: "center", z: 9}); x2.in(F.p2b, "oversize");
+      t2.box.lampPulse(F.p2b); t1b.box.lampPulse(F.p2b + 3); cs.pulse(W.rq3);
+      D.look(CUE.b12 - 4, 9, -9).look(F.p2b, 9, -4);
+      m2.out(F.m2out, "top"); p2.out(F.m2out, "mask");
+      // the camera goes to each question's answer: the shelf (b11), the boxes (b12), then shelf and treadmill together (b13)
+      S.cam.move(CUE.b11 - 20, CUE.b11, CAM.c5); S.cam.move(CUE.b12 - 20, CUE.b12, CAM.c6); S.cam.move(CUE.b13 - 20, CUE.b13, CAM.c7);
+      // 負責封裝和啟動: the crate on 封裝, the boxes on 啟動; b13 the row label, then Docker on its spoken word
+      cr.pulse(W.feng); t2.box.lampPulse(W.qi); t1b.box.lampPulse(W.qi + 3);
+      const ch = S.choices({x: L.tools[0], y: L.tools[1], label: "最有名的工具", items: ["Docker"], z: 8});   // between the image (crate) and the containers (treadmills)
+      ch.label(CUE.b13); ch.pop(0, W.dk);
+      D.pose(W.dk, "happy").look(W.dk, -2, -10).lean(W.dk, -2, 8).blink(W.dk + 40);
+      // b14 the third mark is typed as it is said: 把它包成 Docker; 小單 nods along (three small leans); the tag leaves
+      const m3 = GB.say(S, {text: "把它包成 Docker", tag: "研發", x: L.m3[0], y: L.m3[1], at: 0.85, len: 46, typed: true}); m3.in(F.m3in, "top", {dist: 500}); m3.type(CUE.b14, F.type1);
+      D.look(F.m3in, 8, -9).lean(CUE.b14 + 2, 7, 5).lean(CUE.b14 + 9, -2, 5).lean(CUE.b14 + 16, 7, 5).lean(CUE.b14 + 23, -2, 5).lean(CUE.b14 + 30, 7, 5).lean(CUE.b14 + 37, 0, 5);
+      // the hold after the line (the name stays readable): the speech mark bobs once, Docker pulses, 小單 gives a small happy hop
+      S.tween(m3.el, F.hold + 1, F.hold + 7, {y: 0}, {y: -7}, "power2.out"); S.tween(m3.el, F.hold + 7, F.hold + 17, {y: -7}, {y: 0}, "power2.inOut");
+      ch.chip(0).pulse(F.hold + 6);
+      D.lean(F.hold + 2, 0, 6).hop(F.hold + 8, F.hold + 18, {x: L.dan0, y: L.Y - 12}, {peak: 26});
+      tag.out(F.tagout);
+      // pad: along the line to the demo stage (a whip-pan); 小單 runs ahead of the camera and lands on the stage; desk and 示意 arrive
+      D.look(F.pan0, 0, 0, 4).walk(F.pan0, F.walk1, {x: X0 + P.dan, y: L.Y - 12});
+      S.cam.move(F.pan0, F.pan1, CAM.cp, {ease: "inOut2", blur: true});
+      const desk = S.ctlDesk({hud: true, hidden: true, x: P.desk[0], y: P.desk[1], buttons: [{text: "啟動"}, {text: "刪除", kind: "outline"}], z: 32});
+      desk.in(F.pan1, "bottom", {dist: 300});
+      S.demo().in(F.badge, "flip");   // after the tag has gone (same place, same family)
+      S.finish();
+      window.__timelines["s04"] = tl;
+    })();
+  </script>
+</template>

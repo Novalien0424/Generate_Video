@@ -1,0 +1,572 @@
+[
+ {
+  "t": 103.667,
+  "kind": "flap",
+  "note": "three setting cards flip to yellow",
+  "scene": "S04"
+ },
+ {
+  "t": 103.733,
+  "kind": "delay",
+  "note": "low tone under the danger",
+  "scene": "S04"
+ },
+ {
+  "t": 105.5,
+  "kind": "slide",
+  "note": "密碼 comes forward",
+  "scene": "S04"
+ },
+ {
+  "t": 106.2,
+  "kind": "slide",
+  "note": "金鑰 comes forward",
+  "scene": "S04"
+ },
+ {
+  "t": 106.933,
+  "kind": "slide",
+  "note": "憑證 comes forward",
+  "scene": "S04"
+ },
+ {
+  "t": 108.733,
+  "kind": "slide",
+  "note": "three locked doors rise beside the three cards",
+  "scene": "S04"
+ },
+ {
+  "t": 109.333,
+  "kind": "tap",
+  "note": "密碼 opens its door",
+  "scene": "S04"
+ },
+ {
+  "t": 109.6,
+  "kind": "tap",
+  "note": "金鑰 opens its door",
+  "scene": "S04"
+ },
+ {
+  "t": 109.867,
+  "kind": "tap",
+  "note": "憑證 opens its door",
+  "scene": "S04"
+ },
+ {
+  "t": 111.8,
+  "kind": "pop",
+  "note": "tag 研發術語 in; blank sign drops over the three cards",
+  "scene": "S04"
+ },
+ {
+  "t": 112.367,
+  "kind": "flap",
+  "note": "sign flips to 機密 / Secret",
+  "scene": "S04"
+ },
+ {
+  "t": 114.567,
+  "kind": "whoosh",
+  "note": "小單 runs to the crate, the camera pans",
+  "scene": "S04"
+ },
+ {
+  "t": 115.9,
+  "kind": "strike",
+  "note": "the key in the crate is struck in red",
+  "scene": "S04"
+ },
+ {
+  "t": 116.633,
+  "kind": "tap",
+  "note": "the crate's lid closes",
+  "scene": "S04"
+ },
+ {
+  "t": 117.1,
+  "kind": "tick",
+  "note": "padlock clicks shut",
+  "scene": "S04"
+ },
+ {
+  "t": 118.633,
+  "kind": "whoosh",
+  "note": "six copies slide out of the crate",
+  "scene": "S04"
+ },
+ {
+  "t": 119.567,
+  "kind": "slide",
+  "note": "the copies travel along the six blue lines",
+  "scene": "S04"
+ },
+ {
+  "t": 120.5,
+  "kind": "tap",
+  "note": "the copies arrive at the six machines",
+  "scene": "S04"
+ },
+ {
+  "t": 120.933,
+  "kind": "slide",
+  "note": "a stranger's hand reaches down to one far copy",
+  "scene": "S04"
+ },
+ {
+  "t": 122.133,
+  "kind": "tap",
+  "note": "the copy's lid is opened",
+  "scene": "S04"
+ },
+ {
+  "t": 122.6,
+  "kind": "strike",
+  "note": "the key is lifted out; the copy is struck in red",
+  "scene": "S04"
+ },
+ {
+  "t": 124.133,
+  "kind": "whoosh",
+  "note": "小單 runs along the line to the safe",
+  "scene": "S04"
+ },
+ {
+  "t": 125.533,
+  "kind": "chime",
+  "note": "the safe pops on the line",
+  "scene": "S04"
+ },
+ {
+  "t": 126.667,
+  "kind": "slide",
+  "note": "付款 shows its pass",
+  "scene": "S04"
+ },
+ {
+  "t": 126.667,
+  "kind": "confirm",
+  "note": "the safe's lamp goes green",
+  "scene": "S04"
+ },
+ {
+  "t": 127.0,
+  "kind": "slide",
+  "note": "the safe door swings open",
+  "scene": "S04"
+ },
+ {
+  "t": 128.333,
+  "kind": "strike",
+  "note": "菜單's pass is refused and struck",
+  "scene": "S04"
+ },
+ {
+  "t": 129.433,
+  "kind": "slide",
+  "note": "the safe opens again",
+  "scene": "S04"
+ },
+ {
+  "t": 129.567,
+  "kind": "tap",
+  "note": "the old key slides out, the new one in",
+  "scene": "S04"
+ },
+ {
+  "t": 130.533,
+  "kind": "strike",
+  "note": "the old key is struck out",
+  "scene": "S04"
+ },
+ {
+  "t": 133.8,
+  "kind": "pop",
+  "note": "tile Secrets Manager snaps onto the safe",
+  "scene": "S04"
+ },
+ {
+  "t": 137.4,
+  "kind": "slide",
+  "note": "the file secret.txt slides up from the bottom edge",
+  "scene": "S04"
+ },
+ {
+  "t": 138.267,
+  "kind": "tick",
+  "note": "a padlock drops beside the file",
+  "scene": "S04"
+ },
+ {
+  "t": 138.867,
+  "kind": "strike",
+  "note": "the padlock is struck out",
+  "scene": "S04"
+ },
+ {
+  "t": 140.4,
+  "kind": "tap",
+  "note": "the safe door shuts",
+  "scene": "S04"
+ },
+ {
+  "t": 140.8,
+  "kind": "whoosh",
+  "note": "the safe and the file slide off; the bin rolls in",
+  "scene": "S04"
+ },
+ {
+  "t": 144.8,
+  "kind": "tap",
+  "note": "the bin bumps: the discarded 訂單 box in it",
+  "scene": "S05"
+ },
+ {
+  "t": 145.967,
+  "kind": "slide",
+  "note": "the discarded box's front opens on the order slips",
+  "scene": "S05"
+ },
+ {
+  "t": 146.167,
+  "kind": "pop",
+  "note": "？ from oversize",
+  "scene": "S05"
+ },
+ {
+  "t": 147.7,
+  "kind": "stamp",
+  "note": "box and slips sink into the bin",
+  "scene": "S05"
+ },
+ {
+  "t": 150.3,
+  "kind": "pop",
+  "note": "a fresh 訂單 box unfolds on its treadmill",
+  "scene": "S05"
+ },
+ {
+  "t": 150.9,
+  "kind": "strike",
+  "note": "the slips in its belly are struck in red",
+  "scene": "S05"
+ },
+ {
+  "t": 153.567,
+  "kind": "slide",
+  "note": "the drawer slides in from the right edge",
+  "scene": "S05"
+ },
+ {
+  "t": 155.4,
+  "kind": "tap",
+  "note": "the cable clicks into the box",
+  "scene": "S05"
+ },
+ {
+  "t": 156.0,
+  "kind": "slide",
+  "note": "the slips ride the cable into the drawer",
+  "scene": "S05"
+ },
+ {
+  "t": 156.9,
+  "kind": "pop",
+  "note": "tag 研發術語 slides in",
+  "scene": "S05"
+ },
+ {
+  "t": 158.1,
+  "kind": "flap",
+  "note": "the drawer's sign 儲存卷",
+  "scene": "S05"
+ },
+ {
+  "t": 159.867,
+  "kind": "flap",
+  "note": "second line Volume",
+  "scene": "S05"
+ },
+ {
+  "t": 160.9,
+  "kind": "stamp",
+  "note": "the old box tips into the bin",
+  "scene": "S05"
+ },
+ {
+  "t": 161.967,
+  "kind": "pop",
+  "note": "a new box unfolds",
+  "scene": "S05"
+ },
+ {
+  "t": 162.9,
+  "kind": "tap",
+  "note": "the new box plugs into the same drawer",
+  "scene": "S05"
+ },
+ {
+  "t": 164.2,
+  "kind": "slide",
+  "note": "the drawer opens: the slips are there",
+  "scene": "S05"
+ },
+ {
+  "t": 164.467,
+  "kind": "confirm",
+  "note": "a tick",
+  "scene": "S05"
+ },
+ {
+  "t": 166.033,
+  "kind": "write",
+  "note": "the machine outline draws round box and drawer",
+  "scene": "S05"
+ },
+ {
+  "t": 169.4,
+  "kind": "strike",
+  "note": "the machine is struck in red; everything in it greys",
+  "scene": "S05"
+ },
+ {
+  "t": 169.433,
+  "kind": "delay",
+  "note": "failure tone",
+  "scene": "S05"
+ },
+ {
+  "t": 172.667,
+  "kind": "flap",
+  "note": "board: 儲存卷",
+  "scene": "S05"
+ },
+ {
+  "t": 173.633,
+  "kind": "flap",
+  "note": "board: ≠ (yellow)",
+  "scene": "S05"
+ },
+ {
+  "t": 174.367,
+  "kind": "flap",
+  "note": "board: 備份",
+  "scene": "S05"
+ },
+ {
+  "t": 179.267,
+  "kind": "whoosh",
+  "note": "the machine-room racks slide in from the right edge",
+  "scene": "S05"
+ },
+ {
+  "t": 180.0,
+  "kind": "pop",
+  "note": "tag 雲端代管 swings in",
+  "scene": "S05"
+ },
+ {
+  "t": 181.0,
+  "kind": "slide",
+  "note": "the Vortex 參考 plate",
+  "scene": "S05"
+ },
+ {
+  "t": 182.033,
+  "kind": "pop",
+  "note": "tile Aurora",
+  "scene": "S05"
+ },
+ {
+  "t": 182.833,
+  "kind": "pop",
+  "note": "tile DynamoDB",
+  "scene": "S05"
+ },
+ {
+  "t": 184.833,
+  "kind": "write",
+  "note": "an empty slot outlines on the third rack",
+  "scene": "S05"
+ },
+ {
+  "t": 185.4,
+  "kind": "pop",
+  "note": "tile DocumentDB",
+  "scene": "S05"
+ },
+ {
+  "t": 185.667,
+  "kind": "slide",
+  "note": "the small Vortex 參考 mark beside it",
+  "scene": "S05"
+ },
+ {
+  "t": 188.033,
+  "kind": "slide",
+  "note": "the document card slides onto the shelf",
+  "scene": "S05"
+ },
+ {
+  "t": 188.633,
+  "kind": "slide",
+  "note": "a second document slides in behind it",
+  "scene": "S05"
+ },
+ {
+  "t": 190.267,
+  "kind": "whoosh",
+  "note": "the camera pans along the line; the racks slide off",
+  "scene": "S06"
+ },
+ {
+  "t": 191.4,
+  "kind": "chime",
+  "note": "a small helper stop pops beside the ledger, its plate reads ？",
+  "scene": "S06"
+ },
+ {
+  "t": 193.367,
+  "kind": "flap",
+  "note": "a counter flips up over 菜單",
+  "scene": "S06"
+ },
+ {
+  "t": 193.633,
+  "kind": "tick",
+  "note": "the counter races",
+  "scene": "S06"
+ },
+ {
+  "t": 194.267,
+  "kind": "flap",
+  "note": "the counter lands on 38,000",
+  "scene": "S06"
+ },
+ {
+  "t": 196.0,
+  "kind": "pop",
+  "note": "the menu board, unchanged",
+  "scene": "S06"
+ },
+ {
+  "t": 197.5,
+  "kind": "step",
+  "note": "requests set off along the long line to the ledger",
+  "scene": "S06"
+ },
+ {
+  "t": 198.633,
+  "kind": "step",
+  "note": "more requests walk to the ledger and back",
+  "scene": "S06"
+ },
+ {
+  "t": 199.567,
+  "kind": "delay",
+  "note": "the line turns dashed; yellow tab 慢",
+  "scene": "S06"
+ },
+ {
+  "t": 201.533,
+  "kind": "slide",
+  "note": "a small board rises at the helper stop",
+  "scene": "S06"
+ },
+ {
+  "t": 201.933,
+  "kind": "write",
+  "note": "the answer is copied onto it, line by line",
+  "scene": "S06"
+ },
+ {
+  "t": 202.6,
+  "kind": "whoosh",
+  "note": "the stop slides along the line to 菜單",
+  "scene": "S06"
+ },
+ {
+  "t": 204.2,
+  "kind": "tap",
+  "note": "小單 gets its answer from the board at once",
+  "scene": "S06"
+ },
+ {
+  "t": 205.267,
+  "kind": "tap",
+  "note": "the queue is served from the board",
+  "scene": "S06"
+ },
+ {
+  "t": 205.4,
+  "kind": "flap",
+  "note": "慢 flips to 快; the line is solid again",
+  "scene": "S06"
+ },
+ {
+  "t": 206.8,
+  "kind": "slide",
+  "note": "the tea-shop counter rises",
+  "scene": "S06"
+ },
+ {
+  "t": 209.067,
+  "kind": "pop",
+  "note": "price note 珍珠奶茶 $55 slaps on",
+  "scene": "S06"
+ },
+ {
+  "t": 209.8,
+  "kind": "pop",
+  "note": "price note 綠茶 $60 slaps on",
+  "scene": "S06"
+ },
+ {
+  "t": 209.8,
+  "kind": "tap",
+  "note": "小單 hops",
+  "scene": "S06"
+ },
+ {
+  "t": 210.9,
+  "kind": "pop",
+  "note": "tag 研發術語 slides in",
+  "scene": "S06"
+ },
+ {
+  "t": 211.967,
+  "kind": "flap",
+  "note": "the ？ plate flips to 快取",
+  "scene": "S06"
+ },
+ {
+  "t": 213.167,
+  "kind": "flap",
+  "note": "second line Cache",
+  "scene": "S06"
+ },
+ {
+  "t": 215.167,
+  "kind": "slide",
+  "note": "row label 常見的",
+  "scene": "S06"
+ },
+ {
+  "t": 216.267,
+  "kind": "pop",
+  "note": "chip Redis",
+  "scene": "S06"
+ },
+ {
+  "t": 217.467,
+  "kind": "slide",
+  "note": "the small Vortex 參考 mark",
+  "scene": "S06"
+ },
+ {
+  "t": 220.833,
+  "kind": "pop",
+  "note": "tile Valkey snaps in",
+  "scene": "S06"
+ }
+]

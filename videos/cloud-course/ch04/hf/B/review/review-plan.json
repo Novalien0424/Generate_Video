@@ -1,0 +1,340 @@
+{
+ "window": [
+  0,
+  121.5666666666
+ ],
+ "scenes": [
+  {
+   "id": "s04",
+   "start": 0,
+   "end": 39.1
+  },
+  {
+   "id": "s05",
+   "start": 39.1,
+   "end": 87.667
+  },
+  {
+   "id": "s06",
+   "start": 87.667,
+   "end": 121.567
+  }
+ ],
+ "beats": [
+  {
+   "time": 0.3,
+   "label": "s04",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-01-at-0.3s.png"
+  },
+  {
+   "time": 1.2,
+   "label": "beat:S04-b01",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-02-at-1.2s.png"
+  },
+  {
+   "time": 3.033,
+   "label": "beat:S04-b02",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-03-at-3.033s.png"
+  },
+  {
+   "time": 6.867,
+   "label": "beat:S04-b03",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-04-at-6.867s.png"
+  },
+  {
+   "time": 9.333,
+   "label": "beat:S04-b04",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-05-at-9.333s.png"
+  },
+  {
+   "time": 13.433,
+   "label": "beat:S04-b05",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-06-at-13.433s.png"
+  },
+  {
+   "time": 16.3,
+   "label": "beat:S04-b06",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-07-at-16.3s.png"
+  },
+  {
+   "time": 19.55,
+   "label": "s04 mid",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-08-at-19.55s.png"
+  },
+  {
+   "time": 20.133,
+   "label": "beat:S04-b07",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-09-at-20.133s.png"
+  },
+  {
+   "time": 23.2,
+   "label": "beat:S04-b08",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-10-at-23.2s.png"
+  },
+  {
+   "time": 24.533,
+   "label": "beat:S04-b09",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-11-at-24.533s.png"
+  },
+  {
+   "time": 27.1,
+   "label": "beat:S04-b10",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-12-at-27.1s.png"
+  },
+  {
+   "time": 28.067,
+   "label": "beat:S04-b11",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-13-at-28.067s.png"
+  },
+  {
+   "time": 31.1,
+   "label": "beat:S04-b12",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-14-at-31.1s.png"
+  },
+  {
+   "time": 34.933,
+   "label": "beat:S04-b13",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-15-at-34.933s.png"
+  },
+  {
+   "time": 36.4,
+   "label": "beat:S04-b14",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-16-at-36.4s.png"
+  },
+  {
+   "time": 39.35,
+   "label": "beat:S05-b01 + s05",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-17-at-39.35s.png"
+  },
+  {
+   "time": 43.5,
+   "label": "beat:S05-b02",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-18-at-43.5s.png"
+  },
+  {
+   "time": 45.233,
+   "label": "beat:S05-b03",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-19-at-45.233s.png"
+  },
+  {
+   "time": 48.433,
+   "label": "beat:S05-b04",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-20-at-48.433s.png"
+  },
+  {
+   "time": 51.1,
+   "label": "beat:S05-b05",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-21-at-51.1s.png"
+  },
+  {
+   "time": 52.933,
+   "label": "beat:S05-b06",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-22-at-52.933s.png"
+  },
+  {
+   "time": 54.433,
+   "label": "beat:S05-b07",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-23-at-54.433s.png"
+  },
+  {
+   "time": 56.6,
+   "label": "beat:S05-b08",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-24-at-56.6s.png"
+  },
+  {
+   "time": 58.433,
+   "label": "beat:S05-b09",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-25-at-58.433s.png"
+  },
+  {
+   "time": 61.733,
+   "label": "beat:S05-b10",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-26-at-61.733s.png"
+  },
+  {
+   "time": 63.1,
+   "label": "beat:S05-b11",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-27-at-63.1s.png"
+  },
+  {
+   "time": 63.384,
+   "label": "s05 mid",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-28-at-63.384s.png"
+  },
+  {
+   "time": 66.933,
+   "label": "beat:S05-b12",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-29-at-66.933s.png"
+  },
+  {
+   "time": 71.167,
+   "label": "beat:S05-b13",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-30-at-71.167s.png"
+  },
+  {
+   "time": 77,
+   "label": "beat:S05-b14",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-31-at-77s.png"
+  },
+  {
+   "time": 79.567,
+   "label": "beat:S05-b15",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-32-at-79.567s.png"
+  },
+  {
+   "time": 82.367,
+   "label": "beat:S05-b16",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-33-at-82.367s.png"
+  },
+  {
+   "time": 85.567,
+   "label": "beat:S05-b17",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-34-at-85.567s.png"
+  },
+  {
+   "time": 87.967,
+   "label": "s06",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-35-at-87.967s.png"
+  },
+  {
+   "time": 88.933,
+   "label": "beat:S06-b01",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-36-at-88.933s.png"
+  },
+  {
+   "time": 91.8,
+   "label": "beat:S06-b02",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-37-at-91.8s.png"
+  },
+  {
+   "time": 93.4,
+   "label": "beat:S06-b03",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-38-at-93.4s.png"
+  },
+  {
+   "time": 95.167,
+   "label": "beat:S06-b04",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-39-at-95.167s.png"
+  },
+  {
+   "time": 97.1,
+   "label": "beat:S06-b05",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-40-at-97.1s.png"
+  },
+  {
+   "time": 99.8,
+   "label": "beat:S06-b06",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-41-at-99.8s.png"
+  },
+  {
+   "time": 100.6,
+   "label": "beat:S06-b07",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-42-at-100.6s.png"
+  },
+  {
+   "time": 101.733,
+   "label": "beat:S06-b08",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-43-at-101.733s.png"
+  },
+  {
+   "time": 102.933,
+   "label": "beat:S06-b09",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-44-at-102.933s.png"
+  },
+  {
+   "time": 104.617,
+   "label": "s06 mid",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-45-at-104.617s.png"
+  },
+  {
+   "time": 106.6,
+   "label": "beat:S06-b10",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-46-at-106.6s.png"
+  },
+  {
+   "time": 108.433,
+   "label": "beat:S06-b11",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-47-at-108.433s.png"
+  },
+  {
+   "time": 110.2,
+   "label": "beat:S06-b12",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-48-at-110.2s.png"
+  },
+  {
+   "time": 112.7,
+   "label": "beat:S06-b13",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-49-at-112.7s.png"
+  },
+  {
+   "time": 118.367,
+   "label": "beat:S06-b14",
+   "path": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/beat-50-at-118.367s.png"
+  }
+ ],
+ "seams": [
+  {
+   "time": 39.1,
+   "from": "s04",
+   "to": "s05",
+   "times": [
+    38.9,
+    39,
+    39.1,
+    39.2,
+    39.3
+   ],
+   "paths": [
+    "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/seam-01-1-at-38.9s.png",
+    "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/seam-01-2-at-39s.png",
+    "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/seam-01-3-at-39.1s.png",
+    "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/seam-01-4-at-39.2s.png",
+    "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/seam-01-5-at-39.3s.png"
+   ],
+   "sheet": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/review-seam-01.jpg"
+  },
+  {
+   "time": 87.667,
+   "from": "s05",
+   "to": "s06",
+   "times": [
+    87.467,
+    87.567,
+    87.667,
+    87.767,
+    87.867
+   ],
+   "paths": [
+    "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/seam-02-1-at-87.467s.png",
+    "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/seam-02-2-at-87.567s.png",
+    "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/seam-02-3-at-87.667s.png",
+    "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/seam-02-4-at-87.767s.png",
+    "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/seam-02-5-at-87.867s.png"
+   ],
+   "sheet": "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/review-seam-02.jpg"
+  }
+ ],
+ "sheets": {
+  "beats": [
+   "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/review-beats-1.jpg",
+   "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/review-beats-2.jpg",
+   "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/review-beats-3.jpg",
+   "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/review-beats-4.jpg"
+  ],
+  "seams": [
+   "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/review-seam-01.jpg",
+   "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/review-seam-02.jpg"
+  ],
+  "phone": [
+   "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/review-phone-1.jpg",
+   "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/review-phone-2.jpg",
+   "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/review-phone-3.jpg",
+   "/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/hf/B/.hyperframes/artifacts/snapshots/47eae199-b3cd-41af-b5d0-173625e67cd0/review-phone-4.jpg"
+  ]
+ },
+ "notes": [
+  "s04 holds several timed clips; run --review --composition s04 to review its cuts.",
+  "s05 holds several timed clips; run --review --composition s05 to review its cuts.",
+  "s06 holds several timed clips; run --review --composition s06 to review its cuts."
+ ]
+}

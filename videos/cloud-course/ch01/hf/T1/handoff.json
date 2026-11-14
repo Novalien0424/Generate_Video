@@ -1,0 +1,8 @@
+{
+ "note": "Insert group: opens on assets/plates/before.png (group A's last frame) and closes on assets/plates/after.png (group B's first frame), both pixel for pixel; the next group (B) is unchanged.",
+ "frames": {
+  "open_complete": 9,
+  "close_start": 1026,
+  "plate_whole": 1034
+ }
+}

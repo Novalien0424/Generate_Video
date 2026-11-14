@@ -1,0 +1,36 @@
+<template>
+  <style>
+@font-face { font-family: "NotoTC"; font-weight: 500; src: url("assets/fonts/NotoTC-Medium.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 700; src: url("assets/fonts/NotoTC-Bold.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 900; src: url("assets/fonts/NotoTC-Black.otf") format("opentype"); }
+#root { position: absolute; inset: 0; overflow: hidden; background: #FAFAF7; font-family: "NotoTC", sans-serif; color: #111827;
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+
+  </style>
+  <div id="root" data-composition-id="k3-bin" data-width="1920" data-height="1080">
+    <i class="clip beat" id="k3-bin-bt00" data-beat="k3-bin" data-start="1.4833333333" data-duration="0.5"></i>
+    <div class="bb-stage" id="k3-bin-stage" style="background: #FAFAF7">
+      <div class="bb-screen" id="k3-bin-screen"><div class="bb-cam" id="k3-bin-cam" data-layout-allow-overflow></div></div>
+    <div class="bb-brand"><img class="bb-brand-logo" src="assets/bobo/vortexcloud-logo.svg" alt="Vortex by VIVOTEK" width="209.32" height="40"></div>
+      <div class="bb-top" id="k3-bin-top"></div>
+      <div class="bb-hud" id="k3-bin-hud"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = Bobo.scene("k3-bin", tl, { dur: 60 });
+      const CUE = {};
+      const note = (t, x, y) => S.text({text: t, x, y, size: 28, weight: 700, color: "ink2", hud: true});
+
+      S.future({x0: -100, y0: -60, x1: 2020, y1: 1140, seed: 55, n: 6});
+      S.bin({x: 250, y: 700, w: 300});
+      const b2 = S.bin({x: 740, y: 700, w: 300}); const x2 = S.cbox({x: 560, y: 520, bw: 110, running: true}); b2.take(40, x2);
+      const b3 = S.bin({x: 1230, y: 700, w: 300}); const x3 = S.cbox({x: 1230, y: 500, bw: 110, name: "訂單"}); b3.hold(x3); b3.slip(36, {text: "A-13", size: 44});
+      const b4 = S.bin({x: 1660, y: 700, w: 300}); const x4 = S.cbox({x: 1660, y: 500, bw: 110}); b4.hold(x4); b4.sink(30);
+      note("empty", 200, 730); note("a box tips in", 640, 730); note("plate on the bin, slip out", 1080, 730); note("sunk: gone", 1600, 730);
+      S.finish();
+      window.__timelines["k3-bin"] = tl;
+    })();
+  </script>
+</template>

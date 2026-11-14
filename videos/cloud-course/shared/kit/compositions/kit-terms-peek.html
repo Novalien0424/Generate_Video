@@ -1,0 +1,35 @@
+<template>
+  <style>
+@font-face { font-family: "NotoTC"; font-weight: 500; src: url("assets/fonts/NotoTC-Medium.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 700; src: url("assets/fonts/NotoTC-Bold.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 900; src: url("assets/fonts/NotoTC-Black.otf") format("opentype"); }
+#root { position: absolute; inset: 0; overflow: hidden; background: #FAFAF7; font-family: "NotoTC", sans-serif; color: #111827;
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+
+  </style>
+  <div id="root" data-composition-id="kit-terms-peek" data-width="1920" data-height="1080">
+    <i class="clip beat" id="kit-terms-peek-bt00" data-beat="kit-terms-peek" data-start="1.4833333333" data-duration="0.5"></i>
+    <div class="bb-stage" id="kit-terms-peek-stage" style="background: #FAFAF7">
+      <div class="bb-screen" id="kit-terms-peek-screen"><div class="bb-cam" id="kit-terms-peek-cam" data-layout-allow-overflow></div></div>
+    <div class="bb-brand"><img class="bb-brand-logo" src="assets/bobo/vortexcloud-logo.svg" alt="Vortex by VIVOTEK" width="209.32" height="40"></div>
+      <div class="bb-top" id="kit-terms-peek-top"></div>
+      <div class="bb-hud" id="kit-terms-peek-hud"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = Bobo.scene("kit-terms-peek", tl, { dur: 60 });
+      const CUE = {};
+      S.future({x0: -200, y0: -100, x1: 2100, y1: 1200, seed: 24, n: 6});
+      S.termTag().show();
+      S.line({pts: [[-40, 760], [1960, 760]]}).full(1);
+      S.termSign({zh: "前端", en: "Front end", x: 160, y: 250, size: 72});
+      S.vortexPlate({x: 900, y: 290});
+      S.dan({x: 1480, y: 748, h: 200, pose: "happy", seed: 5}).look(0, -6, -2);
+      const K = S.termCard({filled: ["browser-app"]}); K.peek(30, {s: 0.5, x: 120}); K.light("前端", 42);
+      S.finish();
+      window.__timelines["kit-terms-peek"] = tl;
+    })();
+  </script>
+</template>

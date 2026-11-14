@@ -1,0 +1,320 @@
+[
+ {
+  "t": 248.633,
+  "kind": "flap",
+  "note": "flap wipe opens the 研發術語 canvas",
+  "scene": "S07T"
+ },
+ {
+  "t": 249.6,
+  "kind": "pop",
+  "note": "two blank sign plates drop onto the lanes",
+  "scene": "S07T"
+ },
+ {
+  "t": 251.233,
+  "kind": "tick",
+  "note": "the window's clock ticks (小單 waiting)",
+  "scene": "S07T"
+ },
+ {
+  "t": 251.833,
+  "kind": "flap",
+  "note": "sign flips to 同步 / Sync",
+  "scene": "S07T"
+ },
+ {
+  "t": 253.433,
+  "kind": "flap",
+  "note": "sign flips to 非同步 / Async",
+  "scene": "S07T"
+ },
+ {
+  "t": 253.433,
+  "kind": "pop",
+  "note": "a cup joins the queue",
+  "scene": "S07T"
+ },
+ {
+  "t": 255.6,
+  "kind": "slide",
+  "note": "the board drops in showing 逾時",
+  "scene": "S07T"
+ },
+ {
+  "t": 256.4,
+  "kind": "flap",
+  "note": "the board's yellow 逾時 flaps to Timeout",
+  "scene": "S07T"
+ },
+ {
+  "t": 256.4,
+  "kind": "delay",
+  "note": "the clock reaches its limit; 小單 is let go",
+  "scene": "S07T"
+ },
+ {
+  "t": 259.2,
+  "kind": "pop",
+  "note": "the queue's stop pops",
+  "scene": "S07T"
+ },
+ {
+  "t": 259.667,
+  "kind": "flap",
+  "note": "sign flips to 訊息佇列 / Message queue",
+  "scene": "S07T"
+ },
+ {
+  "t": 260.667,
+  "kind": "pop",
+  "note": "a cup joins the queue",
+  "scene": "S07T"
+ },
+ {
+  "t": 261.033,
+  "kind": "pop",
+  "note": "a cup joins the queue",
+  "scene": "S07T"
+ },
+ {
+  "t": 261.2,
+  "kind": "tap",
+  "note": "通知服務 takes the first cup",
+  "scene": "S07T"
+ },
+ {
+  "t": 263.9,
+  "kind": "pop",
+  "note": "official tile SQS snaps in beside the sign",
+  "scene": "S07T"
+ },
+ {
+  "t": 264.833,
+  "kind": "whoosh",
+  "note": "three green branch lines draw out of the stop; the camera widens",
+  "scene": "S07T"
+ },
+ {
+  "t": 265.5,
+  "kind": "pop",
+  "note": "three unnamed stops pop",
+  "scene": "S07T"
+ },
+ {
+  "t": 266.467,
+  "kind": "whoosh",
+  "note": "camera travels to stop 1",
+  "scene": "S07T"
+ },
+ {
+  "t": 266.867,
+  "kind": "chime",
+  "note": "stop 1 opens on a loudspeaker",
+  "scene": "S07T"
+ },
+ {
+  "t": 267.167,
+  "kind": "pop",
+  "note": "official tile SNS snaps in",
+  "scene": "S07T"
+ },
+ {
+  "t": 268.167,
+  "kind": "whoosh",
+  "note": "a broadcast ring goes out from the loudspeaker",
+  "scene": "S07T"
+ },
+ {
+  "t": 268.567,
+  "kind": "pop",
+  "note": "one message leaves the loudspeaker",
+  "scene": "S07T"
+ },
+ {
+  "t": 269.6,
+  "kind": "chime",
+  "note": "three copies reach three subscribers at the same moment",
+  "scene": "S07T"
+ },
+ {
+  "t": 271.6,
+  "kind": "flap",
+  "note": "sign flips to 發布／訂閱 / Pub/Sub",
+  "scene": "S07T"
+ },
+ {
+  "t": 273.767,
+  "kind": "slide",
+  "note": "the push banner 訂單已收到 drops on the phone",
+  "scene": "S07T"
+ },
+ {
+  "t": 276.3,
+  "kind": "whoosh",
+  "note": "camera travels to stop 2",
+  "scene": "S07T"
+ },
+ {
+  "t": 277.0,
+  "kind": "pop",
+  "note": "official tile SES (寄 Email) snaps in",
+  "scene": "S07T"
+ },
+ {
+  "t": 277.167,
+  "kind": "whoosh",
+  "note": "an envelope flies off",
+  "scene": "S07T"
+ },
+ {
+  "t": 278.067,
+  "kind": "whoosh",
+  "note": "a second envelope flies off",
+  "scene": "S07T"
+ },
+ {
+  "t": 278.5,
+  "kind": "slide",
+  "note": "the first row of four devices arrives on its feeder line",
+  "scene": "S07T"
+ },
+ {
+  "t": 278.7,
+  "kind": "whoosh",
+  "note": "camera travels to stop 3",
+  "scene": "S07T"
+ },
+ {
+  "t": 279.4,
+  "kind": "pop",
+  "note": "official tile Kinesis snaps in",
+  "scene": "S07T"
+ },
+ {
+  "t": 280.567,
+  "kind": "tick",
+  "note": "four more devices join; the first data dots reach the stop",
+  "scene": "S07T"
+ },
+ {
+  "t": 282.233,
+  "kind": "flap",
+  "note": "sign flips to 串流 / Streaming",
+  "scene": "S07T"
+ },
+ {
+  "t": 284.0,
+  "kind": "slide",
+  "note": "the last four devices arrive; the dots become one ribbon",
+  "scene": "S07T"
+ },
+ {
+  "t": 286.667,
+  "kind": "slide",
+  "note": "the term card rises from the bottom edge",
+  "scene": "S07T"
+ },
+ {
+  "t": 287.2,
+  "kind": "tap",
+  "note": "SNS settles into 訊息",
+  "scene": "S07T"
+ },
+ {
+  "t": 287.467,
+  "kind": "tap",
+  "note": "SQS settles into 訊息",
+  "scene": "S07T"
+ },
+ {
+  "t": 288.067,
+  "kind": "pop",
+  "note": "the Vortex 參考 plate comes in from the right",
+  "scene": "S07T"
+ },
+ {
+  "t": 290.0,
+  "kind": "pop",
+  "note": "official tile Amazon MQ (也是佇列) snaps in",
+  "scene": "S07T"
+ },
+ {
+  "t": 292.667,
+  "kind": "tap",
+  "note": "Amazon MQ settles next to SQS",
+  "scene": "S07T"
+ },
+ {
+  "t": 293.5,
+  "kind": "chime",
+  "note": "the Lambda tile lights; the worker panel opens",
+  "scene": "S07T"
+ },
+ {
+  "t": 296.233,
+  "kind": "tap",
+  "note": "a message token arrives on the green line",
+  "scene": "S07T"
+ },
+ {
+  "t": 296.3,
+  "kind": "pop",
+  "note": "the worker wakes",
+  "scene": "S07T"
+ },
+ {
+  "t": 297.2,
+  "kind": "step",
+  "note": "the worker runs a few quick steps",
+  "scene": "S07T"
+ },
+ {
+  "t": 298.2,
+  "kind": "confirm",
+  "note": "the task is done (tick)",
+  "scene": "S07T"
+ },
+ {
+  "t": 298.567,
+  "kind": "slide",
+  "note": "the worker sits back down, asleep",
+  "scene": "S07T"
+ },
+ {
+  "t": 299.833,
+  "kind": "write",
+  "note": "the rack redraws as a dotted outline",
+  "scene": "S07T"
+ },
+ {
+  "t": 300.1,
+  "kind": "pop",
+  "note": "tag AWS 代管 swings in",
+  "scene": "S07T"
+ },
+ {
+  "t": 301.867,
+  "kind": "pop",
+  "note": "a blank sign plate drops in over the worker",
+  "scene": "S07T"
+ },
+ {
+  "t": 303.1,
+  "kind": "flap",
+  "note": "the sign flips to 無伺服器 / Serverless",
+  "scene": "S07T"
+ },
+ {
+  "t": 304.733,
+  "kind": "chime",
+  "note": "the whole card, 入口 and 訊息 lit",
+  "scene": "S07T"
+ },
+ {
+  "t": 306.9,
+  "kind": "flap",
+  "note": "flap wipe closes onto the story's next frame",
+  "scene": "S07T"
+ }
+]

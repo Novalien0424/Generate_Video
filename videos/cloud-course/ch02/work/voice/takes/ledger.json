@@ -89,9 +89,29 @@
       "request_id": "d1UEgdB2wtQFzHxhM0z5",
       "character_cost": "53",
       "audio_sha256": "2db4e183cb929f9e12986e4668692c40ed99d7fcbf56efac5efa00271ac6e9fa"
+    },
+    "ch02-S04T": {
+      "status": "complete",
+      "digest": "404edf45b28abe1317ec70b6c4afff43aa19091697f14637e1d57638a37d3400",
+      "time": 1794629115,
+      "estimated_usd": "0.024080",
+      "take": 2,
+      "request_id": "nKWvKH8e61UR0QLZcBoq",
+      "character_cost": "66",
+      "audio_sha256": "5a55b596dc2ced77a7df738b1144ce96711c55d6cb6265e4e703dcf335bcd1d1"
+    },
+    "ch02-S07T": {
+      "status": "complete",
+      "digest": "8147c03662412e2de51081b64e936df8b276d8f75283404166b986dfad563666",
+      "time": 1794629125,
+      "estimated_usd": "0.026080",
+      "take": 2,
+      "request_id": "m98VVa1LPTlh52zP1Ya3",
+      "character_cost": "72",
+      "audio_sha256": "4b87a76dc4fea7096403248372c8e58fe7eabc8da287a98b65be917c702caf45"
     }
   },
-  "spent_estimate_usd": "0.134240",
+  "spent_estimate_usd": "0.228960",
   "authorizations": [
     {
       "time": 1794582382,
@@ -104,6 +124,18 @@
       "plan_sha256": "090ae963750439ee6de30be8ba3294e48abeb9b1271b24a26f945d55d3fc3d8a",
       "max_usd": "0.10",
       "authorized_by": "user 2026-11-13: 'also use elevenlabs for speech'; user 2026-11-14: '波波茶鋪need to be Vortex 茶鋪' (rename in narration, 1 scene re-recorded)"
+    },
+    {
+      "time": 1794627966,
+      "plan_sha256": "a7d3f4012c3889427b921c650dd14b7bd250530bc8391befdca820131d512410",
+      "max_usd": "0.10",
+      "authorized_by": "user 2026-11-13: 'also use elevenlabs for speech' (cloud-course units 1-2, cap US$3); user 2026-11-14: '把 Chapter 1 跟 2 再重新製作一次' (new 研發術語 scenes only)"
+    },
+    {
+      "time": 1794629115,
+      "plan_sha256": "e6f050841fb085314131cfeb01dc033631f58f20b0db2c791090cde40d6b893d",
+      "max_usd": "0.10",
+      "authorized_by": "user 2026-11-13: 'also use elevenlabs for speech' (cloud-course units 1-2, cap US$3); user 2026-11-14: 'Longer run is fine, but do esure that thoe technical jargons are natually explained as you see fit' (five 研發術語 scenes rewritten with fuller explanations)"
     }
   ]
 }

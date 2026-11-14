@@ -1,5 +1,6 @@
 """Tests for sound.py on a synthetic 30 s unit: stem length, determinism, out / re-entry, resolve,
-step pitches, flap thinning, variant rotation, unknown kinds and missing groups.
+step pitches, flap thinning, variant rotation, unknown kinds and missing groups, events files named by
+the timeline's groups, and re-timing events files after insert scenes (sfx-basis.json).
 
     .venv-mv/bin/python -m unittest videos/cloud-course/scripts/test_sound.py
 """
@@ -304,6 +305,21 @@ class SfxPlanTest(unittest.TestCase):
         self.assertEqual(missing, ["B", "C"])
         self.assertEqual([p["group"] for p in problems], ["A", "B"])
 
+    def test_events_files_follow_the_timeline_groups(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_unit(root)
+            work = root / UNIT / "work"
+            tl = json.loads((work / "timeline.json").read_text())
+            tl["groups"] = [{"id": g} for g in ("A", "T1", "B")]
+            (work / "timeline.json").write_text(json.dumps(tl))
+            (work / "sfx-events-C.json").write_text(json.dumps([{"t": 1.0, "kind": "pop"}]))   # not a group any more
+            rep = S.build(UNIT, root=root, quiet=True)
+        self.assertEqual(rep["sfx"]["groups_found"], ["A"])
+        self.assertEqual(rep["missing_groups"], ["T1", "B"])
+        self.assertEqual(rep["sfx"]["ignored_event_files"], ["sfx-events-C.json"])
+        self.assertEqual(rep["sfx"]["retime"]["groups"]["A"]["status"], "no basis")
+
     def test_every_known_kind_has_three_distinct_variants(self):
         for kind in S.KINDS:
             if kind == "step":
@@ -312,6 +328,113 @@ class SfxPlanTest(unittest.TestCase):
             for x in vs:
                 self.assertAlmostEqual(float(np.max(np.abs(x))), 1.0, places=3, msg=kind)
             self.assertFalse(len(vs[0]) == len(vs[1]) and np.allclose(vs[0], vs[1]), kind)
+
+
+class RetimeTest(unittest.TestCase):
+    """Events files written before an insert are moved by their scene's shift; files written on the
+    current timeline are not; a second run re-times from the same basis (no double shift)."""
+    BEFORE = [{"id": "S1", "group": "A", "start_f": 0, "dur_f": 300}, {"id": "S2", "group": "B", "start_f": 300, "dur_f": 300},
+              {"id": "S3", "group": "B", "start_f": 600, "dur_f": 300}]
+    # after: S1T (93 f, group T1) between S1 and S2, S2T (60 f, group T2) inside B: B splits
+    AFTER = [{"id": "S1", "group": "A", "start_f": 0, "dur_f": 300}, {"id": "S1T", "group": "T1", "start_f": 300, "dur_f": 93},
+             {"id": "S2", "group": "B", "start_f": 393, "dur_f": 300}, {"id": "S2T", "group": "T2", "start_f": 693, "dur_f": 60},
+             {"id": "S3", "group": "B", "start_f": 753, "dur_f": 300}]
+    GROUPS = [{"id": "A", "segments": [{"film_start_f": 0, "src_start_f": 0, "dur_f": 300}]},
+              {"id": "T1", "segments": [{"film_start_f": 300, "src_start_f": 0, "dur_f": 93}]},
+              {"id": "B", "segments": [{"film_start_f": 393, "src_start_f": 0, "dur_f": 300},
+                                       {"film_start_f": 753, "src_start_f": 300, "dur_f": 300}]},
+              {"id": "T2", "segments": [{"film_start_f": 693, "src_start_f": 0, "dur_f": 60}]}]
+    # the same, with S3 `lead_in: 1.0`: the S2|S3 boundary in B's render moves 30 frames earlier (render 270)
+    AFTER_LEAD = [dict(s) for s in AFTER]
+    AFTER_LEAD[2]["dur_f"], AFTER_LEAD[3]["start_f"] = 270, 663
+    AFTER_LEAD[4].update(start_f=723, dur_f=330)
+    GROUPS_LEAD = [dict(g) for g in GROUPS]
+    GROUPS_LEAD[2] = {"id": "B", "segments": [{"film_start_f": 393, "src_start_f": 0, "dur_f": 270},
+                                              {"film_start_f": 723, "src_start_f": 270, "dur_f": 330}]}
+    GROUPS_LEAD[3] = {"id": "T2", "segments": [{"film_start_f": 663, "src_start_f": 0, "dur_f": 60}]}
+    EV_A = [{"t": 2.0, "kind": "pop", "scene": "S1"}, {"t": 9.5, "kind": "tap", "scene": "S1"}]
+    EV_B = [{"t": 10.5, "kind": "whoosh", "scene": "S2"}, {"t": 19.9, "kind": "tick", "scene": "S2"},
+            {"t": 20.0, "kind": "stamp", "scene": "S3"}, {"t": 29.0, "kind": "chime", "scene": "S3"}]
+    EV_T1 = [{"t": 10.4, "kind": "pop", "scene": "S1T"}]          # written on the new timeline: S1T starts at 10 s
+
+    def unit(self, root, after=None, groups=None):
+        work = root / UNIT / "work"
+        work.mkdir(parents=True)
+        timeline = {"fps": FPS, "total_f": 900, "scenes": self.BEFORE, "groups": [{"id": "A"}, {"id": "B"}]}
+        (work / "timeline.json").write_text(json.dumps(timeline))
+        (work / "cues.json").write_text(json.dumps([{"id": "X-b01", "t": 2.0}]))
+        (work / "bed-map.json").write_text(json.dumps({"start": "out", "changes": [{"cue": "X-b01", "state": "sparse"}]}))
+        (work / "sfx-events-A.json").write_text(json.dumps(self.EV_A))
+        (work / "sfx-events-B.json").write_text(json.dumps(self.EV_B))
+        basis, outside = S.make_basis(UNIT, root=root)
+        self.assertEqual(outside, {})
+        self.assertEqual(set(basis["files"]), {"A", "B"})
+        with self.assertRaises(S.SoundError):                     # written once
+            S.make_basis(UNIT, root=root)
+        timeline.update(total_f=1053, scenes=after or self.AFTER, groups=groups or self.GROUPS)
+        (work / "timeline.json").write_text(json.dumps(timeline))
+        (work / "sfx-events-T1.json").write_text(json.dumps(self.EV_T1))
+        return work
+
+    def placed_times(self, work):
+        tl = json.loads((work / "timeline.json").read_text())
+        dig = {}
+        events, *_ = S.load_events(work, S.timeline_groups(tl), dig)
+        info = S.retime_events(events, dig, json.loads((work / S.BASIS).read_text()), tl)
+        return {(e["group"], e["kind"]): e["t"] for e in events}, info
+
+    def test_basis_files_move_by_their_scene_shift_and_new_files_do_not(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = self.unit(Path(tmp))
+            got, info = self.placed_times(work)
+        self.assertEqual(got[("A", "pop")], 2.0)
+        self.assertEqual(got[("A", "tap")], 9.5)
+        self.assertAlmostEqual(got[("B", "whoosh")], 10.5 + 93 / FPS, places=9)      # S2: + S1T
+        self.assertAlmostEqual(got[("B", "tick")], 19.9 + 93 / FPS, places=9)
+        self.assertAlmostEqual(got[("B", "stamp")], 20.0 + 153 / FPS, places=9)      # S3: + S1T + S2T
+        self.assertAlmostEqual(got[("B", "chime")], 29.0 + 153 / FPS, places=9)
+        self.assertEqual(got[("T1", "pop")], 10.4)                                   # new file: as written
+        g = info["groups"]
+        self.assertEqual({k: v["status"] for k, v in g.items()}, {"A": "basis", "T1": "new", "B": "basis"})
+        self.assertEqual((g["A"]["shifted"], g["B"]["shifted"], g["T1"]["shifted"]), (0, 4, 0))
+        self.assertEqual(g["B"]["scenes"]["S3"], {"events": 2, "delta_f": {"153": 2}})
+        self.assertEqual(info["outside_own_scene"], {})
+
+    def test_events_follow_their_render_frame_when_a_boundary_moves(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = self.unit(Path(tmp), self.AFTER_LEAD, self.GROUPS_LEAD)
+            got, info = self.placed_times(work)
+        # B render frames 0..269 → film 393.., 270..599 → film 723.. (the event's scene label does not decide)
+        self.assertAlmostEqual(got[("B", "whoosh")], (393 + 15) / FPS, places=9)    # S2, render 15
+        self.assertAlmostEqual(got[("B", "tick")], (723 + 27) / FPS, places=9)      # S2, render 297: after the cut
+        self.assertAlmostEqual(got[("B", "stamp")], (723 + 30) / FPS, places=9)     # S3, render 300: same film time
+        self.assertAlmostEqual(got[("B", "chime")], (723 + 300) / FPS, places=9)    # as without the moved boundary
+        self.assertEqual(got[("A", "pop")], 2.0)
+        self.assertEqual(info["groups"]["B"]["scenes"]["S2"]["delta_f"], {"93": 1, "153": 1})
+        self.assertEqual(info["outside_own_scene"], {})
+
+    def test_a_rewritten_file_is_current_and_a_second_run_is_identical(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = self.unit(Path(tmp))
+            reports = []
+            for _ in range(2):
+                S.build(UNIT, root=Path(tmp), quiet=True)
+                reports.append({n: (work / n).read_bytes() for n in ("bed.wav", "sfx.wav", "sound-report.json")})
+            self.assertEqual(reports[0], reports[1])
+            rep = json.loads(reports[0]["sound-report.json"])
+            self.assertEqual(rep["sfx"]["retime"]["groups"]["B"]["shifted"], 4)
+            # group B rebuilt on the current timeline (as hfkit writes it): used as written, not shifted again
+            rebuilt = [dict(e, t=round(e["t"] + (93 if e["scene"] == "S2" else 153) / FPS, 3)) for e in self.EV_B]
+            (work / "sfx-events-B.json").write_text(json.dumps(rebuilt))
+            got, info = self.placed_times(work)
+            self.assertEqual(info["groups"]["B"]["status"], "rewritten")
+            self.assertEqual(got[("B", "stamp")], round(20.0 + 153 / FPS, 3))
+            self.assertEqual(info["outside_own_scene"], {})
+            # a basis-era file read as current lands in the wrong scene: the report says so
+            (work / "sfx-events-B.json").write_text(json.dumps(self.EV_B, indent=1))
+            _, info = self.placed_times(work)
+            self.assertEqual(info["groups"]["B"]["status"], "rewritten")
+            self.assertGreater(info["outside_own_scene"]["B"]["count"], 0)
 
 
 if __name__ == "__main__":

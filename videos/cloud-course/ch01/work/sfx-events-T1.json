@@ -1,0 +1,176 @@
+[
+ {
+  "t": 60.733,
+  "kind": "flap",
+  "note": "flap wipe opens the canvas (story frame → 研發術語)",
+  "scene": "S03T"
+ },
+ {
+  "t": 61.0,
+  "kind": "step",
+  "note": "小單 walks in on the order line, a blank plate on its head (already moving as the canvas opens)",
+  "scene": "S03T"
+ },
+ {
+  "t": 61.2,
+  "kind": "slide",
+  "note": "tag 研發術語 slides in from the left",
+  "scene": "S03T"
+ },
+ {
+  "t": 64.3,
+  "kind": "pop",
+  "note": "station node pops on the line; its post draws up",
+  "scene": "S03T"
+ },
+ {
+  "t": 64.833,
+  "kind": "whoosh",
+  "note": "小單 hops and tosses the plate",
+  "scene": "S03T"
+ },
+ {
+  "t": 65.4,
+  "kind": "tap",
+  "note": "the blank plate lands on its post (前端)",
+  "scene": "S03T"
+ },
+ {
+  "t": 66.3,
+  "kind": "flap",
+  "note": "sign flips to 前端 / Front end; camera pushes in",
+  "scene": "S03T"
+ },
+ {
+  "t": 70.2,
+  "kind": "slide",
+  "note": "the blank web page slides in from the right edge",
+  "scene": "S03T"
+ },
+ {
+  "t": 70.267,
+  "kind": "write",
+  "note": "a pen starts one wobbly line (until it stops)",
+  "scene": "S03T"
+ },
+ {
+  "t": 72.833,
+  "kind": "stamp",
+  "note": "the ready-made framework drops onto the page in one piece",
+  "scene": "S03T"
+ },
+ {
+  "t": 73.1,
+  "kind": "slide",
+  "note": "row label 常見的框架",
+  "scene": "S03T"
+ },
+ {
+  "t": 76.7,
+  "kind": "pop",
+  "note": "chip React (on its spoken word)",
+  "scene": "S03T"
+ },
+ {
+  "t": 77.233,
+  "kind": "pop",
+  "note": "chip Vue",
+  "scene": "S03T"
+ },
+ {
+  "t": 78.133,
+  "kind": "pop",
+  "note": "chip Angular",
+  "scene": "S03T"
+ },
+ {
+  "t": 79.433,
+  "kind": "slide",
+  "note": "the page leaves; the chips row slides up",
+  "scene": "S03T"
+ },
+ {
+  "t": 79.567,
+  "kind": "whoosh",
+  "note": "two phones rise from the bottom edge onto the line (iOS, Android)",
+  "scene": "S03T"
+ },
+ {
+  "t": 80.833,
+  "kind": "tick",
+  "note": "iOS station lights",
+  "scene": "S03T"
+ },
+ {
+  "t": 81.633,
+  "kind": "tick",
+  "note": "Android station lights",
+  "scene": "S03T"
+ },
+ {
+  "t": 83.233,
+  "kind": "slide",
+  "note": "Vortex 參考 plate slides in from the right edge",
+  "scene": "S03T"
+ },
+ {
+  "t": 83.267,
+  "kind": "stamp",
+  "note": "the plate docks (soft stamp)",
+  "scene": "S03T"
+ },
+ {
+  "t": 86.033,
+  "kind": "tap",
+  "note": "tile 網頁版 (browser client icon) snaps in, name typed",
+  "scene": "S03T"
+ },
+ {
+  "t": 86.933,
+  "kind": "tap",
+  "note": "tile 手機 App (mobile client icon) snaps in, name typed",
+  "scene": "S03T"
+ },
+ {
+  "t": 87.467,
+  "kind": "slide",
+  "note": "caption Browser & App",
+  "scene": "S03T"
+ },
+ {
+  "t": 90.433,
+  "kind": "pop",
+  "note": "研發's speech mark 這個要改 React drops in",
+  "scene": "S03T"
+ },
+ {
+  "t": 90.633,
+  "kind": "tick",
+  "note": "chip React lights; a short line ties it to the 前端 sign",
+  "scene": "S03T"
+ },
+ {
+  "t": 92.7,
+  "kind": "whoosh",
+  "note": "the term card peeks in at the bottom; camera pulls back",
+  "scene": "S03T"
+ },
+ {
+  "t": 92.767,
+  "kind": "pop",
+  "note": "小單 hops, happy, toward the sign",
+  "scene": "S03T"
+ },
+ {
+  "t": 92.967,
+  "kind": "tick",
+  "note": "the card's 前端 column lights (Browser & App)",
+  "scene": "S03T"
+ },
+ {
+  "t": 94.9,
+  "kind": "flap",
+  "note": "flap wipe closes onto the story's next frame",
+  "scene": "S03T"
+ }
+]

@@ -1,0 +1,8 @@
+{
+ "note": "Insert group: opens on assets/plates/before.png (group C frame 2468) and closes on assets/plates/after.png (group C frame 2469, the first frame of S10's pull-back), both pixel for pixel.",
+ "frames": {
+  "open_complete": 9,
+  "close_start": 1629,
+  "plate_whole": 1637
+ }
+}

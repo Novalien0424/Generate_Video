@@ -1,0 +1,254 @@
+[
+ {
+  "t": 100.233,
+  "kind": "flap",
+  "note": "flap wipe opens the 研發術語 canvas",
+  "scene": "S04T"
+ },
+ {
+  "t": 103.2,
+  "kind": "flap",
+  "note": "blank sign flips to 單體式架構 / Monolith",
+  "scene": "S04T"
+ },
+ {
+  "t": 105.433,
+  "kind": "flap",
+  "note": "blank sign flips to 微服務 / Microservices",
+  "scene": "S04T"
+ },
+ {
+  "t": 106.7,
+  "kind": "whoosh",
+  "note": "camera pans to the service window; 小單 runs along the line",
+  "scene": "S04T"
+ },
+ {
+  "t": 107.1,
+  "kind": "flap",
+  "note": "the window's API plate flips down",
+  "scene": "S04T"
+ },
+ {
+  "t": 108.3,
+  "kind": "slide",
+  "note": "the window's shutter rolls up",
+  "scene": "S04T"
+ },
+ {
+  "t": 108.4,
+  "kind": "slide",
+  "note": "the rule card goes up on its post",
+  "scene": "S04T"
+ },
+ {
+  "t": 112.7,
+  "kind": "pop",
+  "note": "chip REST pinned on the rule card",
+  "scene": "S04T"
+ },
+ {
+  "t": 113.833,
+  "kind": "slide",
+  "note": "the address strip /orders/A-12 unrolls",
+  "scene": "S04T"
+ },
+ {
+  "t": 115.2,
+  "kind": "write",
+  "note": "A-12 underlined",
+  "scene": "S04T"
+ },
+ {
+  "t": 116.7,
+  "kind": "pop",
+  "note": "verb chip GET 查",
+  "scene": "S04T"
+ },
+ {
+  "t": 117.433,
+  "kind": "pop",
+  "note": "verb chip POST 新增",
+  "scene": "S04T"
+ },
+ {
+  "t": 118.567,
+  "kind": "pop",
+  "note": "verb chip DELETE 刪",
+  "scene": "S04T"
+ },
+ {
+  "t": 119.5,
+  "kind": "slide",
+  "note": "POST and DELETE step back; GET joins the address",
+  "scene": "S04T"
+ },
+ {
+  "t": 121.467,
+  "kind": "slide",
+  "note": "the slip comes back out through the window",
+  "scene": "S04T"
+ },
+ {
+  "t": 121.667,
+  "kind": "pop",
+  "note": "chip JSON on the slip",
+  "scene": "S04T"
+ },
+ {
+  "t": 124.067,
+  "kind": "write",
+  "note": "row 1 typed: \"訂單\": \"A-12\"",
+  "scene": "S04T"
+ },
+ {
+  "t": 125.0,
+  "kind": "write",
+  "note": "row 2 typed: \"品項\": \"珍珠奶茶\"",
+  "scene": "S04T"
+ },
+ {
+  "t": 125.433,
+  "kind": "write",
+  "note": "row 3 typed: \"金額\": 55",
+  "scene": "S04T"
+ },
+ {
+  "t": 125.833,
+  "kind": "tick",
+  "note": "one field per row: the third row is marked",
+  "scene": "S04T"
+ },
+ {
+  "t": 126.533,
+  "kind": "whoosh",
+  "note": "camera travels to the phones and the services",
+  "scene": "S04T"
+ },
+ {
+  "t": 126.933,
+  "kind": "step",
+  "note": "three requests leave the phones",
+  "scene": "S04T"
+ },
+ {
+  "t": 128.567,
+  "kind": "slide",
+  "note": "the front window rises and its shutter rolls up",
+  "scene": "S04T"
+ },
+ {
+  "t": 129.2,
+  "kind": "tap",
+  "note": "all three requests arrive at the front window",
+  "scene": "S04T"
+ },
+ {
+  "t": 130.567,
+  "kind": "slide",
+  "note": "the window forwards the requests along short lines",
+  "scene": "S04T"
+ },
+ {
+  "t": 131.267,
+  "kind": "chime",
+  "note": "菜單, 訂單 and 付款 each receive a request",
+  "scene": "S04T"
+ },
+ {
+  "t": 133.1,
+  "kind": "flap",
+  "note": "sign flips to API Gateway / API 總窗口",
+  "scene": "S04T"
+ },
+ {
+  "t": 133.767,
+  "kind": "pop",
+  "note": "official tile API Gateway snaps in",
+  "scene": "S04T"
+ },
+ {
+  "t": 136.067,
+  "kind": "slide",
+  "note": "訂單服務 becomes three copies (×3)",
+  "scene": "S04T"
+ },
+ {
+  "t": 137.833,
+  "kind": "pop",
+  "note": "the dispatcher switch pops in front of the copies",
+  "scene": "S04T"
+ },
+ {
+  "t": 138.467,
+  "kind": "tick",
+  "note": "slip dealt to copy 1",
+  "scene": "S04T"
+ },
+ {
+  "t": 138.867,
+  "kind": "tick",
+  "note": "slip dealt to copy 2",
+  "scene": "S04T"
+ },
+ {
+  "t": 139.267,
+  "kind": "tick",
+  "note": "slip dealt to copy 3",
+  "scene": "S04T"
+ },
+ {
+  "t": 139.433,
+  "kind": "tick",
+  "note": "slip dealt to copy 1",
+  "scene": "S04T"
+ },
+ {
+  "t": 141.267,
+  "kind": "flap",
+  "note": "dispatcher sign flips to 負載平衡器",
+  "scene": "S04T"
+ },
+ {
+  "t": 143.2,
+  "kind": "write",
+  "note": "second line Load balancer typed on",
+  "scene": "S04T"
+ },
+ {
+  "t": 144.633,
+  "kind": "pop",
+  "note": "official tile ELB snaps onto the dispatcher",
+  "scene": "S04T"
+ },
+ {
+  "t": 148.167,
+  "kind": "slide",
+  "note": "the term card rises from the bottom edge, 入口 lit",
+  "scene": "S04T"
+ },
+ {
+  "t": 149.233,
+  "kind": "pop",
+  "note": "the Vortex 參考 plate comes in from the right",
+  "scene": "S04T"
+ },
+ {
+  "t": 150.067,
+  "kind": "tap",
+  "note": "API Gateway settles into 入口",
+  "scene": "S04T"
+ },
+ {
+  "t": 150.267,
+  "kind": "tap",
+  "note": "ELB settles into 入口",
+  "scene": "S04T"
+ },
+ {
+  "t": 152.5,
+  "kind": "flap",
+  "note": "flap wipe closes onto the story's next frame",
+  "scene": "S04T"
+ }
+]

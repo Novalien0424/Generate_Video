@@ -1,0 +1,758 @@
+[
+ {
+  "t": 225.933,
+  "kind": "pop",
+  "note": "a loose box hops on 五個服務",
+  "scene": "S07"
+ },
+ {
+  "t": 226.133,
+  "kind": "pop",
+  "note": "a loose box hops on 五個服務",
+  "scene": "S07"
+ },
+ {
+  "t": 226.333,
+  "kind": "pop",
+  "note": "a loose box hops on 五個服務",
+  "scene": "S07"
+ },
+ {
+  "t": 227.633,
+  "kind": "tap",
+  "note": "setting cards pulse",
+  "scene": "S07"
+ },
+ {
+  "t": 228.333,
+  "kind": "tap",
+  "note": "the key wobbles",
+  "scene": "S07"
+ },
+ {
+  "t": 228.967,
+  "kind": "tap",
+  "note": "drawers bump",
+  "scene": "S07"
+ },
+ {
+  "t": 230.333,
+  "kind": "slide",
+  "note": "先 arrow 資料庫 → 訂單 draws",
+  "scene": "S07"
+ },
+ {
+  "t": 230.333,
+  "kind": "pop",
+  "note": "先 chip",
+  "scene": "S07"
+ },
+ {
+  "t": 231.067,
+  "kind": "pop",
+  "note": "second 先 chip",
+  "scene": "S07"
+ },
+ {
+  "t": 231.967,
+  "kind": "tick",
+  "note": "小單 starts menu by hand (lamp green)",
+  "scene": "S07"
+ },
+ {
+  "t": 232.367,
+  "kind": "tick",
+  "note": "小單 starts pay by hand (lamp green)",
+  "scene": "S07"
+ },
+ {
+  "t": 232.767,
+  "kind": "tick",
+  "note": "小單 starts order by hand (lamp green)",
+  "scene": "S07"
+ },
+ {
+  "t": 232.8,
+  "kind": "whoosh",
+  "note": "push to the miss",
+  "scene": "S07"
+ },
+ {
+  "t": 233.167,
+  "kind": "tick",
+  "note": "小單 starts notif by hand (lamp green)",
+  "scene": "S07"
+ },
+ {
+  "t": 233.6,
+  "kind": "strike",
+  "note": "資料庫 goes red: its drawer was forgotten",
+  "scene": "S07"
+ },
+ {
+  "t": 236.233,
+  "kind": "whoosh",
+  "note": "cut to the sheet",
+  "scene": "S07"
+ },
+ {
+  "t": 236.333,
+  "kind": "slide",
+  "note": "the sheet unrolls",
+  "scene": "S07"
+ },
+ {
+  "t": 238.4,
+  "kind": "write",
+  "note": "column 容器 typed",
+  "scene": "S07"
+ },
+ {
+  "t": 239.7,
+  "kind": "write",
+  "note": "column 映像檔 typed",
+  "scene": "S07"
+ },
+ {
+  "t": 241.2,
+  "kind": "write",
+  "note": "column 儲存卷 typed",
+  "scene": "S07"
+ },
+ {
+  "t": 242.733,
+  "kind": "write",
+  "note": "column 依賴 typed",
+  "scene": "S07"
+ },
+ {
+  "t": 243.967,
+  "kind": "slide",
+  "note": "the lever rises",
+  "scene": "S07"
+ },
+ {
+  "t": 245.133,
+  "kind": "stamp",
+  "note": "小單 pulls the lever",
+  "scene": "S07"
+ },
+ {
+  "t": 245.533,
+  "kind": "step",
+  "note": "db hops into its slot and starts",
+  "scene": "S07"
+ },
+ {
+  "t": 245.933,
+  "kind": "step",
+  "note": "pay hops into its slot and starts",
+  "scene": "S07"
+ },
+ {
+  "t": 246.333,
+  "kind": "step",
+  "note": "notif hops into its slot and starts",
+  "scene": "S07"
+ },
+ {
+  "t": 246.567,
+  "kind": "flap",
+  "note": "board flaps 全部啟動",
+  "scene": "S07"
+ },
+ {
+  "t": 247.3,
+  "kind": "whoosh",
+  "note": "the laptop outline rises; pull back",
+  "scene": "S07"
+ },
+ {
+  "t": 249.133,
+  "kind": "slide",
+  "note": "研發術語 tag slides in",
+  "scene": "S07"
+ },
+ {
+  "t": 249.933,
+  "kind": "flap",
+  "note": "board back to rest",
+  "scene": "S07"
+ },
+ {
+  "t": 250.4,
+  "kind": "pop",
+  "note": "chip Docker Compose",
+  "scene": "S07"
+ },
+ {
+  "t": 251.733,
+  "kind": "step",
+  "note": "小單 nods at the name",
+  "scene": "S07"
+ },
+ {
+  "t": 252.9,
+  "kind": "whoosh",
+  "note": "the sheet folds into the desk; phones and desk come in",
+  "scene": "S07"
+ },
+ {
+  "t": 253.467,
+  "kind": "flap",
+  "note": "示意 badge",
+  "scene": "S07"
+ },
+ {
+  "t": 253.833,
+  "kind": "delay",
+  "note": "the demo resets: lamps off",
+  "scene": "S08"
+ },
+ {
+  "t": 254.567,
+  "kind": "slide",
+  "note": "the bin slides in",
+  "scene": "S08"
+ },
+ {
+  "t": 254.833,
+  "kind": "tap",
+  "note": "小單 stamps on 啟動",
+  "scene": "S08"
+ },
+ {
+  "t": 257.533,
+  "kind": "tick",
+  "note": "db lamp green",
+  "scene": "S08"
+ },
+ {
+  "t": 257.7,
+  "kind": "tick",
+  "note": "order lamp green",
+  "scene": "S08"
+ },
+ {
+  "t": 257.867,
+  "kind": "tick",
+  "note": "pay lamp green",
+  "scene": "S08"
+ },
+ {
+  "t": 258.033,
+  "kind": "tick",
+  "note": "menu lamp green",
+  "scene": "S08"
+ },
+ {
+  "t": 258.2,
+  "kind": "tick",
+  "note": "notif lamp green",
+  "scene": "S08"
+ },
+ {
+  "t": 259.3,
+  "kind": "whoosh",
+  "note": "cut to the left phone",
+  "scene": "S08"
+ },
+ {
+  "t": 259.733,
+  "kind": "step",
+  "note": "小單 goes into the phone",
+  "scene": "S08"
+ },
+ {
+  "t": 260.067,
+  "kind": "tap",
+  "note": "送出訂單 pressed",
+  "scene": "S08"
+ },
+ {
+  "t": 260.433,
+  "kind": "confirm",
+  "note": "訂單成立",
+  "scene": "S08"
+ },
+ {
+  "t": 260.633,
+  "kind": "pop",
+  "note": "slip A-13 pops out of the phone",
+  "scene": "S08"
+ },
+ {
+  "t": 261.033,
+  "kind": "whoosh",
+  "note": "slip A-13 flies to 訂單",
+  "scene": "S08"
+ },
+ {
+  "t": 261.433,
+  "kind": "step",
+  "note": "小單 hops over",
+  "scene": "S08"
+ },
+ {
+  "t": 261.833,
+  "kind": "slide",
+  "note": "A-13 rides the cable into the drawer",
+  "scene": "S08"
+ },
+ {
+  "t": 262.7,
+  "kind": "whoosh",
+  "note": "push to 訂單",
+  "scene": "S08"
+ },
+ {
+  "t": 263.233,
+  "kind": "tap",
+  "note": "刪除 pressed",
+  "scene": "S08"
+ },
+ {
+  "t": 263.733,
+  "kind": "stamp",
+  "note": "訂單 lands in the bin",
+  "scene": "S08"
+ },
+ {
+  "t": 264.767,
+  "kind": "whoosh",
+  "note": "camera to the phones",
+  "scene": "S08"
+ },
+ {
+  "t": 265.833,
+  "kind": "tap",
+  "note": "the left phone orders again",
+  "scene": "S08"
+ },
+ {
+  "t": 265.9,
+  "kind": "delay",
+  "note": "spinner",
+  "scene": "S08"
+ },
+ {
+  "t": 266.967,
+  "kind": "tap",
+  "note": "the right phone",
+  "scene": "S08"
+ },
+ {
+  "t": 267.333,
+  "kind": "chime",
+  "note": "the menu opens",
+  "scene": "S08"
+ },
+ {
+  "t": 267.533,
+  "kind": "pop",
+  "note": "tag 1 秒",
+  "scene": "S08"
+ },
+ {
+  "t": 268.767,
+  "kind": "whoosh",
+  "note": "cut back to 訂單 and the desk",
+  "scene": "S08"
+ },
+ {
+  "t": 268.8,
+  "kind": "step",
+  "note": "小單 leaps onto the desk",
+  "scene": "S08"
+ },
+ {
+  "t": 269.167,
+  "kind": "tap",
+  "note": "小單 stamps 啟動 (the restart)",
+  "scene": "S08"
+ },
+ {
+  "t": 269.9,
+  "kind": "confirm",
+  "note": "a new 訂單 box unfolds",
+  "scene": "S08"
+ },
+ {
+  "t": 271.633,
+  "kind": "flap",
+  "note": "the new plate lands 10.0.0.58; the old 10.0.0.12 struck",
+  "scene": "S08"
+ },
+ {
+  "t": 272.9,
+  "kind": "whoosh",
+  "note": "cut to the directory",
+  "scene": "S08"
+ },
+ {
+  "t": 273.1,
+  "kind": "pop",
+  "note": "the directory drops in",
+  "scene": "S08"
+ },
+ {
+  "t": 273.5,
+  "kind": "slide",
+  "note": "付款 asks the directory",
+  "scene": "S08"
+ },
+ {
+  "t": 273.733,
+  "kind": "flap",
+  "note": "the row answers 10.0.0.58",
+  "scene": "S08"
+ },
+ {
+  "t": 273.967,
+  "kind": "chime",
+  "note": "found by name",
+  "scene": "S08"
+ },
+ {
+  "t": 274.5,
+  "kind": "step",
+  "note": "小單 hops back to the stage",
+  "scene": "S08"
+ },
+ {
+  "t": 275.367,
+  "kind": "whoosh",
+  "note": "cut to the drawer",
+  "scene": "S08"
+ },
+ {
+  "t": 275.5,
+  "kind": "pop",
+  "note": "？ over the drawer",
+  "scene": "S08"
+ },
+ {
+  "t": 277.5,
+  "kind": "stamp",
+  "note": "還在: the drawer opens on A-13",
+  "scene": "S08"
+ },
+ {
+  "t": 277.833,
+  "kind": "tick",
+  "note": "a green tick",
+  "scene": "S08"
+ },
+ {
+  "t": 279.733,
+  "kind": "write",
+  "note": "dotted outline where the old box was",
+  "scene": "S08"
+ },
+ {
+  "t": 279.733,
+  "kind": "tap",
+  "note": "the drawer plugs into the new box",
+  "scene": "S08"
+ },
+ {
+  "t": 281.0,
+  "kind": "whoosh",
+  "note": "pull back to the laptop",
+  "scene": "S08"
+ },
+ {
+  "t": 281.6,
+  "kind": "delay",
+  "note": "battery drains",
+  "scene": "S08"
+ },
+ {
+  "t": 283.733,
+  "kind": "strike",
+  "note": "everything stops at once",
+  "scene": "S08"
+ },
+ {
+  "t": 286.167,
+  "kind": "slide",
+  "note": "bracket 同一台機器",
+  "scene": "S08"
+ },
+ {
+  "t": 287.4,
+  "kind": "flap",
+  "note": "board flaps 一起停",
+  "scene": "S08"
+ },
+ {
+  "t": 289.833,
+  "kind": "whoosh",
+  "note": "the laptop shrinks away",
+  "scene": "S09"
+ },
+ {
+  "t": 290.367,
+  "kind": "flap",
+  "note": "示意 folds away",
+  "scene": "S09"
+ },
+ {
+  "t": 290.433,
+  "kind": "slide",
+  "note": "the term card rises",
+  "scene": "S09"
+ },
+ {
+  "t": 290.9,
+  "kind": "slide",
+  "note": "研發術語 tag",
+  "scene": "S09"
+ },
+ {
+  "t": 292.1,
+  "kind": "pop",
+  "note": "tile lands (Route 53)",
+  "scene": "S09"
+ },
+ {
+  "t": 293.467,
+  "kind": "pop",
+  "note": "tile lands (Parameter Store)",
+  "scene": "S09"
+ },
+ {
+  "t": 294.767,
+  "kind": "pop",
+  "note": "tile lands (Secrets Manager)",
+  "scene": "S09"
+ },
+ {
+  "t": 296.033,
+  "kind": "pop",
+  "note": "tile lands (Valkey)",
+  "scene": "S09"
+ },
+ {
+  "t": 297.033,
+  "kind": "pop",
+  "note": "tile lands (DocumentDB)",
+  "scene": "S09"
+ },
+ {
+  "t": 298.167,
+  "kind": "chime",
+  "note": "the five new tiles pulse",
+  "scene": "S09"
+ },
+ {
+  "t": 299.8,
+  "kind": "flap",
+  "note": "帶走三句話 card",
+  "scene": "S09"
+ },
+ {
+  "t": 301.3,
+  "kind": "flap",
+  "note": "row 1",
+  "scene": "S09"
+ },
+ {
+  "t": 303.0,
+  "kind": "flap",
+  "note": "a phrase lights yellow",
+  "scene": "S09"
+ },
+ {
+  "t": 303.4,
+  "kind": "step",
+  "note": "小單 hops onto the card",
+  "scene": "S09"
+ },
+ {
+  "t": 304.5,
+  "kind": "flap",
+  "note": "a phrase lights yellow",
+  "scene": "S09"
+ },
+ {
+  "t": 305.233,
+  "kind": "flap",
+  "note": "a phrase lights yellow",
+  "scene": "S09"
+ },
+ {
+  "t": 306.9,
+  "kind": "flap",
+  "note": "row 2",
+  "scene": "S09"
+ },
+ {
+  "t": 307.867,
+  "kind": "flap",
+  "note": "a phrase lights yellow",
+  "scene": "S09"
+ },
+ {
+  "t": 308.833,
+  "kind": "flap",
+  "note": "a phrase lights yellow",
+  "scene": "S09"
+ },
+ {
+  "t": 312.667,
+  "kind": "flap",
+  "note": "row 3",
+  "scene": "S09"
+ },
+ {
+  "t": 313.567,
+  "kind": "flap",
+  "note": "a phrase lights yellow",
+  "scene": "S09"
+ },
+ {
+  "t": 314.833,
+  "kind": "flap",
+  "note": "a phrase lights yellow",
+  "scene": "S09"
+ },
+ {
+  "t": 316.667,
+  "kind": "flap",
+  "note": "a phrase lights yellow",
+  "scene": "S09"
+ },
+ {
+  "t": 319.033,
+  "kind": "step",
+  "note": "小單 walks off",
+  "scene": "S09"
+ },
+ {
+  "t": 319.7,
+  "kind": "whoosh",
+  "note": "takeaways slide away; question card turns in",
+  "scene": "S09"
+ },
+ {
+  "t": 320.833,
+  "kind": "step",
+  "note": "小單 walks up the line",
+  "scene": "S09"
+ },
+ {
+  "t": 321.7,
+  "kind": "write",
+  "note": "question 1 typed",
+  "scene": "S09"
+ },
+ {
+  "t": 324.6,
+  "kind": "write",
+  "note": "question 2 typed",
+  "scene": "S09"
+ },
+ {
+  "t": 326.767,
+  "kind": "whoosh",
+  "note": "cut to one laptop",
+  "scene": "S09"
+ },
+ {
+  "t": 327.167,
+  "kind": "pop",
+  "note": "an order slip lands",
+  "scene": "S09"
+ },
+ {
+  "t": 327.967,
+  "kind": "pop",
+  "note": "an order slip lands",
+  "scene": "S09"
+ },
+ {
+  "t": 328.2,
+  "kind": "flap",
+  "note": "board flaps 週五 12:00",
+  "scene": "S09"
+ },
+ {
+  "t": 328.567,
+  "kind": "pop",
+  "note": "an order slip lands",
+  "scene": "S09"
+ },
+ {
+  "t": 329.567,
+  "kind": "delay",
+  "note": "the laptop strains; lamps yellow",
+  "scene": "S09"
+ },
+ {
+  "t": 330.0,
+  "kind": "delay",
+  "note": "it shakes harder",
+  "scene": "S09"
+ },
+ {
+  "t": 330.133,
+  "kind": "whoosh",
+  "note": "pull back to the twenty machines",
+  "scene": "S09"
+ },
+ {
+  "t": 330.667,
+  "kind": "pop",
+  "note": "machines pop row by row",
+  "scene": "S09"
+ },
+ {
+  "t": 330.933,
+  "kind": "pop",
+  "note": "a pile of boxes",
+  "scene": "S09"
+ },
+ {
+  "t": 332.333,
+  "kind": "whoosh",
+  "note": "boxes lift and hover",
+  "scene": "S09"
+ },
+ {
+  "t": 333.233,
+  "kind": "pop",
+  "note": "？",
+  "scene": "S09"
+ },
+ {
+  "t": 335.167,
+  "kind": "strike",
+  "note": "one machine fails",
+  "scene": "S09"
+ },
+ {
+  "t": 335.433,
+  "kind": "whoosh",
+  "note": "its box falls",
+  "scene": "S09"
+ },
+ {
+  "t": 336.5,
+  "kind": "whoosh",
+  "note": "next-episode card wipes in",
+  "scene": "S09"
+ },
+ {
+  "t": 337.1,
+  "kind": "step",
+  "note": "小單 walks toward the next stop",
+  "scene": "S09"
+ },
+ {
+  "t": 339.433,
+  "kind": "step",
+  "note": "a hop toward the next stop",
+  "scene": "S09"
+ }
+]

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>波波線 kit sheet 2 (研發術語, units 3-4)</title>
+<script src="assets/bobo/gsap.min.js"></script>
+<script src="assets/bobo/bobo-core.js"></script>
+<script src="assets/bobo/bobo-art.js"></script>
+<script src="assets/bobo/bobo-cast.js"></script>
+<script src="assets/bobo/bobo-terms.js"></script>
+<link rel="stylesheet" href="assets/bobo/bobo.css" />
+<style>
+@font-face { font-family: "NotoTC"; font-weight: 500; src: url("assets/fonts/NotoTC-Medium.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 700; src: url("assets/fonts/NotoTC-Bold.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 900; src: url("assets/fonts/NotoTC-Black.otf") format("opentype"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #FAFAF7; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #FAFAF7; font-family: "NotoTC", sans-serif; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="28" data-width="1920" data-height="1080" data-fps="30">
+  <div id="k2-card3" data-composition-id="k2-card3" data-composition-src="compositions/k2-card3.html" data-start="0" data-duration="2" data-track-index="1" data-width="1920" data-height="1080" style="z-index: 1"></div>
+  <div id="k2-card4" data-composition-id="k2-card4" data-composition-src="compositions/k2-card4.html" data-start="2" data-duration="2" data-track-index="2" data-width="1920" data-height="1080" style="z-index: 2"></div>
+  <div id="k2-card4b" data-composition-id="k2-card4b" data-composition-src="compositions/k2-card4b.html" data-start="4" data-duration="2" data-track-index="3" data-width="1920" data-height="1080" style="z-index: 3"></div>
+  <div id="k2-unit4" data-composition-id="k2-unit4" data-composition-src="compositions/k2-unit4.html" data-start="6" data-duration="10" data-track-index="4" data-width="1920" data-height="1080" style="z-index: 4"></div>
+  <div id="k2-tiles3" data-composition-id="k2-tiles3" data-composition-src="compositions/k2-tiles3.html" data-start="16" data-duration="2" data-track-index="5" data-width="1920" data-height="1080" style="z-index: 5"></div>
+  <div id="k2-weave" data-composition-id="k2-weave" data-composition-src="compositions/k2-weave.html" data-start="18" data-duration="7" data-track-index="6" data-width="1920" data-height="1080" style="z-index: 6"></div>
+  <div id="k2-fixes" data-composition-id="k2-fixes" data-composition-src="compositions/k2-fixes.html" data-start="25" data-duration="3" data-track-index="7" data-width="1920" data-height="1080" style="z-index: 7"></div>
+
+</div>
+<script>
+  window.__timelines["main"] = gsap.timeline({ paused: true });
+</script>
+</body>
+</html>

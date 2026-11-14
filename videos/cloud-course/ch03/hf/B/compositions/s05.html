@@ -1,0 +1,138 @@
+<template>
+  <style>
+@font-face { font-family: "NotoTC"; font-weight: 500; src: url("assets/fonts/NotoTC-Medium.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 700; src: url("assets/fonts/NotoTC-Bold.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 900; src: url("assets/fonts/NotoTC-Black.otf") format("opentype"); }
+#root { position: absolute; inset: 0; overflow: hidden; background: #FAFAF7; font-family: "NotoTC", sans-serif; color: #111827;
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+
+  </style>
+  <div id="root" data-composition-id="s05" data-width="1920" data-height="1080">
+    <i class="clip beat" id="s05-bt00" data-beat="S05-b01" data-start="0" data-duration="0.5"></i>
+    <i class="clip beat" id="s05-bt01" data-beat="S05-b02" data-start="1.0166666666" data-duration="0.5"></i>
+    <i class="clip beat" id="s05-bt02" data-beat="S05-b03" data-start="3.1833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s05-bt03" data-beat="S05-b04" data-start="4.9166666666" data-duration="0.5"></i>
+    <i class="clip beat" id="s05-bt04" data-beat="S05-b05" data-start="6.1166666666" data-duration="0.5"></i>
+    <i class="clip beat" id="s05-bt05" data-beat="S05-b06" data-start="9.25" data-duration="0.5"></i>
+    <i class="clip beat" id="s05-bt06" data-beat="S05-b07" data-start="10.45" data-duration="0.5"></i>
+    <i class="clip beat" id="s05-bt07" data-beat="S05-b08" data-start="13.1833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s05-bt08" data-beat="S05-b09" data-start="16.1166666666" data-duration="0.5"></i>
+    <i class="clip beat" id="s05-bt09" data-beat="S05-b10" data-start="18.2833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s05-bt10" data-beat="S05-b11" data-start="19.9833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s05-bt11" data-beat="S05-b12" data-start="21.5833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s05-bt12" data-beat="S05-b13" data-start="23.65" data-duration="0.5"></i>
+    <i class="clip beat" id="s05-bt13" data-beat="S05-b14" data-start="24.85" data-duration="0.5"></i>
+    <i class="clip beat" id="s05-bt14" data-beat="S05-b15" data-start="26.85" data-duration="0.5"></i>
+    <i class="clip beat" id="s05-bt15" data-beat="S05-b16" data-start="30.85" data-duration="0.5"></i>
+    <div class="bb-stage" id="s05-stage" style="background: #FAFAF7">
+      <div class="bb-screen" id="s05-screen"><div class="bb-cam" id="s05-cam" data-layout-allow-overflow></div></div>
+    <div class="bb-brand"><img class="bb-brand-logo" src="assets/bobo/vortexcloud-logo.svg" alt="Vortex by VIVOTEK" width="209.32" height="40"></div>
+      <div class="bb-top" id="s05-top"></div>
+      <div class="bb-hud" id="s05-hud"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = Bobo.scene("s05", tl, { dur: 990 });
+      const CUE = {"b01": 2, "b02": 38, "b03": 103, "b04": 155, "b05": 191, "b06": 285, "b07": 321, "b08": 403, "b09": 491, "b10": 556, "b11": 607, "b12": 655, "b13": 717, "b14": 753, "b15": 813, "b16": 933};
+      const P = {"Y": 720, "G": 708, "shelf": [30, 420, 450], "crate": [200, 300], "bin": [200, 250], "t1": 700, "t2": 1190, "bw": 128, "plateDy": 147, "phase2": 2.385, "phone": [1490, 190, 480], "dan": 420, "dan2": 445, "eraser": [540, 470], "lineA": [[675, 390], [675, 310], [1570, 310]], "lineB": [[1165, 390], [1165, 362], [1570, 362]], "notice": [1130, 200], "desk": [40, 896], "board": [1150, 24], "counter": [548, 300], "x2": [460, 784]}, CAM = {"wide": {"cx": 880, "cy": 505, "z": 1.1}, "box1": {"cx": 350, "cy": 545, "z": 1.5}, "shelf": {"cx": 742, "cy": 500, "z": 1.3}, "back": {"cx": 880, "cy": 510, "z": 1.06}, "close6": {"cx": 1440, "cy": 640, "z": 1.9}}, W = {"tz": 60, "yd": 115, "tongzhi": 192, "rq": 468, "huai": 566, "ying": 667, "mei": 693, "ji": 813, "xiu": 909, "huan": 933}, F = {"board": 24, "pressA": 123, "pressB": 253, "hop0": 383, "eraser": 398, "xray": 468, "rub0": 480, "notice": 191, "noticeOut": 275, "pressDel": 699, "pressC": 722, "count1": 729, "count2": 773, "fold": 970, "back0": 575, "back1": 599, "mid0": 598, "mid1": 609, "x1": 560, "x2b": 759, "spawnA": [166, 200, 234, 268, 302, 336, 370, 404, 438, 472, 506, 767, 801, 835, 869, 903, 937], "spawnB": [305, 339, 373, 407, 441, 475, 509, 543, 577, 611, 645, 679, 713, 747, 781, 815, 849, 883, 917], "travel": 25};
+      S.future({"x0": -2600, "y0": -260, "x1": -150, "y1": 1300, "seed": 34, "n": 11}); S.future({"x0": -200, "y0": -260, "x1": 2150, "y1": 1300, "seed": 35, "n": 11});
+      const floor = S.line({pts: [[-30, 720], [1790, 720]], z: 2}); floor.full(0);
+      [[[-1200, 720], [-20, 720]], [[1780, 720], [3000, 720]]].forEach((pts) => { const l = S.line({pts, z: 2}); l.full(0); S.each((f) => { l.el.style.display = f >= F.mid0 && f < F.mid1 ? "none" : ""; }); });
+      S.cam.cut(0, CAM.wide);
+      const ST = GB.stage(S, 0, P), cr = ST.cr, t1 = ST.t1, t2 = ST.t2, bin = ST.bin, ph = ST.ph;
+      const desk = S.ctlDesk({hud: true, x: P.desk[0], y: P.desk[1], buttons: [{text: "啟動"}, {text: "刪除", kind: "outline"}], z: 32});
+      const badge = S.demo();                              // already up (S04's pad flipped it in)
+      const D = S.dan({x: P.dan, y: P.Y - 12, h: 160, pose: "happy", seed: 52});
+      D.walk(-14, -2, {x: P.dan, y: P.Y - 12});            // the run from S04 ends here: it squashes on the stop
+      // a press is the button's squash and its tangerine ring (no finger: a fingertip would cover the button's word)
+      const press = (i, f) => { desk.press(i, f); };
+      // b01 來試試看: the stage is assembled (desk, 示意); the board hangs in from the top
+      const bd = S.board({hud: true, x: P.board[0], y: P.board[1], cols: 7, g: 56, idle: ["Vortex 茶鋪"], z: 30}); bd.in(F.board, "top", {dist: 420});
+      D.look(8, -6, -6).lean(8, -3, 8);
+      // b02 架上是通知服務的映像檔: 小單 looks up at the crate; its plate lands on 通知服務; b03 its label flaps to v1.2 on 一點二
+      D.look(CUE.b02, -9, -8).lean(CUE.b02, -6, 8).pose(CUE.b02, "curious");
+      cr.name(W.tz, "通知服務"); cr.label(W.yd, "v1.2");
+      // b04 啟動 is pressed; a box unfolds out of the crate onto treadmill 1, its plate 容器 1
+      press(0, F.pressA);
+      t1.unfold(CUE.b04, {from: cr}); t1.run(CUE.b04); t1.box.name(CUE.b04 + 7, "容器 1");
+      D.look(CUE.b04 - 24, 9, -3).lean(CUE.b04 - 24, 4, 8).pose(CUE.b04, "happy");
+      // b05 通知開始送出去了: the green line runs from box 1 to the phone; bell tokens ride it; 訂單已收到 at the phone
+      const lnA = S.line({pts: P.lineA, color: "green", z: 3}); lnA.draw(CUE.b04 + 4, CUE.b04 + 20);
+      const fa = GB.flow(S, lnA, {spawns: F.spawnA, travel: F.travel, z: 4});
+      const nt = GB.notice(S, {x: P.notice[0], y: P.notice[1], text: "訂單已收到", z: 9}); nt.in(F.notice, "oversize", {from: 1.3}); nt.out(F.noticeOut, "flip");
+      D.look(CUE.b05 - 6, 9, -7).lean(CUE.b05 - 6, 6, 8);
+      // b06 啟動第二個: pressed again; box 2 on treadmill 2 (plate 容器 2), its own green line to the phone
+      press(0, F.pressB);
+      t2.unfold(CUE.b06, {from: cr}); t2.run(CUE.b06); t2.box.name(CUE.b06 + 7, "容器 2");
+      const lnB = S.line({pts: P.lineB, color: "green", z: 3}); lnB.draw(CUE.b06 + 4, CUE.b06 + 20);
+      const fb = GB.flow(S, lnB, {spawns: F.spawnB, travel: F.travel, z: 4});
+      fa.arrivals.concat(fb.arrivals).forEach((f) => ph.bump(f));
+      // b07 兩個容器一模一樣: in step (same jog phase); ×2 between their plates
+      const x2 = S.flapPlate({x: P.x2[0], y: P.x2[1], text: "×2", texts: ["×1"], kind: "ink", size: 56, z: 9}); x2.in(CUE.b07, "oversize");
+      x2.flap(F.x1, "×1"); x2.flap(F.x2b, "×2");   // one running while box 1 is broken and binned; two again once box 3 runs
+      t1.lampPulse(CUE.b07); t2.lampPulse(CUE.b07);
+      D.look(CUE.b07, 4, -4).lean(CUE.b07, 0, 8);
+      // b08 現在來搞破壞: 小單 hops to box 1 with an eraser held up, mischievous; push to box 1
+      S.cam.move(F.hop0, CUE.b08, CAM.box1);
+      D.pose(F.hop0, "curious").hop(F.hop0, F.hop0 + 12, {x: P.dan2, y: P.Y - 12}, {peak: 46}).look(F.hop0 + 12, 9, -6).lean(F.hop0 + 12, 7, 8);
+      const er = S.eraser({x: P.eraser[0], y: P.eraser[1], size: 120, z: 10}); er.in(F.eraser, "oversize"); er.raise(CUE.b08);
+      // in the first box (its front opens to show what is inside), the eraser rubs and one sheet is struck out in red (b09)
+      t1.xray(F.xray);
+      const ip = t1.box.itemPt(1, F.xray);
+      er.moveTo(F.rub0 - 8, F.rub0, {x: ip.x + 18, y: ip.y - 26, r: -30}, {ease: "inOut2"}); er.rub(F.rub0, CUE.b09);
+      t1.box.strikeItem(CUE.b09, 1);
+      er.moveTo(CUE.b09, CUE.b09 + 7, {x: ip.x + 70, y: ip.y - 96, r: -24}, {ease: "out3"});   // lifts off: the struck file shows
+      D.look(F.xray, 9, -2).pose(CUE.b09, "alarmed").look(CUE.b09, 9, -4);
+      // b10 它壞了 (thoughtful): a hard hit, then the picture goes still: red lamp, belt stopped, line greyed, board 容器 1 故障
+      t1.fail(CUE.b10); lnA.fail(CUE.b10);
+      bd.flip(CUE.b10, ["容器 1 故障"], {hl: [[0, 5], [0, 6]], stagger: 1});
+      er.moveTo(CUE.b10, CUE.b10 + 9, {x: P.dan2 + 80, y: P.G - 22, r: 0}, {ease: "in2"}); er.bump(CUE.b10 + 9);
+      D.lean(CUE.b10, 0, 6).look(CUE.b10, 9, 2);
+      er.out(CUE.b11 + 20, "flip");
+      // b11 可是第二個容器沒事 (curious): the camera pulls back on 可是 and box 2 is there, still running, its lamp pulses;
+      // its tokens never stopped (wide at the group midpoint, so every off-camera piece of line is folded away there)
+      S.cam.move(F.back0, F.back1, CAM.wide);
+      t2.lampPulse(CUE.b11);
+      D.pose(CUE.b11 - 10, "curious").look(CUE.b11 - 8, 9, -4).lean(CUE.b11 - 8, 6, 8);
+      // b12 架上的映像檔也沒事: to the shelf; the padlock and the label pulse, untouched; 小單 relieved
+      S.cam.move(CUE.b12 - 22, CUE.b12, CAM.shelf);
+      S.tween(cr.lockEl, W.ying - 4, W.ying, {scale: 1}, {scale: 1.18}, "power2.out"); S.tween(cr.lockEl, W.ying, W.ying + 10, {scale: 1.18}, {scale: 1}, "power2.inOut");
+      const lab = cr.cellOf().el; S.tween(lab, W.ying + 2, W.ying + 6, {scale: 1}, {scale: 1.14}, "power2.out"); S.tween(lab, W.ying + 6, W.ying + 16, {scale: 1.14}, {scale: 1}, "power2.inOut");
+      D.look(CUE.b12 - 10, -9, -9).lean(CUE.b12 - 10, -6, 8).pose(W.mei, "happy").lean(W.mei, 0, 8);
+      // b13 把壞掉的丟掉: 刪除; box 1 tips back over 小單 into the bin under the shelf (its name hangs on the bin); widen
+      press(1, F.pressDel);
+      bin.take(CUE.b13, t1.box, {dur: 18, arc: 230});
+      S.cam.move(CUE.b13 - 20, CUE.b13, CAM.wide);
+      D.look(CUE.b13 - 14, 6, -10).look(CUE.b13 - 6, -6, -8).look(CUE.b13 + 4, -8, 2);
+      // b14 從映像檔再啟動一個: 啟動; a fresh box unfolds onto treadmill 1 (容器 3), its line back to green, tokens again
+      press(0, F.pressC);
+      const t3 = S.runbox({x: P.t1, y: P.G, bw: P.bw, empty: true, post: false, plateDy: P.plateDy, z: 4, phase: 0.8});
+      t3.belt.hide(); t3.unfold(CUE.b14, {from: cr}); t3.run(CUE.b14); t1.belt.run(CUE.b14); t3.box.name(CUE.b14 + 7, "容器 3");
+      lnA.normal(CUE.b14);
+      D.look(CUE.b14 - 26, 9, -4).pose(CUE.b14, "curious");
+      // b15 幾秒鐘: a counter beside it, from the press: 1 秒, 2 秒, stops at 3 秒 on 幾秒
+      const cnt = S.flapPlate({x: P.counter[0], y: P.counter[1], text: "1 秒", texts: ["2 秒", "3 秒"], kind: "n", size: 72, z: 8});   // board type: a counter
+      cnt.in(F.count1, "oversize"); cnt.flap(F.count2, "2 秒"); cnt.flap(W.ji, "3 秒");
+      D.look(W.ji - 4, 7, 6).pose(W.ji + 8, "happy");
+      // b16 容器壞了不用修，換一個就好 (optimistic): 小單 shakes its head on 不用修; the board flaps 壞了就換; all lamps green; pull back
+      D.pose(W.xiu - 6, "neutral").lean(W.xiu, -6, 4).lean(W.xiu + 6, 6, 4).lean(W.xiu + 12, 0, 4);
+      bd.flip(CUE.b16, ["壞了就換"], {hl: [[0, 1], [0, 2], [0, 3], [0, 4]], align: "center"});
+      t2.lampPulse(CUE.b16); t3.lampPulse(CUE.b16 + 3);
+      D.pose(CUE.b16, "happy").look(CUE.b16, 0, -4).hop(CUE.b16 + 2, CUE.b16 + 14, {x: P.dan2, y: P.Y - 12}, {peak: 40}).look(CUE.b16 + 20, 0, 0);
+      S.cam.move(CUE.b16 - 28, CUE.b16, CAM.back);
+      // pad: the stage folds away (each piece flips back about its top edge, left to right); the floor line and 小單 stay
+      const fo = F.fold;
+      [ST.sh, cr].forEach((h) => h.out(fo + 4, "flip")); bin.out(fo + 6, "flip"); t1.box.out(fo + 6, "flip");
+      t1.belt.out(fo + 8, "flip"); t3.out(fo + 8, "flip"); cnt.out(fo + 9, "flip"); x2.out(fo + 10, "flip"); t2.out(fo + 11, "flip");
+      [lnA, lnB].forEach((l) => Bobo.leave(S, l.el, fo + 13, "mask"));
+      ph.out(fo + 14, "flip");
+      // and the camera moves along the line to where group B's last scene puts its first station (S06 opens there)
+      S.cam.move(fo + 2, S.dur - 1, CAM.close6, {ease: "inOut2"});
+      bd.out(fo + 10, "top", {dist: 420}); desk.out(fo + 12, "bottom", {dist: 300}); badge.out(fo + 14, "left", {dist: 300});
+      S.finish();
+      window.__timelines["s05"] = tl;
+    })();
+  </script>
+</template>

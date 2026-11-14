@@ -35,6 +35,13 @@ NARRATION:
 VISUAL:
 Each service grows a service window (API) with a small rule card: 給我：訂單編號、金額 → 回你：成功／失敗. 訂單 passes a slip through 付款's window and gets a stamped reply; the inside of 付款 stays curtained.
 
+## S04T | 研發術語：API 的總窗口
+EMOTION: warm
+NARRATION:
+先對一下英文：前面說的單體，是 monolith；微服務，是 microservices。講到 API，還有幾個詞常跟著出現。現在最常見的 API 寫法叫 REST：用網址指出你要的東西，再說你是要查、要新增，還是要刪。傳回來的資料，多半是一種叫 JSON 的格式，長得像一張填好的表單，一行一個欄位。外面來的請求，通常會先到一個總窗口，再由它轉給對的服務，這個總窗口叫 API Gateway。同一個服務如果開了好幾份，前面還要有人把請求平均分下去，這個角色叫負載平衡器，英文是 load balancer，AWS 的叫 ELB。這兩個名字，我們真正的產品 Vortex，架構圖上都有。
+VISUAL:
+研發術語 cutaway (added 2026-11-14; TREATMENT.md `## 研發術語`). Bilingual signs for 單體式架構 / Monolith and 微服務 / Microservices; at the service window, chips REST and JSON; one front window for outside requests (API Gateway); a dispatcher dealing requests to three copies of 訂單 (負載平衡器 / Load balancer, tile ELB); both tiles go into the term card. Back to the story.
+
 ## S05 | 要等的，和不用等的
 EMOTION: warm
 PEAK: confident | 需要對方的答案才能繼續的，就要等；只是交代一件事的，可以不用等。 | warm
@@ -58,6 +65,13 @@ NARRATION:
 再來，讓付款恢復正常，換通知服務變慢。這一次，下單照樣三秒成立。訂單服務把通知放進佇列就走了，根本沒有等它。只是佇列裡的訊息越排越長，你手機上的通知，晚了半分鐘才跳出來。慢歸慢，但沒有人被卡住。
 VISUAL:
 Slider on 付款 back to 1 秒; slider on 通知 pushed to slow. Order completes in 3 s (訂單成立). The queue of cups grows longer; the phone's notification banner arrives late with a +30 秒 tag. Nobody is waiting at any window.
+
+## S07T | 研發術語：佇列和它的親戚
+EMOTION: warm
+NARRATION:
+這幾個詞，研發多半直接講英文：要等的叫 sync，不用等的叫 async，逾時就是 timeout。剛才的訊息佇列，英文是 message queue；AWS 上最基本的佇列服務叫 SQS。它還有幾個親戚。SNS 像廣播，一則訊息同時發給所有訂閱的人，這種做法叫 pub-sub；手機上的推播，常常就是它送的。SES 專門寄 Email。Kinesis 接的是源源不絕的資料流，研發會說串流，像一大群設備不停送上來的資料。這些名字，Vortex 的圖上都看得到；圖上還有一個 MQ，也是佇列這一家的。還有上一集提過的 Lambda：有訊息進來，它才醒來跑一小段程式，跑完就收工，連機器都不用自己顧。這種做法，研發叫 serverless。
+VISUAL:
+研發術語 cutaway. Bilingual signs 同步 / Sync, 非同步 / Async, 逾時 / Timeout; the queue of cups gets 訊息佇列 / Message queue and tile SQS; three branch lines: SNS (a loudspeaker, one message to every subscriber, a push banner), SES (an envelope), Kinesis (a ribbon of data from many devices); tile Amazon MQ beside SQS; Lambda as a worker that wakes for a message and goes back to sleep (無伺服器 / Serverless). The tiles fill the term card's 訊息 column. Back to the story.
 
 ## S08 | 拆開的代價
 EMOTION: warm

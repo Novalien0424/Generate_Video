@@ -1,0 +1,42 @@
+<template>
+  <style>
+@font-face { font-family: "NotoTC"; font-weight: 500; src: url("assets/fonts/NotoTC-Medium.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 700; src: url("assets/fonts/NotoTC-Bold.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 900; src: url("assets/fonts/NotoTC-Black.otf") format("opentype"); }
+#root { position: absolute; inset: 0; overflow: hidden; background: #FAFAF7; font-family: "NotoTC", sans-serif; color: #111827;
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+
+  </style>
+  <div id="root" data-composition-id="s03t" data-width="1920" data-height="1080">
+    <i class="clip beat" id="s03t-bt00" data-beat="S03T-b01" data-start="0" data-duration="0.5"></i>
+    <i class="clip beat" id="s03t-bt01" data-beat="S03T-b02" data-start="5.35" data-duration="0.5"></i>
+    <i class="clip beat" id="s03t-bt02" data-beat="S03T-b03" data-start="9.25" data-duration="0.5"></i>
+    <i class="clip beat" id="s03t-bt03" data-beat="S03T-b04" data-start="11.8833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s03t-bt04" data-beat="S03T-b05" data-start="13.75" data-duration="0.5"></i>
+    <i class="clip beat" id="s03t-bt05" data-beat="S03T-b06" data-start="16.2833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s03t-bt06" data-beat="S03T-b07" data-start="17.1833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s03t-bt07" data-beat="S03T-b08" data-start="18.6166666666" data-duration="0.5"></i>
+    <i class="clip beat" id="s03t-bt08" data-beat="S03T-b09" data-start="22.2833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s03t-bt09" data-beat="S03T-b10" data-start="25.0833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s03t-bt10" data-beat="S03T-b11" data-start="25.9833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s03t-bt11" data-beat="S03T-b12" data-start="29.4833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s03t-bt12" data-beat="S03T-b13" data-start="31.75" data-duration="0.5"></i>
+    <i class="clip beat" id="s03t-bt13" data-beat="S03T-b14" data-start="33.4833333333" data-duration="0.5"></i>
+    <div class="bb-stage" id="s03t-stage" style="background: #FAFAF7">
+      <div class="bb-screen" id="s03t-screen"><div class="bb-cam" id="s03t-cam" data-layout-allow-overflow></div></div>
+    <div class="bb-brand"><img class="bb-brand-logo" src="assets/bobo/vortexcloud-logo.svg" alt="Vortex by VIVOTEK" width="209.32" height="40"></div>
+      <div class="bb-top" id="s03t-top"></div>
+      <div class="bb-hud" id="s03t-hud"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = Bobo.scene("s03t", tl, { dur: 1035 });
+      const CUE = {"b01": 2, "b02": 168, "b03": 285, "b04": 364, "b05": 420, "b06": 496, "b07": 523, "b08": 566, "b09": 676, "b10": 760, "b11": 787, "b12": 892, "b13": 960, "b14": 1012};
+      S.t1Scene(CUE, {"open": 9, "walk0": 0, "walk1": 62, "lookUp": 80, "nodePop": 108, "post0": 112, "post1": 122, "hop0": 124, "hop1": 138, "toss0": 131, "plant": 141, "push0": 142, "flip": 168, "fe": 187, "cam2a": 236, "cam2b": 272, "page": 285, "penStop": 321, "penLift": 330, "skel": 364, "label": 372, "lean": 420, "react": 480, "vue": 496, "angular": 523, "b08": 566, "ios": 604, "android": 628, "vp": 676, "vortex": 710, "t1": 760, "t2": 787, "cap": 803, "suoyi": 848, "bub": 892, "light": 898, "tie0": 896, "tie1": 908, "b13": 960, "lit": 968, "pull0": 942, "pull1": 964, "blink": 1004, "close": 1034, "closeStart": 1026});
+      S.finish();
+      window.__timelines["s03t"] = tl;
+    })();
+  </script>
+</template>

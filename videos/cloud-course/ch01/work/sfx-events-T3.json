@@ -1,0 +1,278 @@
+[
+ {
+  "t": 403.167,
+  "kind": "flap",
+  "note": "flap wipe opens onto the schematic (story frame → 研發術語)",
+  "scene": "S09T"
+ },
+ {
+  "t": 403.633,
+  "kind": "slide",
+  "note": "tag 研發術語 slides in",
+  "scene": "S09T"
+ },
+ {
+  "t": 404.833,
+  "kind": "pop",
+  "note": "小單 (the 請求 parcel) hops at the phone end",
+  "scene": "S09T"
+ },
+ {
+  "t": 406.233,
+  "kind": "flap",
+  "note": "sign 請求 / Request flips down; camera pushes to the phone end",
+  "scene": "S09T"
+ },
+ {
+  "t": 407.333,
+  "kind": "pop",
+  "note": "小單 bounces as 'request' is said",
+  "scene": "S09T"
+ },
+ {
+  "t": 408.233,
+  "kind": "slide",
+  "note": "an arrow runs back along the return track to the phone",
+  "scene": "S09T"
+ },
+ {
+  "t": 409.1,
+  "kind": "flap",
+  "note": "sign 回覆 / Response flips down",
+  "scene": "S09T"
+ },
+ {
+  "t": 410.4,
+  "kind": "whoosh",
+  "note": "both lines pulse along their length; 小單 unwraps; camera pulls back",
+  "scene": "S09T"
+ },
+ {
+  "t": 414.067,
+  "kind": "chime",
+  "note": "the photo line lights, the order line dims; camera rises to it",
+  "scene": "S09T"
+ },
+ {
+  "t": 414.633,
+  "kind": "chime",
+  "note": "new stop pops on the photo line",
+  "scene": "S09T"
+ },
+ {
+  "t": 415.433,
+  "kind": "flap",
+  "note": "its sign flips: CDN / 內容傳遞網路",
+  "scene": "S09T"
+ },
+ {
+  "t": 417.6,
+  "kind": "pop",
+  "note": "depot 1 pops on the photo line",
+  "scene": "S09T"
+ },
+ {
+  "t": 417.733,
+  "kind": "pop",
+  "note": "depot 2",
+  "scene": "S09T"
+ },
+ {
+  "t": 417.867,
+  "kind": "pop",
+  "note": "depot 3, beside the phone",
+  "scene": "S09T"
+ },
+ {
+  "t": 418.067,
+  "kind": "whoosh",
+  "note": "the tea photo copies itself out along the line to the depots",
+  "scene": "S09T"
+ },
+ {
+  "t": 421.6,
+  "kind": "confirm",
+  "note": "the menu photos fill at once from the nearest depot",
+  "scene": "S09T"
+ },
+ {
+  "t": 424.8,
+  "kind": "tap",
+  "note": "AWS tile CloudFront (CDN) snaps in beside the CDN stop",
+  "scene": "S09T"
+ },
+ {
+  "t": 425.8,
+  "kind": "slide",
+  "note": "two marked parcels slide out of the phone; camera pans to the door",
+  "scene": "S09T"
+ },
+ {
+  "t": 427.833,
+  "kind": "stamp",
+  "note": "the firewall gate drops across the line in front of 後端",
+  "scene": "S09T"
+ },
+ {
+  "t": 428.1,
+  "kind": "flap",
+  "note": "gate sign 防火牆 / Firewall",
+  "scene": "S09T"
+ },
+ {
+  "t": 429.267,
+  "kind": "delay",
+  "note": "parcel 1 (red cross) bounces off the gate",
+  "scene": "S09T"
+ },
+ {
+  "t": 429.733,
+  "kind": "delay",
+  "note": "parcel 2 bounces off the gate",
+  "scene": "S09T"
+ },
+ {
+  "t": 430.2,
+  "kind": "slide",
+  "note": "the gate lifts; 小單 walks through",
+  "scene": "S09T"
+ },
+ {
+  "t": 431.867,
+  "kind": "slide",
+  "note": "the gate drops back",
+  "scene": "S09T"
+ },
+ {
+  "t": 433.033,
+  "kind": "tap",
+  "note": "AWS tile WAF (防火牆) lands on the gate",
+  "scene": "S09T"
+ },
+ {
+  "t": 433.3,
+  "kind": "slide",
+  "note": "Vortex 參考 mark beside it",
+  "scene": "S09T"
+ },
+ {
+  "t": 434.333,
+  "kind": "write",
+  "note": "the sign's second line retypes to Web Application Firewall",
+  "scene": "S09T"
+ },
+ {
+  "t": 437.6,
+  "kind": "pop",
+  "note": "a login booth pops just inside the gate; camera pushes in",
+  "scene": "S09T"
+ },
+ {
+  "t": 438.8,
+  "kind": "flap",
+  "note": "booth sign 登入 / 身分驗證 Authentication",
+  "scene": "S09T"
+ },
+ {
+  "t": 441.533,
+  "kind": "step",
+  "note": "step badge ② drops on the booth",
+  "scene": "S09T"
+ },
+ {
+  "t": 442.0,
+  "kind": "pop",
+  "note": "the booth asks 你是誰？ (typed)",
+  "scene": "S09T"
+ },
+ {
+  "t": 442.3,
+  "kind": "tap",
+  "note": "小單 holds up its pass",
+  "scene": "S09T"
+ },
+ {
+  "t": 443.767,
+  "kind": "slide",
+  "note": "the pass goes into the booth",
+  "scene": "S09T"
+ },
+ {
+  "t": 445.333,
+  "kind": "stamp",
+  "note": "… and comes back stamped",
+  "scene": "S09T"
+ },
+ {
+  "t": 446.333,
+  "kind": "slide",
+  "note": "Vortex 參考 plate slides in",
+  "scene": "S09T"
+ },
+ {
+  "t": 447.5,
+  "kind": "tap",
+  "note": "AWS tile Cognito lands on the booth",
+  "scene": "S09T"
+ },
+ {
+  "t": 448.533,
+  "kind": "whoosh",
+  "note": "camera pulls back: the map and the card",
+  "scene": "S09T"
+ },
+ {
+  "t": 449.0,
+  "kind": "whoosh",
+  "note": "小單 leaps down beside the card",
+  "scene": "S09T"
+ },
+ {
+  "t": 449.267,
+  "kind": "flap",
+  "note": "tile 1 of 10 settles into its slot",
+  "scene": "S09T"
+ },
+ {
+  "t": 449.567,
+  "kind": "flap",
+  "note": "tile 4 of 10 settles into its slot",
+  "scene": "S09T"
+ },
+ {
+  "t": 449.867,
+  "kind": "flap",
+  "note": "tile 7 of 10 settles into its slot",
+  "scene": "S09T"
+ },
+ {
+  "t": 450.167,
+  "kind": "confirm",
+  "note": "the last tile (Cognito) lands; camera settles on the card",
+  "scene": "S09T"
+ },
+ {
+  "t": 451.833,
+  "kind": "flap",
+  "note": "title plate 簡化的雲端架構圖 flips down",
+  "scene": "S09T"
+ },
+ {
+  "t": 453.9,
+  "kind": "tick",
+  "note": "the empty slots pulse",
+  "scene": "S09T"
+ },
+ {
+  "t": 454.133,
+  "kind": "pop",
+  "note": "tag 第 2 集 swings onto the 訊息 column",
+  "scene": "S09T"
+ },
+ {
+  "t": 457.433,
+  "kind": "flap",
+  "note": "flap wipe closes onto the story's next frame",
+  "scene": "S09T"
+ }
+]

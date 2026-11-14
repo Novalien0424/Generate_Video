@@ -1,0 +1,30 @@
+{
+ "note": "S03's last frame (group frame 3073): the Parameter Store tile over a rack of setting cards (4 x 3, every slot filled), the small Vortex 參考 mark to the tile's right, no 研發術語 tag. Group B opens with a hard cut (storyboard S04 transition_in), so nothing here has to be matched pixel for pixel; the rack's screen box is given in case B wants to cut to the same rack. Rack: shared props S.cardRack({cols: 4, rows: 3}) default cells (96 x 62, gap 16, pad 22), 476 x 262 px at world scale, seen at camera zoom 1.6; 小單 stands right of the rack on its line (which runs under the rack and down off the bottom edge), looking up at the tile.",
+ "S03_last_frame": {
+  "rack_world_top_left": {
+   "x": 2662,
+   "y": -330
+  },
+  "rack_world_size": [
+   476,
+   262
+  ],
+  "camera_zoom": 1.6,
+  "rack_screen_box_approx": {
+   "x0": 446,
+   "y0": 393,
+   "x1": 1208,
+   "y1": 812
+  },
+  "tile_screen_box_approx": {
+   "x0": 330,
+   "y0": 130,
+   "x1": 1325,
+   "y1": 338
+  },
+  "dan_feet_screen_approx": {
+   "x": 1352,
+   "y": 854
+  }
+ }
+}

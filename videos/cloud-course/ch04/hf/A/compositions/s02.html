@@ -1,0 +1,182 @@
+<template>
+  <style>
+@font-face { font-family: "NotoTC"; font-weight: 500; src: url("assets/fonts/NotoTC-Medium.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 700; src: url("assets/fonts/NotoTC-Bold.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 900; src: url("assets/fonts/NotoTC-Black.otf") format("opentype"); }
+#root { position: absolute; inset: 0; overflow: hidden; background: #FAFAF7; font-family: "NotoTC", sans-serif; color: #111827;
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1920" data-height="1080">
+    <i class="clip beat" id="s02-bt00" data-beat="S02-b01" data-start="2.15" data-duration="0.5"></i>
+    <i class="clip beat" id="s02-bt01" data-beat="S02-b02" data-start="3.9833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s02-bt02" data-beat="S02-b03" data-start="7.0833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s02-bt03" data-beat="S02-b04" data-start="11.0833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s02-bt04" data-beat="S02-b05" data-start="13.25" data-duration="0.5"></i>
+    <i class="clip beat" id="s02-bt05" data-beat="S02-b06" data-start="15.4166666666" data-duration="0.5"></i>
+    <i class="clip beat" id="s02-bt06" data-beat="S02-b07" data-start="16.85" data-duration="0.5"></i>
+    <i class="clip beat" id="s02-bt07" data-beat="S02-b08" data-start="20.7833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s02-bt08" data-beat="S02-b09" data-start="23.25" data-duration="0.5"></i>
+    <i class="clip beat" id="s02-bt09" data-beat="S02-b10" data-start="24.65" data-duration="0.5"></i>
+    <i class="clip beat" id="s02-bt10" data-beat="S02-b11" data-start="27.35" data-duration="0.5"></i>
+    <i class="clip beat" id="s02-bt11" data-beat="S02-b12" data-start="29.25" data-duration="0.5"></i>
+    <i class="clip beat" id="s02-bt12" data-beat="S02-b13" data-start="31.9833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s02-bt13" data-beat="S02-b14" data-start="34.7833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s02-bt14" data-beat="S02-b15" data-start="40.05" data-duration="0.5"></i>
+    <div class="bb-stage" id="s02-stage" style="background: #FAFAF7">
+      <div class="bb-screen" id="s02-screen"><div class="bb-cam" id="s02-cam" data-layout-allow-overflow></div></div>
+    <div class="bb-brand"><img class="bb-brand-logo" src="assets/bobo/vortexcloud-logo.svg" alt="Vortex by VIVOTEK" width="209.32" height="40"></div>
+      <div class="bb-top" id="s02-top"></div>
+      <div class="bb-hud" id="s02-hud"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = Bobo.scene("s02", tl, { dur: 1347 });
+      const CUE = {"b01": 72, "b02": 127, "b03": 220, "b04": 340, "b05": 405, "b06": 470, "b07": 513, "b08": 631, "b09": 705, "b10": 747, "b11": 828, "b12": 885, "b13": 967, "b14": 1051, "b15": 1209};
+      const GEO = {"NET": {"x0": -1700, "y0": -1100, "x1": 4600, "y1": 1900, "seed": 367, "n": 36}, "PH1": {"x": 60, "y": 150, "h": 780}, "LAP": {"x": 1200, "y": 960, "w": 1000}, "BW1": 124, "NS1": 44, "BOX1": [["菜單", 860, 580, "menu"], ["訂單", 1025, 750, "spike"], ["付款", 1190, 580, "till"], ["通知", 1355, 750, "bell"], ["資料庫", 1520, 580, "ledger"]], "L1Y": 800, "DAN1": {"x0": 380, "x1": 915, "y": 790, "h": 124}, "BOARD1": {"x": 932, "y": 36, "g": 60}, "Q1": {"x": 1190, "y": 300}, "CAM1": {"A": {"cx": 960, "cy": 540, "z": 1}, "A2": {"cx": 984, "cy": 540, "z": 1}, "B": {"cx": 880, "cy": 500, "z": 1.15}, "C": {"cx": 985, "cy": 530, "z": 1}, "D": {"cx": 1050, "cy": 640, "z": 1.6}}, "TITLE": {"ep": "第 4 集", "lines": ["多個服務如何", "共同運作？"], "course": "雲端產品是怎麼跑起來的", "lineY": 800, "headY": 120, "titleY": 330, "size": 168, "hold": true}, "LY": 700, "FOOT": 690, "LW": 20, "LX0": -135, "LX1": 4600, "LGX": 2300, "LBX": 1700, "ORD": 520, "P1": 1220, "P2": 1680, "BW": 120, "NS": 52, "PDY": 34, "AS": 52, "DAN2X": 395, "DAN2END": 1560, "GAP": {"x": 870, "y": 560}, "SIGNIP": {"x": 419, "y": 278}, "BIN": {"x": 1450, "y": 1100, "w": 260}, "LOT": {"x": 1220, "y": 690, "w": 140, "h": 172}, "NOTE": {"x": 900, "y": 470, "size": 48}, "SAY": {"x": 380, "y": 290}, "DIR": {"x": 810, "y": -260, "g": 52}, "ASKF": {"x": 520, "y": 440}, "REPT": {"x": 1680, "y": 440}, "SIGN2": {"x": 1300, "y": 160}, "NET2": {"x": 1650, "y": -40, "w": 700}, "LV": [[1560, 700], [1560, 230], [1520, 230]], "PLATY": 230, "PLX": [700, 2500], "DAN2TOP": 1520, "DNSLINK": [[1395, 20], [1644, 20]], "DNSG": {"x": 1560, "y": -400}, "LFAR": [200, 2040], "DAN2WALK": 1300, "P2RUN": 360, "END02": 1346, "PH": {"ord": 0.0, "p1": 1.7, "p2": 3.1}, "CAM2": {"C0": {"cx": 825, "cy": 483, "z": 1.2}, "C1": {"cx": 862, "cy": 540, "z": 1.4}, "C3": {"cx": 470, "cy": 505, "z": 1.65}, "C4": {"cx": 1450, "cy": 760, "z": 1.45}, "C6": {"cx": 580, "cy": 560, "z": 1.7}, "C7": {"cx": 1475, "cy": 760, "z": 1.4}, "WA": {"cx": 1110, "cy": 205.5, "z": 1.05}, "F": {"cx": 1580, "cy": -100, "z": 1.14}, "D2": {"cx": 1604, "cy": -96, "z": 1.14}}, "XB": 2900, "ZL": {"x": 2060, "y": 180, "w": 520, "h": 640}, "ZR": {"x": 3220, "y": 180, "w": 520, "h": 640}, "ZLBOX": {"x": 2130, "y": 780}, "ZRBOX": {"x": 3290, "y": 780}, "ZLLINE": [[2130, 660], [2130, 522]], "ZRLINE": [[3290, 660], [3290, 476], [3424, 476]], "STACK": [[-270, 650], [-90, 650], [110, 650], [290, 650], [-195, 500], [5, 500], [205, 500]], "RACK": {"x": 2662, "y": -330}, "LU": [[3170, 700], [3170, -36], [3300, -36]], "LP": [[3170, -36], [2300, -36]], "DAN3END": 3228, "CAM3": {"B1": {"cx": 2780, "cy": 560, "z": 1.25}, "BW": {"cx": 2900, "cy": 480, "z": 1.06}, "P": {"cx": 2900, "cy": 540, "z": 1.85}, "ZLF": {"cx": 2540, "cy": 615, "z": 1.42}, "ZRF": {"cx": 3440, "cy": 615, "z": 1.42}}};
+      const T = {"ord": 3, "hu": 26, "fu": 39, "yi": 187, "P": 250, "hao": 403, "rename": 631, "gao": 775, "xian": 792, "fwts": 854, "s": 885, "D": 1000, "lian": 1077, "bei": 1108, "cha": 1123, "V": 1159, "R": 1257, "ipEnd": 250, "sdEnd": 909, "take": 340, "unfold": 360, "hop": [474, 488], "dash": [494, 510], "back": [588, 626], "pan10": [750, 778], "ride": [826, 854], "up": [935, 962], "walk": [1136, 1156], "back2": [1166, 1190], "unlink": [1192, 1202]};
+
+      const G = GEO, CM = G.CAM2;
+      S.cam.cut(0, CM.C0);
+      S.future(G.NET);
+      // the line-and-boxes world sits in one plain wrapper (no stacking context), hidden only while the camera is on the
+      // directory alone and it is wholly off camera (that is the group's midpoint, sampled by --frame-check)
+      const W2s = Bobo.mk("div", "bb-abs", S.world, {left: "0px", top: "0px"});
+      const O = GA4.open02(S, G, W2s, 0), L = O.L, ord = O.ord, p1 = O.p1, dan = O.dan;
+      // frame 0–28: the title card's line beyond 訂單 retracts into the box; under it the faint future line: not linked yet
+      S.tween(L.LB.el, 4, 28, {clipPath: "inset(-60px 0px -60px 0px)"}, {clipPath: "inset(-60px " + (G.LX1 - G.ORD + 60) + "px -60px 0px)"}, "power2.inOut");
+      S.cam.move(12, CUE.b01, CM.C1);
+      ord.lampPulse(T.ord + 2); dan.look(T.hu, 8, -3, 6); p1.lampPulse(T.fu);
+
+      // b01 在哪裡？ lands in the gap from oversize
+      const wq = S.label({text: "在哪裡？", size: 64, x: G.GAP.x, y: G.GAP.y, anchor: "center", z: 9}).in(CUE.b01, "oversize");
+      GA4.wobble(S, wq.el, CUE.b01, 4);
+      wq.out(CUE.b02 - 6, "top", {dist: 900});
+      // b02 an address plate flips down onto each box; 小單 looks up at them and gives a little hop on 一串數字
+      ord.addr(CUE.b02, "10.0.0.12");
+      p1.addr(CUE.b02 + 9, "10.0.0.27");
+      dan.look(CUE.b02 - 4, 4, -9, 6).hop(T.yi, T.yi + 12, {x: G.DAN2X, y: G.FOOT}, {peak: 36});
+      // b03 研發術語 slides in; push to 訂單's plate; the small sign 位址 lands over it and takes its second line IP on the word
+      const tag = S.termTag({z: 50});
+      tag.in(CUE.b03);
+      S.cam.move(CUE.b03 - 28, CUE.b03, CM.C3);
+      const sg = S.termSign({zh: "位址", en: "IP", size: 64, state: "one", x: G.SIGNIP.x, y: G.SIGNIP.y, z: 9}).in(CUE.b03, "flip").second(T.ipEnd);
+      dan.look(CUE.b03, 3, -10, 6).pose(T.ipEnd + 2, "happy");
+      sg.out(T.ipEnd + 50, "flip");
+
+      // b04 to 付款: a bin rolls in, the box tips into it (its name re-hung on the bin), a dotted lot is left where it stood,
+      // and a new 付款 unfolds at another place, still wearing the old number
+      S.cam.move(T.ipEnd + 50, CUE.b04 - 8, CM.C4);
+      const bin = GA4.bin(S, G); bin.in(CUE.b04 - 26, "right");
+      bin.take(CUE.b04, p1, {plateSize: 52});
+      bin.hide(CUE.b10 + 1); p1.hide(CUE.b10 + 1);   // off camera from the widen on: out of S02's world (S03 rebuilds it without them)
+      const lot = GA4.lot(S, G, W2s); lot.hide(); lot.show(CUE.b04 + 2); lot.draw(CUE.b04 + 14);
+      const p2 = GA4.pay(S, G, G.P2, {hidden: true, running: false, lamp: "off", addr: "10.0.0.27", phase: G.PH.p2, parent: W2s});
+      p2.unfold(T.unfold); p2.run(T.unfold);
+      dan.pose(CUE.b04, "curious");
+      // b05 its plate flaps 10.0.0.27 → 10.0.0.41 (large in frame)
+      p2.addr(CUE.b05, "10.0.0.41"); p2.lampPulse(CUE.b05 + 2);
+
+      // b06 to 訂單: it holds a note and the number is typed onto it
+      S.cam.move(CUE.b06 - 38, CUE.b06 - 6, CM.C6);
+      const note = GA4.note(S, G, W2s); note.in(CUE.b06 - 20, "flip"); note.type(0, CUE.b06 - 16, CUE.b06);
+      dan.pose(CUE.b06 - 10, "curious").look(CUE.b06 - 10, 9, -5, 6);
+      // b07 PEAK (playful): 小單 hops over 訂單, takes the note and dashes to 10.0.0.27 — an empty lot. Red strike on the note
+      dan.pose(T.hop[0], "neutral").hop(T.hop[0], T.hop[1], {x: G.NOTE.x, y: G.FOOT}, {peak: 230});
+      note.moveTo(T.hop[1] - 2, T.hop[1] + 6, {x: G.NOTE.x, y: G.FOOT - 150 - 66}, {arc: 30});
+      note.follow(T.hop[1] + 6, T.back[1], dan, {dx: 0, dy: -216});
+      dan.walk(T.dash[0], T.dash[1], {x: G.P1, y: G.FOOT});
+      S.cam.move(T.dash[0] - 10, T.dash[1] + 2, CM.C7);
+      const sk = S.strike({x0: 34, y0: 20 + note.ch * 0.72, x1: 6 + note.cw, y1: 20 + note.ch * 0.3, w: 11, parent: note.body, z: 5});
+      sk.hit(CUE.b07);
+      dan.pose(CUE.b07, "alarmed").lean(CUE.b07, -7, 4);
+      // the beat: it peers into the lot, looks left, looks right (the new 付款 jogs happily at .41), then stares at us
+      dan.lean(CUE.b07 + 10, 14, 8).look(CUE.b07 + 10, 1, 9, 6).look(CUE.b07 + 24, -9, 0, 5).lean(CUE.b07 + 24, -4, 6);
+      dan.look(CUE.b07 + 36, 10, -3, 5).lean(CUE.b07 + 36, 6, 6);
+      p2.lampPulse(CUE.b07 + 40);
+      dan.pose(CUE.b07 + 48, "waiting").look(CUE.b07 + 48, 0, 0, 6).lean(CUE.b07 + 48, 0, 8);
+      dan.pose(T.back[0] - 2, "neutral").walk(T.back[0], T.back[1], {x: G.NOTE.x, y: G.FOOT});   // back under the note's place
+      // b08 back at 訂單: the note is rewritten — 付款
+      S.cam.move(T.back[0], T.back[1] + 2, CM.C6);
+      S.set(sk.el, CUE.b08 - 14, {opacity: 0});
+      note.retype(0, CUE.b08 - 14, CUE.b08, "付款");
+      note.moveTo(T.back[1] + 1, T.back[1] + 14, {x: G.NOTE.x, y: G.NOTE.y}, {ease: "inOut2", arc: 20});
+      dan.pose(CUE.b08, "happy").look(CUE.b08, 8, -5, 6);
+      dan.blink(CUE.b08 + 34); dan.pose(CUE.b08 + 50, "neutral"); ord.lampPulse(CUE.b08 + 60);
+      // b09 a speech mark from 訂單 drops in from the top edge: 我要找付款 (held still and in frame for 1.5 s)
+      const say = S.speech({text: "我要找付款", x: G.SAY.x, y: G.SAY.y, side: "bottom", at: 0.3, size: 48, z: 10});
+      say.in(CUE.b09, "top", {dist: 900}); ord.bump(CUE.b09 + 1);
+      dan.look(CUE.b09, -3, -9, 6);
+
+      // b10 up to the directory (it drops in as the camera arrives) and its rows flip in: one framing holds the board (rows at
+      // 55 px), 訂單 with its note, 小單 and 付款, every plate whole (the name plates wholly below the frame). 訂單's request
+      // arrives, the 付款 row lights on 現在的位址, the answer goes on to 付款, and 小單 lays the line from 訂單 to 付款
+      S.cam.move(T.pan10[0], T.pan10[1], CM.WA, {blur: true});
+      say.hide(T.pan10[1] + 2);   // off camera by then
+      S.set(L.far, T.pan10[1] + 1, {opacity: 0}); S.set(L.far, CUE.b13 - 31, {opacity: 1});   // the lines' far ends, off camera here
+      const D = GA4.dir(S, G, {filled: false});
+      D.in(T.pan10[1], "top"); D.fill(T.pan10[1] + 2, {stagger: 2});
+      const ask = D.ask(T.xian, G.ASKF, 0);
+      dan.look(T.xian - 10, 4, -10, 6);
+      // once the row has answered, the request line withdraws into the board (from 訂單's end)
+      S.tween(ask, T.xian + 7, T.xian + 14, {clipPath: "inset(0px 0px 0px 0px)"}, {clipPath: "inset(0px 0px 100% 0px)"}, "power3.in");
+      S.set(ask, T.xian + 14, {opacity: 0});
+      D.light(T.xian + 4, 0);
+      dan.pose(T.xian + 6, "happy");
+      D.reply(T.ride[0] - 4, 0, G.REPT);
+      const LC = GA4.lineC(S, G, W2s);
+      LC.draw(T.ride[0] - 6, T.ride[0], {s0: 0, s1: G.NOTE.x - G.ORD});
+      dan.pose(T.ride[0] - 4, "neutral").ride(T.ride[0], T.ride[1], LC, G.NOTE.x - G.ORD, G.DAN2END - G.ORD, {lay: true});
+      LC.draw(T.ride[1], T.ride[1] + 4, {s0: G.DAN2END - G.ORD, s1: LC.L});
+      dan.pose(T.ride[1] + 2, "happy"); p2.lampPulse(T.ride[1] + 4);
+      // b11–b12 the sign over the scene: a blank plate drops in on the cue, flips to 服務探索 on its word, then
+      // types its second line Service discovery across the spoken word
+      const sg2 = S.termSign({zh: "服務探索", en: "Service discovery", size: 64, state: "blank", hud: true, x: G.SIGN2.x, y: G.SIGN2.y, z: 9});
+      sg2.in(CUE.b11, "flip"); sg2.flip(T.fwts, "one"); sg2.second(T.sdEnd);
+      sg2.out(T.sdEnd + 50, "flip");
+
+      // b13 小單 rides a branch up from 付款 to a platform between the board and the space beside it (the camera rises with it);
+      // the tea shop's board takes its title on DNS — DNS / 網域名稱系統 — and 小單 looks up at it
+      const B2 = GA4.lines2b(S, G, W2s);
+      dan.pose(T.up[0] - 2, "neutral").ride(T.up[0], T.up[1], B2.LV, 0, B2.LV.L, {lay: true});
+      B2.LPL.draw(T.up[1], T.up[1] + 14); B2.LPR.draw(T.up[1], T.up[1] + 14);
+      S.cam.move(CUE.b13 - 30, CUE.b13, CM.F);
+      dan.pose(T.up[1] + 4, "curious").look(T.up[1] + 4, -8, -9, 6);
+      D.title(T.D);
+      dan.pose(T.D + 4, "happy").lean(T.D + 4, -5, 8);
+      // b14 a second, separate example beside it, for any website: a web lookup slides in; its address bar types
+      // www.example.com and its answer cell flips 203.0.113.10 on 連到; 小單 turns to it, then glances back and forth
+      const NP = GA4.netPlate(S, G, W2s).in(CUE.b14, "right");
+      NP.bar.type(CUE.b14 + 2, CUE.b14 + 22);
+      dan.pose(CUE.b14 - 6, "curious").look(CUE.b14 - 6, 9, -6, 6).lean(CUE.b14 - 4, 5, 8);
+      NP.answer(T.lian + 3);
+      dan.pose(T.lian + 5, "happy");
+      dan.look(T.cha - 4, -8, -8, 5).look(T.cha + 6, 8, -8, 5);
+      Bobo.handle(S, D.titleEl).pulse(T.cha, {s: 1.06}); NP.pulse(T.cha + 8, {s: 1.03});
+      // 查的也是它: a dotted link draws between the two DNS lookups (the same kind of directory); 小單 walks along the platform
+      // to under the tea shop's board, looks up at it, and walks back on 「Vortex 的架構圖上」 to stand under the internet's lookup
+      const link = GA4.dnsLink(S, G, W2s); link.ptr.draw(T.cha - 6, T.cha + 10); link.retract(T.unlink[0], T.unlink[1]);
+      dan.pose(T.walk[0] - 2, "neutral").walk(T.walk[0], T.walk[1], {x: G.DAN2WALK, y: G.PLATY - G.LW / 2});
+      dan.pose(T.walk[1] + 2, "curious").look(T.walk[1] + 2, -6, -10, 6);
+      dan.blink(T.V + 2); dan.pose(T.back2[0] - 2, "neutral").walk(T.back2[0], T.back2[1], {x: G.DAN2TOP, y: G.PLATY - G.LW / 2});
+      dan.look(T.back2[1] + 2, 8, -8, 6);
+      // b15 lead-in on 負責 DNS 的服務: in clear space above and between the two lookups, docked on neither, the row label
+      // DNS 服務 lands and an empty slot outline pulses under it; Route 53 lands in it on its word and the Vortex 參考 plate
+      // beside it: the service that does this job on the Vortex diagram. 小單 looks up, then hops; the tag leaves
+      const lab = GA4.dnsLabel(S, G, W2s).in(CUE.b15, "mask");
+      const slot = GA4.slotR53(S, G, W2s); slot.hide(); slot.show(CUE.b15); slot.draw(CUE.b15 + 12);
+      slot.pulse(CUE.b15 + 26, {s: 1.05}); slot.pulse(CUE.b15 + 40, {s: 1.05}); slot.hide(T.R);
+      dan.pose(CUE.b15, "curious").look(CUE.b15, 2, -10, 6);
+      GA4.tile(S, G, W2s).snap(T.R, {from: "top", dist: 520});
+      dan.pose(T.R + 2, "happy").lean(T.R + 2, 0, 6).hop(T.R + 4, T.R + 16, {x: G.DAN2TOP, y: G.PLATY - G.LW / 2}, {peak: 30});   // upright: S03 starts from it
+      GA4.vplate(S, G, W2s).in(T.R + 15, "right");
+      // the pad holds Route 53 and the plate (no new read): only a slow drift of the camera, ending on the last frame
+      S.cam.move(T.R + 30, S.dur - 1, CM.D2, {ease: "inOut2"});
+      tag.out(S.dur - 15);
+      S.finish();
+      window.__timelines["s02"] = tl;
+    })();
+  </script>
+</template>

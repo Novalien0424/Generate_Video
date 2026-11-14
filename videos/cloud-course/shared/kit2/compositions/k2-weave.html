@@ -1,0 +1,46 @@
+<template>
+  <style>
+@font-face { font-family: "NotoTC"; font-weight: 500; src: url("assets/fonts/NotoTC-Medium.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 700; src: url("assets/fonts/NotoTC-Bold.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 900; src: url("assets/fonts/NotoTC-Black.otf") format("opentype"); }
+#root { position: absolute; inset: 0; overflow: hidden; background: #FAFAF7; font-family: "NotoTC", sans-serif; color: #111827;
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+
+  </style>
+  <div id="root" data-composition-id="k2-weave" data-width="1920" data-height="1080">
+    <i class="clip beat" id="k2-weave-bt00" data-beat="weave-tag" data-start="0.55" data-duration="0.5"></i>
+    <i class="clip beat" id="k2-weave-bt01" data-beat="weave-sign" data-start="1.35" data-duration="0.5"></i>
+    <i class="clip beat" id="k2-weave-bt02" data-beat="weave-chips" data-start="2.8833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="k2-weave-bt03" data-beat="weave-out" data-start="3.75" data-duration="0.5"></i>
+    <i class="clip beat" id="k2-weave-bt04" data-beat="weave-tile" data-start="5.75" data-duration="0.5"></i>
+    <i class="clip beat" id="k2-weave-bt05" data-beat="weave-end" data-start="6.55" data-duration="0.5"></i>
+    <div class="bb-stage" id="k2-weave-stage" style="background: #FAFAF7">
+      <div class="bb-screen" id="k2-weave-screen"><div class="bb-cam" id="k2-weave-cam" data-layout-allow-overflow></div></div>
+    <div class="bb-brand"><img class="bb-brand-logo" src="assets/bobo/vortexcloud-logo.svg" alt="Vortex by VIVOTEK" width="209.32" height="40"></div>
+      <div class="bb-top" id="k2-weave-top"></div>
+      <div class="bb-hud" id="k2-weave-hud"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = Bobo.scene("k2-weave", tl, { dur: 210 });
+      const CUE = {};
+      S.future({x0: -200, y0: -100, x1: 2100, y1: 1200, seed: 41, n: 7});
+      S.line({pts: [[-40, 760], [1960, 760]]}).full(1);
+      const st = S.station({kind: "bar", name: "後端", x: 520, y: 760}); st.show();
+      const d = S.dan({x: 860, y: 748, h: 190, pose: "neutral", seed: 12});
+      const tag = S.termTag({z: 50});
+      tag.in(18).out(116).in(150).out(200);
+      S.termSign({station: st, en: "Compute"}).flip(44);
+      d.pose(46, "happy").look(46, -7, -2);
+      const ch = S.choices({x: 1020, y: 270, label: "常用的語言", items: ["Java", "Go", "Python"]});
+      ch.label(64).pops([74, 82, 90]);
+      const t = S.awsTile({id: "ec2", second: "虛擬機器", x: 1020, y: 470, z: 9}); t.snap(160, {from: "right"});
+      S.speech({text: "跑在這裡", x: 1060, y: 680, size: 44, side: "top", at: 0.3, len: 52, lean: 20}).pop(176);
+      ch.out(196, "left", {dist: 1200});
+      S.finish();
+      window.__timelines["k2-weave"] = tl;
+    })();
+  </script>
+</template>

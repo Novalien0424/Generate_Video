@@ -1,0 +1,46 @@
+<template>
+  <style>
+@font-face { font-family: "NotoTC"; font-weight: 500; src: url("assets/fonts/NotoTC-Medium.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 700; src: url("assets/fonts/NotoTC-Bold.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 900; src: url("assets/fonts/NotoTC-Black.otf") format("opentype"); }
+#root { position: absolute; inset: 0; overflow: hidden; background: #FAFAF7; font-family: "NotoTC", sans-serif; color: #111827;
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+
+  </style>
+  <div id="root" data-composition-id="k3-crate2" data-width="1920" data-height="1080">
+    <i class="clip beat" id="k3-crate2-bt00" data-beat="k3-crate2-mid" data-start="0.8833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="k3-crate2-bt01" data-beat="k3-crate2" data-start="2.15" data-duration="0.5"></i>
+    <div class="bb-stage" id="k3-crate2-stage" style="background: #FAFAF7">
+      <div class="bb-screen" id="k3-crate2-screen"><div class="bb-cam" id="k3-crate2-cam" data-layout-allow-overflow></div></div>
+    <div class="bb-brand"><img class="bb-brand-logo" src="assets/bobo/vortexcloud-logo.svg" alt="Vortex by VIVOTEK" width="209.32" height="40"></div>
+      <div class="bb-top" id="k3-crate2-top"></div>
+      <div class="bb-hud" id="k3-crate2-hud"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = Bobo.scene("k3-crate2", tl, { dur: 80 });
+      const CUE = {};
+      const note = (t, x, y) => S.text({text: t, x, y, size: 28, weight: 700, color: "ink2", hud: true});
+
+      S.future({x0: -100, y0: -60, x1: 2020, y1: 1140, seed: 52, n: 6});
+      S.shelf({x: 60, y: 300, w: 520});
+      const it = [S.progSlip({x: 130, y: 300, h: 110}), S.flapPlate({x: 260, y: 270, text: "Go 1.22", size: 40}), S.blocks({x: 390, y: 300, b: 34}), S.toolbox({x: 500, y: 300, w: 110})];
+      const c = S.crate({x: 320, y: 760, w: 300, open: true, contents: ["slip", {kind: "chip", text: "Go 1.22"}, "blocks", "toolbox"]});
+      it.forEach((h, i) => c.take(10 + 8 * i, h, i));
+      c.close(48); c.seal(56); c.lock(62); c.label(68, "v1.2");
+      note("take, close, seal, lock, label", 130, 800);
+      const src = S.crate({x: 1000, y: 560, w: 200, sealed: true, lock: true, label: "v1.2"}); src.xray(8, "key");
+      src.copies(20, [{x: 760, y: 900}, {x: 1000, y: 900}, {x: 1240, y: 900}, {x: 820, y: 330}, {x: 1180, y: 330}], {stagger: 4, dur: 16}).forEach((q) => q.xray(1, "key"));
+      note("copies: one becomes six", 850, 960);
+      const L = S.crate({x: 1600, y: 420, w: 220, locked: true, label: "v1.2"}); L.open(70);
+      note("locked: a tug fails", 1500, 450);
+      const st = S.station({kind: "menu", name: "菜單", x: 1640, y: 760, pic: {w: 240}}); st.show(); S.set(st.pic, 36, {opacity: 0});
+      const fc = S.crate({x: 1640, y: 640, w: 170, hidden: true, sealed: true}); fc.fold(52, {from: st.pr});
+      note("folds out of a picture", 1470, 930);
+      S.finish();
+      window.__timelines["k3-crate2"] = tl;
+    })();
+  </script>
+</template>

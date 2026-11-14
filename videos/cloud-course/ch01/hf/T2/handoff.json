@@ -1,0 +1,22 @@
+{
+ "note": "Insert group T2 (研發術語 S07T–S07U) opens on assets/plates/before.png (group B's last frame) and closes on assets/plates/after.png (group C's first frame): frame 0 and frame 3272 are those plates, so neither neighbour has to continue anything from this group.",
+ "term_card_after_T2": {
+  "filled": [
+   "browser-app",
+   "eks",
+   "ecs",
+   "lambda",
+   "aurora",
+   "dynamodb",
+   "s3"
+  ],
+  "lit_at_end": [
+   "前端",
+   "後端",
+   "資料庫",
+   "儲存"
+  ],
+  "title": "not shown (T3 flips it down)"
+ },
+ "lambda_worker": "t2kit.js T2.art.worker(): round white head, matcha cap and apron, 3 px ink line; sits on a milk-tea stool (T2.art.stool), wakes when a token (mini order slip) arrives; reusable for unit 2"
+}

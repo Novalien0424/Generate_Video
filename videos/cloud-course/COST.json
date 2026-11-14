@@ -1,36 +1,58 @@
 {
- "note": "Paid usage for units 1 and 2 of the cloud course. Everything else (picture, music bed, effects, renders, reviews) was made locally by code; no video-generation or music API was called.",
+ "note": "Paid usage for units 1–4 of the cloud course (ElevenLabs narration only). Everything else (picture, music bed, effects, renders, reviews) was made locally by code; no video-generation or music API was called.",
  "cap_usd": {
-  "elevenlabs_tts_units_1_2": 3.0
+  "elevenlabs_tts_units_1_2": 3.0,
+  "note": "The US$3 cap was set by the main session for units 1–2. For units 3–4 the user said the ElevenLabs fee is not a concern (2026-11-14); spend is still recorded here."
  },
  "items": [
   {
    "unit": "ch01",
    "service": "ElevenLabs TTS (eleven_v4, voice Yu)",
-   "takes": 10,
-   "retakes": 3,
-   "character_cost_reported": 347,
-   "estimated_usd": 0.1677,
+   "takes": 14,
+   "retakes": 7,
+   "character_cost_reported": 751,
+   "estimated_usd": 0.3397,
    "authorized_by": "user: \"also use elevenlabs for speech\" (2026-11-13)",
    "ledger": "ch01/work/voice/takes/ledger.json",
-   "note": "includes scenes re-recorded on 2026-11-14 for the rename to Vortex 茶鋪 (user: '波波茶鋪need to be Vortex 茶鋪')"
+   "note": "includes scenes re-recorded on 2026-11-14 for the rename to Vortex 茶鋪 (user: '波波茶鋪need to be Vortex 茶鋪'); plus the 研發術語 scenes added on 2026-11-14 (ch01 S03T, S07T, S07U, S09T; ch02 S04T, S07T), five of them re-recorded once after the user asked for fuller explanations ('Longer run is fine, but do esure that thoe technical jargons are natually explained as you see fit'); S07T re-recorded once more for the Go correction (user: 'our backend all use GO language')"
   },
   {
    "unit": "ch02",
    "service": "ElevenLabs TTS (eleven_v4, voice Yu)",
-   "takes": 9,
-   "retakes": 1,
-   "character_cost_reported": 340,
-   "estimated_usd": 0.1342,
+   "takes": 11,
+   "retakes": 3,
+   "character_cost_reported": 601,
+   "estimated_usd": 0.229,
    "authorized_by": "user: \"also use elevenlabs for speech\" (2026-11-13)",
    "ledger": "ch02/work/voice/takes/ledger.json",
-   "note": "includes scenes re-recorded on 2026-11-14 for the rename to Vortex 茶鋪 (user: '波波茶鋪need to be Vortex 茶鋪')"
+   "note": "includes scenes re-recorded on 2026-11-14 for the rename to Vortex 茶鋪 (user: '波波茶鋪need to be Vortex 茶鋪'); plus the 研發術語 scenes added on 2026-11-14 (ch01 S03T, S07T, S07U, S09T; ch02 S04T, S07T), five of them re-recorded once after the user asked for fuller explanations ('Longer run is fine, but do esure that thoe technical jargons are natually explained as you see fit')"
+  },
+  {
+   "unit": "ch03",
+   "service": "ElevenLabs TTS (eleven_v4, voice Yu)",
+   "takes": 9,
+   "retakes": 6,
+   "estimated_usd": 0.2677,
+   "authorized_by": "user 2026-11-14: 'Now I auth you to proceed and produce chapter 3 and 4'; 'the elevenlabs voice API fee is not concern'",
+   "ledger": "ch03/work/voice/takes/ledger.json",
+   "note": "9 scenes; four takes re-recorded at stability 0.4 for more expression (three kept, S04's earlier take restored); S07 and S08 re-recorded after the independent review (tag wording, Vortex wording)"
+  },
+  {
+   "unit": "ch04",
+   "service": "ElevenLabs TTS (eleven_v4, voice Yu)",
+   "takes": 9,
+   "retakes": 4,
+   "estimated_usd": 0.2318,
+   "authorized_by": "user 2026-11-14: 'Now I auth you to proceed and produce chapter 3 and 4'; 'the elevenlabs voice API fee is not concern'",
+   "ledger": "ch04/work/voice/takes/ledger.json",
+   "note": "9 scenes; S04, S06, S07, S09 re-recorded after the independent review (secret = 機密, cache named after the idea)"
   }
  ],
- "total_estimated_usd": 0.3019,
+ "total_estimated_usd": 1.0682,
  "quota_characters_before_after": [
   8430,
-  9064
+  11366
  ],
- "estimate_basis": "el.py plan/ledger estimate; the ElevenLabs invoice is the record of actual charges"
+ "estimate_basis": "el.py plan/ledger estimate; the ElevenLabs invoice is the record of actual charges",
+ "quota_note": "8430 before unit 1's first take (2026-11-13); 11366 after units 1–4 including all retakes (el.py check, 2026-11-15)"
 }

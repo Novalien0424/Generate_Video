@@ -1,0 +1,472 @@
+{
+ "unit": "ch03",
+ "film": {
+  "fps": 30,
+  "total_f": 9868,
+  "seconds": 328.9333,
+  "samples": 15788800
+ },
+ "bed": {
+  "key": "E major",
+  "bpm": 106,
+  "form": {
+   "A": "I IV ii V I IV ii Vsus",
+   "B": "vi iii IV I ii IV Vsus V"
+  },
+  "states": [
+   {
+    "t": 0.0,
+    "state": "sparse",
+    "cue": null
+   },
+   {
+    "t": 9.74,
+    "state": "out",
+    "cue": "S01-b05"
+   },
+   {
+    "t": 22.54,
+    "state": "normal",
+    "cue": "S01-b09",
+    "downbeat": 22.54
+   },
+   {
+    "t": 81.547,
+    "state": "drive",
+    "cue": "S03-b08"
+   },
+   {
+    "t": 92.793,
+    "state": "normal",
+    "cue": "S04-b01"
+   },
+   {
+    "t": 130.713,
+    "state": "sparse",
+    "cue": "S05-b01"
+   },
+   {
+    "t": 144.073,
+    "state": "out",
+    "cue": "S05-b08"
+   },
+   {
+    "t": 150.873,
+    "state": "sparse",
+    "cue": "S05-b11",
+    "downbeat": 150.873
+   },
+   {
+    "t": 161.753,
+    "state": "normal",
+    "cue": "S05-b16"
+   },
+   {
+    "t": 282.967,
+    "state": "drive",
+    "cue": "S08-b12"
+   },
+   {
+    "t": 287.527,
+    "state": "normal",
+    "cue": "S09-b01"
+   },
+   {
+    "t": 313.047,
+    "state": "sparse",
+    "cue": "S09-b07"
+   },
+   {
+    "t": 321.687,
+    "state": "resolve",
+    "cue": "S09-b10",
+    "chord_at": 321.816
+   }
+  ],
+  "runs": [
+   {
+    "start": 0.0,
+    "end": 9.74,
+    "ends": "out",
+    "downbeat_grid_from": 0.0,
+    "bars": 5,
+    "resolve_chord_at": null
+   },
+   {
+    "start": 22.54,
+    "end": 144.073,
+    "ends": "out",
+    "downbeat_grid_from": 22.54,
+    "bars": 54,
+    "resolve_chord_at": null
+   },
+   {
+    "start": 150.873,
+    "end": 328.933,
+    "ends": "resolve",
+    "downbeat_grid_from": 150.873,
+    "bars": 76,
+    "resolve_chord_at": 321.816
+   }
+  ],
+  "ignored_changes": [],
+  "built": true,
+  "seconds": 328.9333,
+  "samples": 15788800,
+  "peak_dbfs": -6.0,
+  "rms_dbfs": -23.81,
+  "rms_where_sounding_dbfs": -23.55
+ },
+ "sfx": {
+  "groups_found": [
+   "A",
+   "B",
+   "C"
+  ],
+  "missing_groups": [],
+  "event_file_problems": [],
+  "ignored_event_files": [],
+  "retime": {
+   "basis": null,
+   "groups": {
+    "A": {
+     "status": "no basis",
+     "events": 88,
+     "shifted": 0,
+     "scenes": {}
+    },
+    "B": {
+     "status": "no basis",
+     "events": 90,
+     "shifted": 0,
+     "scenes": {}
+    },
+    "C": {
+     "status": "no basis",
+     "events": 98,
+     "shifted": 0,
+     "scenes": {}
+    }
+   },
+   "problems": [],
+   "outside_own_scene": {}
+  },
+  "events": 276,
+  "counts": {
+   "chime": 10,
+   "confirm": 3,
+   "delay": 3,
+   "flap": 46,
+   "pop": 53,
+   "slide": 35,
+   "stamp": 18,
+   "step": 21,
+   "strike": 5,
+   "tap": 15,
+   "tick": 18,
+   "whoosh": 34,
+   "write": 15
+  },
+  "unknown_kinds": {},
+  "out_of_range": [],
+  "thinned": {
+   "flap": 2
+  },
+  "step_classes": {
+   "pitched": 0,
+   "of_which_lens": 0,
+   "unpitched_footstep": 21
+  },
+  "steps": [],
+  "busy_windows": [],
+  "speech_trims": {
+   "narration": true,
+   "count": 55,
+   "max_db": 9.0,
+   "events": [
+    {
+     "t": 1.167,
+     "kind": "slide",
+     "trim_db": 6.06
+    },
+    {
+     "t": 4.2,
+     "kind": "slide",
+     "trim_db": 3.26
+    },
+    {
+     "t": 6.3,
+     "kind": "chime",
+     "trim_db": 5.8
+    },
+    {
+     "t": 8.167,
+     "kind": "slide",
+     "trim_db": 0.69
+    },
+    {
+     "t": 9.733,
+     "kind": "strike",
+     "trim_db": 9.0
+    },
+    {
+     "t": 22.2,
+     "kind": "whoosh",
+     "trim_db": 9.0
+    },
+    {
+     "t": 27.833,
+     "kind": "whoosh",
+     "trim_db": 9.0
+    },
+    {
+     "t": 32.9,
+     "kind": "slide",
+     "trim_db": 4.17
+    },
+    {
+     "t": 42.367,
+     "kind": "write",
+     "trim_db": 9.0
+    },
+    {
+     "t": 47.633,
+     "kind": "whoosh",
+     "trim_db": 1.33
+    },
+    {
+     "t": 58.467,
+     "kind": "strike",
+     "trim_db": 9.0
+    },
+    {
+     "t": 59.933,
+     "kind": "whoosh",
+     "trim_db": 9.0
+    },
+    {
+     "t": 71.7,
+     "kind": "slide",
+     "trim_db": 3.74
+    },
+    {
+     "t": 88.333,
+     "kind": "slide",
+     "trim_db": 5.39
+    },
+    {
+     "t": 98.767,
+     "kind": "slide",
+     "trim_db": 8.44
+    },
+    {
+     "t": 100.467,
+     "kind": "write",
+     "trim_db": 1.67
+    },
+    {
+     "t": 106.067,
+     "kind": "slide",
+     "trim_db": 9.0
+    },
+    {
+     "t": 111.8,
+     "kind": "slide",
+     "trim_db": 2.52
+    },
+    {
+     "t": 124.367,
+     "kind": "slide",
+     "trim_db": 9.0
+    },
+    {
+     "t": 131.233,
+     "kind": "slide",
+     "trim_db": 9.0
+    },
+    {
+     "t": 135.3,
+     "kind": "whoosh",
+     "trim_db": 1.3
+    },
+    {
+     "t": 137.0,
+     "kind": "chime",
+     "trim_db": 0.77
+    },
+    {
+     "t": 146.233,
+     "kind": "slide",
+     "trim_db": 2.15
+    },
+    {
+     "t": 147.0,
+     "kind": "strike",
+     "trim_db": 5.76
+    },
+    {
+     "t": 149.167,
+     "kind": "strike",
+     "trim_db": 7.15
+    },
+    {
+     "t": 150.867,
+     "kind": "chime",
+     "trim_db": 3.41
+    },
+    {
+     "t": 161.733,
+     "kind": "confirm",
+     "trim_db": 5.68
+    },
+    {
+     "t": 164.5,
+     "kind": "slide",
+     "trim_db": 1.61
+    },
+    {
+     "t": 164.5,
+     "kind": "chime",
+     "trim_db": 2.51
+    },
+    {
+     "t": 169.833,
+     "kind": "slide",
+     "trim_db": 0.16
+    },
+    {
+     "t": 173.3,
+     "kind": "whoosh",
+     "trim_db": 1.44
+    },
+    {
+     "t": 180.4,
+     "kind": "slide",
+     "trim_db": 1.95
+    },
+    {
+     "t": 189.5,
+     "kind": "whoosh",
+     "trim_db": 4.89
+    },
+    {
+     "t": 200.4,
+     "kind": "whoosh",
+     "trim_db": 3.07
+    },
+    {
+     "t": 216.033,
+     "kind": "write",
+     "trim_db": 8.68
+    },
+    {
+     "t": 219.6,
+     "kind": "whoosh",
+     "trim_db": 8.53
+    },
+    {
+     "t": 220.8,
+     "kind": "whoosh",
+     "trim_db": 1.81
+    },
+    {
+     "t": 227.9,
+     "kind": "whoosh",
+     "trim_db": 2.14
+    },
+    {
+     "t": 234.0,
+     "kind": "whoosh",
+     "trim_db": 0.06
+    },
+    {
+     "t": 236.333,
+     "kind": "slide",
+     "trim_db": 3.01
+    },
+    {
+     "t": 236.533,
+     "kind": "whoosh",
+     "trim_db": 8.95
+    },
+    {
+     "t": 238.267,
+     "kind": "slide",
+     "trim_db": 6.66
+    },
+    {
+     "t": 244.367,
+     "kind": "whoosh",
+     "trim_db": 2.44
+    },
+    {
+     "t": 246.333,
+     "kind": "whoosh",
+     "trim_db": 2.39
+    },
+    {
+     "t": 259.667,
+     "kind": "write",
+     "trim_db": 1.54
+    },
+    {
+     "t": 260.967,
+     "kind": "write",
+     "trim_db": 1.46
+    },
+    {
+     "t": 261.7,
+     "kind": "chime",
+     "trim_db": 9.0
+    },
+    {
+     "t": 262.7,
+     "kind": "slide",
+     "trim_db": 1.01
+    },
+    {
+     "t": 265.433,
+     "kind": "strike",
+     "trim_db": 5.08
+    },
+    {
+     "t": 265.567,
+     "kind": "slide",
+     "trim_db": 7.18
+    },
+    {
+     "t": 274.367,
+     "kind": "slide",
+     "trim_db": 1.49
+    },
+    {
+     "t": 277.767,
+     "kind": "chime",
+     "trim_db": 1.02
+    },
+    {
+     "t": 306.867,
+     "kind": "whoosh",
+     "trim_db": 4.54
+    },
+    {
+     "t": 313.033,
+     "kind": "whoosh",
+     "trim_db": 7.32
+    },
+    {
+     "t": 317.433,
+     "kind": "whoosh",
+     "trim_db": 2.01
+    }
+   ]
+  },
+  "built": true,
+  "seconds": 328.9333,
+  "samples": 15788800,
+  "peak_dbfs": -8.06,
+  "rms_dbfs": -39.39,
+  "rms_where_sounding_dbfs": -32.25
+ },
+ "missing_groups": []
+}

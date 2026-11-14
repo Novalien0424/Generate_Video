@@ -1,0 +1,452 @@
+[
+ {
+  "t": 211.833,
+  "kind": "flap",
+  "note": "cutaway: the flap wipe opens the canvas",
+  "scene": "S07T"
+ },
+ {
+  "t": 213.067,
+  "kind": "tap",
+  "note": "出租 swings in on the middle machine room",
+  "scene": "S07T"
+ },
+ {
+  "t": 213.733,
+  "kind": "tap",
+  "note": "小單 lands from tiptoe at the AWS shutter",
+  "scene": "S07T"
+ },
+ {
+  "t": 215.567,
+  "kind": "flap",
+  "note": "雲端廠商 / Cloud provider flips down",
+  "scene": "S07T"
+ },
+ {
+  "t": 218.767,
+  "kind": "flap",
+  "note": "door 1 plate flips to AWS (on the spoken name)",
+  "scene": "S07T"
+ },
+ {
+  "t": 219.967,
+  "kind": "flap",
+  "note": "door 2 plate flips to Azure",
+  "scene": "S07T"
+ },
+ {
+  "t": 220.833,
+  "kind": "flap",
+  "note": "door 3 plate flips to Google Cloud",
+  "scene": "S07T"
+ },
+ {
+  "t": 222.267,
+  "kind": "slide",
+  "note": "Vortex 參考 plate comes in from the right",
+  "scene": "S07T"
+ },
+ {
+  "t": 224.433,
+  "kind": "tap",
+  "note": "the plate latches under the AWS door",
+  "scene": "S07T"
+ },
+ {
+  "t": 224.7,
+  "kind": "slide",
+  "note": "the AWS shutter rolls up; the other two step back",
+  "scene": "S07T"
+ },
+ {
+  "t": 226.733,
+  "kind": "whoosh",
+  "note": "through the AWS doorway onto the term card",
+  "scene": "S07T"
+ },
+ {
+  "t": 229.967,
+  "kind": "whoosh",
+  "note": "pull back from the card to the map below it",
+  "scene": "S07T"
+ },
+ {
+  "t": 229.967,
+  "kind": "chime",
+  "note": "station 前端 pops on the line",
+  "scene": "S07T"
+ },
+ {
+  "t": 230.233,
+  "kind": "chime",
+  "note": "station 後端 pops",
+  "scene": "S07T"
+ },
+ {
+  "t": 230.5,
+  "kind": "chime",
+  "note": "station 資料庫 pops",
+  "scene": "S07T"
+ },
+ {
+  "t": 230.767,
+  "kind": "chime",
+  "note": "station 儲存空間 pops",
+  "scene": "S07T"
+ },
+ {
+  "t": 233.567,
+  "kind": "flap",
+  "note": "the bar's sign flips to 後端 / Back end",
+  "scene": "S07T"
+ },
+ {
+  "t": 236.833,
+  "kind": "pop",
+  "note": "chip Java",
+  "scene": "S07T"
+ },
+ {
+  "t": 237.567,
+  "kind": "pop",
+  "note": "chip Go",
+  "scene": "S07T"
+ },
+ {
+  "t": 238.4,
+  "kind": "pop",
+  "note": "chip Python",
+  "scene": "S07T"
+ },
+ {
+  "t": 241.567,
+  "kind": "tick",
+  "note": "chip Go lights tangerine on 「用的全是 Go」",
+  "scene": "S07T"
+ },
+ {
+  "t": 241.8,
+  "kind": "tap",
+  "note": "the small Vortex 參考 mark snaps in under the Go chip",
+  "scene": "S07T"
+ },
+ {
+  "t": 242.1,
+  "kind": "pop",
+  "note": "the program slip pops up behind the bar",
+  "scene": "S07T"
+ },
+ {
+  "t": 243.033,
+  "kind": "tap",
+  "note": "the slip lands on the line",
+  "scene": "S07T"
+ },
+ {
+  "t": 246.433,
+  "kind": "flap",
+  "note": "運算 / Compute flips down",
+  "scene": "S07T"
+ },
+ {
+  "t": 250.8,
+  "kind": "slide",
+  "note": "the bar opens into its inside",
+  "scene": "S07T"
+ },
+ {
+  "t": 251.4,
+  "kind": "tick",
+  "note": "EKS snaps into the card",
+  "scene": "S07T"
+ },
+ {
+  "t": 252.433,
+  "kind": "tick",
+  "note": "ECS snaps into the card",
+  "scene": "S07T"
+ },
+ {
+  "t": 254.2,
+  "kind": "stamp",
+  "note": "the box closes over the program",
+  "scene": "S07T"
+ },
+ {
+  "t": 254.933,
+  "kind": "slide",
+  "note": "a second box slides onto the treadmill",
+  "scene": "S07T"
+ },
+ {
+  "t": 257.467,
+  "kind": "tap",
+  "note": "tag 第 3 集 swings in",
+  "scene": "S07T"
+ },
+ {
+  "t": 259.0,
+  "kind": "tick",
+  "note": "Lambda snaps into the card",
+  "scene": "S07T"
+ },
+ {
+  "t": 261.967,
+  "kind": "pop",
+  "note": "a token hops up to the sleeping worker",
+  "scene": "S07T"
+ },
+ {
+  "t": 262.033,
+  "kind": "step",
+  "note": "the worker wakes and runs",
+  "scene": "S07T"
+ },
+ {
+  "t": 263.967,
+  "kind": "tap",
+  "note": "the worker sits back down",
+  "scene": "S07T"
+ },
+ {
+  "t": 265.967,
+  "kind": "write",
+  "note": "the bracket draws to the 後端 sign",
+  "scene": "S07T"
+ },
+ {
+  "t": 266.233,
+  "kind": "slide",
+  "note": "Vortex 參考 plate slides in beside the column",
+  "scene": "S07T"
+ },
+ {
+  "t": 268.067,
+  "kind": "slide",
+  "note": "after the last word the 後端 stop folds away: bracket, 運算, plate, the bar's inside",
+  "scene": "S07T"
+ },
+ {
+  "t": 269.933,
+  "kind": "flap",
+  "note": "the ledger's sign flips in: 資料庫 / Database・DB",
+  "scene": "S07U"
+ },
+ {
+  "t": 271.933,
+  "kind": "slide",
+  "note": "the ledger opens; its two pages part",
+  "scene": "S07U"
+ },
+ {
+  "t": 274.0,
+  "kind": "flap",
+  "note": "關聯式資料庫 / SQL flips down",
+  "scene": "S07U"
+ },
+ {
+  "t": 276.667,
+  "kind": "tick",
+  "note": "the rows snap into the ruled table",
+  "scene": "S07U"
+ },
+ {
+  "t": 279.133,
+  "kind": "pop",
+  "note": "chip MySQL",
+  "scene": "S07U"
+ },
+ {
+  "t": 280.167,
+  "kind": "pop",
+  "note": "chip PostgreSQL",
+  "scene": "S07U"
+ },
+ {
+  "t": 282.4,
+  "kind": "tick",
+  "note": "Aurora snaps into the card",
+  "scene": "S07U"
+ },
+ {
+  "t": 284.733,
+  "kind": "flap",
+  "note": "NoSQL flips down on the right page",
+  "scene": "S07U"
+ },
+ {
+  "t": 286.367,
+  "kind": "tap",
+  "note": "a two-line card drops into the box",
+  "scene": "S07U"
+ },
+ {
+  "t": 286.7,
+  "kind": "tap",
+  "note": "a five-line card drops in",
+  "scene": "S07U"
+ },
+ {
+  "t": 287.033,
+  "kind": "tap",
+  "note": "a wide card drops in",
+  "scene": "S07U"
+ },
+ {
+  "t": 288.0,
+  "kind": "slide",
+  "note": "a second box slides in",
+  "scene": "S07U"
+ },
+ {
+  "t": 288.2,
+  "kind": "slide",
+  "note": "a third box",
+  "scene": "S07U"
+ },
+ {
+  "t": 288.4,
+  "kind": "slide",
+  "note": "a fourth box, running off the page",
+  "scene": "S07U"
+ },
+ {
+  "t": 292.667,
+  "kind": "tick",
+  "note": "DynamoDB snaps into the card",
+  "scene": "S07U"
+ },
+ {
+  "t": 294.167,
+  "kind": "tap",
+  "note": "Vortex 參考 plate slides in beside the DynamoDB box on 「Vortex 的」",
+  "scene": "S07U"
+ },
+ {
+  "t": 294.967,
+  "kind": "slide",
+  "note": "record 使用者 slides into the box",
+  "scene": "S07U"
+ },
+ {
+  "t": 295.767,
+  "kind": "slide",
+  "note": "record 組織",
+  "scene": "S07U"
+ },
+ {
+  "t": 296.5,
+  "kind": "slide",
+  "note": "record 設備",
+  "scene": "S07U"
+ },
+ {
+  "t": 298.167,
+  "kind": "slide",
+  "note": "the pages fold back into the ledger",
+  "scene": "S07U"
+ },
+ {
+  "t": 299.167,
+  "kind": "whoosh",
+  "note": "小單 walks on; the board slides along",
+  "scene": "S07U"
+ },
+ {
+  "t": 300.567,
+  "kind": "flap",
+  "note": "the shelves' sign flips in: 儲存空間 / 物件儲存 Object storage",
+  "scene": "S07U"
+ },
+ {
+  "t": 302.367,
+  "kind": "slide",
+  "note": "the stockroom opens beside the 儲存 column",
+  "scene": "S07U"
+ },
+ {
+  "t": 303.033,
+  "kind": "tap",
+  "note": "the tea photo drops onto the table",
+  "scene": "S07U"
+ },
+ {
+  "t": 303.433,
+  "kind": "write",
+  "note": "the paper folds round the photo, string tied",
+  "scene": "S07U"
+ },
+ {
+  "t": 305.367,
+  "kind": "stamp",
+  "note": "label A-12 slaps on",
+  "scene": "S07U"
+ },
+ {
+  "t": 305.833,
+  "kind": "slide",
+  "note": "the parcel slides onto the shelf",
+  "scene": "S07U"
+ },
+ {
+  "t": 309.767,
+  "kind": "tick",
+  "note": "S3 snaps into the card on its name",
+  "scene": "S07U"
+ },
+ {
+  "t": 310.233,
+  "kind": "write",
+  "note": "a dotted guide ties the S3 tile to the A-12 parcel",
+  "scene": "S07U"
+ },
+ {
+  "t": 310.833,
+  "kind": "slide",
+  "note": "the photo crate slides onto the shelf",
+  "scene": "S07U"
+ },
+ {
+  "t": 311.467,
+  "kind": "slide",
+  "note": "the video crate slides on",
+  "scene": "S07U"
+ },
+ {
+  "t": 313.833,
+  "kind": "whoosh",
+  "note": "pull back to the whole card; 小單 climbs the spur",
+  "scene": "S07U"
+ },
+ {
+  "t": 317.133,
+  "kind": "flap",
+  "note": "header 前端 lights",
+  "scene": "S07U"
+ },
+ {
+  "t": 317.867,
+  "kind": "flap",
+  "note": "header 後端 lights",
+  "scene": "S07U"
+ },
+ {
+  "t": 318.567,
+  "kind": "flap",
+  "note": "header 資料庫 lights",
+  "scene": "S07U"
+ },
+ {
+  "t": 319.067,
+  "kind": "flap",
+  "note": "header 儲存 lights",
+  "scene": "S07U"
+ },
+ {
+  "t": 320.533,
+  "kind": "flap",
+  "note": "the flap wipe closes onto the story",
+  "scene": "S07U"
+ }
+]

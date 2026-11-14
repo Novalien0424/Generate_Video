@@ -1,0 +1,73 @@
+{
+ "unit": "ch01",
+ "fps": 30,
+ "total_f": 9073,
+ "made": "2026-11-14 12:08:21",
+ "note": "Scene starts of the timeline these sfx-events files were written on (sound.py re-times a file whose sha256 still matches). Written once; never edit.",
+ "scenes": {
+  "S01": {
+   "start_f": 0,
+   "dur_f": 590,
+   "group": "A"
+  },
+  "S02": {
+   "start_f": 590,
+   "dur_f": 569,
+   "group": "A"
+  },
+  "S03": {
+   "start_f": 1159,
+   "dur_f": 662,
+   "group": "A"
+  },
+  "S04": {
+   "start_f": 1821,
+   "dur_f": 785,
+   "group": "B"
+  },
+  "S05": {
+   "start_f": 2606,
+   "dur_f": 782,
+   "group": "B"
+  },
+  "S06": {
+   "start_f": 3388,
+   "dur_f": 677,
+   "group": "B"
+  },
+  "S07": {
+   "start_f": 4065,
+   "dur_f": 1252,
+   "group": "B"
+  },
+  "S08": {
+   "start_f": 5317,
+   "dur_f": 1563,
+   "group": "C"
+  },
+  "S09": {
+   "start_f": 6880,
+   "dur_f": 939,
+   "group": "C"
+  },
+  "S10": {
+   "start_f": 7819,
+   "dur_f": 1254,
+   "group": "C"
+  }
+ },
+ "files": {
+  "A": {
+   "sha256": "53a3b854acaf963394bea25ff7299f13f06abe94cc16f84b483022c5d443150f",
+   "events": 74
+  },
+  "B": {
+   "sha256": "3d9c57f34e8351aef91c76a237363a0a33f2573e80ec1352ec43133eafc8dcb6",
+   "events": 139
+  },
+  "C": {
+   "sha256": "c67e16bebc70f26a8c4bc957ee6a70115cb2102da5f6c944f28fbb751d6f5e63",
+   "events": 126
+  }
+ }
+}

@@ -3,17 +3,35 @@ downloaded or API-generated audio).
 
 Usage (repo root):
     .venv-mv/bin/python videos/cloud-course/scripts/sound.py ch01 [--only bed|sfx]
+    .venv-mv/bin/python videos/cloud-course/scripts/sound.py ch01 --make-basis   # once, before inserts
 
-Reads  <unit>/work/timeline.json        fps, total_f (film = total_f / fps * 48000 samples, exactly)
+Reads  <unit>/work/timeline.json        fps, total_f (film = total_f / fps * 48000 samples, exactly),
+                                        groups (the events files to look for), scene starts
        <unit>/work/cues.json            cue id -> film seconds (the only source of bed times)
        <unit>/work/bed-map.json         start state + changes (cue id -> state), from the main session
-       <unit>/work/sfx-events-{A,B,C}.json   [{t, kind, note, scene}]; whatever exists is merged,
-                                        missing groups are printed and reported, never fatal
+       <unit>/work/sfx-events-<G>.json  one per timeline group: [{t, kind, note, scene}], t in FILM
+                                        seconds; whatever exists is merged, missing groups are printed
+                                        and reported, never fatal
+       <unit>/work/sfx-basis.json       optional: the timeline the existing events files were written on
        <unit>/work/narration.wav        read only: where speech is, to keep effects under it
 Writes <unit>/work/bed.wav, sfx.wav     48 kHz stereo 24-bit, both exactly the film length
        <unit>/work/sound-report.json    per-kind counts, unknown kinds, stem peak/RMS, bed states,
                                         thinned runs, step pitches, speech trims, windows with more
-                                        than 8 effects in 2 s, missing groups
+                                        than 8 effects in 2 s, missing groups, re-timed events
+
+Re-timing after inserts. An events file holds film seconds on the timeline that existed when its group
+was built; an insert scene moves every later scene. `--make-basis` (run once, before any insert)
+writes sfx-basis.json: each scene's start_f (and place in its group's render) and the sha256 of every
+events file that exists. On every run, an events file whose bytes still match its basis hash is moved
+onto the current timeline event by event, through the group's render: basis film time → frame in the
+group's render → current film time through the group's current segments. So an event stays on its
+picture when inserts split the group or a boundary inside it moves (STORYBOARD `lead_in`). A file
+that is new or was rewritten since (a group built or rebuilt on the current timeline) is used as it
+is. Nothing is written back to the events files, so a
+second run re-times from the same basis and gives the same stems. The report lists, per group, which
+way its file was read and how far each scene's events moved, and counts events lying outside their
+group's segments (re-timed) or their own scene (as written) by more than one frame, which flags a file
+read the wrong way.
 
 Bed: E major, 106 BPM, mallet (marimba-like with an octave shimmer) + soft pluck over a soft bass.
 Form of 16 bars: A = I IV ii V | I IV ii Vsus, B = vi iii IV I | ii IV Vsus V. Every 8 bars a seeded
@@ -39,10 +57,13 @@ files.
 """
 import argparse
 import bisect
+import hashlib
 import json
 import math
+import os
 import re
 import sys
+import time
 import zlib
 from collections import Counter
 from functools import lru_cache
@@ -52,9 +73,11 @@ import numpy as np
 import soundfile as sf
 from scipy import signal
 
-ROOT = Path(__file__).resolve().parents[1]  # videos/cloud-course
+# videos/cloud-course; CLOUD_COURSE_ROOT points every script at a scratch copy of the course instead
+ROOT = Path(os.environ.get("CLOUD_COURSE_ROOT") or Path(__file__).resolve().parents[1])
 SR = 48000
-GROUPS = ("A", "B", "C")
+DEFAULT_GROUPS = ("A", "B", "C")   # only for a timeline.json without a groups list
+BASIS = "sfx-basis.json"
 STATES = ("out", "sparse", "normal", "drive", "resolve")
 SEED = 20261114
 
@@ -852,24 +875,35 @@ def step_tone(m, v, fast):
     return fade_tail(norm_peak(lowpass(x, 3500, 1)), 0.015)
 
 
-def load_events(work):
-    """Merge sfx-events-<G>.json that exist. Returns (events, found, missing, problems): a file that
-    does not parse counts as missing; rows without a numeric t or a kind are skipped and counted."""
+def timeline_groups(tl):
+    """Group ids in timeline order (DEFAULT_GROUPS when the timeline has no groups list)."""
+    return tuple(g["id"] for g in tl.get("groups") or []) or DEFAULT_GROUPS
+
+
+def load_events(work, groups=DEFAULT_GROUPS, digests=None):
+    """Merge sfx-events-<G>.json that exist, for G in groups. Returns (events, found, missing, problems):
+    a file that does not parse counts as missing; rows without a numeric t or a kind are skipped and
+    counted. digests (a dict), when given, gets the sha256 of each file read."""
     events, found, missing, problems = [], [], [], []
-    for grp in GROUPS:
+    for grp in groups:
         path = work / f"sfx-events-{grp}.json"
         if not path.exists():
             missing.append(grp)
             continue
         try:
-            data = json.loads(path.read_text())
+            raw = path.read_bytes()
+            if digests is not None:
+                digests[grp] = hashlib.sha256(raw).hexdigest()
+            data = json.loads(raw.decode("utf-8"))
             if isinstance(data, dict):
                 data = data.get("events", [])
             if not isinstance(data, list):
                 raise TypeError("expected a list of events")
-        except (json.JSONDecodeError, TypeError) as exc:
+        except (json.JSONDecodeError, TypeError, UnicodeDecodeError) as exc:
             problems.append({"group": grp, "problem": f"unreadable, treated as missing: {str(exc)[:160]}"})
             missing.append(grp)
+            if digests is not None:
+                digests.pop(grp, None)
             continue
         rows, bad = [], 0
         for e in data:
@@ -882,6 +916,130 @@ def load_events(work):
         found.append(grp)
         events += rows
     return events, found, missing, problems
+
+
+def make_basis(unit, root=ROOT):
+    """Write <unit>/work/sfx-basis.json from the current timeline and events files (once: refuses to
+    overwrite). Run it before any insert scene exists, while every events file matches the timeline."""
+    work = Path(root) / unit / "work"
+    out = work / BASIS
+    if out.exists():
+        raise SoundError(f"{out} exists; it is written once, before any insert (remove it by hand only to "
+                         "declare every events file current again)")
+    tl = load_json(work / "timeline.json")
+    fps = int(tl["fps"])
+    scenes = {s["id"]: {"start_f": s["start_f"], "dur_f": s["dur_f"], "group": s["group"]} for s in tl["scenes"]}
+    derived = render_starts(scenes)
+    for s in tl["scenes"]:
+        scenes[s["id"]]["start_f_in_group"] = s.get("start_f_in_group", derived[s["id"]])
+    files, outside = {}, {}
+    for grp in timeline_groups(tl):
+        path = work / f"sfx-events-{grp}.json"
+        if not path.exists():
+            continue
+        raw = path.read_bytes()
+        data = json.loads(raw.decode("utf-8"))
+        data = data.get("events", []) if isinstance(data, dict) else data
+        files[grp] = {"sha256": hashlib.sha256(raw).hexdigest(), "events": len(data)}
+        far = [e for e in data if not in_scene(e, scenes, fps)]
+        if far:
+            outside[grp] = len(far)
+    basis = {"unit": unit, "fps": fps, "total_f": tl["total_f"], "made": time.strftime("%Y-%m-%d %H:%M:%S"),
+             "note": "Scene starts of the timeline these sfx-events files were written on (sound.py re-times "
+                     "a file whose sha256 still matches). Written once; never edit.",
+             "scenes": scenes, "files": files}
+    out.write_text(json.dumps(basis, ensure_ascii=False, indent=1) + "\n")
+    return basis, outside
+
+
+def in_scene(e, scenes, fps):
+    """True when the event lies inside its own scene's film span, give or take one frame."""
+    s = scenes.get(e.get("scene"))
+    if s is None:
+        return False
+    f = float(e["t"]) * fps
+    return s["start_f"] - 1 <= f <= s["start_f"] + s["dur_f"] + 1
+
+
+def render_starts(scenes):
+    """{sid: start_f_in_group} of a basis' scenes: stored, or (older basis files) the sum of the earlier
+    scenes of the same group in film order."""
+    out, pos = {}, Counter()
+    for sid, s in sorted(scenes.items(), key=lambda kv: kv[1]["start_f"]):
+        out[sid] = s.get("start_f_in_group", pos[s["group"]])
+        pos[s["group"]] += s["dur_f"]
+    return out
+
+
+def film_shift(segments, r):
+    """Film frame minus render frame for render frame r of a group: from the segment holding r (the first
+    or last segment for a frame before or after the render)."""
+    seg = segments[0] if r < segments[0]["src_start_f"] else segments[-1]
+    for s in segments:
+        if s["src_start_f"] <= r < s["src_start_f"] + s["dur_f"]:
+            seg = s
+    return seg["film_start_f"] - seg["src_start_f"]
+
+
+def retime_events(events, digests, basis, tl):
+    """Move the events of every file still matching its basis hash onto the current timeline, in place.
+    Each event goes through its group's render: basis film time → frame in the render (from its scene's
+    basis start) → current film time via the group's current segments. So it stays on the picture it was
+    made for when inserts split the group or a boundary inside it moves (lead_in). Returns the report
+    section."""
+    fps = int(tl["fps"])
+    cur = {s["id"]: {"start_f": s["start_f"], "dur_f": s["dur_f"]} for s in tl["scenes"]}
+    segs = {g["id"]: g.get("segments") or [{"film_start_f": g["start_f"], "src_start_f": 0, "dur_f": g["dur_f"]}]
+            for g in tl.get("groups") or [] if "segments" in g or "start_f" in g}
+    info = {"basis": BASIS if basis else None, "groups": {}, "problems": [], "outside_own_scene": {}}
+    if basis and int(basis.get("fps", fps)) != fps:
+        info["problems"].append(f"{BASIS} is at {basis['fps']} fps, the timeline at {fps}: nothing re-timed")
+        basis = None
+    known = (basis or {}).get("files", {})
+    old_pos = render_starts(basis["scenes"]) if basis else {}
+    for grp, digest in digests.items():
+        status = ("no basis" if basis is None else "new" if grp not in known
+                  else "basis" if known[grp]["sha256"] == digest else "rewritten")
+        info["groups"][grp] = {"status": status, "events": 0, "shifted": 0, "scenes": {}}
+    retimed = set()
+    for k, e in enumerate(events):
+        g = info["groups"].get(e["group"])
+        if g is None:
+            continue
+        g["events"] += 1
+        if g["status"] != "basis":
+            continue
+        sid, grp = e.get("scene"), e["group"]
+        b = basis["scenes"].get(sid)
+        if b is None or b["group"] != grp or grp not in segs:
+            info["problems"].append(f"group {grp}: event at {e['t']} s has scene {sid!r}, not a basis scene of this group "
+                                    "in a group of the timeline; left where it was")
+            continue
+        base = b["start_f"] - old_pos[sid]               # basis film frame minus render frame for this scene
+        r = round(e["t"] * fps) - base                   # the render frame the event was made for
+        d = film_shift(segs[grp], r) - base
+        row = g["scenes"].setdefault(sid, {"events": 0, "delta_f": {}})
+        row["events"] += 1
+        row["delta_f"][str(d)] = row["delta_f"].get(str(d), 0) + 1
+        if d:
+            e["t"] = round(e["t"] + d / fps, 6)
+            g["shifted"] += 1
+        retimed.add(k)
+    for k, e in enumerate(events):
+        # a re-timed event must land in its group's film segments; any other event in its own scene
+        ok = in_segments(e, segs.get(e["group"], []), fps) if k in retimed else in_scene(e, cur, fps)
+        if not ok:
+            far = info["outside_own_scene"].setdefault(e["group"], {"count": 0, "first": []})
+            far["count"] += 1
+            if len(far["first"]) < 10:
+                far["first"].append({"t": round(e["t"], 3), "scene": e.get("scene"), "kind": e["kind"]})
+    return info
+
+
+def in_segments(e, segments, fps):
+    """True when the event lies inside one of its group's film segments, give or take one frame."""
+    f = float(e["t"]) * fps
+    return any(s["film_start_f"] - 1 <= f <= s["film_start_f"] + s["dur_f"] + 1 for s in segments)
 
 
 def plan_sfx(events, total):
@@ -1104,7 +1262,11 @@ def build(unit, only=None, root=ROOT, quiet=False):
     seed = (SEED, zlib.crc32(unit.encode()))
 
     runs, states, ignored = plan_bed(load_json(work / "bed-map.json"), cue_t, total)
-    events, found, missing, problems = load_events(work)
+    groups, digests = timeline_groups(tl), {}
+    events, found, missing, problems = load_events(work, groups, digests)
+    stray = sorted(p.name for p in work.glob("sfx-events-*.json") if p.stem[len("sfx-events-"):] not in groups)
+    basis = load_json(work / BASIS) if (work / BASIS).exists() else None
+    retime = retime_events(events, digests, basis, tl)
     placed, sinfo = plan_sfx(events, total)
     sinfo["speech_trims"] = trim_for_speech(placed, load_voice_band(work))
 
@@ -1128,6 +1290,7 @@ def build(unit, only=None, root=ROOT, quiet=False):
             **stem_stats(work / "bed.wav"),
         },
         "sfx": {"groups_found": found, "missing_groups": missing, "event_file_problems": problems,
+                "ignored_event_files": stray, "retime": retime,
                 "events": len(events), **sinfo, **stem_stats(work / "sfx.wav")},
         "missing_groups": missing,
     }
@@ -1151,6 +1314,19 @@ def print_summary(rep):
     print(f"  sfx groups found {sfx['groups_found'] or 'none'}; missing {sfx['missing_groups'] or 'none'}")
     for u in sfx["event_file_problems"]:
         print(f"  sfx group {u['group']}: {u['problem']}")
+    if sfx["ignored_event_files"]:
+        print(f"  sfx files for groups not in the timeline, ignored: {sfx['ignored_event_files']}")
+    rt = sfx["retime"]
+    for grp, g in rt["groups"].items():
+        moved = ", ".join(f"{sid} " + " / ".join(f"{int(d):+d} f" + (f" ×{n}" if len(r["delta_f"]) > 1 else "")
+                                                 for d, n in r["delta_f"].items())
+                          for sid, r in g["scenes"].items() if set(r["delta_f"]) != {"0"})
+        print(f"  sfx {grp}: {g['status']}" + (f", {g['shifted']} of {g['events']} events re-timed ({moved or 'no scene moved'})"
+                                              if g["status"] == "basis" else f", {g['events']} events as written"))
+    for p in rt["problems"]:
+        print(f"  sfx re-time: {p}")
+    for grp, far in rt["outside_own_scene"].items():
+        print(f"  sfx {grp}: {far['count']} events outside their own scene (first {far['first'][:3]})")
     print(f"  sfx events {sfx['events']}: {sfx['counts']}")
     if sfx["unknown_kinds"]:
         print(f"  sfx unknown kinds (soft click): {sfx['unknown_kinds']}")
@@ -1176,8 +1352,16 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("unit", help="unit folder, e.g. ch01")
     ap.add_argument("--only", choices=("bed", "sfx"), help="rebuild one stem (the report is always rewritten)")
+    ap.add_argument("--make-basis", action="store_true",
+                    help=f"write work/{BASIS} from the current timeline and events files (once, before any insert)")
     args = ap.parse_args(argv)
     try:
+        if args.make_basis:
+            basis, outside = make_basis(args.unit)
+            print(f"{args.unit}: wrote work/{BASIS}: {len(basis['scenes'])} scene starts, events files "
+                  + ", ".join(f"{g} ({f['events']})" for g, f in basis["files"].items())
+                  + (f"; events outside their own scene: {outside}" if outside else "; every event inside its scene"))
+            return 0
         build(args.unit, args.only)
     except SoundError as exc:
         print(f"sound.py: {exc}", file=sys.stderr)

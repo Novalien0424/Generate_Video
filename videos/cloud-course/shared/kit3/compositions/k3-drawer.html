@@ -1,0 +1,40 @@
+<template>
+  <style>
+@font-face { font-family: "NotoTC"; font-weight: 500; src: url("assets/fonts/NotoTC-Medium.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 700; src: url("assets/fonts/NotoTC-Bold.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 900; src: url("assets/fonts/NotoTC-Black.otf") format("opentype"); }
+#root { position: absolute; inset: 0; overflow: hidden; background: #FAFAF7; font-family: "NotoTC", sans-serif; color: #111827;
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+
+  </style>
+  <div id="root" data-composition-id="k3-drawer" data-width="1920" data-height="1080">
+    <i class="clip beat" id="k3-drawer-bt00" data-beat="k3-drawer-mid" data-start="0.95" data-duration="0.5"></i>
+    <i class="clip beat" id="k3-drawer-bt01" data-beat="k3-drawer" data-start="1.4833333333" data-duration="0.5"></i>
+    <div class="bb-stage" id="k3-drawer-stage" style="background: #FAFAF7">
+      <div class="bb-screen" id="k3-drawer-screen"><div class="bb-cam" id="k3-drawer-cam" data-layout-allow-overflow></div></div>
+    <div class="bb-brand"><img class="bb-brand-logo" src="assets/bobo/vortexcloud-logo.svg" alt="Vortex by VIVOTEK" width="209.32" height="40"></div>
+      <div class="bb-top" id="k3-drawer-top"></div>
+      <div class="bb-hud" id="k3-drawer-hud"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = Bobo.scene("k3-drawer", tl, { dur: 60 });
+      const CUE = {};
+      const note = (t, x, y) => S.text({text: t, x, y, size: 28, weight: 700, color: "ink2", hud: true});
+
+      S.future({x0: -100, y0: -60, x1: 2020, y1: 1140, seed: 56, n: 6});
+      S.drawer({x: 200, y: 760, w: 160}).drop(40);
+      const bx = S.cbox({x: 520, y: 760, bw: 120, running: true, socket: true, xray: ["order", "order", "order"]}); bx.xray(8); const d2 = S.drawer({x: 790, y: 760, w: 160}); d2.plug(22, bx);
+      d2.takeSlips(26, 46, bx, {n: 3}); bx.itemsOut(26);
+      const d3 = S.drawer({x: 1130, y: 760, w: 160, slips: ["A-13", "", ""]}); d3.open(40);
+      const m = S.machine({x: 1360, y: 330, w: 500, h: 470});
+      const b4 = S.cbox({x: 1480, y: 760, bw: 110, running: true, socket: true}); const d4 = S.drawer({x: 1730, y: 760, w: 150}); d4.plug(10, b4);
+      m.draw(18); m.fail(40, [b4, d4]);
+      note("closed", 160, 790); note("plugged into a box", 520, 790); note("open: A-13 rises", 1020, 790); note("machine fails: all grey", 1480, 830);
+      S.finish();
+      window.__timelines["k3-drawer"] = tl;
+    })();
+  </script>
+</template>

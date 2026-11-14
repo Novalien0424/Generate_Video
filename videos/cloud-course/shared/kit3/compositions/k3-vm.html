@@ -1,0 +1,36 @@
+<template>
+  <style>
+@font-face { font-family: "NotoTC"; font-weight: 500; src: url("assets/fonts/NotoTC-Medium.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 700; src: url("assets/fonts/NotoTC-Bold.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 900; src: url("assets/fonts/NotoTC-Black.otf") format("opentype"); }
+#root { position: absolute; inset: 0; overflow: hidden; background: #FAFAF7; font-family: "NotoTC", sans-serif; color: #111827;
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+
+  </style>
+  <div id="root" data-composition-id="k3-vm" data-width="1920" data-height="1080">
+    <i class="clip beat" id="k3-vm-bt00" data-beat="k3-vm" data-start="1.4833333333" data-duration="0.5"></i>
+    <div class="bb-stage" id="k3-vm-stage" style="background: #FAFAF7">
+      <div class="bb-screen" id="k3-vm-screen"><div class="bb-cam" id="k3-vm-cam" data-layout-allow-overflow></div></div>
+    <div class="bb-brand"><img class="bb-brand-logo" src="assets/bobo/vortexcloud-logo.svg" alt="Vortex by VIVOTEK" width="209.32" height="40"></div>
+      <div class="bb-top" id="k3-vm-top"></div>
+      <div class="bb-hud" id="k3-vm-hud"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = Bobo.scene("k3-vm", tl, { dur: 60 });
+      const CUE = {};
+      const note = (t, x, y) => S.text({text: t, x, y, size: 28, weight: 700, color: "ink2", hud: true});
+
+      S.future({x0: -100, y0: -60, x1: 2020, y1: 1140, seed: 61, n: 6});
+      const L = S.vmFrame({x: 80, y: 300, w: 820, h: 440, mode: "computers", n: 3, os: "作業系統"}); L.layers(8, {stagger: 6}); L.sag(42);
+      const R = S.vmFrame({x: 1000, y: 300, w: 820, h: 440, mode: "boxes", os: "作業系統核心（共用）"});
+      const bs = [0, 1, 2].map((i) => { const p = R.slot(i, 3); return S.cbox({x: p.x, y: p.y, bw: 130, xray: ["prog", "chip", "blocks", "tools"], phase: i}); });
+      bs.forEach((b, i) => { b.xray(1); b.run(20 + 6 * i); });
+      note("whole computers, own OS each", 140, 840); note("boxes on one shared core", 1100, 840);
+      S.finish();
+      window.__timelines["k3-vm"] = tl;
+    })();
+  </script>
+</template>

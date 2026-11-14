@@ -1,0 +1,152 @@
+<template>
+  <style>
+@font-face { font-family: "NotoTC"; font-weight: 500; src: url("assets/fonts/NotoTC-Medium.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 700; src: url("assets/fonts/NotoTC-Bold.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 900; src: url("assets/fonts/NotoTC-Black.otf") format("opentype"); }
+#root { position: absolute; inset: 0; overflow: hidden; background: #FAFAF7; font-family: "NotoTC", sans-serif; color: #111827;
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+
+  </style>
+  <div id="root" data-composition-id="s08" data-width="1920" data-height="1080">
+    <i class="clip beat" id="s08-bt00" data-beat="S08-b01" data-start="0" data-duration="0.5"></i>
+    <i class="clip beat" id="s08-bt01" data-beat="S08-b02" data-start="4.45" data-duration="0.5"></i>
+    <i class="clip beat" id="s08-bt02" data-beat="S08-b03" data-start="5.8166666666" data-duration="0.5"></i>
+    <i class="clip beat" id="s08-bt03" data-beat="S08-b04" data-start="6.6833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s08-bt04" data-beat="S08-b05" data-start="9.9833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s08-bt05" data-beat="S08-b06" data-start="12.15" data-duration="0.5"></i>
+    <i class="clip beat" id="s08-bt06" data-beat="S08-b07" data-start="13.5833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s08-bt07" data-beat="S08-b08" data-start="16.15" data-duration="0.5"></i>
+    <i class="clip beat" id="s08-bt08" data-beat="S08-b09" data-start="17.8833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s08-bt09" data-beat="S08-b10" data-start="20.2166666666" data-duration="0.5"></i>
+    <i class="clip beat" id="s08-bt10" data-beat="S08-b11" data-start="21.75" data-duration="0.5"></i>
+    <i class="clip beat" id="s08-bt11" data-beat="S08-b12" data-start="23.75" data-duration="0.5"></i>
+    <i class="clip beat" id="s08-bt12" data-beat="S08-b13" data-start="25.9833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s08-bt13" data-beat="S08-b14" data-start="28.3833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s08-bt14" data-beat="S08-b15" data-start="29.9833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s08-bt15" data-beat="S08-b16" data-start="33.65" data-duration="0.5"></i>
+    <div class="bb-stage" id="s08-stage" style="background: #FAFAF7">
+      <div class="bb-screen" id="s08-screen"><div class="bb-cam" id="s08-cam" data-layout-allow-overflow></div></div>
+    <div class="bb-brand"><img class="bb-brand-logo" src="assets/bobo/vortexcloud-logo.svg" alt="Vortex by VIVOTEK" width="209.32" height="40"></div>
+      <div class="bb-top" id="s08-top"></div>
+      <div class="bb-hud" id="s08-hud"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = Bobo.scene("s08", tl, { dur: 1082 });
+      const CUE = {"b01": 4, "b02": 141, "b03": 182, "b04": 208, "b05": 307, "b06": 372, "b07": 415, "b08": 492, "b09": 544, "b10": 614, "b11": 660, "b12": 720, "b13": 787, "b14": 859, "b15": 907, "b16": 1017};
+      const G = GC.G, SL = G.slot, CAM = {"open": {"cx": 1025, "cy": 800, "z": 1.05}, "miss": {"cx": 1700, "cy": 830, "z": 1.45}, "sheet": {"cx": 1030, "cy": 524, "z": 1.9}, "w7": {"cx": 1100, "cy": 560, "z": 0.95}, "wide": {"cx": 1040, "cy": 645, "z": 0.78}, "title": {"cx": 1208, "cy": 507, "z": 1.1}, "title2": {"cx": 1226, "cy": 507, "z": 1.1}, "fin": {"cx": 1040, "cy": 700, "z": 0.78}, "phone": {"cx": 360, "cy": 550, "z": 1.52}, "mid": {"cx": 530, "cy": 735, "z": 1.0}, "del": {"cx": 476, "cy": 940, "z": 1.6}, "phones": {"cx": 260, "cy": 512, "z": 1.33}, "new": {"cx": 580, "cy": 695, "z": 1.05}, "midw": {"cx": 515, "cy": 745, "z": 0.98}, "dnsf": {"cx": 1244, "cy": 670, "z": 1.32}, "drw": {"cx": 1095, "cy": 900, "z": 1.7}, "lot": {"cx": 1195, "cy": 955, "z": 1.45}, "id": {"cx": 960, "cy": 540, "z": 1}}, W = {"zl": 40, "bi": 93, "qd": 120, "xz": 247, "rq": 292, "xd": 348, "ks": 403, "js": 468, "fk": 580, "tj": 746, "bg": 835, "md": 883, "tong": 980, "fx": 1034};
+      S.future({lines: [[[-250, 190], [300, 190], [420, 70], [1100, 70]], [[1985, -60], [1985, 300], [2105, 420], [2105, 1200], [2300, 1395]], [[-250, 1300], [560, 1300], [680, 1420]], [[1500, 1460], [1500, 1390], [2300, 1390]], [[-250, 520], [180, 520], [300, 400], [900, 400], [1020, 280], [2300, 280]], [[-250, 860], [240, 860], [360, 980], [1200, 980], [1320, 1100], [2300, 1100]], [[700, -60], [700, 120], [820, 240]]], n: 0, x0: -250, y0: -60, x1: 2300, y1: 1460, seed: 48});
+      S.cam.cut(0, CAM.wide);
+      const ST = GC.stage(S, {"board": ["Vortex 茶鋪", []], "batt": 1, "phones": ["cart", "cart"], "box": {"menu": {"running": true, "phase": 5.7912}, "pay": {"running": true, "phase": 3.5912}, "notif": {"running": true, "phase": 3.8407}, "order": {"running": true, "phase": 2.5912}, "db": {"running": true, "phase": 4.1031}}});
+      const BX = {menu: ST.menu, pay: ST.pay, notif: ST.notif, order: ST.order, db: ST.db};
+      const badge = S.demo(); badge.show();
+      const D = S.dan({x: G.dan.x, y: G.dan.y, h: G.danH, seed: 58, pose: "neutral"}); D.look(-1, 6, -2, 1);
+      // b01 來試試看: the demonstration resets: every lamp off, the board back to rest; the bin takes its place
+      D.pose(CUE.b01, "happy").hop(CUE.b01 + 2, CUE.b01 + 12, {x: G.dan.x, y: G.dan.y}, {peak: 30});
+      Object.keys(BX).forEach(function (k) { BX[k].stop(10); BX[k].lamp(10, "off"); });
+      ST.bin.in(32, "left", {dist: 700});
+      // 一個指令: 小單 stamps on 啟動; 一台筆電: the laptop answers; 啟動 … b02 全部亮綠燈: five lamps, in order
+      const b0 = ST.desk.btnPt(0, 0);
+      D.pose(W.zl - 12, "neutral").hop(W.zl - 10, W.zl, {x: b0.x, y: G.desk.y}, {peak: 70}); ST.desk.press(0, W.zl);
+      ST.lap.pulse(W.bi + 6, {s: 1.015}); D.look(W.bi, 10, -4);
+      [["db", 0], ["order", 5], ["pay", 10], ["menu", 15], ["notif", 20]].forEach(function (c) { const f = W.qd + 1 + c[1]; BX[c[0]].run(f); BX[c[0]].lampPulse(f + 3); });
+      D.pose(CUE.b02, "happy").hop(CUE.b02 + 2, CUE.b02 + 12, {x: b0.x, y: G.desk.y}, {peak: 26});
+      // b03 下一張單: in on the left phone; 小單 goes into it
+      S.cam.cut(CUE.b03 - 8, CAM.phone);
+      const pL = {x: G.ph.L[0] + 96, y: G.ph.L[1]};
+      D.pose(CUE.b03 - 8, "neutral").hop(CUE.b03 - 6, CUE.b03 + 4, {x: pL.x, y: pL.y}, {peak: 80});
+      D.slide(CUE.b03 + 5, CUE.b03 + 12, {x: pL.x, y: pL.y + 170}, {ease: "in2"}).clip(CUE.b03 + 4, CUE.b03 + 14, {below: pL.y}).hide(CUE.b03 + 13);
+      ST.phL.press(CUE.b04 - 11, {page: "cart"}); ST.phL.spin(CUE.b04 - 9, CUE.b04, "cart"); ST.phL.show("confirm", CUE.b04, "cut");
+      // b04 訂單成立: slip A-13 leaves the phone for 訂單 and rides its cable into the drawer; 小單 comes out and follows
+      const sl = S.orderSlip({x: pL.x, y: pL.y + 168, text: "A-13", size: 44, hidden: true, z: 9});
+      sl.in(CUE.b04 + 6, "pop", {dur: 6}); sl.moveTo(CUE.b04 + 18, CUE.b04 + 40, {x: SL.old, y: G.ground - 118}, {arc: 230, ease: "inOut2"}); sl.hide(CUE.b04 + 41);
+      ST.order.bump(CUE.b04 + 41); ST.drA.takeSlips(CUE.b04 + 42, CUE.b04 + 58, ST.order, {n: 1});
+      // (a second 小單 rises out of the phone: emerge clips from the start of the scene)
+      const DS = S.dan({x: pL.x, y: pL.y, h: G.danH, hidden: true, seed: 66});
+      const P1 = {x: 760, y: G.danStage.y};   // under the empty slot until the drawer beats (the new box stands above it from b08)
+      DS.emerge(CUE.b04 + 6, CUE.b04 + 14, {from: {x: pL.x, y: pL.y + 170}, to: {x: pL.x, y: pL.y}, clipY: pL.y});
+      DS.pose(CUE.b04 + 14, "happy").hop(CUE.b04 + 16, CUE.b04 + 30, {x: 620, y: 1000}, {peak: 140}).hop(CUE.b04 + 32, CUE.b04 + 46, P1, {peak: 110});
+      S.cam.cut(CUE.b04 + 16, CAM.mid);
+      DS.look(CUE.b04 + 48, -6, -8).pose(CUE.b04 + 48, "neutral");
+      // b05 直接刪掉 (PEAK, playful): 刪除 on 訂單; the box sails into the bin
+      DS.pose(W.xz, "happy").look(W.xz, -10, -2).lean(W.xz, -5, 8);
+      ST.order.pulse(W.rq - 6, {s: 1.06});
+      S.cam.move(W.rq - 16, CUE.b05 - 4, CAM.del);
+      const b1 = ST.desk.btnPt(1, 0);
+      const fgr = S.finger({scale: 0.62, z: 15}); fgr.el.setAttribute("data-layout-allow-occlusion", ""); fgr.tap(CUE.b05 - 15, {x: b1.x + 40, y: b1.y + 6}); ST.desk.press(1, CUE.b05 - 15);
+      ST.drA.unplug(CUE.b05 - 14); ST.bin.take(CUE.b05, ST.order, {dur: 14});
+      DS.look(CUE.b05 - 12, -10, -10).lean(CUE.b05 - 12, -9, 6).hop(CUE.b05 + 2, CUE.b05 + 12, P1, {peak: 34}).lean(CUE.b05 + 14, 0, 10);
+      // b06 開始轉圈: the left phone orders again and spins; b07 菜單照樣打得開: the right phone opens the menu in 1 秒
+      S.cam.move(W.xd - 10, CUE.b06 - 4, CAM.phones);
+      ST.phL.show("cart", W.xd + 4, "slide"); ST.phL.press(CUE.b06 - 2, {page: "cart"}); ST.phL.spin(CUE.b06, CUE.b10 + 8, "cart");
+      ST.phR.press(W.ks + 1, {page: "cart"}); ST.phR.spin(W.ks + 3, CUE.b07 - 9, "cart"); ST.phR.show("menu", CUE.b07, "slide");
+      const one = S.tag({text: "1 秒", x: G.ph.R[0] + 96, y: 140, size: 52, len: 6, z: 9}); one.in(CUE.b07 + 6);
+      one.out(W.js - 12, "flip");
+      // b08 新的訂單容器啟動了: a new 訂單 box at a new spot, no address yet; b09 位址換了一個: its plate lands reading the
+      // new address while a ghost of the old one, where the old box stood, is struck out
+      S.cam.cut(W.js - 10, CAM.new);
+      // nothing restarts it by itself: 小單 leaps onto the desk and stamps 啟動 (the button squashes and darkens, a thick
+      // ring); 7 frames later the new box starts to unfold, landing on the cue
+      const PRESS = CUE.b08 - 22;
+      DS.pose(W.js - 10, "neutral").look(W.js - 10, -10, -6).hop(W.js - 10, PRESS - 3, {x: b0.x, y: G.desk.y}, {peak: 180});
+      GC.pressHard(S, ST.desk, 0, PRESS, {hold: 8});
+      DS.pose(PRESS - 3, "happy").look(PRESS + 4, 10, -2).lean(PRESS + 4, 6, 6);
+      const nb = S.cbox({x: SL.new, y: G.ground, bw: G.bw, name: "訂單", nameSize: G.ns, addrs: ["10.0.0.58", "10.0.0.12"], socket: true, hidden: true, z: 6});
+      nb.unfold(CUE.b08); nb.run(CUE.b08); nb.lampPulse(CUE.b08 + 6);
+      DS.lean(CUE.b08, 5, 6).lean(CUE.b08 + 16, 0, 10);
+      nb.addr(CUE.b09, "10.0.0.58");
+      // the ghost plate: the old address, faded, drifting up over the old spot (a row above the new plate: the slots are
+      // narrower than a plate); struck on the cue; gone before the cut
+      const ghp = {x: SL.old + 40, y: G.ground - 245};
+      const GH = S.flapPlate({x: ghp.x, y: ghp.y, text: "10.0.0.12", texts: ["10.0.0.58"], size: 40, kind: "w", z: 6});
+      S.init(GH.el, {opacity: 0}); S.tween(GH.el, CUE.b09 - 22, CUE.b09 - 12, {opacity: 0, y: 22}, {opacity: 0.55, y: 0}, "power2.out");
+      const ghx = GH.w / 2 + 10, GS = S.strike({x0: ghp.x - ghx, y0: ghp.y + 26, x1: ghp.x + ghx, y1: ghp.y - 26, w: 10, z: 7});
+      GS.el.setAttribute("data-layout-allow-occlusion", ""); GS.hit(CUE.b09);
+      S.tween(GH.el, W.fk - 12, W.fk - 6, {opacity: 0.55}, {opacity: 0}, "power1.in"); S.tween(GS.el, W.fk - 12, W.fk - 6, {opacity: 1}, {opacity: 0}, "power1.in");
+      DS.pose(CUE.b09 - 6, "curious").look(CUE.b09 - 6, 10, -4);
+      // b10 用名字找到它: 付款 asks the directory for 訂單; the row answers the new address and points at the new box
+      // (a cut to a close shot of the directory: the answering row reads at 77 px; it holds until the cut to the drawer)
+      S.cam.cut(W.fk + 2, CAM.dnsf);
+      BX.pay.lampPulse(W.fk + 4); ST.dns.in(W.fk + 8, "drop", {dist: 160}); ST.dns.title(W.fk + 14);
+      const ask = ST.dns.ask(W.fk + 20, ST.pay.top(W.fk + 20), 0, {dur: 14});
+      ST.dns.answer(W.fk + 27, 0, "10.0.0.58");
+      const rep = ST.dns.reply(CUE.b10, 0, {x: SL.new - 92, y: 712}, {dur: 9});
+      ST.phL.show("confirm", CUE.b10 + 8, "slide");
+      DS.pose(CUE.b10, "happy").look(CUE.b10, -9, -10);
+      S.set(ask, CUE.b11 - 4, {opacity: 0}); S.set(rep, CUE.b11 - 4, {opacity: 0});
+      // b11 那剛才那張訂單呢: a ？ over the drawer; b12 還在 (PEAK, optimistic): the drawer opens on A-13
+      const qm = S.text({text: "？", x: SL.drA, y: 655, size: 110, weight: 900, anchor: "center", z: 10}); qm.in(CUE.b11, "oversize");
+      S.cam.cut(CUE.b11 - 4, CAM.drw);
+      DS.pose(CUE.b10 + 14, "neutral").hop(CUE.b10 + 16, CUE.b10 + 38, G.danStage, {peak: 200});   // (from the desk back to the stage)
+      DS.pose(CUE.b11, "curious").look(CUE.b11, 6, -12).lean(CUE.b11, 5, 8);
+      qm.out(CUE.b12 - 5, "flip"); ST.drA.open(CUE.b12);
+      S.ring({x: SL.drA - 8, y: 720, r0: 50, r1: 240, color: "order", w: 12, z: 9}).spread(CUE.b12); S.cam.shake(CUE.b12, {amp: 5, dur: 8});
+      DS.pose(CUE.b12, "happy").lean(CUE.b12, 0, 4).hop(CUE.b12 + 1, CUE.b12 + 13, {x: G.danStage.x, y: G.danStage.y}, {peak: 60}).look(CUE.b12 + 14, 5, -12);
+      const tk = S.tick({x: SL.drA + 108, y: 690, size: 72, color: "green", z: 10}); tk.draw(CUE.b12 + 10); tk.out(CUE.b13 + 22, "flip");
+      ST.drA.pulse(W.tj + 12, {s: 1.05});
+      // b13 沒有跟著容器走: a dotted outline where the old box stood; the drawer is plugged into the new box
+      S.cam.move(CUE.b13 - 22, CUE.b13 - 2, CAM.lot);
+      const lot = S.lot({x: SL.old, y: G.ground, w: 104, h: 142, z: 3}); S.init(lot.body, {opacity: 0}); S.set(lot.body, CUE.b13 - 12, {opacity: 1}); lot.draw(CUE.b13);
+      ST.drA.plug(CUE.b13, nb);
+      DS.look(CUE.b13 - 4, -8, -6).pose(CUE.b13 + 10, "neutral");
+      // b14 這台筆電沒電了: the battery drains, yellow then red; pull back to the whole laptop
+      S.cam.move(W.bg - 10, CUE.b14 - 2, CAM.fin);
+      ST.lap.battery(W.bg + 8, W.md + 2, {from: 1, to: 0});
+      DS.pose(CUE.b14, "waiting").look(CUE.b14, 10, -10);
+      // b15 整組服務會一起停: a hard hit: every lamp dark, the machine dead, both phones 連不上
+      Object.keys(BX).filter(function (k) { return k !== "order"; }).forEach(function (k) { BX[k].stop(CUE.b15); BX[k].lamp(CUE.b15, "off"); });
+      nb.stop(CUE.b15); nb.lamp(CUE.b15, "off");
+      ST.lap.grey(CUE.b15); S.set(ST.dns.root, CUE.b15, {filter: "grayscale(1)"});
+      GC.noConn(S, ST.phL, CUE.b15); GC.noConn(S, ST.phR, CUE.b15);
+      DS.pose(CUE.b15, "alarmed").lean(CUE.b15, -8, 5).lean(CUE.b15 + 24, 0, 10).look(CUE.b15 + 10, -10, -4);
+      // 全部擠在同一台機器上: one bracket under the laptop; b16 就有這個風險: the board flaps 一起停
+      const BK = GC.bracket(S, {}); BK.br.draw(W.tong); BK.lab.in(W.tong + 8, "flip");
+      ST.board.flip(CUE.b16, ["一起停"], {hl: [[0, 1], [0, 2], [0, 3]], align: "center", stagger: 2});
+      DS.pose(CUE.b16 + 8, "alarmed").look(CUE.b16 + 8, 8, -12);
+      S.finish();
+      window.__timelines["s08"] = tl;
+    })();
+  </script>
+</template>

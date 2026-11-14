@@ -3,6 +3,45 @@
 Restructured 2026-11-13 from the user's eight-unit outline. The supplied package
 (`input/source/cloud_course_package`, "從雲端基礎到 Cloud VMS") is reference material only.
 
+## Focus (user, 2026-11-14) — binding for every unit
+
+- The course's subject is general cloud architecture: how a cloud product is put together and run.
+  The eight-unit outline and each unit's teaching stay as designed ("Our original course outline and
+  chapters is perfect").
+- Vortex is a reference, not the subject. Where a general idea has a name that Vortex R&D uses, the
+  course says so in one line ("Vortex 用的是 …"). The Vortex architecture itself is not taught;
+  the closing unit applies the eight ideas to it.
+- R&D vocabulary is a second goal of every unit: after an idea has been explained in plain words,
+  the film gives (1) what R&D calls it, in English where they say it in English, (2) the common
+  choices in the industry (for example React, Vue, Angular for a web front end), (3) the matching
+  service at Vortex's cloud provider, AWS. Background first, name second, so the name is never the
+  first thing the viewer meets.
+- Claims about Vortex are limited to what `input/vortex-architecture/` supports and are worded by
+  how sure the source is: "Vortex 用的是 …" only for what R&D confirmed (AWS; Cognito for login;
+  users, organisations and devices in DynamoDB; the back end is written entirely in Go, user 2026-11-14), otherwise "Vortex 的架構圖上有 …". What each
+  compute service runs, which API goes through which entry, and what the other data stores hold are
+  unconfirmed and are not stated.
+- Form: `研發術語` cutaways (TREATMENT.md) and the term card that fills up through the course. In
+  units 1 and 2 they were added between existing scenes without changing those scenes; from unit 3
+  on they are written into the script from the start.
+
+### Term map: where each name on the Vortex diagrams is introduced
+
+Every service on the two diagrams gets one home unit, next to the general idea it belongs to.
+Units 1 and 2 are built; the rest is the plan for units 3–9 (adjust when each script is written).
+
+| Unit | General terms (English as R&D says it) | Common choices named | Vortex reference (AWS) |
+|---|---|---|---|
+| 1 | front end, back end, compute, database / DB, relational (SQL) vs NoSQL, object storage, cloud provider, CDN, firewall, authentication | React, Vue, Angular; iOS, Android; Java, Go, Python; MySQL, PostgreSQL; AWS, Azure, Google Cloud | Browser & App; EKS, ECS, Lambda (named only); Aurora; DynamoDB; S3; CloudFront; WAF; Cognito |
+| 2 | monolith, microservices, API, REST, JSON, API gateway, load balancer, sync / async, timeout, message queue, pub/sub, stream, serverless | — | API Gateway; ELB; SQS; SNS; SES; Kinesis; Amazon MQ; Lambda (what it is) |
+| 3 | image, container, registry, virtual machine | Docker | ECR; ECS (what it is) |
+| 4 | service discovery / DNS, configuration, secrets, volume, cache | Docker Compose; Redis / Valkey | Route 53; Parameter Store; Secrets Manager; Valkey; DocumentDB |
+| 5 | orchestration, cluster, node, replica, autoscaling | Kubernetes | EKS (what it is) |
+| 6 | region, shared responsibility, identity and access (IAM), encryption, certificate, backup | public / private / hybrid | IAM; IAM Identity Center; KMS; Certificate Manager; Network Firewall; AWS Backup |
+| 7 | environment, CI/CD, rolling update, rollback | — | Amplify (web front-end hosting and release) |
+| 8 | log, metric, alert, audit trail, threat detection | — | CloudWatch; CloudTrail; GuardDuty; Security Hub; Inspector |
+| 9 | device connection (IoT), inference, vector search | — | IoT Core; Kinesis (again); Inf2 inference; Bedrock; Zilliz Vector DB; the whole diagram read once |
+
 ## What changed from the reference package, and why
 
 | Reference package | This course |
@@ -39,7 +78,8 @@ Everyone in the audience has used one, nobody needs domain knowledge, and it gro
 | 8 | A real Friday-noon incident, found with logs, metrics and alerts |
 | 9 | Everything re-applied to a different product: Cloud VMS |
 
-Recurring devices (so nine videos feel like one course): the order ticket「小單」as the character
+Recurring devices (so nine videos feel like one course): the `研發術語` cutaways and the term card
+(a simplified cloud architecture diagram that gains tiles every unit); the order ticket「小單」as the character
 that travels through the system; the tea shop itself as the analogy (櫃檯、吧台、帳本、倉庫); every
 video opens on a concrete moment, has one demonstration, and closes with 三句話帶走 + 問研發的一句話 +
 a hook into the next unit.
@@ -89,7 +129,7 @@ learned" lives; drop or reshape it at the audit if a different closing is wanted
 
 ### 4. 多個服務如何共同運作？
 - Hook: 六個容器都啟動了，下單卻失敗：它們找不到彼此。
-- Beats: 用名字找服務，不用記位址 → 設定與密鑰和程式分開 → 容器可以丟，資料不能丟（儲存卷）→
+- Beats: 用名字找服務，不用記位址 → 設定與機密（secret）和程式分開 → 容器可以丟，資料不能丟（儲存卷）→
   一份設定描述整組服務（Compose）。
 - Demo: start the whole app on one laptop, restart the order service, orders are still there.
 

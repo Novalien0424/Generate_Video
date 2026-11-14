@@ -29,6 +29,13 @@ NARRATION:
 VISUAL:
 Phone UI parts light up as named (菜單、按鈕、購物車) → label 前端. The phone morphs into the shop counter. Counter hands the ticket backwards. "不做飲料、不決定價錢": two small crossed-out icons.
 
+## S03T | 研發術語：前端
+EMOTION: warm
+NARRATION:
+往下走之前，先補幾個研發常掛在嘴邊的詞。前端，英文是 front end。現在做網頁的前端，很少從零開始寫，多半會拿現成的框架來蓋，最常聽到的三個是 React、Vue 和 Angular。手機 App 則分成 iOS 和 Android 兩邊。我們真正的產品 Vortex 也一樣，有網頁版，也有手機 App。所以下次聽到研發說「這個要改 React」，你就知道，他講的是畫面這一邊。
+VISUAL:
+研發術語 cutaway (added 2026-11-14; TREATMENT.md `## 研發術語`). The film freezes, a bilingual station sign 前端 / Front end, chips for the common frameworks, iOS / Android, a `Vortex 參考` plate (Browser & App), then back to the story.
+
 ## S04 | 後端：做決定的人
 EMOTION: warm
 PEAK: playful | 就算有人把手機上的價錢改成一塊錢 | warm
@@ -59,6 +66,21 @@ NARRATION:
 VISUAL:
 Gag: camera tilts up to a fluffy cloud, then the cloud lifts like a lid to reveal racks in a data center (機房). Rent meter: 用多少算多少, a rack slides in when needed. Then the four role boxes: first two squeeze onto one machine; later the backend box multiplies ×3. Caption: 方塊是分工.
 
+## S07T | 研發術語：雲端廠商與後端
+EMOTION: warm
+NARRATION:
+那機器是跟誰租的？出租機器的公司叫雲端廠商，最常聽到三家：AWS、Azure，還有 Google Cloud。我們真正的產品 Vortex，用的是 AWS，所以研發嘴裡的服務名稱，幾乎都是 AWS 的。我們一個一個對回去。先看後端，英文是 back end。後端的程式常用 Java、Go 或 Python 來寫；Vortex 的後端，用的全是 Go。寫好之後要有地方跑。負責跑程式的服務，雲端上統稱運算。Vortex 的架構圖上有三個。EKS 和 ECS，是把程式裝進一個一個的容器裡跑；容器是什麼，第三集會講。Lambda 更省事，平常不佔機器，有事情進來才跑一小段程式。做法不一樣，但它們都是後端跑的地方。
+VISUAL:
+研發術語 cutaway. Three cloud providers as three machine-room doors; the `Vortex 參考` plate docks on AWS. Then the 後端 station: bilingual sign, language chips, the word 運算 / Compute, and three AWS tiles (EKS, ECS, Lambda) landing in the term card.
+
+## S07U | 研發術語：資料庫與儲存
+EMOTION: warm
+PEAK: playful | 名字很多，不用背。 | warm
+NARRATION:
+資料庫，研發常簡稱 DB，分成兩大類。一類是關聯式資料庫，資料像表格一樣排得整整齊齊，常見的有 MySQL 和 PostgreSQL；Vortex 圖上的 Aurora 就屬於這一類。另一類叫 NoSQL，欄位不用先定死，資料再多也容易擴充；AWS 上最有名的是 DynamoDB，Vortex 的使用者、組織和設備資料，主要就記在這裡。至於倉庫，正式的名字是物件儲存：每個檔案整包當成一個物件，貼上一個位址，存進去。AWS 的物件儲存叫 S3，照片、影片這類大檔案，多半放在這裡。名字很多，不用背。只要記得，每個名字都對得回這四個角色。
+VISUAL:
+Same cutaway continues along the line: the 資料庫 station splits into 關聯式 (a tidy table; MySQL, PostgreSQL; tile Aurora) and NoSQL (loose cards; tile DynamoDB with 使用者／組織／設備); the 儲存空間 station gets 物件儲存 / Object storage and tile S3. Pull back to the term card: every name sits under one of the four roles. Back to the story.
+
 ## S08 | 示範：跟著一張訂單走
 EMOTION: warm
 PEAK: excited | 六個步驟，來回一趟，三秒鐘。 | warm
@@ -74,6 +96,13 @@ NARRATION:
 畫出這條路有什麼用？想像兩種狀況。第一種，菜單上的照片全部變成灰色的格子，但還是可以下單。照著圖看，問題多半在倉庫那條路，訂單這條路沒事。第二種，照片都在，可是按下送出之後一直轉圈圈。那就要沿著訂單這條路，一段一段往回查。知道路徑，你才說得出「卡在哪一段」。只說一句「App 壞了」，研發很難幫你。
 VISUAL:
 Same map, two cases side by side in time. Case 1: photo tiles go grey, the photo path flashes as suspect, the order path stays healthy. Case 2: spinner on the phone, the order path lights segment by segment backwards. "App 壞了" speech bubble gets replaced by a pin on one segment.
+
+## S09T | 研發術語：路上的三個名字
+EMOTION: warm
+NARRATION:
+先對兩個英文：剛才的請求，研發說 request；回覆，是 response。這條路上，還有幾個研發常提的名字。照片那條路上，常會多一站 CDN：它把照片、影片先複製到離你比較近的據點，下載就快。AWS 的 CDN 叫 CloudFront。訂單這條路的門口，站著防火牆，把惡意的流量擋在外面；Vortex 的圖上，這一關叫 WAF，是專門保護網站的防火牆。還有登入，研發會說身分驗證。剛才第二步問的「你是誰」，很多產品會交給專門的服務來回答，Vortex 用的是 Cognito。把今天認識的名字排在一起，就是一張簡化的雲端架構圖。空著的格子，後面幾集再補上。
+VISUAL:
+研發術語 cutaway on a schematic of the two paths: a CDN stop on the photo line (tile CloudFront), a firewall gate on the order line (tile WAF), a login checkpoint asking 你是誰？ (tile Cognito). All of the episode's tiles settle into the term card, titled 簡化的雲端架構圖, with empty slots for later episodes. Back to the story.
 
 ## S10 | 帶走三句話
 EMOTION: warm

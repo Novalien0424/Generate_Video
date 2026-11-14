@@ -33,6 +33,7 @@ $PY scripts/hfgroup.py check  ch01 B             # check --strict --at-transitio
 $PY scripts/hfgroup.py review ch01 B             # snapshot --review → ch01/hf/B/review/review-*.jpg
 $PY scripts/hfgroup.py render ch01 B             # render . --quality draft --fps 30 → ch01/renders/B-draft.mp4 + frame count
 $PY scripts/hfgroup.py stills ch01 B 0,240,900   # group frames → ch01/hf/B/stills/B-fNNNN.png, 1280 wide, BT.709-correct
+$PY scripts/hfgroup.py plate  ch01 T1            # insert groups: the film frames around T1 → ch01/hf/T1/assets/plates/
 $PY scripts/hfgroup.py kit                       # rebuild + check + review the kit sheet
 # one-off looks while iterating (seconds = group frame / 30):
 ( cd ch01/hf/B && HYPERFRAMES_SKIP_SKILLS=1 npx -y hyperframes@0.9.41 snapshot . --at 1.5,4.2 --no-end -o /tmp/x )
@@ -192,6 +193,35 @@ opens on a full ink card whose own lockup is enough, or one that must stay clean
 tick step stamp pop whoosh confirm delay strike slide write`. Use the same frame expression as the
 visual event so the two can never drift; film time is added by hfkit.
 
+## Insert groups
+
+An insert is a short scene cut in between two finished scenes (`S03T` after S03) without touching the
+groups around it. Its id carries a letter suffix and it is its own group and project (`T1`, `T2`, …), named
+in the storyboard frontmatter where it falls: `A = S01–S03 · T1 = S03T · B = S04–S07 · … · C = S08–S09 ·
+T3 = S09T · C = S10`. A group named twice (C here) stays one project and one render, its scenes back to
+back; `deliver.py join` cuts that render into `renders/groups/parts/C-1.mp4`, `C-2.mp4` around the insert.
+timeline.py rounds an insert's length up to a whole multiple of 3 frames, so every existing group keeps its
+frames and cue numbers; it checks this against `work/timeline-before-inserts.json` and prints which groups
+need a (re)render. To cut away earlier than a scene boundary (the picture already moves on in the
+previous scene's pad), put `- lead_in: <s>` on the later scene (a multiple of 0.1 s): the boundary with the
+previous scene of its group moves <s> earlier, the later scene's take starts <s> into it, and the
+group's render, cues (`frame_group`) and narration stay exactly as they were. Only that scene's
+`frame_local` values grow by <s>: a rebuild of that group must play the old pad's motion in the later
+scene's first <s>.
+
+**Plates.** After `new`, run `hfgroup.py plate <unit> <T>`: it writes `hf/<T>/assets/plates/before.png`, the
+film frame just before the insert (the last frame of the scene it cuts away from), and `after.png`, the film
+frame just after it (the first frame it returns to). Both are 1920 × 1080, frame-exact from the neighbours'
+delivery renders (`renders/groups/<G>.mp4`), decoded BT.709 to RGB like `stills`. Open the insert on
+`before.png` and close on `after.png`, full frame, so the cut in and out cannot be seen; the corner mark in
+the plate sits exactly under your scene's own. Run `plate` again if a neighbouring group is re-rendered.
+
+**Leave the finished groups alone.** Do not `build` or `sync` a group whose scenes did not change: its render
+is still valid, and fresh assets would make `deliver.py render` render it again. Never hand-edit an existing
+`work/sfx-events-<G>.json`: sound.py moves those files' times onto the new timeline from
+`work/sfx-basis.json`, and an edited file counts as written on the new timeline. The insert's own events
+come from `G.sfx(…)` / `G.write_sfx()` as usual.
+
 ## Opt-out attributes (legitimate uses only)
 
 | Attribute | Where it is legitimate | Already set by |
@@ -240,3 +270,291 @@ name them in your report.
 - A group's own script: `G.add_script("assets/groupc.js")` before `G.write_index(…)` loads it after the
   library, and `hfgroup build` subsets fonts for every `*.js` under `assets/`. (Appending to
   `hfkit.LIB`, as ch01 C does, still works: those files live in `assets/bobo/`.)
+
+## 研發術語 kit
+
+The parts of TREATMENT.md `## 研發術語`: `shared/lib/bobo-terms.js` (runtime, loaded after the library;
+hfgroup copies it to `assets/bobo/` with the rest of `shared/lib`) and `shared/py/terms.py` (opt-in, icons,
+plates). Every part is on the kit sheet: pages `kit-terms-*` in `shared/kit/build.py` (signs, chips, tiles,
+tiles2, card0/1/2 = empty / after unit 1 / after unit 2, peek, and a 13 s demo from plate to plate).
+
+**Opt in** (the insert's `build.py`, before `G.write_index(…)`):
+
+```python
+import terms                 # shared/py, next to hfkit
+terms.use(G)                 # <script src="assets/bobo/bobo-terms.js"> + brand/aws/icons/*.svg → assets/aws/ (byte-identical, checked)
+```
+
+Plates come from `hfgroup.py plate <unit> <T>` (Insert groups above). `terms.plate_from_render(unit, gid,
+frame, out)` does the same from one group render (`frame = -1` is the last frame; colour chunks stripped so
+the browser draws it 1:1) and is what the kit sheet uses; `terms.compare(a, b)` gives the largest pixel
+difference between two stills (0 = identical).
+
+| Part | Call | Methods / notes |
+|---|---|---|
+| cutaway | `S.cutaway({before, after, tagZ})` | `open(f = 9, {tag})`: every frame up to f − 9 is the before plate, pixel for pixel (frame f − 8 already shows the first leaf's edge: the clock renders frame n at n + 1e-4, so give **f ≥ 10** for the plate to hold on frames 0 and 1); then an 8 × 3 flap cascade (8 frames, top-left → bottom-right; each plate leaf falls about its hinge, back.out) opens onto the scene, complete ON f; the tag lands ON f + 6 (`tag:` a frame, or `false`). `close(f = S.dur − 1)`: the same wipe brings the after plate down, whole ON f and after. `.tag` = the tag handle |
+| 研發術語 tag | `S.termTag({z})` | `in(f, "left")` · `out(f, "left")` (8 frames, gone ON f); in and out may repeat inside a scene · `show()` for a scene that continues a cutaway · `z: 50` keeps it above a HUD card (cards sit at 40). Same family and place as `示意` (do not use both) |
+| bilingual sign | `S.termSign({zh, en, x, y, size: 64, state: "two" \| "one" \| "blank", band, anchor})` | `flip(f, "two")` from a blank plate or a one-line sign (the face swings back about its top edge and the new face swings down, back.out) · `second(f, {step: 1.5})` one → two: the plate grows down and the English line is typed on, last letter ON f (give `en` at creation with `state: "one"`) · `S.termSign({station: st, en})` turns an existing station's own plate (it arrives with `st.pop`) into the two-line face · `size(state)` = `{w, h}` of a face (`blank` is the size of the sign it becomes; `.w` / `.h` stay the one-line size, as before). Chinese in sign type, English Black ≥ 44 px (0.72 × size), white on ink with the band |
+| choices | `S.choices({x, y, label, items, size: 44, gap: 20})` | `label(f)` (ink-2 row label, mask) · `pop(i, f)` / `pops([f…])` (each chip from 1.3 × oversize, ON its frame) · `light(i, f, {color: "order" \| "ink"})` · `chip(i)` handle · `.w` `.h`. Outline chips, text only |
+| AWS tile | `S.awsTile({id, x, y, icon: 96, size: 56, second, layout: "side" \| "under", z})` | `snap(f, {from: "right" \| "left" \| "top" \| "bottom" \| [dx, dy], dur: 12})` arrives whole and snaps in (back.out) ON f · `light(f)` / `unlight(f)` tangerine ring · `.box` (parent px) `.w` `.h`. `{icons: ["res-client"], name: "網頁版"}` puts any icon file in a tile. The icon is `<img src="assets/aws/<file>.svg">`, never touched |
+| Vortex 參考 | `S.vortexPlate({x, y, layout: "row" \| "stack"})` · `S.vortexMark({x, y})` | canvas plate, 3 px ink outline, `Vortex 參考` beside (or over, `stack`) the official canvas lockup, 40 px high (stack 36), clear space = the lockup's height inside the outline; arrives whole: `in(f, "right")`. The mark is the small text-only plate beside a tile |
+| term card | `S.termCard({layout: "course2", filled: "unit1" \| "unit2" \| "unit3" \| "unit4" \| [ids], lit: [keys], title: true, x, y, s, hud, under, z, columns, bands, maxW, texture: 0.75, textureZoom})` | `fill(id, f, {from, line})` · `fillAll(ids, f, {stagger: 3, from})` · `light(key, f)` / `unlight(key, f)` (band tangerine + ring round the column) · `title(f)` (plate flips down, small line 6 frames later) · `pulseEmpty(f, {keys})` · `tile(id)` (light / unlight / pulse) · placement: `peek(f, {s: 0.5, x: 120, edge, cam})` rises from the bottom edge until the first band shows · `rise(f0, f1)` to full size · `place(f0, f1, {x, y, s})` · `cut(f, {…})` · geometry at frame f in parent px: `slotAt(id, f)` `colAt(key, f)` `headAt(key, f)` · framing (units 3 on): `frameAt(target, q)` `frame(f0, f1, target, q)` `frameCut(f, target, q)` |
+
+`fill` from: `"snap"` (default: in its slot from slightly oversize, 8 frames, crosses no label) · `"top"
+"bottom" "left" "right"` (from beyond the card) · `{x, y}` (a point in the card's parent px) · an
+`S.awsTile` handle (that tile hides as the card's copy leaves from its place and size, 12 frames; `line: true`
+draws a dotted ink-2 guide for the flight). A flying tile crosses other labels for those frames, so it carries
+`data-layout-allow-occlusion` only while it travels.
+
+```js
+// the shape of S03T / S09T (frames from CUE / sc.word as always)
+const CUT = S.cutaway({before: "assets/plates/before.png", after: "assets/plates/after.png"});
+CUT.open(9);                                                      // canvas open ON 9, tag ON 15
+const sg = S.termSign({zh: "前端", en: "Front end", x: 120, y: 150, size: 72, state: "blank"});
+sg.in(CUE.b01, "drop").flip(CUE.b02);
+const ch = S.choices({x: 120, y: 430, label: "常見的框架", items: ["React", "Vue", "Angular"]});
+ch.label(CUE.b04).pops([CUE.b05, CUE.b06, CUE.b07]);
+const cf = S.awsTile({id: "cloudfront", second: "CDN", x: 1040, y: 160, z: 12}); cf.snap(CUE.b06);
+const K = S.termCard({filled: ["browser-app"]});
+K.peek(CUE.b13, {s: 0.5}).light("前端", CUE.b13 + 10).rise(CUE.b15 - 26, CUE.b15);
+K.fill("cloudfront", CUE.b16, {from: cf, line: true}).fillAll(["eks", "ecs", "lambda"], CUE.b16 + 12);
+K.title(CUE.b17).pulseEmpty(CUE.b18);
+CUT.close();                                                      // the after plate is whole on the last frame
+```
+
+**Slot names** (`Bobo.TERM_COLUMNS`, data: later units append columns or slots; `null` = an unassigned empty
+slot, addressed `["資料庫", 2]`): `前端` Front end: `browser-app`, empty · `入口` Entry: `cloudfront`, `waf`,
+`api-gateway`, `elb`, empty · `後端` Compute: `eks`, `ecs`, `lambda` · `資料庫` Database: `aurora`, `dynamodb`,
+empty × 3 · `儲存` Storage: `s3` · `登入` Auth: `cognito` · `訊息` Messaging: `sqs`, `amazon-mq`, `sns`, `ses`,
+`kinesis`. `Bobo.TERM_UNIT1` / `Bobo.TERM_UNIT2` are the ids introduced by the end of each unit;
+`Bobo.AWS[id].name` is the short name on the tile (`Browser & App` = `res-client` + `res-mobile`).
+
+**Card layout.** At `{x: 0, y: 0, s: 1}` the card is the subject of the whole frame. Seven columns with 96 px
+icons and 40 px names do not fit one row (five slots under `入口`, `資料庫`, `訊息`), so columns pack into
+bands no wider than 1520 px: `前端 入口` / `後端 資料庫` / `儲存 登入 訊息`. Each column is an ink header rail
+(Chinese 44 px over English 40 px, ink-2 band, tangerine when lit) over one row of slots; a tile is the icon
+over its name, 164 px tall. The body spans x 24–1572, y 124–1040, so the bottom-right 290 × 120 is clear and
+x 1590–1920 is free; the title plate (56 px) sits at x 290, clear of the tag. Every slot keeps its place and
+width filled or empty (an empty slot is sized for the name it will hold), so the card never reflows as it
+fills. Card tiles carry the name only. Below 0.75 scale the card is texture (`data-layout-ignore` is on only
+while it is that small).
+
+**Opening and closing on plates.** Frame 0 is `before.png` and the last frame is `after.png`, pixel for pixel
+(measured on the kit demo: largest difference 0, frames 0, 1 and 389). The plate layer is above everything
+(z 60), and while a plate is the whole frame the scene under it (screen, under, top, HUD and the corner
+mark) is hidden: the plate's own corner mark is the only one on screen, never doubled, and no audit reads
+covered text. The open uncovers whatever the scene already holds, so the canvas can open onto a line already
+drawn. A scene that continues a cutaway (ch01 S07U after S07T) has no `open`: it starts on the previous
+scene's last frame with `S.termTag().show()`, and the scene before it has no `close`.
+
+**A scene builder must not:** use an AWS icon outside a tile, recolour it, filter it, crop it or move parts of
+it; put a third-party logo anywhere (chips are text); use the Vortex plate or mark for the tea shop, scale the
+lockup below 32 px, or bring it in by scale; place anything above the plate layer; call `close(f)` before the
+last frame unless the plate is meant to hold; write a second line longer than six characters (`資料流
+Streaming` is thirteen: use `資料流`); expect a second line on a card tile (show it on the scene's standalone
+tile, then `fill(id, f, {from: tile})`); type a time. Text widths come from the fonts' own advance widths
+(`Bobo.textW`), so every layout above is fixed before the subset fonts load.
+
+### Units 3 on: terms woven into the story, the course-2 card
+
+From unit 3 the terms are not cutaways: the tag comes and goes within a story scene, station signs turn bilingual
+in place, chips and tiles land in the scene, and the term card appears once near the end of the unit to take
+that unit's tiles. Everything below is new methods, new options or new data; every existing call behaves as
+before.
+
+**Kit sheet 2** (`shared/kit2/`): unit 3 and unit 4 cards (whole; band 2 framed), unit 4's card moment, the new
+tiles and EC2, a scene with the terms woven in, the opt-in fixes.
+`$PY videos/cloud-course/shared/kit2/run.py all` builds, checks (hfgroup's pinned flags) and reviews it. It is a
+second sheet because its font subset must hold the course-2 column names, while the first sheet's subset, and
+every pixel of it, stays as it was.
+
+**Font rule for `shared/lib`.** hfgroup subsets fonts from every `assets/**/*.js`, so a new character in
+`bobo-terms.js` would change the font files of every group that syncs, and a changed subset alone moves a few
+antialiased edge pixels by 1 level (measured on the mid-wipe frames). New Chinese strings in the runtime are
+therefore written as `\u` escapes. A group that draws the course-2 card calls `terms.use(G, layout="course2")`,
+which writes `assets/terms-course2.js` (a comment, never loaded) so its own subset holds 映像倉庫 and 設定.
+
+**Course-2 card**, `S.termCard({layout: "course2", filled: "unit3" | "unit4", title: true})`
+(`Bobo.TERM_LAYOUTS.course2`):
+
+- **Columns and slots:** `前端` Front end: `browser-app`, empty · `入口` Entry: `cloudfront`, `waf`, `api-gateway`,
+  `elb`, `route53` · `後端` Compute: `eks`, `ecs`, `lambda` · `映像倉庫` Registry: `ecr` · `資料庫` Database: `aurora`,
+  `dynamodb`, `documentdb`, `valkey`, empty · `儲存` Storage: `s3` · `設定` Config: `parameter-store`,
+  `secrets-manager` · `登入` Auth: `cognito` · `訊息` Messaging: `sqs`, `amazon-mq`, `sns`, `ses`, `kinesis`.
+- **States:** `Bobo.TERM_UNIT3` is unit 2 + `ecr`; `Bobo.TERM_UNIT4` is unit 3 + `route53`, `parameter-store`,
+  `secrets-manager`, `valkey`, `documentdb`. `Bobo.TERM_UNIT1` / `TERM_UNIT2` and the unit 1–2 card are unchanged.
+- **New names** (`Bobo.AWS_MORE`, kept apart from `Bobo.AWS`): `ecr` ECR, `route53` Route 53, `documentdb`
+  DocumentDB, `valkey` Valkey (the ElastiCache icon), `parameter-store` Parameter Store (the Systems Manager icon,
+  see brand/aws/SOURCES.md), `secrets-manager` Secrets Manager, `ec2` EC2. EC2 is a stand-alone tile only, never on
+  the card: `S.awsTile({id: "ec2", second: "虛擬機器"})`, with no Vortex mark.
+- **Layout chosen.** Four bands by role: `前端 入口` / `後端 映像倉庫 設定` / `資料庫 儲存 登入` / `訊息`. Tiles (96 px
+  icon, 40 px name) and header rails are the same as the unit 1–2 card. At s 1 the body is 1643 × 1216 px plus the
+  title row, so it is taller than the frame:
+  - The whole card is seen at `frameAt("all")`, about s 0.71: names about 28 px, texture, with layout audits off
+    below 0.75.
+  - Each new tile is read when it lands: frame its column first (s ≥ 1, names ≥ 40 px), then `fill`.
+
+**Framing**: `K.frameAt(target, q)` → `{x, y, s, ok}`.
+
+- **target:** `"all"` · `"band:N"` (1-based) · a column key · an AWS id (that slot's column) · `[keys…]`.
+- **What a clean placement is:**
+  - the target is whole inside x 40–1880, y 24–1056;
+  - every other slot, header and title is either whole on screen (6 px from the edges) or wholly off it, so no
+    tile is half-cut in a settled frame;
+  - nothing to read sits in the tag corner (top-left 300 × 124; pass `tag: false` when no tag is up) or the brand
+    corner (bottom-right 290 × 120).
+- **Defaults:** a band at s 1; a column at s 1.25 (it tries 1–1.6); `"all"` at fit. The target's centre goes to
+  (960, 560); the whole card sits near the left edge.
+- `ok: false` means nothing clean was found and you get the centred fallback: check it.
+- `K.frame(f0, f1, target)` moves there (power2.inOut); `K.frameCut(f, target)` cuts there.
+- For a card in the world under a moving camera, pass `{cam: true}`: the placement is converted through the
+  camera at f1.
+- Four bands cannot be centred cleanly: a middle band at s 1 settles near the top or the bottom of the frame,
+  with its neighbours whole.
+
+```js
+// unit 4's card moment (about 5–8 s near the end of the unit)
+const K = S.termCard({layout: "course2", filled: "unit3", title: true, under: true});
+K.cut(0, K.frameAt("all"));                                          // the whole card: texture
+K.frame(CUE.b10 - 30, CUE.b10, "入口").fill("route53", CUE.b11);     // its column frames, then the tile lands, readable
+K.frame(CUE.b12 - 30, CUE.b12, "設定").fill("parameter-store", CUE.b12 + 10).fill("secrets-manager", CUE.b13);
+K.frame(CUE.b14 - 30, CUE.b14, "資料庫").fillAll(["documentdb", "valkey"], CUE.b14 + 12, {stagger: 10});
+K.frame(CUE.b15 - 30, CUE.b15, "all");
+```
+
+**Weaving terms into a scene** (the words in a real scene come from STORYBOARD.md):
+
+```js
+const st = S.station({kind: "bar", name: "後端", x: 520, y: 760}); st.pop(CUE.b01);
+const tag = S.termTag({z: 50});
+tag.in(CUE.b03);                                                     // the beat that names things: tag in
+S.termSign({station: st, en: "Compute"}).flip(CUE.b04);              // the station's own sign turns bilingual, in place
+S.choices({x: 1020, y: 270, label: "常用的語言", items: ["Java", "Go", "Python"]}).label(CUE.b05).pops([CUE.b06, CUE.b07, CUE.b08]);
+S.awsTile({id: "ec2", second: "虛擬機器", x: 1020, y: 470}).snap(CUE.b09);
+tag.out(CUE.b10);                                                    // back to the story: tag out (it may come back later)
+```
+
+**Opt-in fixes for what the scene builders reported:**
+
+- `S.speech({text, x, y, side: "top" | "bottom" | "left" | "right", at: 0.3, len: 56, lean})`: S.bubble's look with
+  the tail on any side; `.pop(f)`, `.sag(f0, f1)`, and `.tip` (parent px). `S.bubble` is unchanged.
+- `termCard.fill(id, f, {from: tile, space: "auto"})` converts the tile's box between world and screen through the
+  camera at the start of the flight (what a hand-written `screenBox` did).
+- `termCard.peek(f, {edge: 6})`: the frame edge falls 6 px below band 1's tiles, so a lit band-2 ring stays
+  hidden (default 17). Add `cam: true` for a card in the world under a moved camera.
+- `S.termCard({textureZoom: true})`: the texture rule counts the camera zoom for a card in the world.
+  `texture: 0.8` moves the threshold.
+- `S.termTag({z: 50})` and `S.cutaway({tagZ: 50})` keep the tag above a HUD card, instead of setting
+  `tag.el.style.zIndex` by hand.
+- `termSign.size(state)` gives the real size of a face. `S.termTag().out(f)` makes the tag leave.
+- `S.cutaway.open(f)` is unchanged; use f ≥ 10 (see the table above).
+
+## Props for units 3–4
+
+The recurring objects of units 3 and 4 (TREATMENT.md `### From unit 3`), drawn once so all six groups draw them
+the same way: `shared/lib/bobo-props.js` (runtime, **pure ASCII**: it adds nothing to any font subset) and
+`shared/py/props.py` (opt-in). Proof: kit sheet 3, `shared/kit3/` (17 pages, one family per page with every state, the
+subject-size pages `k3-big1/2`, the list sheet, and a 16 s demo); `$PY videos/cloud-course/shared/kit3/run.py all` builds, runs the
+pinned strict check (0 errors, 0 warnings except `film_silent`, as kit 2), writes the review sheets and the named stills
+(`kit3/stills/*.png`, frames listed in `kit3/stills.json`). The box and the program slip are unit 1's T2 art
+(`ch01/hf/T2/t2kit.js` `boxFront` / `boxLid` / legs / `prog` / `treadmill`), copied, not redrawn; the rack is unit 1's
+machine-room rack.
+
+```python
+import terms, props          # shared/py, next to hfkit
+terms.use(G, layout="course2")
+props.use(G)                 # <script src="assets/bobo/bobo-props.js"> after bobo-terms.js (the props use Bobo.textW)
+```
+
+**Rules for every prop**
+
+- Every word is a parameter from your build.py (plates, labels, cards, rows); the runtime holds no CJK. Plates and labels
+  keep their own type size (40 px or more), whatever the prop's size.
+- Create a prop at the size it is seen at (`w`, `bw`, `h`, `size`): its outline is 3 px at that size and texture lines scale
+  with it (clamped). A zoomed camera scales it like the rest of the world.
+- Anchors: things that stand take x, y = the foot centre on their ground line (`progSlip crate cbox treadmill runbox bin
+  drawer safe laptop rack press registry chair toolbox blocks lever wall lot orderSlip`); frames and sheets take the
+  top-left (`machine machineGrid vmFrame dirBoard recipe tableSheet ctlDesk cardRack fileSheet addrBar shelf`); handheld
+  parts take the centre (`setCard flapPlate arrowPlate equals padlock key wrench eraser hand`).
+- On from frame 0 unless `hidden: true` or an arrival is called. The library handle acts on the prop's body: `in(f, how)`
+  `out` `to` `set` `show` `hide` `pulse`.
+- **Movers** on every prop (scene-local frames; segments run one after another, never overlapping):
+  `place(f, {x, y, r, s, piv})` cut · `moveTo(f0, f1, {x, y, r, s, piv}, {ease, arc, land})` · `hop(f0, f1, {x, y}, {peak})`
+  (squash on landing) · `ride(f0, f1, line, s0, s1, {ease: "trap", dy})` (stands on the line's top edge) ·
+  `follow(f0, f1, target, {dx, dy})` (anything with `pos(f)`: 小單, a hand) · `tilt(f0, f1, r)` · `shake(f)` · `bump(f)` ·
+  `pos(f)` (anchor, parent px) · `pt(lx, ly, f)` / `toLocal(x, y, f)` · `zAt(f, z)`. `piv` = the pivot relative to the
+  anchor (boxes expose `.cpiv`, their centre).
+- Status colours: lamp `green` running, `grey` stopped, `red` failed, `off` dark (ink-2). `grey(f)` is the dead-machine
+  look (ink-2 line, rule fills) on every drawn prop.
+- Roots carry `data-layout-allow-orbit` (props tip, fall and lean about a foot, corner or hinge); the crate's small inner
+  copy of the language chip is `data-layout-ignore` (texture: the chip is read before it goes in).
+
+| Prop | Call | States and timed methods (ON f unless a span) | Text params | Checked at |
+|---|---|---|---|---|
+| crate (an image) | `S.crate({x, y, w: 200, open, contents: ["slip", {kind: "chip", text}, "blocks", "toolbox", "key", "card"], filled, sealed, lock, locked, label, labels, labelSize, name, nameAt: "above" \| "front" \| "below", nameSize})` | `put(i, f)` content drops in · `take(f, prop, i, {dur: 14})` another prop flies in and becomes the crate's copy · `open(f)` / `close(f)` (flaps; contents rise / sink) · `seal(f)` band wraps over the seam · `lock(f)` padlock snaps · `tug(f)` lid rattles, stays shut (`locked` crates tug on `open`) · `label(f, text, {how: "slap" \| "flap" \| "cut"})` (later calls flap) · `name(f, text)` · `xray(f, "contents" \| "key" \| "slips")` / `xrayOff(f)` · `copies(f, [{x, y}], {stagger: 3, dur: 14})` → crates sliding out from behind it · `clone()` · `fold(f, {from: rect})` out of a picture · `runSlip(f0, f1)` · `grey(f)` · `top(f)` `labelPt(f)` `windowPt(f)` `itemPt(i, f)` | chip text, label, name | w 150, 170, 200, 260, 300, 460, 520 |
+| treadmill | `S.treadmill({x, y, w: 260, k, post, legs, running, lamp})` | `run(f)` `stop(f)` `fail(f)` `lamp(f, c)` (the post's screen shows the box's state) · `grey(f)` · `beltY(f)` `slotX(u)` · `post: false, legs: false` = a small belt for a running slip | — | belt w 150, 286, 338, 598 |
+| box (a running container) | `S.cbox({x, y, bw: 92, running, lamp, front: "window" \| "pic" \| "away" \| "left" \| "right", pic: "ledger" \| "menu" \| "spike" \| "till" \| "bell" …, name, nameSize: 48, addr, addrs, addrSize: 40, slot, socket, xray: ["prog" \| "sheet" \| "order" \| "chip" \| "blocks" \| "tools"], plateDy, phase})` | `run(f)` jogs, lamp green · `stop(f)` · `fail(f)` lamp red, slumps · `lamp(f, c)` · `lampPulse(f)` · `unfold(f, {from: crate})` · `turn(f, "front" \| "left" \| "right" \| "away")` · `name(f, text)` · `addr(f, text, {how: "flap"})` · `plateOff(f)` · `insert(f, setCard)` · `socketPt(f)` · `xray(f)` `strikeItem(f, i)` `itemsOut(f)` `itemPt(i, f)` · `spill(f0, f1, {to, n, dir})` · `pass(f, {side})` `passStrike(f)` `passOff(f)` · `grey(f)` · `top(f)` `centre(f)` | name, address(es) | bw 62, 80, 100–130, 230 |
+| box on its treadmill | `S.runbox({…treadmill + cbox options, empty})` | `.box` `.belt`; `run` `stop` `fail` `lamp` `grey` act on both; `unfold` `name` `addr` `insert` `turn` `xray` `strikeItem` `spill` `pass` `lampPulse` go to the box. The box stands at 43 % of the belt, its plate hangs under the treadmill | as cbox | bw 104–120, 230 |
+| row of boxes | `S.boxRow({x, y, n, bw, gap, names, …cbox options})` | `.boxes` · `xn(f, n)` ×N chip · `run/stop/lamp/grey(f, a, stagger)` | names | n 3, bw 100 |
+| partition wall | `S.wall({x, y, h: 240, w: 26})` | `drop(f)` from the top edge (small shake) | — | h 250 |
+| bin | `S.bin({x, y, w: 300})` | `take(f, box, {slot, dur: 18, plate})` the box tips in (its plates flip away, its name hangs upright on the bin front, lamp off) · `hold(box, {slot})` lying in it from frame 0 · `slip(f, {text, size: 44, out: 0.3})` an order slip rises and sticks out, readable → orderSlip · `sink(f)` all gone · everything inside is clipped at the bin floor | slip label, plate text | w 250, 300 |
+| drawer (a volume) | `S.drawer({x, y, w: 160, slips: ["A-13", "", ""], slipSize: 44})` | `open(f, {lift})` the top front folds down, slip 0 rises readable · `close(f)` · `drop(f)` a slip falls into the top slit · `plug(f, box)` cable runs from its side and clicks into the box's socket · `unplug(f)` · `takeSlips(f0, f1, box, {n: 3})` slips ride the cable in · `grey(f)` · `socket(f)` `top(f)` | slip labels | w 130–160 |
+| safe (secrets) | `S.safe({x, y, w: 200, node: {line}, name, nameSize})` | `pop(f)` as a station · `open(f)` / `close(f)` door swings about its hinge · `check(f, box, ok)` box shows its pass; green opens (door ON f + 10), red refuses (pass struck, rattle) · `refuse(f)` · `swap(f)` old key out, new (matcha) in · `strikeOld(f)` · `lamp(f, c)` · `grey(f)` · `keyPt(f)` | plate | w 200, 420 |
+| directory board (DNS) | `S.dirBoard({x, y, rows: [[name, addr]], addrs, g: 52, title: [l1, l2], titleSize: 56, filled: true, hang})` | `fill(f, {stagger: 3})` cells flip from blank (cascade) · `light(f, i)` / `unlight(f, i)` row turns yellow · `answer(f, i, addr)` address flaps, lit · `title(f)` · `ask(f, {x, y}, i)` dotted request line in · `reply(f, i, {x, y})` on to the target (both attach to the nearer side) · `rowPt(i, side)` · `.w .h` | names, addresses, title | g 40, 44, 52 |
+| laptop | `S.laptop({x, y, w: 320, stage})` | `open(f)` lid unfolds · `close(f)` · `mark(f, "tick" \| "cross", {color, centre})` · `text(f, str, {size: 44})` · `battery(f0, f1, {from, to})` green → yellow (½) → red (⅕) · `grey(f, [props])` · `screenRect(f)` (stage: boxes stand in it) | screen text | w 330–560 |
+| rack | `S.rack({x, y, w: 150, h: 260, name, shelf})` | `fail(f)` red strike, LEDs dead · `mark(f, kind)` · `name(f, text)` · `shelfPt(f)` · `grey(f)` | plate | 150 × 300 |
+| machine outline | `S.machine({x, y, w, h, fill})` | `draw(f)` · `fail(f, [props])` red strike, all in it grey · `grey(f, [props])` · `rect()` | — | 500 × 470, 520 × 420 |
+| twenty machines | `S.machineGrid({x, y, cols: 5, rows: 4, cw: 150, ch: 104, gap: 34})` | `pop(f, {stagger: 5})` row by row · `fail(i, f)` · `cell(i)` `top(i)` | — | cell 110 × 76 |
+| VM frame | `S.vmFrame({x, y, w, h, os, osSize: 40, mode: "boxes" \| "computers", n: 3})` | `layers(f0, {stagger})` plates drop in · `sag(f)` beam bends under the weight · `slot(i, n)` foot point on the plate · `addBoxes(f, boxes)` · `pin()` (a tag such as `出租`: `S.tag({x, y})` at it) · `grey(f)` | OS plate | 820 × 440 |
+| program slip | `S.progSlip({x, y, h: 96})` | `run(f0, f1)` · `fall(f, {dir})` flat about its foot corner · `stand(f)` · `grey(f)` | — | h 60–130 |
+| order slip | `S.orderSlip({x, y, text, size: 44})` | movers · `grey(f)` | label | 44 px |
+| cards | `S.setCard({x, y, lines, size: 40, kind: "set" \| "key" \| "note"})` | `type(i, f0, f1)` · `retype(i, f0, f1, text)` · `flipTo(f, "hl" \| "w")` · `bounce(f, {x, y})` · `grey(f)` · `.cw .lead` (set cards: the ink lead band is what goes into a slot) | lines | 40–44 px |
+| flap plate | `S.flapPlate({x, y, text, texts, size: 44, kind: "w" \| "n" \| "hl" \| "ink"})` | `flap(f, text, {kind})` · `cut(f, text)` (language chip, counters, any one-word flap) | text(s) | 40–44 px |
+| recipe sheet | `S.recipe({x, y, w: 640, lines, size: 40, title, titleSize: 56})` | `unroll(f)` · `type(i, f0, f1)` · `title(f)` · `show(f)` · `.h` | lines, title | w 620 |
+| list sheet | `S.tableSheet({x, y, heads, rows, size: 40})` | `unroll(f)` from the left · `col(i, f0, f1)` · `show(f)` · `cellPt(r, c)` (empty cells allowed) | heads, cells | 4 × 5 at 40 px |
+| press | `S.press({x, y, w: 300, name, nameSize: 56})` | `stamp(f, {sheet, out: crate, outTo, shake})` · `bedPt(f)` | sign | w 300 |
+| registry | `S.registry({x, y, w: 340, locked, open})` | `pop(f)` · `open(f)` / `close(f)` shutter · `store(f, crate)` into the doorway · `doorPt(f)` · `grey(f)` | — | w 360 |
+| control desk | `S.ctlDesk({x, y, buttons: [{text, kind: "order" \| "outline"}], size: 48})` | `press(i, f)` + tap ring · `btnPt(i, f)` | button labels | 48 px |
+| lever | `S.lever({x, y, w: 160, name})` | `pull(f)` | plate | w 160 |
+| arrow plate | `S.arrowPlate({x, y, text, dir: deg, size: 44})` | `in(f, "flip")` | push / pull | 44 px |
+| equals | `S.equals({x, y, size: 76})` | `link(f, a, b)` | — | 76 |
+| chair · wrench · eraser · toolbox · blocks · padlock · key | `S.chair({x, y, h})` · `S.wrench({x, y, size, r})` `pry(f0, f1)` `down(f, {y})` · `S.eraser({x, y, size})` `raise(f)` `rub(f0, f1)` · `S.toolbox({x, y, w})` · `S.blocks({x, y, b})` `stack(f0, f1)` · `S.padlock({x, y, size})` `snap(f)` · `S.key({x, y, size, fill})` | | — | kit page parts2/3 |
+| shelf · lot · bracket · pointer | `S.shelf({x, y, w})` `pt(u)` · `S.lot({x, y, w, h})` `draw(f)` · `S.bracket({x0, x1, y, side})` `draw(f)` `.tip` · `S.pointer({pts, color, w, head, dotted})` `draw(f0, f1)` | | — | parts3 |
+| card rack · file · address bar · hand | `S.cardRack({x, y, cols, rows})` `hl(f, [i])` `cardRect(i)` `hideCard(i, f)` · `S.fileSheet({x, y, name, lines, size})` · `S.addrBar({x, y, text, size})` `type(f0, f1)` `endPt(f)` · `S.hand({x, y, size, from})` `reach(f0, f1, {x, y})` `lift` `leave(f0, f1)` | | names, lines | parts3 |
+
+```js
+// ch03 S05 in outline (frames from CUE as always; strings from STORYBOARD.md)
+S.shelf({x: 120, y: 520, w: 420});
+const cr = S.crate({x: 330, y: 520, w: 220, sealed: true, lock: true});
+cr.name(CUE.b02, "通知服務"); cr.label(CUE.b03, "v1.2", {how: "flap"});
+const desk = S.ctlDesk({x: 700, y: 820, buttons: [{text: "啟動"}, {text: "刪除", kind: "outline"}]}).in(CUE.b01, "bottom");
+const t1 = S.runbox({x: 900, y: 600, bw: 110, empty: true}), t2 = S.runbox({x: 1350, y: 600, bw: 110, empty: true, phase: 1.5});
+desk.press(0, CUE.b04 - 30); t1.unfold(CUE.b04, {from: cr}).run(CUE.b04); t1.name(CUE.b04 + 8, "容器 1");
+const bin = S.bin({x: 1700, y: 600, w: 240});
+t1.fail(CUE.b10); desk.press(1, CUE.b13 - 18); bin.take(CUE.b13, t1.box);
+const fb = S.flapPlate({x: 1080, y: 380, text: "1 秒", texts: ["3 秒"], kind: "n"}); fb.flap(CUE.b15 - 12, "2 秒").flap(CUE.b15, "3 秒");
+```
+
+**Know before you build**
+
+- `unfold(f, {from: crate})` starts 30 frames before f: a copy peels off the crate at f − 30, lands at f − 15 and folds
+  flat while the box rises; the lid lands ON f. The crate itself is not touched (the image stays sealed). The box's plates
+  flip in at f + 7; call `name(f2, text)` yourself for a plate that lands on a later word.
+- The bin is a sandwich: its back at `z`, what is inside at `z + 1` (take/hold set the box's z), its front at `z + 2`.
+  Everything inside is clipped at the bin floor, so `sink` leaves nothing showing under it.
+- A drawer's cable follows the box's anchor every frame (not its jog bob). Unplug before the box leaves
+  (`dr.unplug(f1); bin.take(f2, box)`), then `dr.plug(f3, newBox)`: the drawer never moves.
+- `copies()` makes new crate props in the crate's state at call time (sealed, padlock, label, name, contents), hidden
+  until they slide out from behind it; send them along lines with `c.ride(…)` after their landing frame.
+- Labels and plates never go under 40 px, so on a 150 px crate the version label is large; leave it off below about
+  200 px unless it must be read. `nameAt: "front"` fits crates from about 300 px with `nameSize` 44–56 (the porthole then
+  drops to the bottom-left plank); the default plate hangs above.
+- A set card's lead band is what goes into a box's slot (`box.insert(f, card)`), so the card's text stays out and readable.
+- `dirBoard.ask` / `reply` attach to the side of the row nearer the other end. A board needs about 1.5 × its glyph size
+  above it for the title plate.
+- The laptop's battery mark is about 17 % of the laptop's width: it reads from about w 500 (the unit 4 stage laptop is
+  much larger). `laptop.grey(f, [boxes])` greys what stands on it too.
+- Not in the kit (draw them in your scene): the tea analogies (a cup's four needs, the sealed tea-kit pouch, shops vs
+  food-court stalls, price notes), zone plates with their ledgers (`S.station({kind: "ledger"})`), the menu-view counter
+  (a `flapPlate` or text), the small cache board, the JSON document card (a `setCard` or `fileSheet` with your lines),
+  slips raining on the laptop, phone screens such as `訂單失敗` / `連不上` (the library phone and banner).

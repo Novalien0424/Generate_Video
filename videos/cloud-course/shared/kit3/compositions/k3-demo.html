@@ -1,0 +1,66 @@
+<template>
+  <style>
+@font-face { font-family: "NotoTC"; font-weight: 500; src: url("assets/fonts/NotoTC-Medium.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 700; src: url("assets/fonts/NotoTC-Bold.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 900; src: url("assets/fonts/NotoTC-Black.otf") format("opentype"); }
+#root { position: absolute; inset: 0; overflow: hidden; background: #FAFAF7; font-family: "NotoTC", sans-serif; color: #111827;
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+
+  </style>
+  <div id="root" data-composition-id="k3-demo" data-width="1920" data-height="1080">
+    <i class="clip beat" id="k3-demo-bt00" data-beat="demo-fill" data-start="1.75" data-duration="0.5"></i>
+    <i class="clip beat" id="k3-demo-bt01" data-beat="demo-sealed" data-start="3.9833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="k3-demo-bt02" data-beat="demo-boxes" data-start="6.4166666666" data-duration="0.5"></i>
+    <i class="clip beat" id="k3-demo-bt03" data-beat="demo-plugged" data-start="7.6166666666" data-duration="0.5"></i>
+    <i class="clip beat" id="k3-demo-bt04" data-beat="demo-fail" data-start="8.15" data-duration="0.5"></i>
+    <i class="clip beat" id="k3-demo-bt05" data-beat="demo-binned" data-start="9.4166666666" data-duration="0.5"></i>
+    <i class="clip beat" id="k3-demo-bt06" data-beat="demo-swap" data-start="10.75" data-duration="0.5"></i>
+    <i class="clip beat" id="k3-demo-bt07" data-beat="demo-dns" data-start="12.2166666666" data-duration="0.5"></i>
+    <i class="clip beat" id="k3-demo-bt08" data-beat="demo-battery" data-start="13.75" data-duration="0.5"></i>
+    <i class="clip beat" id="k3-demo-bt09" data-beat="demo-grey" data-start="15.4833333333" data-duration="0.5"></i>
+    <div class="bb-stage" id="k3-demo-stage" style="background: #FAFAF7">
+      <div class="bb-screen" id="k3-demo-screen"><div class="bb-cam" id="k3-demo-cam" data-layout-allow-overflow></div></div>
+    <div class="bb-brand"><img class="bb-brand-logo" src="assets/bobo/vortexcloud-logo.svg" alt="Vortex by VIVOTEK" width="209.32" height="40"></div>
+      <div class="bb-top" id="k3-demo-top"></div>
+      <div class="bb-hud" id="k3-demo-hud"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = Bobo.scene("k3-demo", tl, { dur: 480 });
+      const CUE = {};
+      S.future({x0: -100, y0: -60, x1: 2020, y1: 1140, seed: 70, n: 7});
+      S.line({pts: [[-40, 900], [1960, 900]]}).full(1);
+      // the four things a program needs, on a shelf; the open crate on the line
+      S.shelf({x: 60, y: 420, w: 520});
+      const it = [S.progSlip({x: 130, y: 420, h: 110}), S.flapPlate({x: 262, y: 386, text: "Go 1.22", size: 40}), S.blocks({x: 392, y: 420, b: 34}), S.toolbox({x: 505, y: 420, w: 110})];
+      const cr = S.crate({x: 320, y: 888, w: 260, open: true, contents: ["slip", {kind: "chip", text: "Go 1.22"}, "blocks", "toolbox"]});
+      it.forEach((h, i) => cr.take(24 + 12 * i, h, i));
+      cr.close(80); cr.seal(90); cr.lock(100); cr.label(110, "v1.2"); cr.name(120, "通知服務");
+      // two treadmills; boxes unfold out of the crate
+      const t1 = S.runbox({x: 780, y: 888, bw: 104, empty: true, socket: true, addr: "10.0.0.12", addrs: ["10.0.0.58"]});
+      const t2 = S.runbox({x: 1300, y: 888, bw: 104, empty: true, phase: 1.5});
+      t1.unfold(160, {from: cr}); t1.run(160); t2.unfold(186, {from: cr}); t2.run(186);
+      // a drawer stands beside box 1 and plugs in
+      const dr = S.drawer({x: 1030, y: 888, w: 130, slips: ["A-13", "", ""]}); dr.in(204, "right"); dr.plug(220, t1.box);
+      // box 1 fails and is binned; the drawer unplugs and stays
+      const bin = S.bin({x: 1700, y: 888, w: 250}); bin.in(232, "right");
+      t1.fail(248); dr.unplug(262); bin.take(282, t1.box);
+      // a fresh box on treadmill 1 (new address), the drawer plugs into it
+      const t3 = S.runbox({x: 780, y: 888, bw: 104, empty: true, post: false, socket: true, addr: "10.0.0.58"}); t3.belt.hide();
+      t3.unfold(306, {from: cr}); t3.run(306); t1.belt.run(306); dr.plug(322, t3.box);
+      // the directory board answers a name
+      const D = S.dirBoard({x: 1080, y: 210, rows: [["付款", "10.0.0.41"], ["菜單", "10.0.0.15"], ["通知", "10.0.0.12"]], addrs: ["10.0.0.58"], g: 40, title: ["DNS", "網域名稱系統"]});
+      D.in(140, "top"); D.title(152);
+      D.ask(346, t2.box.top(346), 2); D.answer(356, 2, "10.0.0.58"); D.reply(370, 2, t3.box.top(370));
+      // a laptop with two boxes on it: its battery drains and everything on it goes grey
+      const lp = S.laptop({x: 820, y: 560, w: 330, stage: true}); lp.in(130, "top");
+      const sr = lp.screenRect(0), lb = [0, 1].map((i) => S.cbox({x: sr.x + 82 + i * 110, y: sr.y + sr.h - 10, bw: 62, running: true, phase: i}));
+      lb.forEach((b) => b.in(130, "top"));
+      lp.battery(390, 440, {from: 1, to: 0}); lp.grey(446, lb);
+      S.finish();
+      window.__timelines["k3-demo"] = tl;
+    })();
+  </script>
+</template>

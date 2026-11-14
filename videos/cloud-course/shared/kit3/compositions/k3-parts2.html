@@ -1,0 +1,48 @@
+<template>
+  <style>
+@font-face { font-family: "NotoTC"; font-weight: 500; src: url("assets/fonts/NotoTC-Medium.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 700; src: url("assets/fonts/NotoTC-Bold.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 900; src: url("assets/fonts/NotoTC-Black.otf") format("opentype"); }
+#root { position: absolute; inset: 0; overflow: hidden; background: #FAFAF7; font-family: "NotoTC", sans-serif; color: #111827;
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+
+  </style>
+  <div id="root" data-composition-id="k3-parts2" data-width="1920" data-height="1080">
+    <i class="clip beat" id="k3-parts2-bt00" data-beat="k3-parts2" data-start="1.4833333333" data-duration="0.5"></i>
+    <div class="bb-stage" id="k3-parts2-stage" style="background: #FAFAF7">
+      <div class="bb-screen" id="k3-parts2-screen"><div class="bb-cam" id="k3-parts2-cam" data-layout-allow-overflow></div></div>
+    <div class="bb-brand"><img class="bb-brand-logo" src="assets/bobo/vortexcloud-logo.svg" alt="Vortex by VIVOTEK" width="209.32" height="40"></div>
+      <div class="bb-top" id="k3-parts2-top"></div>
+      <div class="bb-hud" id="k3-parts2-hud"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = Bobo.scene("k3-parts2", tl, { dur: 60 });
+      const CUE = {};
+      const note = (t, x, y) => S.text({text: t, x, y, size: 28, weight: 700, color: "ink2", hud: true});
+
+      S.future({x0: -100, y0: -60, x1: 2020, y1: 1140, seed: 63, n: 6});
+      S.line({pts: [[-40, 500], [960, 500]]}).full(1);
+      const g1 = S.registry({x: 250, y: 488, w: 360}); const cr = S.crate({x: -100, y: 488, w: 160, sealed: true}); g1.store(26, cr); cr.label(40, "v1.2");
+      S.registry({x: 700, y: 488, w: 360, locked: true});
+      note("registry, crate stored", 140, 540); note("locked (private)", 610, 540);
+      const dk = S.ctlDesk({x: 1060, y: 120, buttons: [{text: "啟動"}, {text: "刪除", kind: "outline"}]}); dk.press(0, 30);
+      const lv = S.lever({x: 1700, y: 400, w: 160, name: "一個指令"}); lv.pull(40);
+      note("control desk", 1060, 300); note("lever (pulled)", 1620, 520);
+      S.line({pts: [[1040, 520], [1240, 520], [1420, 340]], color: "ink2"}).full(1);
+      S.arrowPlate({x: 1140, y: 590, text: "push", dir: 0}).in(20, "flip"); S.arrowPlate({x: 1440, y: 460, text: "pull", dir: 135}).in(26, "flip");
+      const ca = S.crate({x: 180, y: 900, w: 150, sealed: true, label: "v1.2"}), cb = S.crate({x: 560, y: 900, w: 150, sealed: true, label: "v1.2"});
+      S.equals({x: 370, y: 820}).link(32, ca.top(0), cb.top(0));
+      S.chair({x: 800, y: 900, h: 180});
+      const wr = S.wrench({x: 1000, y: 800, size: 150, r: -30}); wr.pry(10, 50);
+      const er = S.eraser({x: 1200, y: 830, size: 110}); er.raise(30);
+      S.toolbox({x: 1390, y: 900, w: 120});
+      S.blocks({x: 1560, y: 900, b: 36}).stack(10, 30);
+      note("equals links two crates", 200, 930); note("chair", 760, 930); note("wrench / eraser", 950, 930); note("toolbox / blocks", 1330, 930);
+      S.finish();
+      window.__timelines["k3-parts2"] = tl;
+    })();
+  </script>
+</template>

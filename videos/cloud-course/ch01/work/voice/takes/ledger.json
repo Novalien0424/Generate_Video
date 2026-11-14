@@ -99,9 +99,49 @@
       "request_id": "9GnIonjKcEdynMfvvi49",
       "character_cost": "45",
       "audio_sha256": "3e549501a154f8223b668b3d081251ea1ae407ab13cd5517a9b505364d369a20"
+    },
+    "ch01-S03T": {
+      "status": "complete",
+      "digest": "55a9cd49ee064ceed975ae3499e4408f1c8d89e0e9a110f28d8c5d6fac22d886",
+      "time": 1794627933,
+      "estimated_usd": "0.016000",
+      "take": 1,
+      "request_id": "ouUJZ4uti8i30mYRZDVs",
+      "character_cost": "44",
+      "audio_sha256": "44b22adc28ed8c4919b1434de798db8812713b502f9857fadf956ec58c7d8415"
+    },
+    "ch01-S07T": {
+      "status": "complete",
+      "digest": "2f109b376f2f8632467b0fee96e3a9ef341ec4f7c6bb6039aba68e07ee1f6f02",
+      "time": 1794649427,
+      "estimated_usd": "0.025040",
+      "take": 3,
+      "request_id": "qp6aip14z2eiXDgjMhv0",
+      "character_cost": "69",
+      "audio_sha256": "37b38fe540afc5a7ecb35ec8cd99b41eeb2ed3081fc4e5ffa8a8f20071b1bb11"
+    },
+    "ch01-S07U": {
+      "status": "complete",
+      "digest": "54b5d4556e1a5ee358bd72c8fe29b7171d2a8b5f9f698f145409e1065591a955",
+      "time": 1794629096,
+      "estimated_usd": "0.023520",
+      "take": 2,
+      "request_id": "BFFp0BVvBP8E4ieRlMXX",
+      "character_cost": "65",
+      "audio_sha256": "a75f2bf9caa566c5e60f777c19adfed2ce0555f022443434dc901b90c358df06"
+    },
+    "ch01-S09T": {
+      "status": "complete",
+      "digest": "826de5949b24faf47894f7d846fdbfc48516d3a80c5d31acb7f64a3cab18e9be",
+      "time": 1794629105,
+      "estimated_usd": "0.023040",
+      "take": 2,
+      "request_id": "BYkcokHyOO8Sx5Cg6yDs",
+      "character_cost": "63",
+      "audio_sha256": "ef97214088a0feabb85160d10632e111e322ba66875e0049beb2e766f9f4a6ec"
     }
   },
-  "spent_estimate_usd": "0.167680",
+  "spent_estimate_usd": "0.339680",
   "authorizations": [
     {
       "time": 1794582304,
@@ -114,6 +154,24 @@
       "plan_sha256": "6dcca37281af235be02efc3c24d1982febddd7c5c7e601b9ed0ee6612b4335b6",
       "max_usd": "0.20",
       "authorized_by": "user 2026-11-13: 'also use elevenlabs for speech'; user 2026-11-14: '波波茶鋪need to be Vortex 茶鋪' (rename in narration, 3 scenes re-recorded)"
+    },
+    {
+      "time": 1794627933,
+      "plan_sha256": "7988b668019134540b73fa617fd8775dfef269dab01ac1461fb688ba6d753067",
+      "max_usd": "0.15",
+      "authorized_by": "user 2026-11-13: 'also use elevenlabs for speech' (cloud-course units 1-2, cap US$3); user 2026-11-14: '把 Chapter 1 跟 2 再重新製作一次' (new 研發術語 scenes only)"
+    },
+    {
+      "time": 1794629086,
+      "plan_sha256": "97ff7d9d2bf861ac426216eee9ec3a6fce9cb8da681d6a52b373f3336b1ee7d6",
+      "max_usd": "0.15",
+      "authorized_by": "user 2026-11-13: 'also use elevenlabs for speech' (cloud-course units 1-2, cap US$3); user 2026-11-14: 'Longer run is fine, but do esure that thoe technical jargons are natually explained as you see fit' (five 研發術語 scenes rewritten with fuller explanations)"
+    },
+    {
+      "time": 1794649427,
+      "plan_sha256": "2af880c0b5bde476beb5c8e9f27aebe09049ef13690993de2caf292b669f291a",
+      "max_usd": "0.05",
+      "authorized_by": "user 2026-11-14: 'take side note that our backend all use GO language you can add this as minor correction in previous chaptres' (ch01 S07T re-recorded with one added sentence); standing: 'also use elevenlabs for speech'"
     }
   ]
 }

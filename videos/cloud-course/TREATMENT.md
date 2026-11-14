@@ -121,8 +121,9 @@ stamp, a delay tone. Effects only where something visibly happens.
 - No tiny 小單, no unexplained legend, no blank board, no thin grey labels.
 - No second copy of the narration on screen: on-screen words are names, statuses, numbers and
   the short lines given in STORYBOARD.md, exactly as written there.
-- No real brands, vendors or UI trademarks other than the course's own brand (Vortex by VIVOTEK,
-  see Brand below); demonstrations carry `示意`.
+- No real brands, vendors or UI trademarks in the story scenes other than the course's own brand
+  (Vortex by VIVOTEK, see Brand below); demonstrations carry `示意`. Real technology and vendor names
+  appear only inside `研發術語` cutaways, under the rules of that section.
 
 ## Brand (user instruction, 2026-11-14)
 
@@ -145,3 +146,65 @@ The course is a Vortex by VIVOTEK training series for Vortex product managers.
   On the flap board Latin letters take half-width tiles, so `Vortex 茶鋪` is five tile-widths.
 - The palette above is unchanged (the user chose course branding without recolouring). Vortex blue
   appears only inside the logo.
+
+## 研發術語 (user instruction, 2026-11-14)
+
+The course teaches general cloud architecture; these cutaways add the words R&D uses and one-line
+Vortex references (COURSE.md `## Focus`). They are asides in the same look, not a second style.
+
+- **Cutaway.** The story stops on its own frame (a plate), a flap wipe (the board's flap cascade,
+  full frame, 8 frames) opens a plain canvas, and the ink tag `研發術語` sits top-left for the whole
+  aside (same family as `示意`). It ends with the same wipe back onto the story's next frame. The
+  order line, 小單 and the tea-shop station pictures stay in play, so the aside still reads as a
+  stop on the line. 小單 acts in every aside (carries signs, reacts to long names).
+- **Order inside an aside, always the same:** the idea's bilingual station sign → the common
+  choices → the Vortex reference. Background first, name second.
+- **Bilingual station sign.** Like a real station sign: the Chinese name in sign type over the
+  English R&D term on a second line (`前端` / `Front end`, `資料庫` / `Database・DB`). English second
+  lines are Black, at least 44 px, sentence case; acronyms stay upper case.
+- **Common choices** are text chips only (ink outline, body type): `React` `Vue` `Angular`, `MySQL`
+  `PostgreSQL`, `AWS` `Azure` `Google Cloud`. No third-party logos, ever. A row label in ink-2 names
+  the row (`常見的框架`, `常用的語言`).
+- **AWS tile.** The official AWS Architecture Icon (files in `brand/aws/icons/`, used byte-identical:
+  never redrawn, recoloured, cropped, rotated or animated in pieces) at 96 px or larger on a white
+  tile with a 3 px ink outline, the service's short name as written on the Vortex diagram beside or
+  under it in sign type (`S3`, `Lambda`, `DynamoDB`, `API Gateway`, `Amazon MQ`), and where the
+  column header does not already say what it is, a second line of at most six characters (`CDN`,
+  `防火牆`, `寄 Email`). The icon's own colours are the only colours outside the palette, and only
+  inside tiles. A tile arrives whole and snaps into place; it never fades up or scales from zero.
+- **Vortex reference plate.** A canvas plate with a 3 px ink outline reading `Vortex 參考` beside the
+  official Vortex by VIVOTEK lockup (Brand rules apply: plain field, clear space, never under 32 px).
+  It marks every statement about the real product and is never used for the tea shop. A small
+  `Vortex 參考` mark (text only) may sit beside a tile.
+- **The term card.** One board that fills through the course: columns `前端` `入口` `後端` `資料庫`
+  `儲存` `登入` `訊息` (more columns may be added by later units), each holding the AWS tiles
+  introduced so far; slots not yet introduced are faint `#E5E7EB` outlines with no names (the
+  future-network idiom). In unit 1 it gets the title `簡化的雲端架構圖`. It is a map of general
+  roles with Vortex's names in it, not a copy of the Vortex diagram.
+- **Wording about Vortex** follows COURSE.md `## Focus`: `Vortex 用的是` only for what R&D
+  confirmed; otherwise `Vortex 的架構圖上有`.
+- All other rules hold inside an aside: palette roles, type sizes (nothing to read under 40 px),
+  motion language, the reserved bottom-right corner, no second copy of the narration on screen.
+
+### From unit 3: terms are woven into the scenes (2026-11-14)
+
+Units 1 and 2 were finished before the terms were asked for, so their terms sit in cutaways. From
+unit 3 on there is no cutaway: the story does not stop.
+
+- The tag `研發術語` slides in top-left when a scene starts naming things and leaves when it stops;
+  it may come and go several times in a unit. While it is up, the same grammar applies: bilingual
+  station sign (the place's own sign flips to two lines in place), text-only chips for common
+  choices, official AWS tiles, the `Vortex 參考` plate or mark for statements about the real product.
+- A term lands on its spoken word, in the place where the idea is being shown, and stays readable
+  for at least 1.5 s before anything else arrives.
+- The term card appears once per unit, near the end, to take that unit's new tiles (narrated in
+  one sentence). It uses the later-units layout of the kit; the whole card may be texture, but each
+  new tile is readable as it lands.
+- Recurring props introduced for units 3–4: the crate (an image: sealed, padlock, version label),
+  the box on a treadmill (a running container; lamp green / grey / red), the bin (a discarded
+  container), the drawer (a volume, plugged into a box), the safe (secrets), the directory board
+  (DNS). They are drawn in the station-picture language (3 px ink, flat tea-tone fills) and keep
+  their meaning for the rest of the course.
+- Voice (user, 2026-11-14): "we should feel emotional and carry audience's attention (but not
+  exagerrated)". Scripts carry a baseline emotion per scene and one or two tagged turns; the
+  picture answers each turn (小單's expression, a hit on the board, the bed dropping out).

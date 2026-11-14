@@ -12,18 +12,24 @@ Reads chNN/renders/chNN-final.mp4 and writes chNN/renders/qa/pack/:
 Existing files are overwritten in place; nothing is deleted.
 """
 import json
+import os
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 
-COURSE = Path(__file__).resolve().parents[1]
+# videos/cloud-course; CLOUD_COURSE_ROOT points every script at a scratch copy of the course instead
+COURSE = Path(os.environ.get("CLOUD_COURSE_ROOT") or Path(__file__).resolve().parents[1])
 
 STRIPS = {
     "ch01": {"hook_tap": "S01-b02", "order_confirmed": "S01-b04", "recalc_stamp": "S04-b07", "cloud_lid": "S07-b02",
              "replay": "S08-b14", "end_card": "S10-b10"},
     "ch02": {"hook_noon": "S01-b01", "menu_freezes": "S01-b05", "the_split": "S03-b01", "queue_note": "S05-b07",
              "timeout": "S06-b10", "laptop_vs_server": "S09-b10"},
+    "ch03": {"hook_fail": "S01-b05", "the_quote": "S01-b07", "seal_the_crate": "S03-b02", "break_a_file": "S05-b10",
+             "replace_in_seconds": "S05-b14", "card_takes_ecr": "S08-b13"},
+    "ch04": {"order_fails": "S01-b06", "empty_lot": "S02-b07", "dns_answers": "S02-b10", "key_copied": "S04-b05",
+             "still_there": "S08-b12", "battery_dies": "S08-b15"},
 }
 
 

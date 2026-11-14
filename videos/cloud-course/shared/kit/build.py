@@ -9,6 +9,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "py"))
 import hfkit  # noqa: E402
+import terms  # noqa: E402
 
 PAGE = 60  # frames per page (card pages 90); every arrival lands before the review beat 8 frames from the end
 
@@ -161,15 +162,129 @@ S.line({pts: [[980, 760], [1900, 760]]}).full(1);
 S.station({kind: "till", name: "付款服務", x: 1400, y: 760, hidden: false}).in(30, "mask");
 """
 
+# ---------------------------------------------------------------- 研發術語 kit (shared/lib/bobo-terms.js, shared/py/terms.py)
+# signs: a blank plate flips to two lines; a station's own plate flips; a one-line sign gets its English line typed on
+T_SIGNS = r"""
+S.future({x0: -200, y0: -100, x1: 2100, y1: 1200, seed: 21, n: 5});
+S.termTag().show();
+const lab = (t, x, y) => S.text({text: t, x, y, size: 28, color: "ink2"});
+S.termSign({zh: "前端", en: "Front end", x: 120, y: 200, state: "blank"}).flip(30);
+S.line({pts: [[600, 290], [1160, 290]]}).full(1);
+const st = S.station({name: "後端", x: 700, y: 290, pic: false}); st.pop(8);
+S.termSign({station: st, en: "Back end"}).flip(40);
+S.termSign({zh: "負載平衡器", en: "Load balancer", x: 1240, y: 200, state: "one"}).second(70);
+S.termSign({zh: "資料庫", en: "Database・DB", x: 120, y: 520});
+S.termSign({zh: "儲存空間", en: "物件儲存 Object storage", x: 560, y: 520});
+S.termSign({zh: "登入", en: "身分驗證 Authentication", x: 1210, y: 520});
+S.termSign({zh: "API Gateway", en: "API 總窗口", x: 120, y: 760});
+S.termSign({zh: "CDN", en: "內容傳遞網路", x: 640, y: 760});
+S.termSign({zh: "NoSQL", x: 1130, y: 790, state: "one"});
+lab("blank → flip(f)", 120, 160); lab("station + flip(f)", 600, 160); lab("one → second(f)", 1240, 160); lab("one-line", 1130, 750);
+"""
+T_CHIPS = r"""
+S.future({x0: -200, y0: -100, x1: 2100, y1: 1200, seed: 22, n: 5});
+S.termTag().show();
+const r1 = S.choices({x: 120, y: 170, label: "常見的框架", items: ["React", "Vue", "Angular"]}); r1.label(6).pops([12, 18, 24]).light(0, 60);
+S.choices({x: 120, y: 410, label: "常用的語言", items: ["Java", "Go", "Python"]}).label(8).pops([14, 20, 26]);
+S.choices({x: 120, y: 650, label: "常見的", items: ["MySQL", "PostgreSQL"]}).label(10).pops([16, 22]);
+S.choices({x: 1000, y: 170, label: "常見的風格", items: ["REST", "JSON"]}).label(10).pops([18, 24]);
+S.choices({x: 1000, y: 410, label: "常見的", items: ["AWS", "Azure", "Google Cloud"]}).label(12).pops([20, 26, 32]);
+S.text({text: "light(0, f)", x: 120, y: 130, size: 28, color: "ink2"});
+"""
+# every AWS tile of units 1-2 (under layout, 96 px icon, 56 px name), arriving whole from below
+T_TILES = r"""
+S.termTag().show();
+let x = 40, y = 140;
+Object.keys(Bobo.AWS).forEach((id, i) => {
+  const g = Bobo.tileGeom(id, {layout: "under", icon: 96, size: 56});
+  if (x + g.w > 1880) { x = 40; y += g.h + 34; }
+  S.awsTile({id, x, y, layout: "under"}).snap(8 + i, {from: "bottom", dist: 320, dur: 10});
+  x += g.w + 24;
+});
+"""
+# side layout with second lines, the Vortex mark beside a tile, a lit tile, a large icon, the Vortex plate
+T_TILES2 = r"""
+S.termTag().show();
+const t1 = S.awsTile({id: "cloudfront", second: "CDN", x: 100, y: 150}); t1.snap(20, {from: "left"});
+const t2 = S.awsTile({id: "waf", second: "防火牆", x: 100, y: 350}); t2.snap(26, {from: "left"});
+S.vortexMark({x: 100 + t2.w + 24, y: 350 + (t2.h - 68) / 2}).in(40, "mask");
+S.awsTile({id: "ses", second: "寄 Email", x: 100, y: 550});
+S.awsTile({id: "sns", second: "發布／訂閱", x: 700, y: 150});
+S.awsTile({id: "amazon-mq", second: "也是佇列", x: 700, y: 350});
+S.awsTile({id: "kinesis", second: "資料流", x: 700, y: 550});
+S.awsTile({id: "dynamodb", x: 1300, y: 150}).light(60);
+S.awsTile({id: "s3", x: 1300, y: 350, icon: 176, size: 72, layout: "under"});
+S.vortexPlate({layout: "stack", x: 1560, y: 350}).in(56, "right");
+S.awsTile({icons: ["res-client"], name: "網頁版", size: 48, x: 100, y: 780});
+S.awsTile({icons: ["res-mobile"], name: "手機 App", size: 48, x: 520, y: 780});
+S.vortexPlate({x: 1000, y: 780}).in(50, "right");
+"""
+T_CARD0 = r"""
+S.termTag().show();
+S.termCard({});
+"""
+T_CARD1 = r"""
+S.termTag().show();
+S.termCard({filled: "unit1", title: true});
+"""
+T_CARD2 = r"""
+S.termTag().show();
+const K = S.termCard({filled: "unit2", title: true}); K.light("訊息", 30);
+"""
+T_PEEK = r"""
+S.future({x0: -200, y0: -100, x1: 2100, y1: 1200, seed: 24, n: 6});
+S.termTag().show();
+S.line({pts: [[-40, 760], [1960, 760]]}).full(1);
+S.termSign({zh: "前端", en: "Front end", x: 160, y: 250, size: 72});
+S.vortexPlate({x: 900, y: 290});
+S.dan({x: 1480, y: 748, h: 200, pose: "happy", seed: 5}).look(0, -6, -2);
+const K = S.termCard({filled: ["browser-app"]}); K.peek(30, {s: 0.5, x: 120}); K.light("前端", 42);
+"""
+# the demo: open → sign flip → chips → tile snap → card fill → close (stand-in plates: ch01 A last frame, ch01 C first frame)
+T_DEMO = r"""
+const CUT = S.cutaway({before: "assets/plates/before.png", after: "assets/plates/after.png"});
+CUT.open(9);
+S.future({x0: -200, y0: -100, x1: 2100, y1: 1200, seed: 31, n: 6});
+S.line({pts: [[-40, 860], [1960, 860]]}).draw(10, 30);
+const d = S.dan({x: -140, y: 848, h: 190, seed: 9});
+d.walk(16, 46, {x: 520, y: 848}).pose(62, "happy").look(62, -6, -3).pose(112, "curious").look(112, 8, -4);
+const sg = S.termSign({zh: "前端", en: "Front end", x: 120, y: 150, size: 72, state: "blank"});
+sg.in(40, "drop").flip(60);
+const ch = S.choices({x: 120, y: 430, label: "常見的框架", items: ["React", "Vue", "Angular"]});
+ch.label(78).pops([88, 98, 108]);
+const tl1 = S.awsTile({id: "cloudfront", second: "CDN", x: 1040, y: 160, z: 12}); tl1.snap(140, {from: "right"});
+const vm = S.vortexMark({x: 1040 + tl1.w + 24, y: 160 + (tl1.h - 68) / 2}); vm.in(152, "mask");
+const vp = S.vortexPlate({x: 1040, y: 430}); vp.in(172, "right");
+sg.out(200, "flip"); ch.out(204, "left"); vm.out(204, "mask"); vp.out(206, "right");
+d.walk(192, 224, {x: 2120, y: 848});
+const K = S.termCard({filled: ["browser-app"]});
+K.peek(222, {s: 0.5, x: 120}).light("前端", 232).rise(240, 266);
+K.fill("cloudfront", 284, {from: tl1, line: true}).fill("waf", 296).fillAll(["eks", "ecs", "lambda"], 312);
+K.title(334).pulseEmpty(352);
+CUT.close();
+"""
+DEMO_MARKS = [("demo-open", 16), ("demo-sign", 62), ("demo-chips", 110), ("demo-tile", 156), ("demo-plate", 178),
+              ("demo-peek", 234), ("demo-full", 268), ("demo-fill", 300), ("demo-cascade", 320), ("demo-title", 346),
+              ("demo-pulse", 352), ("demo-close", 385)]
+
 PAGES = [("kit-stations", STATIONS, PAGE), ("kit-status", STATUS, PAGE), ("kit-inside", INSIDE, PAGE), ("kit-phones", PHONES, PAGE),
          ("kit-cast", CAST, PAGE), ("kit-small", SMALL, PAGE), ("kit-fixes", FIXES, PAGE), ("kit-title", TITLE, PAGE), ("kit-take", TAKE, 90), ("kit-take2", TAKE2, 90),
-         ("kit-question", QUESTION, 90), ("kit-next", NEXT, 90), ("kit-next2", NEXT2, 90), ("kit-brand", BRAND, 90), ("kit-cards", CARDS, 90)]
+         ("kit-question", QUESTION, 90), ("kit-next", NEXT, 90), ("kit-next2", NEXT2, 90), ("kit-brand", BRAND, 90), ("kit-cards", CARDS, 90),
+         ("kit-terms-signs", T_SIGNS, 90), ("kit-terms-chips", T_CHIPS, 90), ("kit-terms-tiles", T_TILES, PAGE), ("kit-terms-tiles2", T_TILES2, 90),
+         ("kit-terms-card0", T_CARD0, PAGE), ("kit-terms-card1", T_CARD1, PAGE), ("kit-terms-card2", T_CARD2, PAGE), ("kit-terms-peek", T_PEEK, PAGE),
+         ("kit-terms-demo", T_DEMO, 390, DEMO_MARKS)]
 NO_BRAND = {"kit-cards"}  # a sheet of scaled cards: the page's own corner mark would sit half under them
 
-P = hfkit.Project(HERE, dur_f=sum(n for _, _, n in PAGES))
+P = hfkit.Project(HERE, dur_f=sum(p[2] for p in PAGES))
+terms.use(P)  # bobo-terms.js after the library + the official AWS icons in assets/aws/
+for name, (unit, gid, frame) in {"before": ("ch01", "A", -1), "after": ("ch01", "C", 0)}.items():  # stand-in plates
+    if not (HERE / f"assets/plates/{name}.png").exists():
+        terms.plate_from_render(unit, gid, frame, HERE / f"assets/plates/{name}.png")
 t0 = 0
-for cid, js, n in PAGES:
-    P.write_comp(cid, t0, n, js, marks=[(cid, n - 8)], brand=cid not in NO_BRAND)  # the review beat shows the page at rest
+for page in PAGES:
+    cid, js, n = page[:3]
+    marks = page[3] if len(page) > 3 else [(cid, n - 8)]  # the review beat shows the page at rest
+    P.write_comp(cid, t0, n, js, marks=marks, brand=cid not in NO_BRAND)
     t0 += n
 P.write_index("波波線 kit sheet", audio=None)
 print("kit:", len(PAGES), "pages,", P.dur_f, "frames")

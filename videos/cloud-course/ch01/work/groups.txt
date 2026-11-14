@@ -1,3 +1,7 @@
 file '/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch01/renders/groups/A.mp4'
+file '/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch01/renders/groups/T1.mp4'
 file '/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch01/renders/groups/B.mp4'
-file '/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch01/renders/groups/C.mp4'
+file '/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch01/renders/groups/T2.mp4'
+file '/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch01/renders/groups/parts/C-1.mp4'
+file '/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch01/renders/groups/T3.mp4'
+file '/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch01/renders/groups/parts/C-2.mp4'

@@ -23,6 +23,16 @@
    "why": "own data, own updates"
   },
   {
+   "cue": "S04T-b01",
+   "state": "sparse",
+   "why": "研發術語 aside"
+  },
+  {
+   "cue": "S05-b01",
+   "state": "normal",
+   "why": "story resumes"
+  },
+  {
    "cue": "S05-b11",
    "state": "out",
    "why": "the question: how to tell them apart?"
@@ -51,6 +61,16 @@
    "cue": "S07-b08",
    "state": "normal",
    "why": "slow, but nobody is stuck"
+  },
+  {
+   "cue": "S07T-b01",
+   "state": "sparse",
+   "why": "研發術語 aside"
+  },
+  {
+   "cue": "S07T-b14",
+   "state": "normal",
+   "why": "the term card fills"
   },
   {
    "cue": "S08-b04",

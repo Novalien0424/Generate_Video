@@ -8,6 +8,16 @@
    "why": "bed enters under the title card"
   },
   {
+   "cue": "S03T-b01",
+   "state": "sparse",
+   "why": "研發術語 aside: thinner bed marks the aside"
+  },
+  {
+   "cue": "S04-b01",
+   "state": "normal",
+   "why": "story resumes"
+  },
+  {
    "cue": "S07-b01",
    "state": "out",
    "why": "puzzle: where is all this?"
@@ -16,6 +26,16 @@
    "cue": "S07-b03",
    "state": "normal",
    "why": "answer: someone else's data centre"
+  },
+  {
+   "cue": "S07T-b01",
+   "state": "sparse",
+   "why": "研發術語 aside"
+  },
+  {
+   "cue": "S07T-b09",
+   "state": "normal",
+   "why": "walking the stations: 一個一個對回去"
   },
   {
    "cue": "S08-b01",
@@ -41,6 +61,16 @@
    "cue": "S09-b11",
    "state": "normal",
    "why": "the vague complaint becomes a precise one"
+  },
+  {
+   "cue": "S09T-b01",
+   "state": "sparse",
+   "why": "研發術語 aside"
+  },
+  {
+   "cue": "S09T-b16",
+   "state": "normal",
+   "why": "the term card fills"
   },
   {
    "cue": "S10-b08",

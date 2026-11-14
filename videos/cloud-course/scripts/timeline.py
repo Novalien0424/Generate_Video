@@ -7,21 +7,57 @@ Reads  <unit>/STORYBOARD.md   fps, groups, one `## Scene Sxx — title` per scen
                               beat table whose second column is the cue quote 「…」 or `(pad)`)
        <unit>/SCRIPT.md       unit title, scene ids and NARRATION (cross-checked, never edited)
        <unit>/work/voice/takes/<unit>-Sxx.{mp3,json}   one take per scene (clean_text, clean_timing)
+       <unit>/work/timeline-before-inserts.json   optional: the timeline before insert scenes were
+                              added; every scene still in it is checked to keep its group-relative values
 Writes <unit>/work/narration.wav     48 kHz 16-bit stereo (dual mono) master, takes placed unstretched
-       <unit>/work/timeline.json     frames, groups, scenes, speech span, per-character times
+       <unit>/work/timeline.json     frames, groups (+ segments), scenes, speech span, per-character times
        <unit>/work/cues.json         one entry per storyboard beat, resolved from the quoted words
        <unit>/work/captions.json|srt clause-level soft subtitles from the character times
        <unit>/TRANSCRIPT.txt         title, scene titles and narration, film length
 
 Timing rules (PROGRESS.md): scene 1 starts at frame 0 with its take placed LEAD s in; every later
 take sits on its scene's first frame. Scene length = max(take duration, last character end + TAIL)
-+ pad_after (+ LEAD for scene 1), rounded up to a whole frame. Scenes follow with no gap; a group's
-span is the sum of its scenes. Audio is never stretched or trimmed.
++ pad_after (+ LEAD for scene 1), rounded up to a whole frame. Scenes follow with no gap. Audio is
+never stretched or trimmed.
+
+Groups. Each group is one HyperFrames project rendered to renders/groups/<G>.mp4: its scenes back to
+back, in film order. A group need not be contiguous in the film: the frontmatter may name a group
+again for a further segment, e.g. `groups: A = S01–S03 · T1 = S03T · B = S04–S07 · T2 = S07T ·
+C = S08–S09 · T3 = S09T · C = S10` (each scene still carries `- group:`). In timeline.json a group has
+`scenes` (all of them, in order), `dur_f` (their sum), `start_f` (film start of its first segment)
+and `segments` [{film_start_f, src_start_f, dur_f, scenes}]: the maximal runs of its scenes that are
+adjacent in the film, src_start_f being where the run starts inside the group's own render. A
+scene's `start_f` is its film frame; `start_f_in_group` is its frame inside its group's render (the
+sum of the group's earlier scenes), and cues.json `frame_group` / `t_group` are on that same render
+clock. So adding an insert scene between two scenes of a group leaves that group's render valid.
+
+Insert scenes. A scene whose id carries a letter suffix (S03T, S09T) is an insert: its length is
+rounded up to a whole multiple of snap_frames(fps) (3 at 30 fps = 0.1 s, the fewest frames lasting a
+whole number of milliseconds), so every later scene moves by whole milliseconds and its rounded cue
+times, and with them its group-relative cue frames, stay exactly as they were. (A shift of 1 or 2
+frames would move cues that start exactly on a frame edge by one frame.)
+
+Moved boundary. `- lead_in: <s>` on a scene moves its boundary with the PREVIOUS SCENE OF ITS GROUP
+<s> seconds earlier than the narration gives it: that scene ends <s> earlier, this one starts <s>
+earlier and its take starts <s> after its first frame (take_at_local = <s>). Both takes keep their
+place in the group's render, so every cue's frame_group / t_group is unchanged and the cut into
+whatever follows the shortened scene in the film (an insert) moves <s> earlier. <s> must be a whole
+multiple of snap_frames(fps) frames (0.1 s), the shortened scene must still contain its last spoken
+character, and the scene must have an earlier scene in its group. The shortened scene's take is not
+trimmed: its silent tail (after the last spoken character) runs on under the next scene in the film
+and is summed into narration.wav; takes may overlap only that way.
+
+When work/timeline-before-inserts.json exists, every scene in it is compared: one whose take sits at
+the same place in the same group's render must keep every cue's frame_group / t_group, and, if its
+frames in the render are also unchanged, every scene-local value; a difference fails verify(). A
+scene whose take stayed put but whose boundaries moved (lead_in) is listed as a moved boundary;
+the group's render stays valid when its scenes, total length and take positions are unchanged.
 
 A cue that is missing, ambiguous or out of order stops the unit before anything is written.
 """
 import json
 import math
+import os
 import re
 import subprocess
 import sys
@@ -30,7 +66,9 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]  # videos/cloud-course
+# videos/cloud-course; CLOUD_COURSE_ROOT points every script at a scratch copy of the course instead
+ROOT = Path(os.environ.get("CLOUD_COURSE_ROOT") or Path(__file__).resolve().parents[1])
+BASIS_FILE = "timeline-before-inserts.json"
 SR = 48000
 LEAD = 0.3      # film start -> first take
 TAIL = 0.2      # after the last character's end, before pad_after
@@ -53,7 +91,11 @@ VOCAB = """前端 後端 資料庫 儲存空間 物件儲存 雲端 雲端產品
 訂單 訂單編號 訂單成立 送出訂單 下單 結帳 付款 扣款 通知 價錢 總金額 營業 庫存 重算 一塊錢 珍珠
 研發 請求 回覆 路徑 方塊 分工 步驟 轉圈圈 格子 灰色 狀況 示範 隔天 登入
 微服務 服務 單體式架構 同步呼叫 非同步 訊息佇列 佇列 逾時 部署 維運 上線 程式 功能 小組 錯字 成績單
-團隊 人手 窗口 規則 買一送一 時間上限 上限 生意 麻煩 手機 畫面 資料 這一集 下一集""".split()
+團隊 人手 窗口 規則 買一送一 時間上限 上限 生意 麻煩 手機 畫面 資料 這一集 下一集
+框架 網頁版 關聯式資料庫 物件 運算 容器 防火牆 身分驗證 據點 流量 負載平衡器 總窗口 推播 資料流 串流 訂閱 廣播 親戚
+設備 組織 使用者 欄位 表格 位址 表單 網址 惡意 架構圖 服務名稱 大檔案 茶鋪 第三集 上一集
+映像檔 虛擬機 映像倉庫 相依套件 標籤 作業系統 材料包 清單 攤位 美食街 通訊錄 服務探索 設定 環境變數 密鑰 保險箱
+憑證 金鑰 儲存卷 備份 代管 記憶體 筆電 指令 空格 綠燈 版本 新版本 正式環境 測試環境 必需品 小工具 第五集 二十台""".split()
 
 
 class TimelineError(Exception):
@@ -76,10 +118,21 @@ def scene_frames(take_dur, last_end, pad_after, lead, fps):
     return ceil_frames(max(take_dur, last_end + TAIL) + pad_after + lead, fps)
 
 
+def snap_frames(fps):
+    """Fewest frames that last a whole number of milliseconds (3 at 30 fps, 1 at 25 fps)."""
+    return fps // math.gcd(fps, 1000)
+
+
+def is_insert(sid):
+    """An insert scene's id carries a letter suffix: S03T, S09T."""
+    return bool(INSERT_RE.match(sid))
+
+
 # ---------------------------------------------------------------- parsing
 
 SCENE_RE = re.compile(r"^## Scene (S\w+)\s+[—–-]+\s+(.+?)\s*$")
 GROUP_RE = re.compile(r"\b([A-Z][A-Za-z0-9]*)\s*=\s*(S\d+[A-Za-z]?)(?:\s*[–—-]\s*(S\d+[A-Za-z]?))?")
+INSERT_RE = re.compile(r"^S\d+[A-Za-z]+$")
 
 
 def parse_cue_cell(cell):
@@ -93,7 +146,9 @@ def parse_cue_cell(cell):
 
 
 def parse_storyboard(text):
-    """-> {fps, groups: [(gid, [sid…])], scenes: [{id, title, group, pad_after, beats}]}.
+    """-> {fps, groups: [(gid, [sid…])], segments: [(gid, [sid…])], scenes: [{id, title, group,
+    pad_after, beats}]}. groups: each group once (first appearance), all its scenes in film order;
+    segments: maximal runs of one group's scenes in film order (a group may have several).
     Each beat: {n, kind, cue}. Raises TimelineError listing every format problem."""
     errors = []
     m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
@@ -113,7 +168,8 @@ def parse_storyboard(text):
     for ln, line in enumerate(text.splitlines(), 1):
         sm = SCENE_RE.match(line)
         if sm:
-            cur = {"id": sm.group(1), "title": sm.group(2), "group": None, "pad_after": None, "beats": []}
+            cur = {"id": sm.group(1), "title": sm.group(2), "group": None, "pad_after": None, "lead_in": 0.0,
+                   "beats": []}
             scenes.append(cur)
             continue
         if cur is None:
@@ -121,16 +177,16 @@ def parse_storyboard(text):
         if line.startswith("## ") or line.startswith("# "):
             cur = None
             continue
-        bm = re.match(r"^- (group|pad_after):\s*(.*?)\s*$", line)
+        bm = re.match(r"^- (group|pad_after|lead_in):\s*(.*?)\s*$", line)
         if bm:
             key, val = bm.groups()
             if key == "group":
                 cur["group"] = val
             else:
                 try:
-                    cur["pad_after"] = float(val)
+                    cur[key] = float(val)
                 except ValueError:
-                    errors.append(f"{cur['id']}: pad_after is not a number: {val!r}")
+                    errors.append(f"{cur['id']}: {key} is not a number: {val!r}")
             continue
         if line.startswith("|"):
             if re.fullmatch(r"[\s|:\-]+", line.strip()):
@@ -162,33 +218,51 @@ def parse_storyboard(text):
         if not s["beats"]:
             errors.append(f"{s['id']}: no beat rows")
 
-    # groups: frontmatter ranges, which must agree with each scene's `- group:` and be contiguous
-    groups = []
+    # groups: frontmatter ranges in film order (a group named again = a further segment of it), which
+    # must cover the scenes in order and agree with each scene's `- group:`
+    segments = []
     for gid, a, b in GROUP_RE.findall(front.get("groups", "")):
         b = b or a
         if a not in ids or b not in ids or ids.index(b) < ids.index(a):
             errors.append(f"group {gid}: range {a}–{b} does not match the scene list")
             continue
-        groups.append((gid, ids[ids.index(a):ids.index(b) + 1]))
-    if not groups:
-        groups = []
+        segments.append((gid, ids[ids.index(a):ids.index(b) + 1]))
+    if not segments:
         for s in scenes:
-            if not groups or groups[-1][0] != s["group"]:
-                groups.append((s["group"], []))
-            groups[-1][1].append(s["id"])
-    covered = [sid for _, g in groups for sid in g]
+            segments.append((s["group"], [s["id"]]))
+    merged = []
+    for gid, members in segments:  # adjacent ranges of one group are one segment
+        if merged and merged[-1][0] == gid:
+            merged[-1][1].extend(members)
+        else:
+            merged.append((gid, list(members)))
+    segments = merged
+    covered = [sid for _, g in segments for sid in g]
     if covered != ids:
-        errors.append(f"groups {[(g, s) for g, s in groups]} do not cover the scenes {ids} in order")
+        errors.append(f"groups {[(g, s) for g, s in segments]} do not cover the scenes {ids} in order")
     by_id = {s["id"]: s for s in scenes}
-    for gid, members in groups:
+    for gid, members in segments:
         for sid in members:
             if sid in by_id and by_id[sid]["group"] not in (None, gid):
                 errors.append(f"{sid}: `- group: {by_id[sid]['group']}` but frontmatter puts it in {gid}")
-    if [g for g, _ in groups] != list(dict.fromkeys(g for g, _ in groups)):
-        errors.append("a group id appears twice in the frontmatter")
+    groups = {}
+    for gid, members in segments:
+        groups.setdefault(gid, []).extend(members)
+    snap = snap_frames(fps)
+    for s in scenes:
+        li = s["lead_in"]
+        if not li:
+            continue
+        frames = li * fps
+        if li < 0 or abs(frames - round(frames)) > 1e-6 or round(frames) % snap:
+            errors.append(f"{s['id']}: lead_in {li} s is {frames:g} frames; it must be a whole multiple of {snap} "
+                          f"frames ({snap / fps:g} s)")
+        members = groups.get(s["group"], [])
+        if s["id"] in members and members.index(s["id"]) == 0:
+            errors.append(f"{s['id']}: lead_in needs an earlier scene in group {s['group']} to take the time from")
     if errors:
         raise TimelineError("\n".join(errors))
-    return {"fps": fps, "groups": groups, "scenes": scenes}
+    return {"fps": fps, "groups": list(groups.items()), "segments": segments, "scenes": scenes}
 
 
 def parse_script(text):
@@ -261,6 +335,8 @@ def resolve_scene_cues(scene, fps):
 
     scene: {id, clean_text, char_start, char_end (film s per character), speech_end, start_f, dur_f,
             group, group_start_f, beats: [{n, kind, cue}]}
+    group_start_f = start_f - start_f_in_group: the film frame where the group's own render would
+    start if this scene's segment ran back to its frame 0 (frame_group = frame - group_start_f).
     -> (cues, errors). A quote must occur exactly once in clean_text; beats must not go backwards.
     """
     sid, text = scene["id"], scene["clean_text"]
@@ -493,7 +569,7 @@ def build(unit):
 
     # load + decode every take, size every scene
     gid_of = {sid: gid for gid, members in sb["groups"] for sid in members}
-    scenes, audio, cursor = [], [], 0
+    sized = []
     for k, s in enumerate(sb["scenes"]):
         sid = s["id"]
         jp, mp = takes / f"{unit}-{sid}.json", takes / f"{unit}-{sid}.mp3"
@@ -517,33 +593,96 @@ def build(unit):
         take_dur = len(pcm) / SR
         lead = LEAD if k == 0 else 0.0
         dur_f = scene_frames(take_dur, timing[-1]["end"], s["pad_after"], lead, fps)
-        start = cursor / fps
-        at = start + lead
+        if is_insert(sid):
+            snap = snap_frames(fps)
+            snapped = -(-dur_f // snap) * snap
+            notes.append(f"{sid}: insert scene, " + (f"{dur_f} → {snapped}" if snapped != dur_f else f"{dur_f}")
+                         + f" frames (a whole multiple of {snap}, so later scenes keep their group-relative cue frames)")
+            dur_f = snapped
         spoken = [i for i, c in enumerate(timing) if not is_punct(c["char"])]
+        sized.append({"s": s, "pcm": pcm, "take_dur": take_dur, "lead": lead, "dur_f": dur_f, "timing": timing,
+                      "text": text, "mp": mp, "spoken": spoken})
+
+    # lead_in: the boundary with the previous scene of the same group moves lead_in earlier (that scene
+    # ends sooner, this one starts sooner with its take lead_in in): both takes keep their render place
+    by_sid = {x["s"]["id"]: x for x in sized}
+    for x in sized:
+        sid, li = x["s"]["id"], x["s"]["lead_in"]
+        if not li:
+            continue
+        members = dict(sb["groups"])[gid_of[sid]]
+        prev = by_sid.get(members[members.index(sid) - 1])
+        if prev is None:
+            continue  # its take is missing: already an error
+        lf = round(li * fps)
+        cut = prev["dur_f"] - lf
+        last = prev["lead"] + prev["timing"][prev["spoken"][-1]]["end"]
+        if last > cut / fps + EPS:
+            errors.append(f"{sid}: lead_in {li} s would end {prev['s']['id']} at {cut} frames ({cut / fps:.3f} s), "
+                          f"before its last spoken character ends ({last:.3f} s)")
+            continue
+        notes.append(f"{sid}: lead_in {li} s: boundary with {prev['s']['id']} moved {lf} frames earlier "
+                     f"({prev['s']['id']} {prev['dur_f']} → {cut} frames, {sid} {x['dur_f']} → {x['dur_f'] + lf} frames, "
+                     f"its take {li} s in)")
+        prev["dur_f"] = cut
+        x["dur_f"] += lf
+        x["lead"] += li
+
+    # place every scene and take in the film
+    scenes, audio, cursor = [], [], 0
+    for x in sized:
+        s, timing, spoken, mp = x["s"], x["timing"], x["spoken"], x["mp"]
+        sid = s["id"]
+        start = cursor / fps
+        at = start + x["lead"]
         scenes.append({
-            "id": sid, "title": s["title"], "group": gid_of[sid], "start_f": cursor, "dur_f": dur_f,
-            "take": f"{unit}/work/voice/takes/{mp.name}", "take_at": at, "take_dur": take_dur,
-            "pad_after": s["pad_after"], "clean_text": text,
+            "id": sid, "title": s["title"], "group": gid_of[sid], "start_f": cursor, "dur_f": x["dur_f"],
+            "take": f"{unit}/work/voice/takes/{mp.name}", "take_at": at, "take_dur": x["take_dur"],
+            "pad_after": s["pad_after"], "clean_text": x["text"],
             "char_start": [at + c["start"] for c in timing], "char_end": [at + c["end"] for c in timing],
             "speech_start": at + timing[spoken[0]]["start"], "speech_end": at + timing[spoken[-1]]["end"],
             "beats": s["beats"],
         })
-        audio.append((round(at * SR), pcm))
-        cursor += dur_f
+        audio.append({"id": sid, "i0": round(at * SR), "pcm": x["pcm"], "end_f": cursor + x["dur_f"],
+                      "speech_end": round((at + timing[spoken[-1]]["end"]) * SR)})
+        cursor += x["dur_f"]
     total_f = cursor
 
+    # takes may overlap only where the earlier one is past its last spoken character (a moved boundary)
+    for k, a in enumerate(audio):
+        a_end = a["i0"] + len(a["pcm"])
+        for b in audio[k + 1:]:
+            if b["i0"] >= a_end:
+                break
+            if b["i0"] < a["speech_end"]:
+                errors.append(f"{a['id']}'s take overlaps {b['id']}'s before its last spoken character ends")
+            else:
+                over = a["pcm"][b["i0"] - a["i0"]:]
+                notes.append(f"{a['id']}: its take runs {(a_end - b['i0']) / SR:.3f} s past its scene end into {b['id']} "
+                             f"(after its last spoken character; summed into narration.wav, peak "
+                             f"{20 * math.log10(max(float(np.max(np.abs(over))), 1e-9)):.1f} dBFS)")
+
+    # groups: a scene's place in its group's own render is the sum of the group's earlier scenes, wherever
+    # the group's segments fall in the film; segments are the maximal runs adjacent in the film
     groups, by_id = [], {s["id"]: s for s in scenes}
     for gid, members in sb["groups"]:
         ms = [by_id[m] for m in members if m in by_id]
         if not ms:
             continue
-        groups.append({"id": gid, "scenes": members, "start_f": ms[0]["start_f"],
-                       "dur_f": sum(m["dur_f"] for m in ms)})
-    gstart = {g["id"]: g["start_f"] for g in groups}
+        pos, segs = 0, []
+        for m in ms:
+            m["start_f_in_group"] = pos
+            m["group_start_f"] = m["start_f"] - pos
+            if segs and segs[-1]["film_start_f"] + segs[-1]["dur_f"] == m["start_f"]:
+                segs[-1]["dur_f"] += m["dur_f"]
+                segs[-1]["scenes"].append(m["id"])
+            else:
+                segs.append({"film_start_f": m["start_f"], "src_start_f": pos, "dur_f": m["dur_f"], "scenes": [m["id"]]})
+            pos += m["dur_f"]
+        groups.append({"id": gid, "scenes": members, "start_f": ms[0]["start_f"], "dur_f": pos, "segments": segs})
 
     cues = []
     for s in scenes:
-        s["group_start_f"] = gstart[s["group"]]
         c, e = resolve_scene_cues(s, fps)
         cues += c
         errors += e
@@ -555,9 +694,9 @@ def build(unit):
     n = total_f * SR // fps
     assert total_f * SR % fps == 0, "sample rate must be a whole number of samples per frame"
     mix = np.zeros(n, dtype=np.float64)
-    for i0, pcm in audio:
+    for a in audio:  # summed: the only overlaps allowed are silent take tails checked above
+        i0, pcm = a["i0"], a["pcm"]
         assert i0 + len(pcm) <= n, "take runs past the end of the film"
-        assert not np.any(mix[i0:i0 + len(pcm)]), "takes overlap"
         mix[i0:i0 + len(pcm)] += pcm
     peak_float = float(np.max(np.abs(mix)))
     if peak_float >= 1.0:
@@ -571,7 +710,7 @@ def build(unit):
         st = s["start_f"] / fps
         out_scenes.append({
             "id": s["id"], "title": s["title"], "group": s["group"],
-            "start_f": s["start_f"], "dur_f": s["dur_f"], "start_f_in_group": s["start_f"] - s["group_start_f"],
+            "start_f": s["start_f"], "dur_f": s["dur_f"], "start_f_in_group": s["start_f_in_group"],
             "start": round(st, 4), "dur": round(s["dur_f"] / fps, 4),
             "speech_start": round(s["speech_start"], 3), "speech_end": round(s["speech_end"], 3),
             "speech_start_local": round(s["speech_start"] - st, 3), "speech_end_local": round(s["speech_end"] - st, 3),
@@ -582,7 +721,8 @@ def build(unit):
             "char_times": r3(s["char_start"]),
             "char_times_local": r3(x - st for x in s["char_start"]),
         })
-    out_groups = [{**g, "start": round(g["start_f"] / fps, 4), "dur": round(g["dur_f"] / fps, 4)} for g in groups]
+    out_groups = [{**{k: g[k] for k in ("id", "scenes", "start_f", "dur_f")}, "start": round(g["start_f"] / fps, 4),
+                   "dur": round(g["dur_f"] / fps, 4), "segments": g["segments"]} for g in groups]
     timeline = {"unit": unit, "title": title, "fps": fps, "total_f": total_f, "total": round(total_f / fps, 4),
                 "audio": f"{unit}/work/narration.wav", "lead": LEAD, "tail": TAIL,
                 "groups": out_groups, "scenes": out_scenes}
@@ -612,6 +752,81 @@ def build(unit):
 
 # ---------------------------------------------------------------- checks + report
 
+def take_in_render(s, fps):
+    """Sample where a scene's take starts in its group's render."""
+    return round((s["start_f_in_group"] / fps + s["take_at_local"]) * SR)
+
+
+def basis_check(tl, cues, path):
+    """Compare with the timeline from before the inserts (path), when it exists. A scene still there with
+    the same take in the same group, starting at the same sample of the group's render, must keep every
+    cue's frame_group / t_group and its take-relative character times; if its frames in the render are
+    unchanged too, also every scene-local value. Differences go in `drift` (a failure). Such a scene is
+    `unchanged`, or `boundary` when only its frames moved (lead_in). The rest is listed so the reader
+    knows which renders no longer match: `changed` (take or pad_after), `moved` (take elsewhere in the
+    render or another group), `new`, `removed`. A group's render stays valid when it has the same scenes,
+    the same length and no changed, moved, new or removed scene."""
+    out = {"file": path.name, "exists": path.exists(), "unchanged": [], "boundary": [], "changed": [], "moved": [],
+           "new": [], "removed": [], "drift": [], "rerender": []}
+    if not path.exists():
+        return out
+    old_tl = json.loads(path.read_text(encoding="utf-8"))
+    old = {s["id"]: s for s in old_tl["scenes"]}
+    fps = tl["fps"]
+    by_scene = {}
+    for c in cues:
+        by_scene.setdefault(c["scene"], []).append(c)
+    stale = set()
+    for s in tl["scenes"]:
+        o = old.get(s["id"])
+        if o is None:
+            out["new"].append(s["id"])
+            stale.add(s["group"])
+            continue
+        if any(o[k] != s[k] for k in ("clean_text", "take_dur", "pad_after")):
+            out["changed"].append(s["id"])
+            stale.update((s["group"], o["group"]))
+            continue
+        if o["group"] != s["group"] or take_in_render(o, fps) != take_in_render(s, fps):
+            out["moved"].append(f"{s['id']}: take at {o['group']} render {take_in_render(o, fps) / SR:.4f} s → "
+                                f"{s['group']} {take_in_render(s, fps) / SR:.4f} s")
+            stale.update((s["group"], o["group"]))
+            continue
+        same_frames = (o["start_f_in_group"], o["dur_f"]) == (s["start_f_in_group"], s["dur_f"])
+        drift = [k for k in ("take_at_local", "speech_start_local", "speech_end_local", "char_times_local")
+                 if same_frames and o[k] != s[k]]
+        if any(abs((a - o["take_at_local"]) - (b - s["take_at_local"])) > 0.0011
+               for a, b in zip(o["char_times_local"], s["char_times_local"])):
+            drift.append("take-relative character times")
+        o_start, o_group = o["start_f"], o["start_f"] - o["start_f_in_group"]
+        for c in by_scene.get(s["id"], []):
+            t = o["char_times"][c["char"]] if c["kind"] == "quote" else round(o["speech_end"] + PAD_CUE, 3)
+            f = floor_frame(t, fps)
+            was = {"frame_group": f - o_group, "t_group": round(t - o_group / fps, 3)}
+            if same_frames:
+                was.update(frame_local=f - o_start, t_local=round(t - o_start / fps, 3))
+            drift += [f"{c['id']} {k} {v} → {c[k]}" for k, v in was.items() if c[k] != v]
+        if drift:
+            out["drift"].append(f"{s['id']} kept its take in place in group {s['group']} but moved: {', '.join(drift)}")
+        elif same_frames:
+            out["unchanged"].append(s["id"])
+        else:
+            out["boundary"].append(f"{s['id']}: {s['group']} render frames {o['start_f_in_group']}+{o['dur_f']} → "
+                                   f"{s['start_f_in_group']}+{s['dur_f']}, take in place")
+    new_ids = {s["id"] for s in tl["scenes"]}
+    for sid, o in old.items():
+        if sid not in new_ids:
+            out["removed"].append(sid)
+            stale.add(o["group"])
+    old_groups = {g["id"]: g for g in old_tl["groups"]}
+    for g in tl["groups"]:
+        og = old_groups.get(g["id"])
+        if og and (og["scenes"] != g["scenes"] or og["dur_f"] != g["dur_f"]):
+            stale.add(g["id"])
+    out["rerender"] = [g["id"] for g in tl["groups"] if g["id"] in stale]
+    return out
+
+
 def verify(res):
     """Read the outputs back and check the invariants. -> list of failure strings."""
     work = ROOT / res["unit"] / "work"
@@ -640,15 +855,53 @@ def verify(res):
     if cursor != tl["total_f"]:
         fails.append(f"scenes sum to {cursor} frames, total_f is {tl['total_f']}")
     sdur = {s["id"]: s for s in tl["scenes"]}
+    film, grouped = [], []
     for g in tl["groups"]:
-        if g["dur_f"] != sum(sdur[x]["dur_f"] for x in g["scenes"]) or g["start_f"] != sdur[g["scenes"][0]]["start_f"]:
+        ms = [sdur[x] for x in g["scenes"]]
+        grouped += g["scenes"]
+        if g["dur_f"] != sum(m["dur_f"] for m in ms) or g["start_f"] != ms[0]["start_f"]:
             fails.append(f"group {g['id']} span does not equal its scenes")
+        pos = 0
+        for m in ms:
+            if m["group"] != g["id"] or m["start_f_in_group"] != pos:
+                fails.append(f"{m['id']}: group {m['group']} at {m['start_f_in_group']} in its render, expected "
+                             f"{g['id']} at {pos} (the sum of the group's earlier scenes)")
+            pos += m["dur_f"]
+        segs = g.get("segments", [])
+        if [x for sg in segs for x in sg["scenes"]] != g["scenes"]:
+            fails.append(f"group {g['id']}: segments {[sg['scenes'] for sg in segs]} do not list its scenes in order")
+            continue
+        src = 0
+        for i, sg in enumerate(segs):
+            ss = [sdur[x] for x in sg["scenes"]]
+            if (sg["film_start_f"] != ss[0]["start_f"] or sg["src_start_f"] != src or sg["dur_f"] != sum(x["dur_f"] for x in ss)
+                    or any(a["start_f"] + a["dur_f"] != b["start_f"] for a, b in zip(ss, ss[1:]))):
+                fails.append(f"group {g['id']} segment {i + 1} {sg} does not match its scenes")
+            if i and segs[i - 1]["film_start_f"] + segs[i - 1]["dur_f"] == sg["film_start_f"]:
+                fails.append(f"group {g['id']}: segments {i} and {i + 1} touch in the film (one segment)")
+            film.append((sg["film_start_f"], sg["dur_f"], g["id"]))
+            src += sg["dur_f"]
+    if sorted(grouped) != sorted(sdur):
+        fails.append(f"groups list the scenes {grouped}, the film has {list(sdur)}")
+    cursor = 0
+    for start, dur, gid in sorted(film):
+        if start != cursor:
+            fails.append(f"segment of group {gid} starts at {start}, expected {cursor} (gap or overlap)")
+        cursor = start + dur
+    if cursor != tl["total_f"]:
+        fails.append(f"group segments end at {cursor}, total_f is {tl['total_f']}")
     for c in cues:
         s = sdur[c["scene"]]
         if not s["start_f"] <= c["frame"] < s["start_f"] + s["dur_f"]:
             fails.append(f"cue {c['id']} frame {c['frame']} outside {c['scene']}")
         if c["frame"] != floor_frame(c["t"], fps):
             fails.append(f"cue {c['id']} frame {c['frame']} != floor(t·fps)")
+        if (c["frame_local"] != c["frame"] - s["start_f"]
+                or c["frame_group"] != c["frame_local"] + s["start_f_in_group"]):
+            fails.append(f"cue {c['id']} frame_local {c['frame_local']} / frame_group {c['frame_group']} do not "
+                         f"match frame {c['frame']} in {c['scene']} (render position {s['start_f_in_group']})")
+    res["basis"] = basis_check(tl, cues, work / BASIS_FILE)
+    fails += [f"{BASIS_FILE}: {d}" for d in res["basis"]["drift"]]
     if len(cues) != res["beat_rows"]:
         fails.append(f"{len(cues)} cues for {res['beat_rows']} beat rows")
     for a, b in zip(caps, caps[1:]):
@@ -675,6 +928,10 @@ def report(res, fails):
     for g in tl["groups"]:
         print(f"group {g['id']}: {' '.join(g['scenes'])}  start_f {g['start_f']}  dur_f {g['dur_f']}"
               f"  ({g['start']:.3f} s + {g['dur']:.3f} s)")
+        if len(g["segments"]) > 1:
+            for i, sg in enumerate(g["segments"], 1):
+                print(f"    segment {i}: {' '.join(sg['scenes'])}  film {sg['film_start_f']}+{sg['dur_f']}"
+                      f"  = render frames {sg['src_start_f']}..{sg['src_start_f'] + sg['dur_f'] - 1}")
     caps = res["captions"]
     durs = [c["end"] - c["start"] for c in caps]
     word_breaks = [c["text"] for c in caps if c.get("break") == "word"]
@@ -687,6 +944,14 @@ def report(res, fails):
           f"{len(word_breaks)})")
     for n in res["notes"]:
         print(f"note: {n}")
+    b = res.get("basis")
+    if b and b["exists"]:
+        print(f"against {b['file']}: {len(b['unchanged']) + len(b['boundary'])} scenes keep their takes in place "
+              f"and every group-relative value"
+              + "".join(f"; {k} {b[k]}" for k in ("changed", "moved", "new", "removed") if b[k])
+              + f"; groups to (re)render: {' '.join(b['rerender']) or 'none'}")
+        for line in b["boundary"]:
+            print(f"  moved boundary (intended, render still valid): {line}")
     print("checks: " + ("ok" if not fails else f"{len(fails)} FAILED"))
     for f in fails:
         print(f"  FAIL {f}")
