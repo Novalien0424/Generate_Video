@@ -1,0 +1,80 @@
+<template>
+  <style>
+@font-face { font-family: "NotoTC"; font-weight: 500; src: url("assets/fonts/NotoTC-Medium.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 700; src: url("assets/fonts/NotoTC-Bold.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 900; src: url("assets/fonts/NotoTC-Black.otf") format("opentype"); }
+#root { position: absolute; inset: 0; overflow: hidden; background: #FAFAF7; font-family: "NotoTC", sans-serif; color: #111827;
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+
+  </style>
+  <div id="root" data-composition-id="s10b" data-width="1920" data-height="1080">
+    <i class="clip beat" id="s10b-bt07" data-beat="S10-b08" data-start="0" data-duration="0.5"></i>
+    <i class="clip beat" id="s10b-bt08" data-beat="S10-b09" data-start="1.9166666666" data-duration="0.5"></i>
+    <i class="clip beat" id="s10b-bt09" data-beat="S10-b10" data-start="3.85" data-duration="0.5"></i>
+    <div class="bb-stage" id="s10b-stage" style="background: #FAFAF7">
+      <div class="bb-screen" id="s10b-screen"><div class="bb-cam" id="s10b-cam" data-layout-allow-overflow></div></div>
+    <div class="bb-brand"><img class="bb-brand-logo" src="assets/bobo/vortexcloud-logo.svg" alt="Vortex by VIVOTEK" width="209.32" height="40"></div>
+      <div class="bb-top" id="s10b-top"></div>
+      <div class="bb-hud" id="s10b-hud"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = Bobo.scene("s10b", tl, { dur: 338 });
+      const CUE = {"b01": -914, "b02": -859, "b03": -619, "b04": -429, "b05": -230, "b06": -189, "b07": -125, "b08": 0, "b09": 65, "b10": 123};
+      const F = {"push0": 57, "busy": 75, "wob0": 10, "dIn": 125, "dAt": 153, "layEnd": 169, "look": 171, "happy": 192, "end": 200};
+      const P = {"pile": [[1050, 708], [1150, 708], [1250, 708], [1100, 562], [1200, 562]], "queue0": [1020, 910, 800], "queue": [690, 600], "arr": [-8, 6, 16, 25, 33, 40, 46], "edge": 577, "sO": {"edge": 60, "run": 180}, "pivot": [1150, 972], "picH": 264, "speed": 20.0};
+      const CAMS = [["cut", 0, {"cx": 1062, "cy": 798, "z": 1.36}], ["move", 57, 65, {"cx": 1020, "cy": 735, "z": 1.55}, "out3"], ["cut", 124, {"cx": 960, "cy": 540, "z": 1}]];
+
+      // b08 a hard cut close on 後端 on the clean map: a queue is already waiting, and slips keep coming out of
+      //     the phone, faster and faster, hopping over the queue onto the bar
+      const M = S.cMap({done: true, steps: false, board: false, card: false, orderNo: "訂單編號 A0421"});
+      S.init(M.db.node, {attr: {fill: Bobo.C.order}}); S.init(M.sto.node, {attr: {fill: Bobo.C.blue}});
+      S.cCams(CAMS);
+      const list = [];
+      P.queue0.forEach((x, i) => {
+        const d = S.dan({x: x, y: 1018, h: 150, seed: 20 + i, pose: "waiting"});
+        d.look(-10, -6, 0, 1);
+        list.push({dan: d, from: 0, pile: false});
+      });
+      P.arr.forEach((t, i) => {
+        const d = S.dan({x: 580, y: 1018, h: 150, hidden: true, seed: 30 + i, pose: "neutral"});
+        d.show(Math.max(0, t)).clip(Math.min(0, t), t + 12, {left: P.edge});
+        if (i < P.pile.length) {
+          const sp = P.pile[i];
+          d.ride(t, t + 6, M.OUT, P.sO.edge, P.sO.run).hop(t + 6, t + 20, {x: sp[0], y: sp[1]}, {peak: sp[1] < 600 ? 200 : 150});
+          d.pose(t + 20, i < 3 ? "squeezed" : "alarmed");
+          list.push({dan: d, from: t + 20, pile: true});
+        } else {
+          const qx = P.queue[i - P.pile.length], dur = Math.max(4, Math.round((qx - 580) / P.speed));
+          d.ride(t, t + dur, M.OUT, P.sO.edge, qx - 520).pose(t + dur, "squeezed");
+          if (qx < P.edge + 60) d.clip(t, CUE.b10 + 1, {left: P.edge});  // stuck half inside the phone
+          list.push({dan: d, from: t + dur, pile: false});
+        }
+      });
+      list.forEach((it) => it.dan.hide(CUE.b10 + 1));
+      // 後端 sags under the pile and wobbles harder as it grows
+      const pose = S.cPose(M.be.pic, {keys: [[P.arr[1] + 20, {sy: 0.97}, {dur: 6}], [P.arr[3] + 20, {sy: 0.94, sx: 1.02}, {dur: 6}], [P.arr[4] + 20, {sy: 0.9, sx: 1.04}, {dur: 6}]],
+        jig: [[F.wob0, CUE.b10 + 4, (u) => 1.2 + 6 * u * u, 1.7]]});
+      S.cSway(list, {x: P.pivot[0], y: P.pivot[1]}, pose, {sink: P.picH});
+
+      // b09 開始忙不過來了: push in; the whole stack shudders; everyone squeezes
+      S.cam.shake(F.busy, {amp: 7, dur: 16});
+      list.forEach((it, i) => it.dan.pose(CUE.b09 + 2 * (i % 5), it.pile && i % 2 ? "alarmed" : "squeezed"));
+
+      // b10 下一集: the end card wipes in; 小單 runs in laying the line toward the next stop and stops, curious; hold
+      const nc = S.nextCard({label: "下一集", title: "第 2 集｜為什麼要拆成微服務？", line: {auto: false}, under: false, hold: true, z: 45}).in(CUE.b10, "wipe");
+      const E = S.dan({x: -90, y: nc.pt.y, h: 128, hidden: true, seed: 14});  // under 140 px so it clears the two-line title
+      S.hud.appendChild(E.el); E.el.style.zIndex = "50";
+      E.show(F.dIn).walk(F.dIn, F.dAt, {x: nc.pt.x, y: nc.pt.y});
+      // the line runs on from 小單 to the right edge (out2 over [dAt, layEnd]); the next stop pops as the line reaches nc.nodePt
+      S.cLay(nc.line, E, F.dAt, F.layEnd, {from: F.dIn});
+      const lx0 = nc.pt.x + 24, reach = Math.ceil(F.dAt + (1 - Math.sqrt(1 - (nc.nodePt.x - lx0) / (1960 - lx0))) * (F.layEnd - F.dAt));
+      Bobo.arrive(S, nc.line.node, reach + 8, "pop", {dur: 8});
+      E.pose(F.dAt, "curious").look(F.dAt + 2, 9, -2, 6).look(F.look, 4, -8, 8).pose(F.happy, "happy").look(F.end, 9, -3, 10);
+      S.finish();
+      window.__timelines["s10b"] = tl;
+    })();
+  </script>
+</template>

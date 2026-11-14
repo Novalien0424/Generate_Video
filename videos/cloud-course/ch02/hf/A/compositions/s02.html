@@ -1,0 +1,187 @@
+<template>
+  <style>
+@font-face { font-family: "NotoTC"; font-weight: 500; src: url("assets/fonts/NotoTC-Medium.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 700; src: url("assets/fonts/NotoTC-Bold.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 900; src: url("assets/fonts/NotoTC-Black.otf") format("opentype"); }
+#root { position: absolute; inset: 0; overflow: hidden; background: #FAFAF7; font-family: "NotoTC", sans-serif; color: #111827;
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1920" data-height="1080">
+    <i class="clip beat" id="s02-bt00" data-beat="S02-b01" data-start="0.6833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s02-bt01" data-beat="S02-b02" data-start="8.55" data-duration="0.5"></i>
+    <i class="clip beat" id="s02-bt02" data-beat="S02-b03" data-start="9.8833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s02-bt03" data-beat="S02-b04" data-start="11.75" data-duration="0.5"></i>
+    <i class="clip beat" id="s02-bt04" data-beat="S02-b05" data-start="14.6833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s02-bt05" data-beat="S02-b06" data-start="17.5833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s02-bt06" data-beat="S02-b07" data-start="19.1833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s02-bt07" data-beat="S02-b08" data-start="21.25" data-duration="0.5"></i>
+    <i class="clip beat" id="s02-bt08" data-beat="S02-b09" data-start="22.7833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s02-bt09" data-beat="S02-b10" data-start="25.0166666666" data-duration="0.5"></i>
+    <i class="clip beat" id="s02-bt10" data-beat="S02-b11" data-start="26.6833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s02-bt11" data-beat="S02-b12" data-start="28.85" data-duration="0.5"></i>
+    <div class="bb-stage" id="s02-stage" style="background: #FAFAF7">
+      <div class="bb-screen" id="s02-screen"><div class="bb-cam" id="s02-cam" data-layout-allow-overflow></div></div>
+    <div class="bb-brand"><img class="bb-brand-logo" src="assets/bobo/vortexcloud-logo.svg" alt="Vortex by VIVOTEK" width="209.32" height="40"></div>
+      <div class="bb-top" id="s02-top"></div>
+      <div class="bb-hud" id="s02-hud"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = Bobo.scene("s02", tl, { dur: 941 });
+      const CUE = {"b01": 28, "b02": 264, "b03": 304, "b04": 360, "b05": 448, "b06": 535, "b07": 583, "b08": 645, "b09": 691, "b10": 758, "b11": 808, "b12": 873};
+      const GEO = {"LY": 800, "BE": {"x": 1300, "y": 800, "picW": 480}, "SHELL": {"x": 700, "y": 380, "w": 1200, "h": 380}, "BAYS": [{"x": 718, "y": 398, "w": 262, "h": 344}, {"x": 992, "y": 398, "w": 300, "h": 344}, {"x": 1304, "y": 398, "w": 290, "h": 344}, {"x": 1606, "y": 398, "w": 276, "h": 344}], "BAYPIC": {"x": 10, "y": 136, "w": 262, "h": 192}, "KINDS": ["menu", "spike", "till", "bell"], "JOBS": ["菜單", "訂單", "付款", "通知"], "SERV": ["菜單服務", "訂單服務", "付款服務", "通知服務"], "STX": [580, 903, 1750, 2040], "STPW": 220, "SIGN": 56, "SLOTS": [[1020, 474], [1180, 402], [1364, 402], [1548, 474]], "CAM": {"A": {"cx": 900, "cy": 520, "z": 1.08}, "B": {"cx": 803, "cy": 503, "z": 0.74}, "D": {"cx": 1190, "cy": 740, "z": 1.4}, "D2": {"cx": 1222, "cy": 850, "z": 1.8}, "S2c": {"cx": 1300, "cy": 560, "z": 1.3}, "S2a": {"cx": 1460, "cy": 533, "z": 1.2}, "S2": {"cx": 1580, "cy": 480, "z": 1}, "P6": {"cx": 1120, "cy": 582, "z": 1.95}}, "BOARD2": {"x": 1500, "y": 40, "g": 56}, "NET": {"x0": -1500, "y0": -700, "x1": 3600, "y1": 1700, "seed": 22, "n": 24}, "POS": [1, 0, 3, 2]};
+      const W = {"cai": 139, "ding": 163, "fu": 182, "tong": 201, "hao": 285, "yici": 333, "dan": 393, "ma": 492, "jiu": 501, "le": 508, "gai": 547, "cuo": 561, "zi": 566, "shang": 619, "xian": 624, "ji": 710, "li": 722, "guang": 734, "si": 808, "cai2": 895};
+      const LAYS = {"E": [[718, 262], [992, 300], [1304, 290], [1606, 276]], "SW1": [[718, 250], [980, 282], [1274, 342], [1628, 254]], "SW2": [[718, 236], [966, 262], [1240, 402], [1654, 228]], "SQ": [[718, 180], [910, 256], [1178, 446], [1636, 246]]}, CRACKS = [[[1150, 382], [1163, 410], [1146, 432], [1171, 466], [1157, 494]], [[1652, 758], [1637, 726], [1660, 700], [1641, 664]], [[702, 580], [728, 592], [741, 574], [770, 588]]], CUR = [[200, 470, 90, 880, 470], [1500, -300, 180, 1340, 520], [2800, 640, -90, 1760, 600], [1100, 1400, 0, 1160, 700]], MEET = [1298, 630];
+
+      const C = GEO.CAM, LY = GEO.LY, SH = GEO.SHELL, BY = GEO.BAYS, BP = GEO.BAYPIC;
+      S.cam.cut(0, C.D2);
+      S.future(GEO.NET);
+      // frame 0 = S01's last frame: the title card has just closed onto its line, which is the 後端's line
+      // the order line, drawn as two plain rounded bars (same look as S.line): straight, never animated, and not
+      // counted as media by the frame check when the push to 菜單 lets it run past both edges
+      [[100, 1300], [1300, 2800]].forEach((r) => Bobo.mk("i", "bb-abs", S.world, {left: (r[0] - 12) + "px", top: (LY - 12) + "px", width: (r[1] - r[0] + 24) + "px", height: "24px", borderRadius: "12px", background: "#FF6B3D", zIndex: "2"}));
+      const BE = S.station({kind: "bar4", name: "後端", x: GEO.BE.x, y: LY, node: "big", sign: 64, pic: {w: GEO.BE.picW}, z: 5}).show();
+      const blk = Bobo.mk("div", "bb-abs", S.world, {zIndex: "9"});
+      // the job names wait over the 後端, just above this framing, in the order S01's juggling left them (訂單 通知 菜單 付款);
+      // they come into view as the camera pulls back
+      const POS = GEO.POS;
+      const PL0 = GEO.JOBS.map((t, i) => GEO.SLOTS[POS[i]]);
+      const jobs = GEO.JOBS.map((t, i) => S.label({text: t, x: PL0[i][0], y: PL0[i][1], size: 44, parent: blk, z: 12}));
+      // b01 「同一個程式」: the 後端 opens into one big block; the names line up above it; four compartments slot in
+      const P = BE.open(CUE.b01 - 2, {x: SH.x, y: SH.y, w: SH.w, h: SH.h, html: "", dur: 16});   // whole and in frame by the cue
+      // once open, the panel hands over to an identical shell inside the block group (so the whole block can swell as one)
+      const shell = Bobo.mk("div", "bb-panel", blk, {left: SH.x + "px", top: SH.y + "px", width: SH.w + "px", height: SH.h + "px", zIndex: "1"});
+      S.init(shell, {opacity: 0}); S.set(shell, CUE.b01 - 1, {opacity: 1}); S.set(P.el, CUE.b01 - 1, {opacity: 0});
+      S.cam.move(2, CUE.b01 - 2, C.S2c, {ease: "inOut2"});
+      const HOV = [880, 1180, 1480, 1780];   // hover spots sit between the compartments' plate spots: no drop crosses a waiting name
+      jobs.forEach((j, i) => S.to(j.el, 4, CUE.b01 - 2, {x: HOV[POS[i]] - PL0[i][0], y: 268 - PL0[i][1], scale: 52 / 44, transformOrigin: "0px 0px"}, "power2.inOut"));
+      const picAt = (w) => ({x: (w - 6 - BP.w) / 2, y: BP.y, w: BP.w, h: BP.h});
+      const bays = GEO.KINDS.map((k, i) => {
+        const b = GA.bay(S, blk, k, BY[i], picAt(BY[i].w), {z: 9, text: i === 0 ? ["珍", "殊", "珠"] : null});
+        b.svg.setAttribute("preserveAspectRatio", "none");
+        Bobo.arrive(S, b.el, CUE.b01 + 7 * i, "drop", {dist: 160});   // the compartments slot in from the cue
+        return b;
+      });
+      S.cam.move(CUE.b01 + 2, W.tong + 10, {zMul: 1.025}, {ease: "sine"});    // a slow drift while the block fills
+      S.cam.move(CUE.b02 - 22, CUE.b02 - 2, C.S2a, {ease: "inOut2"});            // make room for the chips
+      // each name drops into its compartment on its spoken word
+      const land = [W.cai, W.ding, W.fu, W.tong];
+      jobs.forEach((j, i) => {
+        const f = land[i], tx = BY[i].x + 16 - PL0[i][0], ty = BY[i].y + 18 - PL0[i][1];
+        S.set(j.el, f - 13, {zIndex: 15}); S.set(j.el, f + 1, {zIndex: 12});   // the flying name rises, crosses above the others, drops in
+        S.to(j.el, f - 13, f - 8, {y: 176 - PL0[i][1]}, "power2.out");
+        S.to(j.el, f - 9, f - 3, {x: tx}, "power2.inOut");
+        S.to(j.el, f - 4, f, {y: ty}, "power2.in");
+        S.tween(bays[i].el, f, f + 9, {scale: 1.04}, {scale: 1}, "back.out(2)");
+      });
+      // b02 簡單、好懂 slide out from behind the block
+      const c1 = S.chip({text: "簡單", x: 1960, y: 270, kind: "outline", size: 60, z: 4}).in(CUE.b02, "left", {dist: 330});
+      const c2 = S.chip({text: "好懂", x: 1990, y: 375, kind: "outline", size: 60, z: 4}).in(W.hao, "left", {dist: 330});
+      // b03 one 上線 control, pressed once: the whole block deploys together
+      const up = S.chip({text: "上線", x: 1990, y: 630, kind: "order", size: 72, z: 7}).in(CUE.b03, "right", {dist: 700});
+      const UPC = {x: 1990 + 116, y: 630 + 60};   // 小單 stands on its top edge (y 628), clear of 好懂 above
+      const press = (f) => {   // 小單 lands on the button: it goes down under its feet
+        S.tween(up.el, f - 3, f, {scale: 1}, {scale: 0.92}, "power2.in"); S.tween(up.el, f, f + 8, {scale: 0.92}, {scale: 1}, "back.out(2)");
+        S.ring({x: UPC.x, y: UPC.y, r0: 60, r1: 200, color: "order"}).spread(f);
+      };
+      // 小單 (the one we follow, 130 px) walks in with the control and jumps on it
+      const D0 = S.dan({x: 2400, y: LY - 12, h: 130, seed: 7, pose: "happy", hidden: true});
+      D0.el.style.scale = "var(--sq) 1"; S.init(D0.el, {"--sq": 1});      // a sideways squeeze (CSS scale, about its feet)
+      D0.show(CUE.b02 - 2).walk(CUE.b02, CUE.b03 - 4, {x: 1945, y: LY - 12}).pose(CUE.b03 - 2, "curious").look(CUE.b03, 6, -5, 6);
+      D0.hop(W.yici - 12, W.yici, {x: UPC.x, y: 628}, {peak: 50}).pose(W.yici + 2, "happy");
+      D0.hop(W.yici + 20, W.yici + 32, {x: 1945, y: LY - 12}, {peak: 60});
+      press(W.yici);
+      bays.forEach((b) => { S.set(b.el, W.yici + 3, {borderColor: "#FF6B3D"}); S.set(b.el, W.yici + 16, {borderColor: "#111827"}); });
+      // b04 單體式架構 lands from oversize on the term itself
+      S.label({text: "單體式架構", x: 700, y: 120, size: 120, z: 10}).in(W.dan, "oversize");
+      // b05 the product grows: the block swells, strains and cracks; slow pull back
+      c1.out(CUE.b05 + 6, "right", {dist: 900}); c2.out(CUE.b05 + 9, "right", {dist: 900});
+      S.init(blk, {transformOrigin: "1300px 760px"});
+      S.tween(blk, CUE.b05, CUE.b05 + 30, {scale: 1}, {scale: 1.06}, "power2.inOut");
+      S.tween(blk, W.le + 4, W.le + 20, {scale: 1.06}, {scale: 1}, "back.out(1.6)");
+      S.each((f) => { const u = f - (CUE.b05 + 30); blk.style.marginLeft = u > 0 && f < W.le + 4 ? (2.5 * Math.sin(u * 1.7)).toFixed(2) + "px" : "0px"; });
+      const cracks = CRACKS.map((p) => GA.crack(S, blk, p, 14));
+      [W.ma, W.jiu, W.le].forEach((f, i) => cracks[i].draw(f));
+      S.cam.move(CUE.b05 - 6, CUE.b05 + 50, {cx: 1580, cy: 480, z: 0.93}, {ease: "sine"});
+      // b06 菜單改一個錯字: push to 菜單; 殊 is deleted and 珠 typed in
+      S.cam.move(CUE.b06 - 24, CUE.b06, C.P6, {ease: "inOut2"});
+      const sv0 = bays[0].svg, caret = sv0.querySelector(".ga-caret"), typo = sv0.querySelector(".ga-typo"), fix = sv0.querySelector(".ga-fix");
+      [0, 8, 16, 24].forEach((d) => { S.set(caret, W.gai + d, {attr: {opacity: 1}}); S.set(caret, W.gai + d + 5, {attr: {opacity: 0.001}}); });
+      S.set(caret, W.gai + 29, {attr: {opacity: 1}});
+      S.set(typo, W.cuo - 6, {attr: {opacity: 0}});
+      S.tween(caret, W.cuo - 6, W.cuo - 4, {attr: {x: 194}}, {attr: {x: 157}}, "none");
+      S.set(fix, W.zi, {attr: {opacity: 1}});
+      S.tween(fix, W.zi, W.zi + 7, {scale: 1.35, transformOrigin: "50% 60%"}, {scale: 1}, "back.out(2)");
+      S.tween(caret, W.zi, W.zi + 1, {attr: {x: 157}}, {attr: {x: 194}}, "none");
+      S.set(caret, W.zi + 12, {attr: {opacity: 0}});
+      // b07 the whole 後端 redeploys: back to the block, 上線 pressed, all four compartments go dark and restart together
+      S.cam.move(CUE.b07 - 16, CUE.b07, C.S2, {ease: "inOut2"});
+      D0.pose(W.ma, "alarmed").look(W.ma, -5, -7, 6);
+      D0.hop(CUE.b06 - 22, CUE.b06 - 12, {x: 2120, y: LY - 12}, {peak: 50}).hide(CUE.b06 - 11);   // hops off right as the camera pushes to 菜單
+      D0.show(CUE.b07 - 30).walk(CUE.b07 - 26, CUE.b07 - 14, {x: 1945, y: LY - 12});               // and walks back while the camera returns
+      D0.hop(CUE.b07 - 10, CUE.b07 + 2, {x: UPC.x, y: 628}, {peak: 50}).pose(CUE.b07 + 6, "waiting");
+      press(CUE.b07 + 2);
+      // once all four are back, 小單 jumps onto the block's roof, runs along it and drops into 菜單's compartment
+      D0.pose(W.xian + 3, "happy").hop(W.xian + 8, W.xian + 20, {x: 1850, y: SH.y - 2}, {peak: 110});
+      D0.walk(W.xian + 22, W.xian + 50, {x: 860, y: SH.y - 2}).hop(W.xian + 52, W.xian + 64, {x: 843, y: 712}, {peak: 70}).pose(W.xian + 66, "curious");
+      bays.forEach((b, i) => GA.shutter(S, b.el, CUE.b07 + 10, W.xian + 3, {w: BY[i].w - 6, h: BY[i].h - 6, r: 40}));
+      // b08 付款 gets busy: slips stream in through the 後端's door and the 付款 compartment swells
+      const tween4 = (f0, f1, L, e) => bays.forEach((b, i) => {
+        S.to(b.el, f0, f1, {left: L[i][0], width: L[i][1]}, e || "power2.inOut");
+        S.to(b.svg, f0, f1, L === LAYS.E ? {left: (L[i][1] - 6 - BP.w) / 2, width: BP.w} : {left: 10, width: L[i][1] - 26}, e || "power2.inOut");
+        S.to(jobs[i].el, f0, f1, {x: L[i][0] + 16 - PL0[i][0]}, e || "power2.inOut");
+      });
+      [0, 9, 17, 24, 30].forEach((d, k) => {
+        const D = S.dan({x: 2700, y: LY - 12, h: 120, seed: 60 + k, pose: "happy"});
+        const f0 = CUE.b08 - 20 + d, f1 = f0 + 34;
+        D.walk(f0, f1, {x: 1236, y: LY - 12}); D.clip(f0, f1 + 2, {left: GEO.BE.x}); D.hide(f1 + 1);
+        S.tween(bays[2].el, f1 - 4, f1 + 6, {scale: 1.06}, {scale: 1}, "back.out(2)");
+      });
+      tween4(CUE.b08 - 6, CUE.b08 + 18, LAYS.SW1, "back.out(1.4)");
+      S.tween(D0.el, CUE.b08 - 6, CUE.b08 + 18, {"--sq": 1}, {"--sq": 0.93}, "back.out(1.4)");
+      // b09 the board slides in from the side: 機器資源 fills to the top
+      const bd = S.board({x: GEO.BOARD2.x, y: GEO.BOARD2.y, cols: 8, g: GEO.BOARD2.g, idle: ["機器資源"], z: 6}).in(CUE.b09, "right", {dist: 900});
+      bd.flip(W.ji - 4, ["機器資源    "], {hl: [[0, 4], [0, 5], [0, 6], [0, 7]], at: [W.ji - 4, W.ji + 4, W.li + 2, W.guang]});
+      tween4(W.li - 8, W.guang, LAYS.SW2, "power2.inOut");
+      D0.pose(W.li - 8, "alarmed").slide(W.li - 8, W.guang, {x: LAYS.SW2[0][0] + LAYS.SW2[0][1] / 2, y: 712});
+      S.tween(D0.el, W.li - 8, W.guang, {"--sq": 0.93}, {"--sq": 0.84}, "power2.inOut");
+      S.to(bays[2].svg, W.li - 8, W.guang, {height: 214, top: BP.y - 22}, "power2.inOut");
+      // b10 菜單 is squeezed thin and spins; its customer waits
+      tween4(CUE.b10 - 14, CUE.b10, LAYS.SQ, "power3.out");
+      D0.pose(CUE.b10 - 12, "squeezed").slide(CUE.b10 - 14, CUE.b10, {x: LAYS.SQ[0][0] + LAYS.SQ[0][1] / 2, y: 712});
+      S.tween(D0.el, CUE.b10 - 14, CUE.b10, {"--sq": 0.84}, {"--sq": 0.6}, "power3.out");   // squeezed thin with its compartment
+      const sp = GA.spinner(S, blk, LAYS.SQ[0][0] + LAYS.SQ[0][1] / 2, 535, 34, {z: 13});
+      S.set(sp.el, CUE.b10, {opacity: 1}); sp.run(CUE.b10, CUE.b10 + 40);
+      S.tween(sp.el, CUE.b10, CUE.b10 + 7, {scale: 1.5}, {scale: 1}, "expo.out");
+      // …then everything settles back before the next pain; the customer goes in
+      const BACK = CUE.b10 + 40;
+      S.set(sp.el, BACK, {opacity: 0});
+      tween4(BACK - 2, BACK + 12, LAYS.E, "back.out(1.3)");
+      S.to(bays[2].svg, BACK - 2, BACK + 12, {height: BP.h, top: BP.y}, "power2.out");
+      bd.flip(BACK, ["Vortex 茶鋪"], {stagger: 2, align: "center"});   // the meter's moment is over: back to its idle name
+      D0.slide(BACK - 2, BACK + 12, {x: LAYS.E[0][0] + LAYS.E[0][1] / 2, y: 712}).pose(BACK + 2, "happy");
+      S.tween(D0.el, BACK - 2, BACK + 12, {"--sq": 0.6}, {"--sq": 1}, "back.out(1.6)");
+      D0.pose(CUE.b11 + 2, "alarmed").look(CUE.b11 + 2, -6, -4, 6).look(CUE.b12 - 6, 6, -3, 5).pose(CUE.b12, "squeezed").pose(CUE.b12 + 14, "alarmed");
+      // b11 four teams reach into the same code from four edges; b12 they collide in the middle: 衝突, and shove again
+      CUR.forEach((c, i) => {
+        const K = GA.cursor(S, blk, c[0], c[1], c[2], 120, 16);
+        S.init(K.el, {opacity: 0}); S.set(K.el, CUE.b11 - 14 + 4 * i, {opacity: 1});
+        S.tween(K.el, CUE.b11 - 14 + 4 * i, CUE.b11 + 4 * i, {x: 0, y: 0}, {x: c[3] - c[0], y: c[4] - c[1]}, "expo.out");
+        [0, 1, 2].forEach((k) => S.to(K.el, CUE.b11 + 10 + 4 * i + 12 * k, CUE.b11 + 16 + 4 * i + 12 * k, {x: c[3] - c[0] + (k % 2 ? -14 : 12), y: c[4] - c[1] + (k % 2 ? 10 : -8)}, "power2.inOut"));
+        const tx = MEET[0] + (i === 0 ? -26 : i === 2 ? 26 : 0) - c[0], ty = MEET[1] + (i === 1 ? -26 : i === 3 ? 26 : 0) - c[1];
+        const bx = i === 0 ? -50 : i === 2 ? 50 : 0, by = i === 1 ? -50 : i === 3 ? 50 : 0;
+        S.to(K.el, CUE.b12 - 12, CUE.b12, {x: tx, y: ty}, "power3.in");
+        S.to(K.el, CUE.b12, CUE.b12 + 8, {x: tx + bx, y: ty + by}, "back.out(2)");
+        S.to(K.el, W.cai2 - 6, W.cai2, {x: tx + bx * 0.2, y: ty + by * 0.2}, "power3.in");
+        S.to(K.el, W.cai2, W.cai2 + 10, {x: tx + bx, y: ty + by}, "back.out(2)");
+      });
+      const stp = S.stamp({text: "衝突", x: MEET[0], y: MEET[1] - 34, size: 64, color: "red", rot: -8}).hit(CUE.b12);
+      S.tween(stp.el, W.cai2, W.cai2 + 6, {scale: 1.18}, {scale: 1}, "power3.out"); S.cam.shake(W.cai2, {amp: 7, dur: 9});
+      S.finish();
+      window.__timelines["s02"] = tl;
+    })();
+  </script>
+</template>

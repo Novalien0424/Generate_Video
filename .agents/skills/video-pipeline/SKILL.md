@@ -1,6 +1,6 @@
 ---
 name: video-pipeline
-description: Produce or resume this repository's narrated explainers and music or lyric videos (including writing an original song for Suno) using its songwriting, design, audio preparation, timing, composition, verification and review workflow. Use alongside the rendering engine skill; not for restyling or toolchain repair.
+description: Create or resume explainers, music/lyric videos, motion films and songs for video. Owns story, audio, timing, design and delivery; pair with the chosen engine.
 ---
 
 # Video pipeline
@@ -23,7 +23,7 @@ before the storyboard; capped independent review per
 [review.md](../../../skills/opus-video-pipeline/references/review.md) before delivery; voice/music
 tiers in [audio.md](../../../skills/opus-video-pipeline/references/audio.md).
 
-For a new video, first ask the type and style (offer the options in
+For a new video, ask only for missing type, style and audio choices (offer relevant options in
 [style-menu.md](../../../skills/opus-video-pipeline/references/style-menu.md) as a numbered list) and
 route to our engines or a pinned toolkit (`skills/opus-video-pipeline/scripts/toolkits.sh`); a toolkit
 replaces design and picture rendering only, with the overrides listed there.
@@ -39,11 +39,30 @@ build through delivery. Preserve an already approved voice, story and advertisin
 1. Write `SCRIPT.md` using the format below and `FACTS.md` with sources/derivations for claims.
    Estimate duration with `narrate.py --script "$P/SCRIPT.md" --work "$P/work" --dry-run`.
    Before approval, run the de-AI pass in `skills/opus-video-pipeline/references/explainer.md`
-   (speak-human-tw for Traditional Chinese, humanizer for English).
+   using `.agents/skills/speak-human-tw/` or `.agents/skills/humanizer/`. Their authorized
+   rewrite mode replaces the Claude-only pick-list gate: polish before the single story review.
 2. After approval, use `narrate.py` with `--engine say` (offline) or `--engine edge-tts`
    (free online; zh-TW: `--voice zh-TW-HsiaoChenNeural`) for the demo. Settle any paid final voice
-   (audio.md: demo OK, blind A/B, quote) before building, because it changes every span. For supplied recordings, preserve the
+   (audio.md: demo OK, blind A/B, quote) before building, because it changes every span. For
+   ElevenLabs emotion-directed narration, use [elevenlabs-voice](../elevenlabs-voice/SKILL.md)
+   for current model controls, clean-text/tag separation and capped batch execution.
+   For supplied recordings, preserve the
    audio and align it; do not replace it with TTS. `--scene S03` regenerates just one TTS scene.
+   For precise Edge subtitles, collect `WordBoundary` events (100 ns units) with the audio;
+   align them to the original text and add each scene's measured audio offset. Assert full
+   normalized text coverage. Do not substitute ASR text: it can hallucinate extra words in
+   trailing silence, especially after Chinese narration.
+   For an internal reading pause, preserve the original take and insert silence at an actual
+   inter-word boundary. Shift every affected WordBoundary by the exact inserted sample count,
+   then rebuild captions and visual cues. Verify the master with the inserted silence removed
+   is byte-identical to the original speech PCM. This method preserved all 41 takes in the
+   2026-10-22 course revision and aligned its corrected comparison cue within one 30 fps frame.
+   When the user explicitly fixes page dwell time, shorten the spoken scope instead of speeding
+   up the voice. A whole-sentence introduction may be excerpted from an existing take at its
+   measured pause, with source sample ranges/hashes retained and fresh ASR checks on the cut.
+   The course's later 2-second revision preserved 89 pages at exactly 60 frames each, reused
+   seven intro excerpts with quiet cut boundaries (last 30 ms below −55 dBFS), and left the
+   41 lesson takes unchanged. Caption coverage must follow only the selected speech.
 3. Build from `work/scenes.json`: `span_start` and `span_sec` are authoritative. Use the
    existing project's cue builder when present. Render `renders/raw.mp4` at the brief's fps/size.
 4. Compose with `--voice "$P/work/narration.wav"`, optional `--music`/`--music-db`, and
@@ -87,10 +106,11 @@ removing caption bars, check for newly exposed frozen holds. Run the review roun
 (pass: all axes ≥ 8, no P0; final ≤ 3 rounds). Deliver final path, transcript, review scores,
 duration, dimensions and unresolved warnings. Export only to the requested destination.
 
-Last step of every job (user rule, 2026-10-08: only the final video stays): after verification and
-any confirmed export, run `.venv-mv/bin/python "$S/tidy.py" "$P"` (dry run), review it, then add
-`--apply` and report what was freed. Put project-specific leftovers in `$P/tidy.json`
-(`finals`, `delete`, `keep`, each glob with a reason). Remote Macs: `fleet.py clean HOST --scratch`.
+Close every delivery with the [export and cleanup routine](references/delivery-cleanup.md):
+verify the requested destination, save its receipt, dry-run a project-specific `tidy.json`,
+apply only authorized deletions, then verify retained outputs and report reclaimed bytes.
+If cleanup needs approval, present the exact scope rather than silently skip this stage.
+Never delete the only final, sources, narration/timing, chosen references, QA records or weights.
 
 Use [FFmpeg reference](../../../skills/opus-video-pipeline/references/ffmpeg-compose.md) for
 mix/offset/subtitle flags, not as permission to add captions. For requested Remotion work, the

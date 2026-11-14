@@ -1,0 +1,203 @@
+<template>
+  <style>
+@font-face { font-family: "NotoTC"; font-weight: 500; src: url("assets/fonts/NotoTC-Medium.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 700; src: url("assets/fonts/NotoTC-Bold.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 900; src: url("assets/fonts/NotoTC-Black.otf") format("opentype"); }
+#root { position: absolute; inset: 0; overflow: hidden; background: #FAFAF7; font-family: "NotoTC", sans-serif; color: #111827;
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+
+  </style>
+  <div id="root" data-composition-id="s05" data-width="1920" data-height="1080">
+    <i class="clip beat" id="s05-bt00" data-beat="S05-b01" data-start="1.8833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s05-bt01" data-beat="S05-b02" data-start="7.9833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s05-bt02" data-beat="S05-b03" data-start="12.1166666666" data-duration="0.5"></i>
+    <i class="clip beat" id="s05-bt03" data-beat="S05-b04" data-start="13.1833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s05-bt04" data-beat="S05-b05" data-start="15.4166666666" data-duration="0.5"></i>
+    <i class="clip beat" id="s05-bt05" data-beat="S05-b06" data-start="21.4833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s05-bt06" data-beat="S05-b07" data-start="22.5166666666" data-duration="0.5"></i>
+    <i class="clip beat" id="s05-bt07" data-beat="S05-b08" data-start="24.05" data-duration="0.5"></i>
+    <i class="clip beat" id="s05-bt08" data-beat="S05-b09" data-start="25.4833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s05-bt09" data-beat="S05-b10" data-start="28.2166666666" data-duration="0.5"></i>
+    <i class="clip beat" id="s05-bt10" data-beat="S05-b11" data-start="29.5833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s05-bt11" data-beat="S05-b12" data-start="30.6833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s05-bt12" data-beat="S05-b13" data-start="33.8833333333" data-duration="0.5"></i>
+    <div class="bb-stage" id="s05-stage" style="background: #FAFAF7">
+      <div class="bb-screen" id="s05-screen"><div class="bb-cam" id="s05-cam" data-layout-allow-overflow></div></div>
+    <div class="bb-brand"><img class="bb-brand-logo" src="assets/bobo/vortexcloud-logo.svg" alt="Vortex by VIVOTEK" width="209.32" height="40"></div>
+      <div class="bb-top" id="s05-top"></div>
+      <div class="bb-hud" id="s05-hud"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = Bobo.scene("s05", tl, { dur: 1124 });
+      const CUE = {"b01": 64, "b02": 247, "b03": 371, "b04": 403, "b05": 470, "b06": 652, "b07": 683, "b08": 729, "b09": 772, "b10": 854, "b11": 895, "b12": 928, "b13": 1024};
+      const K = (function () { const B = Bobo, C = B.C, mk = B.mk, px = B.px, sv = B.sv; const K = {}; const PH = 220 / 300; K.store = function (S, pb, w) { w = w || 96; const h = Math.round(w * PH), gap = 20; const cn = mk("i", "bb-abs", pb, {left: "50%", top: "100%", width: "3px", height: gap + "px", marginLeft: "-1.5px", background: C.ink}); const box = mk("div", "bb-pic", pb, {left: "50%", top: "calc(100% + " + gap + "px)", width: px(w), height: px(h), borderRadius: "12px"}); S.init(box, {xPercent: -50}); B.svgBox(box, B.pic("ledger"), "0 0 300 220", w - 6, h - 6, 0, 0); return {cn: cn, box: box}; }; K.svc = function (S, o) { const x = o.x, y = o.y, pw = o.pw || 220, ph = Math.round(pw * PH), r = 24, size = o.sign || 56, n = o.rep || 1, lc = B.col(o.line || "order"); const wrap = mk("div", "bb-abs", S.parent(o), {zIndex: String(o.z == null ? 5 : o.z)}); const pg = mk("div", "bb-abs", wrap); const pics = []; for (let i = n - 1; i >= 0; i--) { const p = mk("div", "bb-pic", pg, {left: px(x - pw / 2 + i * 14), top: px(y - r - 34 - ph - i * 14), width: px(pw), height: px(ph)}); B.svgBox(p, B.pic(o.kind), "0 0 300 220", pw - 6, ph - 6, 0, 0); pics.unshift(p); } S.init(pg, {transformOrigin: x + "px " + (y - r - 34) + "px"}); const ns = sv("svg", {class: "bb-svg", width: 2 * r + 24, height: 2 * r + 24, viewBox: -(r + 12) + " " + -(r + 12) + " " + (2 * r + 24) + " " + (2 * r + 24)}, wrap); ns.style.left = px(x - r - 12); ns.style.top = px(y - r - 12); ns.style.zIndex = "3"; const node = sv("circle", {r: r, fill: "#FFFFFF", stroke: lc, "stroke-width": 8}, ns); const post = mk("i", "bb-post", wrap, {left: px(x - 1.5), top: px(y + r), height: "30px"}); const left = o.plateSide === "left"; const pb = mk("div", "bb-abs", wrap, {left: px(left ? x + 8 : x - 8), top: px(y + r + 30)}); const plate = B.plateEl(pb, o.name, size, o.band || o.line || "order"); plate.style.position = "relative"; let xn = null; if (n > 1) { xn = mk("span", "bb-xn", plate); xn.textContent = "×" + n; } const store = K.store(S, pb, o.storeW); S.init(pb, left ? {xPercent: -100, transformOrigin: "50% 0%"} : {transformOrigin: "50% 0%"}); const H = B.handle(S, wrap, {pics: pics, pg: pg, ns: ns, node: node, post: post, pb: pb, plate: plate, xn: xn, store: store, x: x, y: y, pw: pw, ph: ph, r: r, size: size}); const parts = [ns, post, pb].concat(pics); if (o.hidden) S.init(parts, {opacity: 0}); H.pop = function (f, pd) { B.arrive(S, ns, f, "pop", {dur: 8}); pics.forEach(function (p, i) { B.arrive(S, p, f + 4 + 2 * (pics.length - 1 - i), "maskUp", {dur: 12}); }); S.set(post, f + 2, {opacity: 1}); B.arrive(S, pb, f + (pd || 10), "flip", {dur: 9}); return H; }; H.show = function (f) { S.set(parts, f, {opacity: 1}); return H; }; H.slow = function (f) { const t = mk("div", "bb-tab", pb, {right: px(-size * 0.5), top: "100%", padding: px(size * 0.1) + " " + px(size * 0.24), fontSize: px(size)}); t.textContent = "慢"; if (f != null) B.arrive(S, t, f, "flip", {dur: 8}); H.tab = t; return H; }; H.fold = function (f, d) { d = d || 12; pics.forEach(function (p, i) { if (!i) return; S.tween(p, f - d, f, {x: 0, y: 0}, {x: -14 * i, y: 14 * i}, "power3.in"); S.set(p, f, {opacity: 0}); }); if (xn) { S.init(xn, {display: "inline-block", overflow: "hidden", whiteSpace: "nowrap", verticalAlign: "top", maxWidth: px(size * 2), marginLeft: px(size * 0.35)}); S.tween(xn, f - d, f - d / 2, {rotationX: 0}, {rotationX: 90}, "power2.in"); S.tween(xn, f - d / 2, f, {maxWidth: px(size * 2), marginLeft: px(size * 0.35)}, {maxWidth: "0px", marginLeft: "0px"}, "power3.inOut"); } return H; }; H.beat = function (f, s) { S.tween(pg, f - 4, f, {scale: 1}, {scale: s || 1.06}, "power2.out"); S.tween(pg, f, f + 9, {scale: s || 1.06}, {scale: 1}, "back.out(2)"); return H; }; H.sag = function (f0, f1) { S.tween(pg, f0, f1, {rotation: 0, scaleY: 1, scaleX: 1}, {rotation: -7, scaleY: 0.82, scaleX: 1.07}, "power2.inOut"); S.tween(pb, f0, f1, {rotation: 0, y: 0}, {rotation: 5, y: 12}, "power2.inOut"); return H; }; H.unsag = function (f0, f1) { S.tween(pg, f0, f1, {rotation: -7, scaleY: 0.82, scaleX: 1.07}, {rotation: 0, scaleY: 1, scaleX: 1}, "back.out(1.7)"); S.tween(pb, f0, f1, {rotation: 5, y: 12}, {rotation: 0, y: 0}, "back.out(1.7)"); return H; }; H.lean = function (f0, f1, a0, a1, e) { S.tween(pg, f0, f1, {rotation: a0}, {rotation: a1}, e || "power2.inOut"); return H; }; H.curtain = function (f) { const drape = '<path d="M1.5 0 H110.5 V146 Q97 158 83 146 Q69 158 56 146 Q42 158 28 146 Q15 158 1.5 146 Z" fill="#C9A27E" stroke="#111827" stroke-width="3" stroke-linejoin="round"/><path d="M28 2 Q22 74 28 146 M56 2 Q61 74 56 146 M83 2 Q77 74 83 146" fill="none" stroke="#111827" stroke-width="3"/>'; const panel = function (c, left) { const d = mk("div", "bb-abs", c, {left: left, top: "0px", width: "51%", height: "100%"}); const s = B.svgBox(d, drape, "0 0 112 160", 112, 160, 0, 0); s.setAttribute("preserveAspectRatio", "none"); s.style.width = "100%"; s.style.height = "100%"; return d; }; pics.forEach(function (p) { const c = mk("div", "bb-abs", p, {left: "0px", top: "0px", width: "100%", height: "100%", zIndex: "3"}); const L = panel(c, "0px"), R = panel(c, "49%"); const v = mk("div", "bb-abs", c, {left: "0px", top: "0px", width: "100%", height: "18px", background: C.ink}); if (f == null) return; S.init([L, R, v], {opacity: 0}); S.set([L, R, v], f - 12, {opacity: 1}); S.tween(L, f - 12, f, {xPercent: -100}, {xPercent: 0}, "power3.out"); S.tween(R, f - 12, f, {xPercent: 100}, {xPercent: 0}, "power3.out"); S.tween(v, f - 12, f - 5, {yPercent: -100}, {yPercent: 0}, "power3.out"); }); return H; }; return H; }; K.booth = function (S, o) { const x = o.x, base = o.base, w = 220, top = base - 260; const wrap = mk("div", "bb-abs", S.parent(o), {zIndex: String(o.z == null ? 6 : o.z)}); const H = B.handle(S, wrap, {x: x, base: base, w: w, top: top}); H.open0 = {x0: x + 40, x1: x + 180, y0: top + 60, y1: top + 210}; H.sillY = top + 210; B.svgBox(wrap, '<rect x="1.5" y="1.5" width="217" height="245" rx="14" fill="#FFFFFF" stroke="#111827" stroke-width="3"/>' + '<rect x="40" y="60" width="140" height="150" fill="#FFFFFF" stroke="#111827" stroke-width="3"/>' + '<rect x="41.5" y="168" width="137" height="40.5" fill="#C9A27E"/><path d="M41.5 168 H178.5" stroke="#111827" stroke-width="3"/>' + '<path d="M62 168 L66 132 H84 L88 168 Z M134 168 L137 140 H153 L156 168 Z" fill="#FFFFFF" stroke="#111827" stroke-width="3" stroke-linejoin="round"/>' + '<rect x="14" y="210" width="192" height="14" rx="4" fill="#C9A27E" stroke="#111827" stroke-width="3"/>' + '<path d="M30 236 H190" stroke="#E5E7EB" stroke-width="6" stroke-linecap="round"/>', "0 0 220 248", 220, 248, x, top); const clip = mk("div", "bb-abs", wrap, {left: px(x + 41.5), top: px(top + 61.5), width: "137px", height: "147px", overflow: "hidden"}); const sh = mk("div", "bb-abs", clip, {left: "0px", top: "0px", width: "137px", height: "147px", background: "#FFFFFF"}); B.svgBox(sh, '<path d="M0 21 H137 M0 42 H137 M0 63 H137 M0 84 H137 M0 105 H137 M0 126 H137" stroke="#111827" stroke-width="3"/><rect x="48" y="132" width="41" height="9" rx="4" fill="#111827"/>', "0 0 137 147", 137, 147, 0, 0); mk("div", "bb-abs", wrap, {left: px(x + 30), top: px(top + 40), width: "160px", height: "21px", background: C.ink, borderRadius: "6px"}); H.shutter = sh; if (o.open) S.init(sh, {yPercent: -100}); H.open = function (f, d) { d = d || 16; S.tween(sh, f - d, f, {yPercent: 0}, {yPercent: -100}, "power2.inOut"); return H; }; H.close = function (f, d) { d = d || 9; S.tween(sh, f - d, f, {yPercent: -100}, {yPercent: 0}, "power3.in"); return H; }; const pbx = mk("div", "bb-abs", wrap, {left: px(x + w / 2), top: px(top - 84)}); const pl = B.plateEl(pbx, "API", 56, "order"); pl.style.position = "relative"; S.init(pbx, {xPercent: -50, opacity: o.plate ? 1 : 0}); H.plate = pbx; H.plateIn = function (f) { B.arrive(S, pbx, f, "flip", {dur: 9}); return H; }; H.plateShow = function (f) { S.set(pbx, f, {opacity: 1}); return H; }; const cx = x - 34, cy = top - 30; H.cpt = {x: cx, y: cy}; let ticks = ""; for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5, r0 = i % 5 ? 36 : 29; ticks += '<path d="M' + (Math.sin(a) * r0).toFixed(1) + " " + (-Math.cos(a) * r0).toFixed(1) + " L" + (Math.sin(a) * 41).toFixed(1) + " " + (-Math.cos(a) * 41).toFixed(1) + '" stroke="#111827" stroke-width="' + (i % 5 ? 3 : 5) + '" stroke-linecap="round"/>'; } const ck = B.svgBox(wrap, '<rect x="-8" y="-58" width="16" height="12" rx="3" fill="#111827"/><circle r="46" fill="#FFFFFF" stroke="#111827" stroke-width="3"/>' + ticks + '<path class="k-hand" d="M0 6 V-33" stroke="#111827" stroke-width="6" stroke-linecap="round"/><circle r="6" fill="#FFD100" stroke="#111827" stroke-width="3"/>', "-60 -60 120 120", 120, 120, cx - 60, cy - 60); ck.style.zIndex = "2"; const hand = ck.querySelector(".k-hand"); S.init(ck, {opacity: o.clock ? 1 : 0, transformOrigin: "60px 60px"}); H.clock = ck; H.clockIn = function (f) { B.arrive(S, ck, f, "pop", {dur: 8}); return H; }; H.clockBeat = function (f) { S.tween(ck, f - 3, f, {scale: 1}, {scale: 1.12}, "power2.out"); S.tween(ck, f, f + 8, {scale: 1.12}, {scale: 1}, "back.out(2)"); return H; }; const segs = []; H.hand = function (f0, f1, s0, s1, e) { segs.push([f0, f1, s0, s1, e || "none"]); segs.sort(function (a, b) { return a[0] - b[0]; }); return H; }; S.each(function (f) { let s = o.hand0 || 0; for (const g of segs) { if (f < g[0]) break; s = f >= g[1] ? g[3] : B.lerp(g[2], g[3], B.ease(g[4])((f - g[0]) / Math.max(1, g[1] - g[0]))); } hand.setAttribute("transform", "rotate(" + (s * 36).toFixed(2) + ")"); }); const lm = mk("div", "bb-abs", wrap, {left: px(cx), top: px(cy + 30), zIndex: "3"}); B.svgBox(lm, '<path d="M0 0 L11 19 L-11 19 Z" fill="#111827"/><path d="M0 18 V30" stroke="#111827" stroke-width="3"/>', "-12 0 24 32", 24, 32, -12, 0); const ls = o.limitSize || 36; const tg = mk("div", "bb-tag", lm, {left: "0px", top: "30px", fontSize: px(ls), padding: px(ls * 7 / 36) + " " + px(ls / 3)}); tg.textContent = "5 秒"; S.init(tg, {xPercent: -50}); S.init(lm, {opacity: o.limit ? 1 : 0}); H.limit = lm; H.limitIn = function (f) { B.arrive(S, lm, f, "drop", {dist: 110}); return H; }; return H; }; K.card = function (S, o) { const size = o.size || 30, w = o.w, h = o.h; const wrap = mk("div", "bb-abs", S.parent(o), {left: px(o.x), top: px(o.y), zIndex: String(o.z == null ? 6 : o.z)}); const post = mk("i", "bb-abs", wrap, {left: px(w / 2 - 5), top: px(h - 6), width: "10px", height: px(o.post + 6), background: C.ink, borderRadius: "3px"}); const card = mk("div", "bb-abs", wrap, {left: "0px", top: "0px", width: px(w), height: px(h), background: "#FFFFFF", border: "3px solid " + C.ink, borderRadius: "14px"}); [16, w - 26].forEach(function (cx) { mk("i", "bb-abs", card, {left: px(cx), top: "10px", width: "10px", height: "10px", borderRadius: "5px", background: C.ink}); }); const L = o.lines.map(function (t, i) { const l = mk("div", "bb-abs", card, {left: "22px", top: px(36 + i * size * 1.7), fontSize: px(size), fontWeight: "700", lineHeight: "1", whiteSpace: "nowrap", color: C.ink}); return Array.from(t).map(function (ch, j) { const s = mk("span", "", l); s.textContent = ch; if (j < 3) s.style.fontWeight = "900"; return s; }); }); const H = B.handle(S, wrap, {card: card, post: post, lines: L}); H.in = function (f) { B.arrive(S, post, f - 5, "maskUp", {dur: 7}); B.arrive(S, card, f, "flipUp", {dur: 10}); return H; }; H.type = function (i, f0, f1) { const sp = L[i]; S.init(sp, {opacity: 0}); sp.forEach(function (s, j) { S.set(s, Math.round(B.lerp(f0, f1, j / Math.max(1, sp.length - 1))), {opacity: 1}); }); return H; }; return H; }; K.note = function (S, o) { const size = o.size || 34; const el = mk("div", "bb-abs", S.parent(o), {left: px(o.x), top: px(o.y), padding: px(size * 0.75) + " " + px(size * 0.5) + " " + px(size * 0.45), background: "#FFFFFF", border: "3px solid " + C.ink, borderRadius: "8px", overflow: "hidden", fontSize: px(size), fontWeight: "700", lineHeight: "1", whiteSpace: "nowrap", color: C.ink, zIndex: String(o.z == null ? 9 : o.z)}); mk("i", "bb-abs", el, {left: "0px", top: "0px", width: "100%", height: px(size * 0.36), background: B.col(o.band || "green"), borderBottom: "3px solid " + C.ink}); const sp = Array.from(o.text).map(function (ch) { const s = mk("span", "", el); s.textContent = ch; return s; }); const H = B.handle(S, el, {spans: sp}); H.write = function (f0, f1) { B.arrive(S, el, f0 + 6, "maskDown", {dur: 6}); S.init(sp, {opacity: 0}); sp.forEach(function (s, j) { S.set(s, Math.round(B.lerp(f0 + 7, f1, j / Math.max(1, sp.length - 1))), {opacity: 1}); }); return H; }; return H; }; K.NOTE = '<g stroke="#111827" stroke-width="3" stroke-linejoin="round"><rect x="-24" y="-24" width="48" height="52" rx="5" fill="#FFFFFF"/><path d="M-24 -19 Q-24 -24 -19 -24 H19 Q24 -24 24 -19 V-12 H-24 Z" fill="#00A651"/><path d="M-14 2 H14 M-14 14 H6" fill="none"/></g>'; K.noteTok = function (Q, size) { const t = Q.toks[Q.toks.length - 1]; t.el.innerHTML = ""; B.svgBox(t.el, K.NOTE, "-32 -32 64 64", size || 72, size || 72, 0, 0); return t; }; K.stampOn = function (S, D, f, text, still) { const el = mk("div", "bb-stamp", D.el, {left: "100px", top: "118px", fontSize: "36px", padding: "5px 9px", color: C.ink, zIndex: "4", background: "#FFFFFF"}); el.textContent = text; S.init(el, {xPercent: -50, yPercent: -50, rotation: -12, opacity: 0}); if (still) { S.init(el, {opacity: 1}); return el; } S.set(el, f, {opacity: 1}); S.tween(el, f, f + 5, {scale: 1.3}, {scale: 1}, "power3.out"); return el; }; K.page = function (S, ph, name, html) { const scr = ph.pages.cart.parentNode; const p = mk("div", "ph-page", scr, {top: "140px", width: "420px", height: "670px"}); p.innerHTML = html; S.init(p, {opacity: 0}); ph.pages[name] = p; return p; }; K.BUSY = '<svg style="position:absolute;left:130px;top:60px" width="160" height="160" viewBox="-32 -32 64 64">' + B.glyphSvg("clock") + '</svg>' + '<div class="ph-t" style="left:0px;top:256px;width:420px;text-align:center;font-size:66px;font-weight:900;color:#111827">付款忙碌中，</div>' + '<div class="ph-t" style="left:0px;top:346px;width:420px;text-align:center;font-size:66px;font-weight:900;color:#111827">請稍後再試</div>'; K.reopen = function (S, ph, f, d) { d = d || 9; const src = ph.pages.menu, p = src.cloneNode(true), under = ph.menuTop || src; src.parentNode.appendChild(p); S.init(p, {opacity: 0, x: 0}); S.set(p, f - d, {opacity: 1}); S.tween(p, f - d, f, {x: 420}, {x: 0}, "power3.out"); S.set(under, f, {opacity: 0}); ph.menuTop = p; return p; }; K.chipBlue = function (S, o) { const c = S.chip(Object.assign({kind: "ink"}, o)); c.el.style.background = C.blue; c.el.style.color = "#FFFFFF"; return c; }; K.job = function (S, o) { const el = mk("div", "bb-abs", S.parent(o), {left: px(o.x), top: px(o.y), width: "176px", height: "70px", background: "#FFFFFF", border: "3px solid " + C.ink, borderRadius: "16px", zIndex: String(o.z == null ? 7 : o.z)}); B.svgBox(el, B.glyphSvg("bell"), "-32 -32 64 64", 52, 52, 10, 6); mk("i", "bb-abs", el, {left: "74px", top: "18px", width: "80px", height: "9px", borderRadius: "5px", background: C.ink}); mk("i", "bb-abs", el, {left: "74px", top: "38px", width: "56px", height: "9px", borderRadius: "5px", background: C.rule}); return B.handle(S, el); }; return K; })();
+      const W = {"yao": 81, "bu": 117, "xia": 153, "fen": 895, "gao": 624, "jian": 556, "pai": 700};
+
+      S.future({x0: -500, y0: -300, x1: 3000, y1: 1900, seed: 24, n: 16});
+      const XF = {"menu": 300, "spike": 860, "till": 1800, "bell": 2360}, Y = 600, BX = 1470;
+      const sv = {};
+      [["menu", "菜單服務", "blue", 1], ["spike", "訂單服務", "order", 3], ["till", "付款服務", "order", 3], ["bell", "通知服務", "green", 1]].forEach(function (d) {
+        const k = d[0];
+        sv[k] = K.svc(S, {kind: k, name: d[1], x: XF[k], y: Y, line: d[2], rep: d[3], plateSide: k === "till" ? "left" : "right", z: 5});
+        S.line({pts: [[XF[k] - (k === "till" ? 340 : 150), Y], [XF[k] + 150, Y]], color: d[2], parent: sv[k].el, z: 1}).full(0);
+      });
+      const Y2 = 1300, DIV = 900, BELL2 = 1740;
+      // ---- S04's last frame: the window (sign, open shutter, rule card), the curtain, 小單 stamped 成功
+      const lnS = S.line({pts: [[XF.spike, Y], [BX, Y]], z: 3}); lnS.full(0);
+      const bo = K.booth(S, {x: BX, base: Y, plate: true, open: true, z: 4});
+      const cd = K.card(S, {"x": 1020, "y": 288, "w": 344, "h": 146, "post": 166, "size": 30, "lines": ["給我：訂單編號、金額", "回你：成功／失敗"]});
+      sv.till.curtain(null);
+      const D0 = S.dan({x: BX - 60, y: Y - 12, h: 150, pose: "happy", seed: 8, z: 6});
+      K.stampOn(S, D0, 0, "成功", true);
+      S.cam.cut(0, {"cx": 1350, "cy": 545, "z": 1.4});
+      // 0–56 小單 holds up its 成功, then runs home into 訂單服務; the rule card turns away (it was read in S04);
+      //      菜單服務 and 通知服務 leave while still off camera; the camera pulls back for two lanes
+      D0.look(20, -8, 0, 5).pose(22, "neutral");
+      D0.walk(26, 50, {x: 930, y: Y - 12}).clip(26, 56, {left: 1000}).hide(52);
+      sv.menu.out(16, "left", {dist: 900}); sv.bell.out(18, "right", {dist: 1000});
+      S.to(cd.el, 52, 61, {rotationY: 90, transformPerspective: 1200, transformOrigin: "172px 100px"}, "power3.in"); S.set(cd.el, 61, {opacity: 0});
+      S.cam.move(24, CUE.b01 + 4, {"cx": 1234, "cy": 890, "z": 0.8}, {ease: "inOut3"});
+      // b01 the lanes open from the centre line: 要等 on top, 不用等 below
+      const dvd = Bobo.mk("div", "bb-abs", S.world, {left: "-500px", top: (DIV - 3) + "px", width: "3400px", height: "6px", borderRadius: "3px", background: Bobo.C.ink, zIndex: "1"});
+      dvd.setAttribute("data-layout-allow-overflow", "");
+      S.init(dvd, {clipPath: "inset(0px 50% 0px 50%)"});
+      S.tween(dvd, CUE.b01 - 18, CUE.b01, {clipPath: "inset(0px 50% 0px 50%)"}, {clipPath: "inset(0px 0% 0px 0%)"}, "power2.inOut");
+      const tag1 = Bobo.mk("div", "bb-abs", S.world, {left: "560px", top: "262px", zIndex: "8"}); Bobo.plateEl(tag1, "要等", 64, "order").style.position = "relative";
+      const tag2 = Bobo.mk("div", "bb-abs", S.world, {left: "560px", top: (DIV + 44) + "px", zIndex: "8"}); Bobo.plateEl(tag2, "不用等", 64, "green").style.position = "relative";
+      Bobo.arrive(S, tag1, W.yao, "flip"); Bobo.arrive(S, tag2, W.bu, "flip");
+      const ph1 = S.phone({x: 530, y: 400, h: 400, screen: "cart", z: 7});
+      ph1.in(CUE.b01, "left", {dist: 900});
+      const lnA = S.line({pts: [[722, Y], [XF.spike, Y]], z: 3}); lnA.draw(CUE.b01 + 2, CUE.b01 + 14);
+      const ph2 = S.phone({x: 530, y: Y2 - 200, h: 400, screen: "cart", z: 7});
+      ph2.in(CUE.b01 + 6, "maskDown", {dur: 14});
+      const sp2 = K.svc(S, {kind: "spike", name: "訂單服務", x: XF.spike, y: Y2, line: "order", rep: 3, hidden: true, z: 5});
+      sp2.pop(CUE.b01 + 6);
+      const lnA2 = S.line({pts: [[722, Y2], [XF.spike, Y2]], z: 3}); lnA2.draw(CUE.b01 + 8, CUE.b01 + 20);
+      // ---- top lane. 你下單的時候: the order leaves the phone and runs to 付款服務's window
+      ph1.press(W.xia, {page: "cart"}); ph1.spin(W.xia + 3, CUE.b04 + 41, "cart");
+      const D1 = S.dan({x: 690, y: Y - 12, h: 150, hidden: true, seed: 12, z: 6});
+      D1.show(W.xia + 4).clip(W.xia + 4, W.xia + 22, {left: 722});
+      D1.walk(W.xia + 6, CUE.b02 - 9, {x: BX - 150, y: Y - 12});
+      S.cam.move(CUE.b02 - 46, CUE.b02 - 2, {"cx": 1270, "cy": 470, "z": 1.25}, {ease: "inOut2"});
+      // b02 扣款成功了嗎？ is held up to the window and stays there, readable, until the answer 成功 comes back
+      const qs = K.note(S, {x: BX - 94, y: 404, text: "扣款成功了嗎？", size: 33, band: "order", z: 9});
+      Bobo.arrive(S, qs.el, CUE.b02, "pop", {dur: 8});
+      Bobo.leave(S, qs.el, CUE.b04 + 10, "flip");
+      D1.look(CUE.b02 - 4, 8, -2, 5);
+      // while it waits for the answer 小單 fidgets at the window: leans in, looks back, leans in again
+      D1.lean(CUE.b02 + 16, 7, 8).hop(CUE.b02 + 36, CUE.b02 + 46, {x: BX - 150, y: Y - 12}, {peak: 40}).look(CUE.b02 + 50, -6, -6, 6).lean(CUE.b02 + 52, -3, 8).blink(CUE.b02 + 66);
+      D1.hop(CUE.b02 + 88, CUE.b02 + 98, {x: BX - 150, y: Y - 12}, {peak: 40}).lean(CUE.b02 + 100, 8, 8).look(CUE.b02 + 100, 8, -4, 6);
+      D1.lean(CUE.b02 + 118, 0, 8);
+      // b03 it can only wait: foot tapping, the clock on the window ticks, the phone spins
+      D1.pose(CUE.b03, "waiting");
+      bo.clockIn(CUE.b03);
+      bo.hand(378, 381, 0, 0.5);
+      bo.hand(388, 391, 0.5, 1.0);
+      bo.hand(398, 401, 1.0, 1.5);
+      bo.hand(408, 411, 1.5, 2.0);
+      // b04 同步呼叫; the answer 成功 comes back, the phone shows 訂單成立
+      const lb1 = S.label({text: "同步呼叫", x: 900, y: 148, size: 76, z: 8}).in(CUE.b04, "oversize");
+      K.stampOn(S, D1, CUE.b04 + 10, "成功");
+      S.cam.shake(CUE.b04 + 10, {amp: 6, dur: 8});
+      D1.pose(CUE.b04 + 10, "happy");
+      // 小單 brings 成功 back and stands beside the phone, clear of it; the phone turns to 訂單成立; 同步呼叫 is read
+      D1.look(CUE.b04 + 14, -8, 0, 4).walk(CUE.b04 + 16, CUE.b04 + 34, {x: 1070, y: Y - 12});
+      D1.look(CUE.b04 + 42, -8, 2, 5).lean(CUE.b04 + 42, -6, 8);
+      ph1.show("confirm", CUE.b04 + 44, "cut");
+      D1.look(CUE.b04 + 56, 2, -6, 6).lean(CUE.b04 + 56, 0, 8);
+      // ---- bottom lane. b05 通知服務 appears at the far end, its job a notification; the green line reaches it
+      S.cam.move(CUE.b05 + 2, CUE.b05 + 30, {"cx": 1275, "cy": 1248, "z": 1.24}, {ease: "inOut2"});
+      // while the camera is on the bottom lane the top lane is wholly off frame: unmount it from the picture
+      const TOPLANE = [sv.spike.el, sv.till.el, lnS.el, lnA.el, bo.el, tag1, ph1.el, lb1.el];
+      S.init(TOPLANE, {visibility: "visible"}); S.set(TOPLANE, CUE.b05 + 32, {visibility: "hidden"}); S.set(TOPLANE, CUE.b11 - 27, {visibility: "visible"});
+      const gr = S.line({pts: [[XF.spike, Y2], [BELL2, Y2]], color: "green", z: 3});
+      const grRoute = S.line({pts: [[XF.spike + 40, Y2], [BELL2, Y2]], color: "green", dotted: true, gap: 46, z: 2});
+      grRoute.draw(CUE.b01 + 4, CUE.b01 + 26);
+      gr.draw(CUE.b05 + 16, CUE.b05 + 34);
+      const be2 = K.svc(S, {kind: "bell", name: "通知服務", x: BELL2, y: Y2, line: "green", hidden: true, z: 5});
+      be2.pop(CUE.b05 + 34);
+      const job = K.job(S, {x: BELL2 - 88, y: Y2 - 330, z: 7});
+      job.in(CUE.b05 + 50, "pop");
+      const Q = S.queue({line: gr, s: 730, gap: 78});
+      [64, 76, 88].forEach(function (d) { Q.add(CUE.b05 + d); });
+      // 告訴你訂單收到了: 通知服務's job rings once; 這件事: the second order leaves the bottom phone, strolls to 訂單服務
+      be2.beat(CUE.b05 + 74, 1.08); job.pulse(CUE.b05 + 76, {s: 1.12});
+      ph2.press(W.jian, {page: "cart"}); ph2.spin(W.jian + 3, CUE.b08, "cart");
+      const D2 = S.dan({x: 690, y: Y2 - 12, h: 150, hidden: true, seed: 15, z: 6});
+      D2.show(W.jian + 4).clip(W.jian + 4, W.jian + 24, {left: 722});
+      D2.walk(W.jian + 6, W.jian + 46, {x: 1090, y: Y2 - 12});
+      D2.pose(W.jian + 50, "curious").look(W.jian + 50, 8, -2, 6).look(W.jian + 72, 4, 6, 6).blink(W.jian + 84).look(W.gao + 10, 8, -6, 6);
+      // b06 把話留下來: the message 請通知客人 is written (above 小單), and held about 1.5 s
+      const nt = K.note(S, {x: 1080, y: Y2 - 262, text: "請通知客人", size: 36, band: "green", z: 9});
+      nt.write(CUE.b06 - 26, CUE.b06 - 6);
+      // b07 放進一個排隊的地方: on 排隊 it drops into the line of waiting cups; 小單 gives it a push. The token keeps
+      // its words (a small slip above it) while it waits in the queue
+      const tok0 = gr.at(730 - 3 * 78 - 4 * 78);
+      S.to(nt.el, W.pai - 14, W.pai - 10, {x: tok0.x - (1080 + nt.el.offsetWidth / 2), y: (Y2 - 40) - (Y2 - 262 + nt.el.offsetHeight / 2), scale: 0.4, transformOrigin: "50% 50%"}, "power3.in");
+      S.set(nt.el, W.pai - 10, {opacity: 0});
+      Q.add(W.pai); K.noteTok(Q, 72);
+      const ntk = Q.toks[Q.toks.length - 1];
+      const ntl = Bobo.mk("div", "bb-abs", ntk.el, {left: "36px", top: "-62px", padding: "5px 10px 4px", background: "#FFFFFF", border: "3px solid #111827", borderTop: "9px solid #00A651", borderRadius: "8px", fontSize: "36px", fontWeight: "700", lineHeight: "1", whiteSpace: "nowrap", color: "#111827"});
+      ntl.textContent = "請通知客人";
+      S.init(ntl, {xPercent: -50});
+      D2.hop(W.pai - 16, W.pai - 8, {x: 1120, y: Y2 - 12}, {peak: 40}).pose(W.pai - 16, "neutral");
+      // b08 and turns back at once; the phone shows 訂單成立 while the message is still in line
+      D2.look(W.pai + 2, -8, 0, 4).pose(W.pai + 2, "happy");
+      D2.walk(W.pai + 6, CUE.b08 + 6, {x: 690, y: Y2 - 12}).clip(W.pai + 22, CUE.b08 + 12, {left: 722}).hide(CUE.b08 + 6);
+      ph2.show("confirm", CUE.b08, "cut");
+      // b09 非同步; b10 訊息佇列 under the cups, and 通知服務 takes the first cup, at its own pace
+      const lb2 = S.label({text: "非同步", x: 1112, y: DIV + 52, size: 84, band: "green", z: 8}).in(CUE.b09, "oversize");
+      S.label({text: "訊息佇列", x: 1290, y: Y2 + 40, size: 72, band: "green", z: 8}).in(CUE.b10, "oversize");
+      [0, 46, 92, 138, 184, 230].forEach(function (d) { Q.take(CUE.b10 + d); be2.beat(CUE.b10 + d + 6, 1.07); });
+      [26, 72, 118, 164, 210, 256].forEach(function (d) { Q.add(CUE.b10 + d); });
+      // ---- the top lane again, off camera: the next order waits at the window (seen when we pull back)
+      const D3 = S.dan({x: 690, y: Y - 12, h: 150, hidden: true, seed: 21, z: 6});
+      D3.show(CUE.b10 - 36).clip(CUE.b10 - 36, CUE.b10 - 20, {left: 722});
+      D3.walk(CUE.b10 - 34, CUE.b11 - 22, {x: BX - 150, y: Y - 12}).pose(CUE.b11 - 20, "waiting");
+      bo.hand(874, 876, 2.0, 0, 'out2');
+      bo.hand(893, 896, 0, 0.5);
+      bo.hand(909, 912, 0.5, 1.0);
+      bo.hand(925, 928, 1.0, 1.5);
+      bo.hand(941, 944, 1.5, 2.0);
+      bo.hand(957, 960, 2.0, 2.5);
+      bo.hand(973, 976, 2.5, 3.0);
+      bo.hand(989, 992, 3.0, 3.5);
+      bo.hand(1005, 1008, 3.5, 4.0);
+      bo.hand(1021, 1024, 4.0, 4.5);
+      bo.hand(1037, 1040, 4.5, 5.0);
+      bo.hand(1053, 1056, 5.0, 5.5);
+      bo.hand(1069, 1072, 5.5, 6.0);
+      bo.hand(1085, 1088, 6.0, 6.5);
+      bo.hand(1101, 1104, 6.5, 7.0);
+      bo.hand(1117, 1120, 7.0, 7.5);
+      // b11 怎麼分？ pull back to both lanes; the labels and the window's card fold away and the rule card
+      //     turns in over the lanes' left halves (the lanes keep running to its right)
+      S.cam.move(CUE.b11 - 26, CUE.b11 - 2, {"cx": 1120, "cy": 916, "z": 0.78}, {ease: "inOut2"});
+      // the two term plates stay, each sliding to the part of its own lane the rule card leaves open
+      S.tween(lb1.el, CUE.b11 - 26, CUE.b11 - 2, {x: 0, y: 0}, {x: 1930 - 900, y: 252 - 148}, "power2.inOut");
+      S.tween(lb2.el, CUE.b11 - 26, CUE.b11 - 2, {x: 0, y: 0}, {x: 1900 - 1112, y: 960 - (DIV + 52)}, "power2.inOut");
+      const RC = Bobo.mk("div", "bb-card", S.hud, {zIndex: "40"});
+      Bobo.mk("div", "cd-field", RC).setAttribute("data-layout-allow-occlusion", "");
+      const RCL = Bobo.mk("img", "cd-logo", RC, {width: Bobo.px(40 * Bobo.LOGO.whiteRatio), height: Bobo.px(40)});
+      RCL.setAttribute("src", Bobo.LOGO.white); RCL.setAttribute("alt", "Vortex by VIVOTEK");
+      Bobo.mk("div", "cd-line", RC, {left: "108px", top: "96px", fontSize: "76px"}).textContent = "怎麼分？";
+      Bobo.mk("i", "bb-abs", RC, {left: "112px", top: "198px", width: "180px", height: "14px", background: Bobo.C.order});
+      const RL = [["需要答案 → 要等", "#FF6B3D", 250], ["交代事情 → 排隊", "#00A651", 810]].map(function (d, i) {
+        const l = Bobo.mk("div", "cd-line", RC, {left: "112px", top: (d[2]) + "px", fontSize: "116px"});
+        return Array.from(d[0]).map(function (ch, j) { const s = Bobo.mk("span", "", l); s.textContent = ch; if (ch === " ") s.style.width = "0.32em"; if (ch === "→") s.style.color = d[1]; return s; });
+      });
+      S.init(RC, {opacity: 0, clipPath: "inset(0px 860px 0px 0px)"});
+      S.set(RC, CUE.b11 - 12, {opacity: 1});
+      S.tween(RC, CUE.b11 - 12, CUE.b11, {rotationY: 80, transformPerspective: 2400, transformOrigin: "0% 50%"}, {rotationY: 0}, "expo.out");
+      // b12 / b13 each rule arrives as its sentence begins
+      RL.forEach(function (sp, i) { const f = i ? CUE.b13 : CUE.b12; sp.forEach(function (s, j) { Bobo.arrive(S, s, f + j * 1.3, "flip", {dur: 9}); }); });
+      // pad: the card takes the whole frame (S06 opens on it)
+      S.tween(RC, S.dur - 32, S.dur - 18, {clipPath: "inset(0px 860px 0px 0px)"}, {clipPath: "inset(0px 0px 0px 0px)"}, "power3.inOut");
+      S.finish();
+      window.__timelines["s05"] = tl;
+    })();
+  </script>
+</template>

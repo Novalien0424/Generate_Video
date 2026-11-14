@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>波波線 kit sheet</title>
+<script src="assets/bobo/gsap.min.js"></script>
+<script src="assets/bobo/bobo-core.js"></script>
+<script src="assets/bobo/bobo-art.js"></script>
+<script src="assets/bobo/bobo-cast.js"></script>
+<link rel="stylesheet" href="assets/bobo/bobo.css" />
+<style>
+@font-face { font-family: "NotoTC"; font-weight: 500; src: url("assets/fonts/NotoTC-Medium.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 700; src: url("assets/fonts/NotoTC-Bold.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 900; src: url("assets/fonts/NotoTC-Black.otf") format("opentype"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #FAFAF7; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #FAFAF7; font-family: "NotoTC", sans-serif; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="37" data-width="1920" data-height="1080" data-fps="30">
+  <div id="kit-stations" data-composition-id="kit-stations" data-composition-src="compositions/kit-stations.html" data-start="0" data-duration="2" data-track-index="1" data-width="1920" data-height="1080" style="z-index: 1"></div>
+  <div id="kit-status" data-composition-id="kit-status" data-composition-src="compositions/kit-status.html" data-start="2" data-duration="2" data-track-index="2" data-width="1920" data-height="1080" style="z-index: 2"></div>
+  <div id="kit-inside" data-composition-id="kit-inside" data-composition-src="compositions/kit-inside.html" data-start="4" data-duration="2" data-track-index="3" data-width="1920" data-height="1080" style="z-index: 3"></div>
+  <div id="kit-phones" data-composition-id="kit-phones" data-composition-src="compositions/kit-phones.html" data-start="6" data-duration="2" data-track-index="4" data-width="1920" data-height="1080" style="z-index: 4"></div>
+  <div id="kit-cast" data-composition-id="kit-cast" data-composition-src="compositions/kit-cast.html" data-start="8" data-duration="2" data-track-index="5" data-width="1920" data-height="1080" style="z-index: 5"></div>
+  <div id="kit-small" data-composition-id="kit-small" data-composition-src="compositions/kit-small.html" data-start="10" data-duration="2" data-track-index="6" data-width="1920" data-height="1080" style="z-index: 6"></div>
+  <div id="kit-fixes" data-composition-id="kit-fixes" data-composition-src="compositions/kit-fixes.html" data-start="12" data-duration="2" data-track-index="7" data-width="1920" data-height="1080" style="z-index: 7"></div>
+  <div id="kit-title" data-composition-id="kit-title" data-composition-src="compositions/kit-title.html" data-start="14" data-duration="2" data-track-index="8" data-width="1920" data-height="1080" style="z-index: 8"></div>
+  <div id="kit-take" data-composition-id="kit-take" data-composition-src="compositions/kit-take.html" data-start="16" data-duration="3" data-track-index="9" data-width="1920" data-height="1080" style="z-index: 9"></div>
+  <div id="kit-take2" data-composition-id="kit-take2" data-composition-src="compositions/kit-take2.html" data-start="19" data-duration="3" data-track-index="10" data-width="1920" data-height="1080" style="z-index: 10"></div>
+  <div id="kit-question" data-composition-id="kit-question" data-composition-src="compositions/kit-question.html" data-start="22" data-duration="3" data-track-index="11" data-width="1920" data-height="1080" style="z-index: 11"></div>
+  <div id="kit-next" data-composition-id="kit-next" data-composition-src="compositions/kit-next.html" data-start="25" data-duration="3" data-track-index="12" data-width="1920" data-height="1080" style="z-index: 12"></div>
+  <div id="kit-next2" data-composition-id="kit-next2" data-composition-src="compositions/kit-next2.html" data-start="28" data-duration="3" data-track-index="13" data-width="1920" data-height="1080" style="z-index: 13"></div>
+  <div id="kit-brand" data-composition-id="kit-brand" data-composition-src="compositions/kit-brand.html" data-start="31" data-duration="3" data-track-index="14" data-width="1920" data-height="1080" style="z-index: 14"></div>
+  <div id="kit-cards" data-composition-id="kit-cards" data-composition-src="compositions/kit-cards.html" data-start="34" data-duration="3" data-track-index="15" data-width="1920" data-height="1080" style="z-index: 15"></div>
+
+</div>
+<script>
+  window.__timelines["main"] = gsap.timeline({ paused: true });
+</script>
+</body>
+</html>

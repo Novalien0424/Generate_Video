@@ -1,6 +1,6 @@
 ---
 name: video-doctor
-description: Diagnose or repair this project's Python, FFmpeg, HyperFrames, Manim and local video dependencies after failures or upgrades. Use for toolchain health requests, not routine video edits.
+description: Diagnose and repair video dependencies after failures, missing tools or upgrades. Preserve project engine pins and the shared Python/torch environment.
 ---
 
 # Video doctor
@@ -8,6 +8,8 @@ description: Diagnose or repair this project's Python, FFmpeg, HyperFrames, Mani
 Run from the repository root. Diagnose the failed component first; a full health request can
 use all checks below. Do not run the legacy `doctor.sh`: it requires Claude skills and checks
 Claude billing. Do not infer Codex billing from environment keys or require Claude `/status`.
+For Codex harness health, run `.venv-mv/bin/python skills/codex-harness/setup.py check`;
+`install` restores the locked engine references. See its `--help` before changing components.
 
 ```bash
 .venv-mv/bin/python --version
@@ -44,6 +46,15 @@ Repair the cause, then rerun the failed check:
   can mix incompatible torch dependencies. Install only the missing dependency/environment.
 - For Blender bundle signature failures, avoid writing `.pyc` into `Blender.app`:
   use `PYTHONDONTWRITEBYTECODE=1` or `sys.dont_write_bytecode = True` in Blender scripts.
+  Use `--python-exit-code 1` before `-P` so a script exception cannot look like success.
+  MPFB's extension and system asset pack are separate installs. After app recovery, check
+  external image paths in saved characters; importing the add-on does not restore textures.
+- LibreOffice 26.8 headless PDF exports on this Mac can lose all CJK glyphs despite installed
+  fonts. Set a command-scoped `FONTCONFIG_FILE` that includes `/opt/homebrew/etc/fonts/fonts.conf`;
+  alias a missing `Noto Sans TC` family to installed `Noto Sans CJK TC`. Use a separate
+  `-env:UserInstallation=file:///tmp/<project>-lo` profile, inspect `pdffonts` and rendered pages.
+  This fixed all seven course decks without changing source PPTX files or global settings;
+  font substitution still requires layout review before production.
 
 When requested, smoke-test a short synthetic local clip in a temporary directory using the
 shared `narrate.py` → engine → `compose.py` → `verify.py`; inspect output before cleanup.

@@ -41,7 +41,9 @@ fi
 
 echo "== system tools"
 command -v ffmpeg >/dev/null && P "ffmpeg $(ffmpeg -version | head -1 | awk '{print $3}')" || F "ffmpeg missing (brew install ffmpeg)"
-ffmpeg -hide_banner -filters 2>/dev/null | grep -c " subtitles " >/dev/null && P "ffmpeg libass" || W "ffmpeg lacks libass — burned subtitles unavailable; soft subs work"
+if ffmpeg -hide_banner -filters 2>/dev/null | grep " subtitles " >/dev/null; then P "ffmpeg libass"
+elif /opt/homebrew/opt/ffmpeg-full/bin/ffmpeg -hide_banner -filters 2>/dev/null | grep " subtitles " >/dev/null; then P "ffmpeg-full libass (compose.py uses it to burn captions; default ffmpeg has none)"
+else W "no ffmpeg with libass — burned subtitles unavailable (brew install ffmpeg-full); soft subs work"; fi
 command -v whisper-cli >/dev/null && P "whisper-cpp" || W "whisper-cpp missing (brew install whisper-cpp)"
 command -v latex >/dev/null && P "LaTeX" || W "LaTeX missing — Manim MathTex unavailable (brew install --cask basictex)"
 say -v '?' 2>/dev/null | grep -c '^Meijia' >/dev/null && P "say voice Meijia (zh-TW)" || W "Meijia voice missing (System Settings → Accessibility → Spoken Content)"

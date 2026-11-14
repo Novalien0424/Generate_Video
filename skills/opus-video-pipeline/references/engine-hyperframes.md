@@ -10,6 +10,13 @@ prepares the Suno audio and lyrics before, and replaces the audio, verifies and 
 > `skills update` prunes retired skills that `~/.agents/.skill-lock.json` attributes to
 > heygen-com/hyperframes.
 
+> 2026-11-13: latest is 0.9.41 (new projects pin it; verified here with `doctor` and a draft
+> render). `render --start <s> --end <s>` re-renders one span as its own MP4; renders are seeded
+> since 0.9.25. The fast-capture bug #5415 was not re-tested on 0.9.x, so the delivery command below
+> keeps fast capture off. The installed core skills were refreshed to the 0.9.41 tag on
+> 2026-11-13; that version's `skills update` never removes a skill, so the retired workflow skills
+> below are still installed.
+
 Requirements: Node ≥22, FFmpeg, Python 3.10+ with librosa (setup.sh). `npx hyperframes@<pin> doctor`
 must pass; Chrome Headless Shell is fetched on first local render. Since 0.8.178, check, snapshot and
 render use the Chrome the pin bundles, so hosts on the same pin render with the same browser.

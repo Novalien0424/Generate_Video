@@ -1,0 +1,30 @@
+[
+  {
+    "id": "look-image",
+    "kind": "cover",
+    "look": "image",
+    "headline": "你也用 AI\n做投影片嗎？",
+    "frames": 600
+  },
+  {
+    "id": "look-white",
+    "kind": "cover",
+    "look": "white",
+    "headline": "你也用 AI\n做投影片嗎？",
+    "frames": 600
+  },
+  {
+    "id": "look-blue",
+    "kind": "cover",
+    "look": "blue",
+    "headline": "你也用 AI\n做投影片嗎？",
+    "frames": 600
+  },
+  {
+    "id": "look-baseline",
+    "kind": "cover",
+    "look": "baseline",
+    "headline": "你也用 AI\n做投影片嗎？",
+    "frames": 600
+  }
+]

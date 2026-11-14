@@ -1,0 +1,836 @@
+[
+ {
+  "t": 60.767,
+  "kind": "whoosh",
+  "note": "camera continues past the counter's back edge; 小單 bursts out of the hatch",
+  "scene": "S04"
+ },
+ {
+  "t": 60.967,
+  "kind": "step",
+  "note": "小單 runs to the bar, laying the order line",
+  "scene": "S04"
+ },
+ {
+  "t": 61.433,
+  "kind": "pop",
+  "note": "bar station picture pops",
+  "scene": "S04"
+ },
+ {
+  "t": 62.2,
+  "kind": "whoosh",
+  "note": "bar picture opens into the bar",
+  "scene": "S04"
+ },
+ {
+  "t": 62.3,
+  "kind": "pop",
+  "note": "label 後端 lands from oversize",
+  "scene": "S04"
+ },
+ {
+  "t": 65.2,
+  "kind": "whoosh",
+  "note": "the clerk's gloved hand reaches in from above and waves",
+  "scene": "S04"
+ },
+ {
+  "t": 66.267,
+  "kind": "flap",
+  "note": "rule card flips down",
+  "scene": "S04"
+ },
+ {
+  "t": 67.8,
+  "kind": "tick",
+  "note": "rule 1 價錢 $55 ticked",
+  "scene": "S04"
+ },
+ {
+  "t": 69.0,
+  "kind": "tick",
+  "note": "rule 2 營業中 ticked",
+  "scene": "S04"
+ },
+ {
+  "t": 71.0,
+  "kind": "tick",
+  "note": "rule 3 庫存 ticked; pearl jar level rises",
+  "scene": "S04"
+ },
+ {
+  "t": 72.967,
+  "kind": "whoosh",
+  "note": "hands lift 小單; camera pushes in",
+  "scene": "S04"
+ },
+ {
+  "t": 74.233,
+  "kind": "slide",
+  "note": "lens swings in to inspect 小單",
+  "scene": "S04"
+ },
+ {
+  "t": 77.0,
+  "kind": "slide",
+  "note": "phone inset slides in",
+  "scene": "S04"
+ },
+ {
+  "t": 77.8,
+  "kind": "tap",
+  "note": "sneaky finger taps the price",
+  "scene": "S04"
+ },
+ {
+  "t": 78.7,
+  "kind": "pop",
+  "note": "phone price becomes $1",
+  "scene": "S04"
+ },
+ {
+  "t": 78.933,
+  "kind": "flap",
+  "note": "小單's tag flips to $1",
+  "scene": "S04"
+ },
+ {
+  "t": 81.033,
+  "kind": "whoosh",
+  "note": "the stamp block comes in from oversize",
+  "scene": "S04"
+ },
+ {
+  "t": 81.233,
+  "kind": "stamp",
+  "note": "重算 stamped on 小單 (hard hit, camera shake)",
+  "scene": "S04"
+ },
+ {
+  "t": 81.267,
+  "kind": "strike",
+  "note": "$1 struck through in red",
+  "scene": "S04"
+ },
+ {
+  "t": 81.6,
+  "kind": "flap",
+  "note": "tag snaps back to $55; rule 價錢 $55 pulses",
+  "scene": "S04"
+ },
+ {
+  "t": 81.867,
+  "kind": "whoosh",
+  "note": "pull back wide: phone and bar separate",
+  "scene": "S04"
+ },
+ {
+  "t": 84.433,
+  "kind": "whoosh",
+  "note": "long line draws phone → bar",
+  "scene": "S04"
+ },
+ {
+  "t": 84.633,
+  "kind": "slide",
+  "note": "the machine rises under the bar",
+  "scene": "S04"
+ },
+ {
+  "t": 85.4,
+  "kind": "slide",
+  "note": "chip 跑在：遠端的電腦 slides out",
+  "scene": "S04"
+ },
+ {
+  "t": 86.933,
+  "kind": "whoosh",
+  "note": "push in on the bar",
+  "scene": "S05"
+ },
+ {
+  "t": 88.433,
+  "kind": "pop",
+  "note": "slip 1 lands on the pile",
+  "scene": "S05"
+ },
+ {
+  "t": 88.967,
+  "kind": "pop",
+  "note": "slip 2 lands on the pile",
+  "scene": "S05"
+ },
+ {
+  "t": 89.433,
+  "kind": "pop",
+  "note": "slip 3 lands on the pile",
+  "scene": "S05"
+ },
+ {
+  "t": 89.833,
+  "kind": "pop",
+  "note": "slip 4 lands on the pile",
+  "scene": "S05"
+ },
+ {
+  "t": 90.167,
+  "kind": "pop",
+  "note": "slip 5 lands on the pile",
+  "scene": "S05"
+ },
+ {
+  "t": 90.467,
+  "kind": "pop",
+  "note": "slip 6 lands on the pile",
+  "scene": "S05"
+ },
+ {
+  "t": 90.733,
+  "kind": "pop",
+  "note": "slip 7 lands on the pile",
+  "scene": "S05"
+ },
+ {
+  "t": 90.967,
+  "kind": "pop",
+  "note": "slip 8 lands on the pile",
+  "scene": "S05"
+ },
+ {
+  "t": 91.167,
+  "kind": "pop",
+  "note": "slip 9 lands on the pile",
+  "scene": "S05"
+ },
+ {
+  "t": 91.733,
+  "kind": "whoosh",
+  "note": "the tower topples; slips fly to the ledger",
+  "scene": "S05"
+ },
+ {
+  "t": 91.8,
+  "kind": "step",
+  "note": "小單 squeezes out and runs, laying the line",
+  "scene": "S05"
+ },
+ {
+  "t": 92.467,
+  "kind": "whoosh",
+  "note": "ledger picture opens",
+  "scene": "S05"
+ },
+ {
+  "t": 92.7,
+  "kind": "write",
+  "note": "slip becomes row 1",
+  "scene": "S05"
+ },
+ {
+  "t": 92.8,
+  "kind": "write",
+  "note": "slip becomes row 2",
+  "scene": "S05"
+ },
+ {
+  "t": 92.9,
+  "kind": "write",
+  "note": "slip becomes row 3",
+  "scene": "S05"
+ },
+ {
+  "t": 93.0,
+  "kind": "write",
+  "note": "slip becomes row 4",
+  "scene": "S05"
+ },
+ {
+  "t": 93.1,
+  "kind": "write",
+  "note": "slip becomes row 5",
+  "scene": "S05"
+ },
+ {
+  "t": 93.2,
+  "kind": "write",
+  "note": "slip becomes row 6",
+  "scene": "S05"
+ },
+ {
+  "t": 93.3,
+  "kind": "write",
+  "note": "slip becomes row 7",
+  "scene": "S05"
+ },
+ {
+  "t": 93.333,
+  "kind": "pop",
+  "note": "小單 lands in its own row",
+  "scene": "S05"
+ },
+ {
+  "t": 93.333,
+  "kind": "pop",
+  "note": "label 資料庫 lands",
+  "scene": "S05"
+ },
+ {
+  "t": 93.4,
+  "kind": "write",
+  "note": "slip becomes row 8",
+  "scene": "S05"
+ },
+ {
+  "t": 93.5,
+  "kind": "write",
+  "note": "slip becomes row 9",
+  "scene": "S05"
+ },
+ {
+  "t": 95.567,
+  "kind": "slide",
+  "note": "rows straighten",
+  "scene": "S05"
+ },
+ {
+  "t": 97.567,
+  "kind": "flap",
+  "note": "header 誰 flips in",
+  "scene": "S05"
+ },
+ {
+  "t": 97.8,
+  "kind": "write",
+  "note": "cell 小安 fills",
+  "scene": "S05"
+ },
+ {
+  "t": 98.067,
+  "kind": "flap",
+  "note": "header 門市 flips in",
+  "scene": "S05"
+ },
+ {
+  "t": 98.3,
+  "kind": "write",
+  "note": "cell 信義店 fills",
+  "scene": "S05"
+ },
+ {
+  "t": 99.1,
+  "kind": "flap",
+  "note": "header 品項 flips in",
+  "scene": "S05"
+ },
+ {
+  "t": 99.333,
+  "kind": "write",
+  "note": "cell 珍珠奶茶 fills",
+  "scene": "S05"
+ },
+ {
+  "t": 99.967,
+  "kind": "flap",
+  "note": "header 金額 flips in",
+  "scene": "S05"
+ },
+ {
+  "t": 100.2,
+  "kind": "write",
+  "note": "cell $55 fills",
+  "scene": "S05"
+ },
+ {
+  "t": 101.1,
+  "kind": "tick",
+  "note": "records answer one by one",
+  "scene": "S05"
+ },
+ {
+  "t": 102.467,
+  "kind": "pop",
+  "note": "小單's row snaps out of the ledger",
+  "scene": "S05"
+ },
+ {
+  "t": 104.2,
+  "kind": "slide",
+  "note": "day board drops in",
+  "scene": "S05"
+ },
+ {
+  "t": 104.533,
+  "kind": "flap",
+  "note": "週五 → 週六",
+  "scene": "S05"
+ },
+ {
+  "t": 104.933,
+  "kind": "slide",
+  "note": "phone comes up",
+  "scene": "S05"
+ },
+ {
+  "t": 105.533,
+  "kind": "whoosh",
+  "note": "row travels to the phone",
+  "scene": "S05"
+ },
+ {
+  "t": 106.6,
+  "kind": "pop",
+  "note": "row lands in 訂單紀錄",
+  "scene": "S05"
+ },
+ {
+  "t": 107.733,
+  "kind": "slide",
+  "note": "blue phone slides in",
+  "scene": "S05"
+ },
+ {
+  "t": 110.3,
+  "kind": "whoosh",
+  "note": "second phone tied to the ledger",
+  "scene": "S05"
+ },
+ {
+  "t": 111.4,
+  "kind": "pop",
+  "note": "chip 記在資料庫",
+  "scene": "S05"
+ },
+ {
+  "t": 113.467,
+  "kind": "slide",
+  "note": "blue phone and lines clear away; the phone turns back to its menu",
+  "scene": "S06"
+ },
+ {
+  "t": 113.867,
+  "kind": "pop",
+  "note": "menu photos pulse",
+  "scene": "S06"
+ },
+ {
+  "t": 113.9,
+  "kind": "flap",
+  "note": "chip 記在資料庫 flips away",
+  "scene": "S06"
+ },
+ {
+  "t": 114.9,
+  "kind": "whoosh",
+  "note": "the drink photo lifts off the screen",
+  "scene": "S06"
+ },
+ {
+  "t": 116.033,
+  "kind": "stamp",
+  "note": "照片 lands on the ledger with weight (2 MB)",
+  "scene": "S06"
+ },
+ {
+  "t": 116.8,
+  "kind": "write",
+  "note": "dotted link travels from the row to shelf A-12 while it types",
+  "scene": "S06"
+ },
+ {
+  "t": 117.0,
+  "kind": "stamp",
+  "note": "影片 lands with weight (80 MB)",
+  "scene": "S06"
+ },
+ {
+  "t": 117.733,
+  "kind": "stamp",
+  "note": "發票 lands with weight (300 KB)",
+  "scene": "S06"
+ },
+ {
+  "t": 119.7,
+  "kind": "slide",
+  "note": "the files press into the ledger; it bulges",
+  "scene": "S06"
+ },
+ {
+  "t": 120.7,
+  "kind": "pop",
+  "note": "spring: the ledger spits the files out",
+  "scene": "S06"
+ },
+ {
+  "t": 120.833,
+  "kind": "whoosh",
+  "note": "camera follows them down to the stockroom",
+  "scene": "S06"
+ },
+ {
+  "t": 122.3,
+  "kind": "whoosh",
+  "note": "stockroom opens",
+  "scene": "S06"
+ },
+ {
+  "t": 123.333,
+  "kind": "pop",
+  "note": "label 儲存空間",
+  "scene": "S06"
+ },
+ {
+  "t": 124.033,
+  "kind": "flap",
+  "note": "tab 物件儲存 flips down under the sign",
+  "scene": "S06"
+ },
+ {
+  "t": 124.933,
+  "kind": "slide",
+  "note": "files slide onto the shelves",
+  "scene": "S06"
+ },
+ {
+  "t": 125.733,
+  "kind": "pop",
+  "note": "tag A-12 swings in",
+  "scene": "S06"
+ },
+ {
+  "t": 126.067,
+  "kind": "slide",
+  "note": "the ledger comes down beside the shelves",
+  "scene": "S06"
+ },
+ {
+  "t": 127.867,
+  "kind": "flap",
+  "note": "the ledger's new row turns over",
+  "scene": "S06"
+ },
+ {
+  "t": 128.933,
+  "kind": "write",
+  "note": "the row types itself: 珍珠奶茶｜照片：A-12",
+  "scene": "S06"
+ },
+ {
+  "t": 133.033,
+  "kind": "slide",
+  "note": "the phone comes back at the right",
+  "scene": "S06"
+ },
+ {
+  "t": 133.633,
+  "kind": "slide",
+  "note": "photo taken off the shelf, sent down the blue line",
+  "scene": "S06"
+ },
+ {
+  "t": 134.8,
+  "kind": "pop",
+  "note": "photo lands back in the phone's menu",
+  "scene": "S06"
+ },
+ {
+  "t": 135.967,
+  "kind": "slide",
+  "note": "lines and labels of S06 clear",
+  "scene": "S07"
+ },
+ {
+  "t": 136.633,
+  "kind": "slide",
+  "note": "the phone steps out",
+  "scene": "S07"
+ },
+ {
+  "t": 137.033,
+  "kind": "whoosh",
+  "note": "fast blurred pan to the three gathering; the rooms fold into their pictures",
+  "scene": "S07"
+ },
+ {
+  "t": 137.9,
+  "kind": "pop",
+  "note": "後端's card pops in",
+  "scene": "S07"
+ },
+ {
+  "t": 138.033,
+  "kind": "flap",
+  "note": "sign 後端",
+  "scene": "S07"
+ },
+ {
+  "t": 138.7,
+  "kind": "flap",
+  "note": "sign 資料庫",
+  "scene": "S07"
+ },
+ {
+  "t": 139.733,
+  "kind": "flap",
+  "note": "sign 儲存空間",
+  "scene": "S07"
+ },
+ {
+  "t": 139.933,
+  "kind": "slide",
+  "note": "the three gather",
+  "scene": "S07"
+ },
+ {
+  "t": 140.433,
+  "kind": "pop",
+  "note": "在哪裡？ tag drops in",
+  "scene": "S07"
+ },
+ {
+  "t": 142.067,
+  "kind": "whoosh",
+  "note": "fast tilt up to the sky",
+  "scene": "S07"
+ },
+ {
+  "t": 143.0,
+  "kind": "chime",
+  "note": "the three perched on a cloud",
+  "scene": "S07"
+ },
+ {
+  "t": 143.133,
+  "kind": "step",
+  "note": "小單 climbs up at the cloud's foot",
+  "scene": "S07"
+ },
+ {
+  "t": 143.6,
+  "kind": "delay",
+  "note": "小單 strains under the cloud's edge (a beat of effort)",
+  "scene": "S07"
+ },
+ {
+  "t": 143.833,
+  "kind": "whoosh",
+  "note": "the lid comes half up on 小單's cap; the machines peek out",
+  "scene": "S07"
+ },
+ {
+  "t": 144.567,
+  "kind": "whoosh",
+  "note": "the heave: the lid flies away (heavy)",
+  "scene": "S07"
+ },
+ {
+  "t": 144.8,
+  "kind": "step",
+  "note": "小單 hops into the hall",
+  "scene": "S07"
+ },
+ {
+  "t": 145.0,
+  "kind": "slide",
+  "note": "the hall's walls draw in",
+  "scene": "S07"
+ },
+ {
+  "t": 145.1,
+  "kind": "pop",
+  "note": "label 機房",
+  "scene": "S07"
+ },
+ {
+  "t": 147.867,
+  "kind": "pop",
+  "note": "chore tags swing in",
+  "scene": "S07"
+ },
+ {
+  "t": 148.833,
+  "kind": "strike",
+  "note": "買機器 struck",
+  "scene": "S07"
+ },
+ {
+  "t": 149.733,
+  "kind": "strike",
+  "note": "拉網路 struck",
+  "scene": "S07"
+ },
+ {
+  "t": 150.533,
+  "kind": "strike",
+  "note": "顧冷氣 struck",
+  "scene": "S07"
+ },
+ {
+  "t": 150.967,
+  "kind": "step",
+  "note": "小單 hops up onto the first machine",
+  "scene": "S07"
+ },
+ {
+  "t": 151.0,
+  "kind": "whoosh",
+  "note": "struck tags fall away",
+  "scene": "S07"
+ },
+ {
+  "t": 151.8,
+  "kind": "pop",
+  "note": "租用 tag swings onto a machine (小單 hangs it)",
+  "scene": "S07"
+ },
+ {
+  "t": 153.267,
+  "kind": "tick",
+  "note": "usage meter appears and ticks with the load",
+  "scene": "S07"
+ },
+ {
+  "t": 153.867,
+  "kind": "step",
+  "note": "小單 jumps down and dashes along the row",
+  "scene": "S07"
+ },
+ {
+  "t": 154.933,
+  "kind": "delay",
+  "note": "meter pegs: not enough",
+  "scene": "S07"
+ },
+ {
+  "t": 155.3,
+  "kind": "step",
+  "note": "小單 hops aside",
+  "scene": "S07"
+ },
+ {
+  "t": 155.633,
+  "kind": "slide",
+  "note": "another machine slides into the row",
+  "scene": "S07"
+ },
+ {
+  "t": 156.7,
+  "kind": "whoosh",
+  "note": "pull back over the hall",
+  "scene": "S07"
+ },
+ {
+  "t": 157.633,
+  "kind": "slide",
+  "note": "the AC and the 機房 sign flip away",
+  "scene": "S07"
+ },
+ {
+  "t": 158.0,
+  "kind": "slide",
+  "note": "前端's phone slides in outside the hall",
+  "scene": "S07"
+ },
+ {
+  "t": 158.6,
+  "kind": "pop",
+  "note": "前端 drops onto its phone: the four blocks as a diagram",
+  "scene": "S07"
+ },
+ {
+  "t": 160.433,
+  "kind": "slide",
+  "note": "count bracket draws over the four blocks",
+  "scene": "S07"
+ },
+ {
+  "t": 160.833,
+  "kind": "flap",
+  "note": "＝4 台？ appears",
+  "scene": "S07"
+ },
+ {
+  "t": 161.5,
+  "kind": "strike",
+  "note": "＝4 台？ struck",
+  "scene": "S07"
+ },
+ {
+  "t": 164.633,
+  "kind": "whoosh",
+  "note": "前端 and 儲存空間 step out",
+  "scene": "S07"
+ },
+ {
+  "t": 165.1,
+  "kind": "stamp",
+  "note": "後端 lands on one machine",
+  "scene": "S07"
+ },
+ {
+  "t": 165.3,
+  "kind": "stamp",
+  "note": "資料庫 lands on top of it, squeezed",
+  "scene": "S07"
+ },
+ {
+  "t": 168.633,
+  "kind": "whoosh",
+  "note": "the machine nobody uses lifts away as the copies peel off",
+  "scene": "S07"
+ },
+ {
+  "t": 169.167,
+  "kind": "pop",
+  "note": "後端 copy 1 lands",
+  "scene": "S07"
+ },
+ {
+  "t": 169.567,
+  "kind": "pop",
+  "note": "後端 copy 2 lands",
+  "scene": "S07"
+ },
+ {
+  "t": 169.8,
+  "kind": "pop",
+  "note": "後端 copy 3 lands",
+  "scene": "S07"
+ },
+ {
+  "t": 170.933,
+  "kind": "slide",
+  "note": "chip 方塊是分工",
+  "scene": "S07"
+ },
+ {
+  "t": 171.733,
+  "kind": "slide",
+  "note": "camera settles on the two groups",
+  "scene": "S07"
+ },
+ {
+  "t": 173.733,
+  "kind": "slide",
+  "note": "bracket draws under the left machine",
+  "scene": "S07"
+ },
+ {
+  "t": 174.2,
+  "kind": "pop",
+  "note": "tag 方塊 2・機器 1 lands on 少",
+  "scene": "S07"
+ },
+ {
+  "t": 175.1,
+  "kind": "slide",
+  "note": "bracket draws under the three right machines",
+  "scene": "S07"
+ },
+ {
+  "t": 175.567,
+  "kind": "pop",
+  "note": "tag 方塊 1・機器 3 lands on 多",
+  "scene": "S07"
+ }
+]

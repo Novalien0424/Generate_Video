@@ -1,0 +1,44 @@
+<template>
+  <style>
+@font-face { font-family: "NotoTC"; font-weight: 500; src: url("assets/fonts/NotoTC-Medium.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 700; src: url("assets/fonts/NotoTC-Bold.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 900; src: url("assets/fonts/NotoTC-Black.otf") format("opentype"); }
+#root { position: absolute; inset: 0; overflow: hidden; background: #FAFAF7; font-family: "NotoTC", sans-serif; color: #111827;
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+
+  </style>
+  <div id="root" data-composition-id="kit-small" data-width="1920" data-height="1080">
+    <i class="clip beat" id="kit-small-bt00" data-beat="kit-small" data-start="1.4833333333" data-duration="0.5"></i>
+    <div class="bb-stage" id="kit-small-stage" style="background: #FAFAF7">
+      <div class="bb-screen" id="kit-small-screen"><div class="bb-cam" id="kit-small-cam" data-layout-allow-overflow></div></div>
+    <div class="bb-brand"><img class="bb-brand-logo" src="assets/bobo/vortexcloud-logo.svg" alt="Vortex by VIVOTEK" width="209.32" height="40"></div>
+      <div class="bb-top" id="kit-small-top"></div>
+      <div class="bb-hud" id="kit-small-hud"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = Bobo.scene("kit-small", tl, { dur: 60 });
+      const CUE = {};
+      S.future({x0: -200, y0: -100, x1: 2100, y1: 1200, seed: 8, n: 5});
+      S.demo().in(8, "flip");
+      S.label({text: "前端", x: 120, y: 150, size: 150}).in(10, "oversize");
+      S.chip({text: "不用寫程式", x: 120, y: 420, kind: "ink"}).in(10, "left");
+      S.chip({text: "跑在：你的手機、瀏覽器", x: 120, y: 520, kind: "outline"}).in(12, "left");
+      S.chip({text: "記在資料庫", x: 120, y: 620, kind: "order"}).in(14, "left");
+      S.chip({text: "方塊是分工", x: 120, y: 720, kind: "outline", size: 56}).in(16, "left");
+      [1, 2, 3, 4, 5, 6].forEach((n, i) => S.step({n, x: 800 + i * 120, y: 200}).drop(8 + i * 2));
+      S.tag({text: "虛構案例", x: 820, y: 330}).in(14);
+      S.tag({text: "A-12", x: 1120, y: 330}).in(16);
+      S.bubble({text: "App 壞了", x: 1320, y: 330}).pop(14);
+      S.stamp({text: "重算", x: 920, y: 620, size: 72}).hit(18, {shake: false});
+      S.text({text: "$1", x: 1140, y: 580, size: 72, weight: 900});
+      S.strike({x0: 1130, y0: 640, x1: 1240, y1: 590}).hit(20);
+      S.tick({x: 1340, y: 620, size: 72}).draw(22);
+      Object.keys(Bobo.GLYPH).forEach((k, i) => { S.glyph(k, {x: 140 + i * 114, y: 920, size: 96}).in(8 + i, "drop"); S.text({text: k, x: 140 + i * 114, y: 985, size: 28, color: "ink2", anchor: "top"}); }); // clear of the corner mark
+      S.finish();
+      window.__timelines["kit-small"] = tl;
+    })();
+  </script>
+</template>

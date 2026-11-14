@@ -1,0 +1,19 @@
+{
+  "voice_id": "REPLACE_WITH_VERIFIED_VOICE_ID",
+  "model_id": "eleven_v4",
+  "language_code": "zh",
+  "output_format": "mp3_44100_128",
+  "voice_settings": {"stability": 0.5, "similarity_boost": 0.75},
+  "items": [
+    {
+      "id": "neutral",
+      "text": "你也遇過這種情況嗎？投影片做完了，卻還沒回答真正的問題。先把問題說清楚，再決定下一步。",
+      "tags": []
+    },
+    {
+      "id": "curious",
+      "text": "你也遇過這種情況嗎？投影片做完了，卻還沒回答真正的問題。先把問題說清楚，再決定下一步。",
+      "tags": ["curious"]
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+<template>
+  <style>
+@font-face { font-family: "NotoTC"; font-weight: 500; src: url("assets/fonts/NotoTC-Medium.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 700; src: url("assets/fonts/NotoTC-Bold.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 900; src: url("assets/fonts/NotoTC-Black.otf") format("opentype"); }
+#root { position: absolute; inset: 0; overflow: hidden; background: #FAFAF7; font-family: "NotoTC", sans-serif; color: #111827;
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+
+  </style>
+  <div id="root" data-composition-id="s09" data-width="1920" data-height="1080">
+    <i class="clip beat" id="s09-bt00" data-beat="S09-b01" data-start="0" data-duration="0.5"></i>
+    <i class="clip beat" id="s09-bt01" data-beat="S09-b02" data-start="3.4166666666" data-duration="0.5"></i>
+    <i class="clip beat" id="s09-bt02" data-beat="S09-b03" data-start="5.0166666666" data-duration="0.5"></i>
+    <i class="clip beat" id="s09-bt03" data-beat="S09-b04" data-start="7.4833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s09-bt04" data-beat="S09-b05" data-start="10.3833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s09-bt05" data-beat="S09-b06" data-start="12.6166666666" data-duration="0.5"></i>
+    <i class="clip beat" id="s09-bt06" data-beat="S09-b07" data-start="14.45" data-duration="0.5"></i>
+    <i class="clip beat" id="s09-bt07" data-beat="S09-b08" data-start="17.8833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s09-bt08" data-beat="S09-b09" data-start="21.5833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s09-bt09" data-beat="S09-b10" data-start="25.25" data-duration="0.5"></i>
+    <i class="clip beat" id="s09-bt10" data-beat="S09-b11" data-start="27.5833333333" data-duration="0.5"></i>
+    <div class="bb-stage" id="s09-stage" style="background: #FAFAF7">
+      <div class="bb-screen" id="s09-screen"><div class="bb-cam" id="s09-cam" data-layout-allow-overflow></div></div>
+    <div class="bb-brand"><img class="bb-brand-logo" src="assets/bobo/vortexcloud-logo.svg" alt="Vortex by VIVOTEK" width="209.32" height="40"></div>
+      <div class="bb-top" id="s09-top"></div>
+      <div class="bb-hud" id="s09-hud"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = Bobo.scene("s09", tl, { dur: 939 });
+      const CUE = {"b01": 7, "b02": 110, "b03": 158, "b04": 232, "b05": 319, "b06": 386, "b07": 441, "b08": 544, "b09": 655, "b10": 765, "b11": 835};
+      const F = {"pulse": 7, "what": 31, "imagine": 64, "two": 74, "kinds": 79, "push0": 146, "s2": 110, "s3": 158, "grey": [158, 162, 166, 170], "dull": 199, "look": 285, "fine": 412, "s4": 232, "order": 254, "wide0": 282, "s5": 319, "warn": 350, "s6": 386, "s7": 441, "all": 470, "send": 520, "s8": 544, "ride1": 600, "waitCam1": 652, "surf0": 699, "surf1": 711, "s9": 655, "lens1": 664, "back": 674, "find": 718, "s10": 765, "wide1": 830, "wide0b": 795, "s11": 835, "sag1": 856, "b2": 871, "end": 905, "dur": 939, "breathe0": -36};
+      const P = {"WIDE": {"cx": 1168, "cy": 745, "z": 0.82}, "corner": {"cx": 240, "cy": 1233, "z": 0.45}, "dan": [670, 1018], "h": 180, "steps": [[790, 1030], [990, 1030], [1440, 1030], [1810, 1030], [1015, 1165], [790, 1190]], "sO": {"dan": 150, "L": 1430, "be": 630, "pin": 1110}, "sR": {"six": 423.6924322987707, "five": 190.91883092036784}, "pin": [1630, 1018], "tick": [900, 1030], "dbX": 1950, "lineY": 1030};
+      const CAMS = [["cut", 0, {"cx": 1168, "cy": 745, "z": 0.82}], ["move", 146, 158, {"cx": 700, "cy": 862, "z": 1.1}], ["move", 240, 256, {"cx": 1190, "cy": 718, "z": 0.86}], ["move", 528, 544, {"cx": 740, "cy": 840, "z": 1.15}], ["move", 636, 652, {"cx": 1190, "cy": 718, "z": 0.86}], ["move", 712, 732, {"cx": 1812, "cy": 892, "z": 1.4}], ["move", 814, 830, {"cx": 1168, "cy": 745, "z": 0.82}], ["move", 905, 919, {"cx": 240, "cy": 1233, "z": 0.45}, "out2"]];
+
+      // S08's finished map, exactly as its last frame left it
+      const M = S.cMap({done: true, tagA12: true, card: false, orderNo: "訂單編號 A0421"});
+      const OUT = M.OUT, RET = M.RET, BLUE = M.BLUE, ph = M.ph, be = M.be, db = M.db, sto = M.sto, st = M.steps;
+      S.cCams(CAMS);
+      // S08 ends with 後端 slumped; it sits up as the paths go thick on b01 and stays upright for the troubleshooting
+      S.cPose(be.pic, {keys: [[0, {sy: 0.93, sx: 1.04, r: 6, y: 6}], [F.pulse, {sy: 1.06, sx: 0.98, r: 0, y: 0}, {dur: F.pulse, ease: "out2"}], [F.pulse + 9, {sy: 1, sx: 1}, {dur: 9}]],
+        breathe: {f0: F.breathe0, amp: 0.016, period: 54, until: F.pulse}});
+      S.init(db.node, {attr: {fill: Bobo.C.order}}); S.init(sto.node, {attr: {fill: Bobo.C.blue}});
+      const D = S.dan({x: P.dan[0], y: P.dan[1], h: P.h, pose: "happy", seed: 9});
+      D.look(-10, 8, -2, 1);
+      const demo = S.demo().show();
+
+      // b01 畫出這條路有什麼用: both paths flash thick once and the badges ripple ① → ⑥ (a hard change on the word)
+      [OUT, RET, BLUE].forEach((l) => S.tween(l.path, F.pulse, F.pulse + 16, {attr: {"stroke-width": 40}}, {attr: {"stroke-width": 24}}, "power2.out"));
+      st.forEach((b, i) => b.pulse(F.pulse + 3 + 2 * i, {s: 1.3}));
+      D.pose(F.what, "curious").look(F.what, 0, 0, 6).look(F.imagine, 2, -9, 8);
+      [OUT, RET].forEach((l) => S.tween(l.path, F.two - 4, F.two + 10, {attr: {"stroke-width": 34}}, {attr: {"stroke-width": 24}}, "power2.out"));
+      S.tween(BLUE.path, F.kinds - 4, F.kinds + 10, {attr: {"stroke-width": 34}}, {attr: {"stroke-width": 24}}, "power2.out");
+      D.look(F.two, 8, 4, 6).look(F.kinds, 8, -8, 6).look(F.kinds + 24, 0, 0, 8);
+
+      // b02 狀況一 (blue band: it is about the photo path) arrives from the right edge
+      M.board.flip(F.s2, ["狀況一"], {align: "center", hl: [[0, 1], [0, 2], [0, 3]], stagger: 3});
+
+      // b03 push to the phone: the photo tiles turn grey one by one on 全部變成灰色
+      const tile = (i) => ph.part("menu.photo" + i), art = (i) => ph.part("menu.photo" + i + ".art");
+      F.grey.forEach((f, i) => { S.set(art(i), f, {opacity: 0}); S.set(tile(i), f, {backgroundColor: "#E5E7EB"}); S.tween(tile(i), f, f + 8, {scale: 0.92}, {scale: 1}, "back.out(2)"); });
+      D.look(F.s3, -8, -6, 6).pose(F.dull, "alarmed");
+
+      // b04 但還是可以下單: 送出訂單 still works — a small 訂單成立 banner
+      const bp = ph.pt("menu.button");
+      S.finger({scale: 0.9, z: 9}).tap(F.s4, {x: bp.x + 80, y: bp.y + 24});
+      ph.press(F.s4, {page: "menu"});
+      const banner = S.cBanner({x: 100, y: 262, w: 438, h: 124, size: 50, text: "訂單成立"}).in(F.order, "maskDown");
+      D.pose(F.order, "happy").hop(F.order - 8, F.order + 2, {x: P.dan[0], y: P.dan[1]}, {peak: 50});
+
+      // b05 widen: the photo path turns dashed with a warning sign near 儲存空間
+      D.look(F.look, 8, -4, 8);  // 照著圖看: 小單 looks along the map
+      BLUE.slow(F.s5, {s0: 30, s1: BLUE.L - 40});
+      const wn = S.cWarn({x: 1700, y: 545, size: 120, post: 70}).in(F.warn, "oversize");
+      D.look(F.s5, 9, -6, 6).pose(F.s5, "curious");
+
+      // b06 訂單這條路沒事: the order path stays solid, with a tick
+      const tk = S.tick({x: P.tick[0], y: P.tick[1], size: 104, z: 9}).draw(F.s6);
+      D.pose(F.s6, "happy").hop(F.fine - 6, F.fine + 4, {x: P.dan[0], y: P.dan[1]}, {peak: 40});
+
+      // b07 狀況二 (tangerine band: the order path); the map resets to healthy
+      M.board.flip(F.s7, ["狀況二"], {align: "center", hl: [[0, 1], [0, 2], [0, 3]], stagger: 3});
+      BLUE.normal(F.s7); wn.out(F.s7, "flip"); tk.out(F.s7, "flip");
+      banner.out(F.s7, "maskUp");
+      [0, 1, 2, 3].forEach((i) => { const f = F.s7 + 4 + 2 * i; S.set(art(i), f, {opacity: 1}); S.set(tile(i), f, {backgroundColor: "#FAFAF7"}); });
+      [0, 1, 2, 3].forEach((i) => S.tween(tile(i), F.all - 4 + i, F.all + 6 + i, {scale: 1.08}, {scale: 1}, "back.out(2)"));
+      D.pose(F.s7, "neutral").look(F.all, -8, -4, 6);
+
+      // b08 送出 again: 小單 leaves wrapped; the camera pushes to the phone where the button just spins
+      S.finger({scale: 0.9, z: 9}).tap(F.send, {x: bp.x + 80, y: bp.y + 24});
+      ph.press(F.send, {page: "menu"}).spin(F.send + 6, F.dur + 1, "menu");
+      D.hop(F.send - 12, F.send, {x: P.dan[0], y: P.dan[1]}, {peak: 60}).pose(F.send - 6, "wrapped").ride(F.send + 2, F.ride1, OUT, P.sO.dan, P.sO.L);
+      D.emerge(F.ride1 + 2, F.ride1 + 12, {from: {x: P.dbX, y: P.dan[1]}, to: {x: P.dbX, y: P.dan[1] + 240}, clipY: P.lineY}).hide(F.ride1 + 13);  // in through 資料庫's node (off camera)
+      D.emerge(F.surf0, F.surf1, {from: {x: P.dbX, y: P.dan[1] + 240}, to: {x: P.dbX, y: P.dan[1]}, clipY: P.lineY});  // …and up again where the lens finds it
+      D.pose(F.surf0, "waiting").look(F.surf1, -6, 0, 6);
+      db.wait(F.surf1 + 3);
+
+      // b09 一段一段往回查: a lens walks the order path back from ⑥, past ⑤, to the stretch before ④, and finds ？
+      const ln = S.cLens({r: 84});
+      const lt = S.cTrack(ln.wrap, [{f0: F.lens1 - 2, f1: F.lens1 + 8, line: RET, s0: P.sR.six, s1: P.sR.five},
+        {f0: F.back, f1: F.back + 16, line: RET, s0: P.sR.five, s1: 0}, {f0: F.back + 16, f1: F.find - 6, line: OUT, s0: P.sO.be, s1: P.sO.pin}]);
+      ln.in(F.s9, "pop");
+      st[5].pulse(F.s9 + 2, {s: 1.35}); st[4].pulse(F.lens1 + 8, {s: 1.35});
+      ln.find(F.find);
+      D.look(F.find, -9, -2, 6);
+
+      // b10 卡在哪一段: the lens lifts off and the pin drops on that stretch with 卡在這一段
+      ln.out(F.s10 - 12, "top", {dist: 300});
+      const pin = S.cPin({x: P.pin[0], y: P.pin[1], h: 150, text: "卡在這一段", size: 64, chipDx: -200, chipDy: 82});   // the pill under the pin
+      pin.in(F.s10, "drop", {dist: 260});
+
+      // b11 只說一句「App 壞了」: back to the whole map; the vague bubble sags and gives way to 第 ④ 步沒回應
+      const b1 = S.bubble({text: "App 壞了", x: 560, y: 250, size: 64, tail: [-70, 60], z: 12}).pop(F.s11);
+      b1.sag(F.s11 + 10, F.sag1 + 4); b1.out(F.b2 - 1, "flip");
+      S.bubble({text: "第 ④ 步沒回應", x: 1420, y: 552, size: 64, tail: [170, 186], z: 12}).pop(F.b2);   // above, its tail down to the pin
+      D.look(F.b2, -8, -6, 8);   // still waiting: stuck until someone fixes step ④
+
+      // pad: the corner cluster leaves, the map shrinks into the top-right corner and the takeaway card wipes in
+      demo.out(F.end + 4, "flip");
+      S.set([S.world, S.top], F.dur - 6, {opacity: 0});
+      const tkc = S.takeawayCard({ep: "第 1 集", margin: 96, g: 66, rows: ["四種角色：前端、後端、資料庫、儲存空間", "前端在你手上，其他都在遠端機房", "方塊是分工，不等於機器數量"]});
+      S.init([tkc.el.querySelector(".cd-ep"), tkc.el.querySelector(".cd-line")], {opacity: 0});
+      Bobo.arrive(S, tkc.el, F.dur - 6, "mask", {dur: 14});
+      S.finish();
+      window.__timelines["s09"] = tl;
+    })();
+  </script>
+</template>

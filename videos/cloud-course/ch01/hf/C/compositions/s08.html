@@ -1,0 +1,213 @@
+<template>
+  <style>
+@font-face { font-family: "NotoTC"; font-weight: 500; src: url("assets/fonts/NotoTC-Medium.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 700; src: url("assets/fonts/NotoTC-Bold.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 900; src: url("assets/fonts/NotoTC-Black.otf") format("opentype"); }
+#root { position: absolute; inset: 0; overflow: hidden; background: #FAFAF7; font-family: "NotoTC", sans-serif; color: #111827;
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+
+  </style>
+  <div id="root" data-composition-id="s08" data-width="1920" data-height="1080">
+    <i class="clip beat" id="s08-bt00" data-beat="S08-b01" data-start="0.6833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s08-bt01" data-beat="S08-b02" data-start="4.45" data-duration="0.5"></i>
+    <i class="clip beat" id="s08-bt02" data-beat="S08-b03" data-start="5.8833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s08-bt03" data-beat="S08-b04" data-start="8.6166666666" data-duration="0.5"></i>
+    <i class="clip beat" id="s08-bt04" data-beat="S08-b05" data-start="10.45" data-duration="0.5"></i>
+    <i class="clip beat" id="s08-bt05" data-beat="S08-b06" data-start="12.3833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s08-bt06" data-beat="S08-b07" data-start="18.6166666666" data-duration="0.5"></i>
+    <i class="clip beat" id="s08-bt07" data-beat="S08-b08" data-start="20.05" data-duration="0.5"></i>
+    <i class="clip beat" id="s08-bt08" data-beat="S08-b09" data-start="22.85" data-duration="0.5"></i>
+    <i class="clip beat" id="s08-bt09" data-beat="S08-b10" data-start="24.7833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s08-bt10" data-beat="S08-b11" data-start="28.2833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s08-bt11" data-beat="S08-b12" data-start="30.2833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s08-bt12" data-beat="S08-b13" data-start="35.25" data-duration="0.5"></i>
+    <i class="clip beat" id="s08-bt13" data-beat="S08-b14" data-start="39.4166666666" data-duration="0.5"></i>
+    <i class="clip beat" id="s08-bt14" data-beat="S08-b15" data-start="42.7833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s08-bt15" data-beat="S08-b16" data-start="44.1166666666" data-duration="0.5"></i>
+    <i class="clip beat" id="s08-bt16" data-beat="S08-b17" data-start="46.05" data-duration="0.5"></i>
+    <i class="clip beat" id="s08-bt17" data-beat="S08-b18" data-start="47.65" data-duration="0.5"></i>
+    <i class="clip beat" id="s08-bt18" data-beat="S08-b19" data-start="49.1833333333" data-duration="0.5"></i>
+    <div class="bb-stage" id="s08-stage" style="background: #FAFAF7">
+      <div class="bb-screen" id="s08-screen"><div class="bb-cam" id="s08-cam" data-layout-allow-overflow></div></div>
+    <div class="bb-brand"><img class="bb-brand-logo" src="assets/bobo/vortexcloud-logo.svg" alt="Vortex by VIVOTEK" width="209.32" height="40"></div>
+      <div class="bb-top" id="s08-top"></div>
+      <div class="bb-hud" id="s08-hud"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = Bobo.scene("s08", tl, { dur: 1563 });
+      const CUE = {"b01": 28, "b02": 141, "b03": 184, "b04": 266, "b05": 321, "b06": 379, "b07": 566, "b08": 609, "b09": 693, "b10": 751, "b11": 856, "b12": 916, "b13": 1065, "b14": 1190, "b15": 1291, "b16": 1331, "b17": 1389, "b18": 1437, "b19": 1483};
+      const F = {"outD1": 12, "retD1": 14, "popDB": 6, "popST": 10, "feIn": 14, "demo": 30, "boardIn": 18, "settle": 44, "dialIn": 28, "slow": 74, "dialOff": 104, "cardPop": 127, "cardFly0": 131, "cardPark": 141, "cardTag": 158, "s1": 184, "tap": 228, "spin0": 232, "push0": 232, "wrap0": 252, "wrapMid": 259, "wrap1": 266, "req": 302, "lead0": 312, "ride0": 321, "ride1": 372, "pan0": 326, "pan1": 374, "s2": 379, "atBE": 424, "card2": 465, "r1": 484, "t1": 499, "r2": 511, "t2": 542, "cardOut": 554, "s3": 566, "cam3a": 548, "cam3b": 590, "q0": 609, "q1": 631, "qSwap": 645, "back0": 660, "back1": 686, "s9": 693, "sum": 715, "s4": 751, "fOut": 770, "ride4a": 770, "ride4b": 806, "cam4a": 760, "cam4b": 812, "open": 818, "rowEnd": 854, "stamp": 880, "close": 908, "whip0": 890, "whip1": 918, "s5": 916, "rideBk0": 905, "rideBk1": 945, "placard": 991, "home0": 1000, "home1": 1052, "cam6a": 1040, "cam6b": 1068, "s6": 1065, "slide0": 1098, "slide1": 1122, "ok": 1144, "ok2": 1152, "ok3": 1159, "ok4": 1161, "rp": 1190, "pull0": 1166, "hop0": 1170, "hop1": 1186, "three": 1280, "after0": 1284, "dialOut": 1294, "idle": 1323, "s15": 1291, "photo": 1303, "menu": 1299, "s16": 1331, "s17": 1389, "s18": 1437, "take": 1464, "s19": 1483, "sigh": 1497, "beEnd": 1507, "cardAway": 202, "legA": 1234, "legB": 1261, "fire": [1198, 1204, 1216, 1227, 1268, 1280], "count": [1205, 1220, 1235, 1250, 1265, 1280], "zero": [1180, 1182, 1184, 1186]};
+      const P = {"WIDE": {"cx": 1168, "cy": 745, "z": 0.82}, "dan": [670, 1018], "danR": [670, 1178], "danBE": 1150, "danDB": 1560, "h": 180, "sO": {"dan": 150, "be": 630, "db": 1040, "lead": 150, "out0": 830, "far": 1380, "L": 1430}, "sR": 543.6924322987707, "rule": {"x": 1350, "y": 735, "w": 480, "h": 236}, "panel": {"x": 1650, "y": 625, "w": 600, "h": 350}, "dbTitle": [-282, -485], "dbTitleK": 0.6875, "formula": [1150, 690], "cardFrom": [-1300, -440], "placardDy": -214, "slideX": -400, "phoneEdge": 577, "steps": [[790, 1030], [990, 1030], [1440, 1030], [1810, 1030], [1015, 1165], [790, 1190]]};
+      const CAMS = [["cut", 0, {"cx": 782, "cy": 750, "z": 1.08}], ["move", 0, 44, {"cx": 1168, "cy": 745, "z": 0.82}, "out3"], ["move", 246, 266, {"cx": 668, "cy": 830, "z": 1.2}], ["move", 338, 356, {"cx": 1730, "cy": 885, "z": 1.09}, "inOut2", true], ["move", 802, 812, {"cx": 1860, "cy": 872.5, "z": 1.9}, "out3"], ["move", 900, 912, {"cx": 780, "cy": 960, "z": 1.0}, "inOut2", true], ["move", 1050, 1066, {"cx": 735, "cy": 705, "z": 0.95}], ["move", 1172, 1190, {"cx": 1168, "cy": 745, "z": 0.82}], ["punch", 1280, 1.03, 4], ["move", 1282, 1291, {"cx": 735, "cy": 705, "z": 0.95}, "out3"], ["move", 1423, 1437, {"cx": 1168, "cy": 745, "z": 0.82}]];
+      const SHOP = "Vortex \u8336\u92ea";
+      const LEDGER = "<div style=\"position:absolute;left:0;top:0;width:1192px;height:692px;transform:scale(0.5);transform-origin:0 0\"><svg width=\"1192\" height=\"692\" viewBox=\"0 0 1192 692\" style=\"position:absolute;left:0;top:0\"><g stroke=\"#111827\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"2\" y=\"2\" width=\"1188\" height=\"688\" rx=\"16\" fill=\"#FFFFFF\"/><rect x=\"0\" y=\"0\" width=\"1192\" height=\"58\" rx=\"14\" fill=\"#111827\" stroke=\"none\"/><rect x=\"60\" y=\"20\" width=\"44\" height=\"18\" rx=\"9\" fill=\"#FAFAF7\" stroke=\"none\"/><rect x=\"180\" y=\"20\" width=\"44\" height=\"18\" rx=\"9\" fill=\"#FAFAF7\" stroke=\"none\"/><rect x=\"300\" y=\"20\" width=\"44\" height=\"18\" rx=\"9\" fill=\"#FAFAF7\" stroke=\"none\"/><rect x=\"420\" y=\"20\" width=\"44\" height=\"18\" rx=\"9\" fill=\"#FAFAF7\" stroke=\"none\"/><rect x=\"540\" y=\"20\" width=\"44\" height=\"18\" rx=\"9\" fill=\"#FAFAF7\" stroke=\"none\"/><rect x=\"660\" y=\"20\" width=\"44\" height=\"18\" rx=\"9\" fill=\"#FAFAF7\" stroke=\"none\"/><rect x=\"780\" y=\"20\" width=\"44\" height=\"18\" rx=\"9\" fill=\"#FAFAF7\" stroke=\"none\"/><rect x=\"900\" y=\"20\" width=\"44\" height=\"18\" rx=\"9\" fill=\"#FAFAF7\" stroke=\"none\"/><rect x=\"1020\" y=\"20\" width=\"44\" height=\"18\" rx=\"9\" fill=\"#FAFAF7\" stroke=\"none\"/><rect x=\"1140\" y=\"20\" width=\"44\" height=\"18\" rx=\"9\" fill=\"#FAFAF7\" stroke=\"none\"/><path d=\"M40 80 V688\" stroke=\"#C9A27E\" stroke-width=\"4\" fill=\"none\"/><path d=\"M30 560 H1162\" stroke=\"#E5E7EB\" stroke-width=\"3\" fill=\"none\"/><path d=\"M30 604 H1162\" stroke=\"#E5E7EB\" stroke-width=\"3\" fill=\"none\"/><path d=\"M30 648 H1162\" stroke=\"#E5E7EB\" stroke-width=\"3\" fill=\"none\"/><rect x=\"30\" y=\"80\" width=\"1132\" height=\"66\" fill=\"#C9A27E\"/><path d=\"M250 146 V434\" stroke=\"#E5E7EB\" stroke-width=\"3\" fill=\"none\"/><path d=\"M520 146 V434\" stroke=\"#E5E7EB\" stroke-width=\"3\" fill=\"none\"/><path d=\"M860 146 V434\" stroke=\"#E5E7EB\" stroke-width=\"3\" fill=\"none\"/><path d=\"M30 178 H1162\" stroke=\"#E5E7EB\" stroke-width=\"3\" fill=\"none\"/><path d=\"M92 162.0 H164\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M272 162.0 H425\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M542 162.0 H721\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M882 162.0 H1026\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M30 210 H1162\" stroke=\"#E5E7EB\" stroke-width=\"3\" fill=\"none\"/><path d=\"M92 194.0 H184\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M272 194.0 H413\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M542 194.0 H748\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M882 194.0 H991\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M30 242 H1162\" stroke=\"#E5E7EB\" stroke-width=\"3\" fill=\"none\"/><path d=\"M92 226.0 H181\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M272 226.0 H451\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M542 226.0 H798\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M882 226.0 H998\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M30 274 H1162\" stroke=\"#E5E7EB\" stroke-width=\"3\" fill=\"none\"/><path d=\"M92 258.0 H192\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M272 258.0 H454\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M542 258.0 H696\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M882 258.0 H1062\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M30 306 H1162\" stroke=\"#E5E7EB\" stroke-width=\"3\" fill=\"none\"/><path d=\"M92 290.0 H151\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M272 290.0 H382\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M542 290.0 H724\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M882 290.0 H1034\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M30 338 H1162\" stroke=\"#E5E7EB\" stroke-width=\"3\" fill=\"none\"/><path d=\"M92 322.0 H188\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M272 322.0 H413\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M542 322.0 H767\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M882 322.0 H978\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M30 370 H1162\" stroke=\"#E5E7EB\" stroke-width=\"3\" fill=\"none\"/><path d=\"M92 354.0 H166\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M272 354.0 H419\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M542 354.0 H683\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M882 354.0 H1002\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M30 402 H1162\" stroke=\"#E5E7EB\" stroke-width=\"3\" fill=\"none\"/><path d=\"M92 386.0 H208\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M272 386.0 H376\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M542 386.0 H767\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M882 386.0 H1016\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M30 434 H1162\" stroke=\"#E5E7EB\" stroke-width=\"3\" fill=\"none\"/><path d=\"M92 418.0 H164\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M272 418.0 H463\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M542 418.0 H796\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M882 418.0 H974\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M1150 58 V330 L1136 314 L1122 330 V58\" fill=\"#7FB77E\"/></g></svg><div style=\"position:absolute;white-space:nowrap;line-height:1;color:#111827;font-weight:900;left:92px;top:86.0px;font-size:54px\">\u8ab0</div><div style=\"position:absolute;white-space:nowrap;line-height:1;color:#111827;font-weight:900;left:272px;top:86.0px;font-size:54px\">\u9580\u5e02</div><div style=\"position:absolute;white-space:nowrap;line-height:1;color:#111827;font-weight:900;left:542px;top:86.0px;font-size:54px\">\u54c1\u9805</div><div style=\"position:absolute;white-space:nowrap;line-height:1;color:#111827;font-weight:900;left:882px;top:86.0px;font-size:54px\">\u91d1\u984d</div><div id=\"s08-lg-me\" style=\"position:absolute;left:30px;top:434px;width:1132px;height:78px;border:4px solid #111827;border-radius:10px;background:#FFFFFF;overflow:hidden\"><i style=\"position:absolute;left:0;top:0;width:16px;height:100%;background:#FF6B3D\"></i><div id=\"s08-lg-c0\" style=\"position:absolute;white-space:nowrap;line-height:1;color:#111827;font-weight:900;font-weight:700;left:62px;top:9.0px;font-size:54px\">\u5c0f\u5b89</div><div id=\"s08-lg-c1\" style=\"position:absolute;white-space:nowrap;line-height:1;color:#111827;font-weight:900;font-weight:700;left:242px;top:9.0px;font-size:54px\">\u4fe1\u7fa9\u5e97</div><div id=\"s08-lg-c2\" style=\"position:absolute;white-space:nowrap;line-height:1;color:#111827;font-weight:900;font-weight:700;left:512px;top:9.0px;font-size:54px\">\u73cd\u73e0\u5976\u8336</div><div id=\"s08-lg-c3\" style=\"position:absolute;white-space:nowrap;line-height:1;color:#111827;font-weight:900;font-weight:700;left:852px;top:9.0px;font-size:54px\">$55</div></div></div>";
+
+      // ---- frame 0 is a hard cut into the map already assembling; the camera settles back to the whole map
+      const M = S.cMap({assemble: true, tagA12: true, orderNo: "訂單編號 A0421"});
+      const OUT = M.OUT, RET = M.RET, BLUE = M.BLUE, ph = M.ph, be = M.be, db = M.db, sto = M.sto, st = M.steps;
+      const D = S.dan({x: P.dan[0], y: P.dan[1], h: P.h, pose: "curious", seed: 8});
+      S.cCams(CAMS);
+      M.OUTD.draw(0, F.outD1, {s0: P.sO.out0}); M.RETD.draw(0, F.retD1, {s0: 200});
+      be.show(0); db.pop(F.popDB); sto.pop(F.popST);
+      M.feNode.in(F.feIn - 8, "pop"); M.fe.in(F.feIn, "flip"); S.demo().in(F.demo, "flip"); M.board.in(F.boardIn, "top", {dist: 900});
+      D.look(0, 8, -2, 6).look(F.popDB, 6, 0, 6);
+      const bePose = S.cPose(be.pic, {keys: [[F.s18 + 9, {sy: 1.12, sx: 0.97, r: -5}, {dur: 9, ease: "out2"}], [F.s18 + 22, {sy: 1.12, sx: 0.97, r: 4}, {dur: 11}],
+        [F.take + 12, {sy: 1.1, r: -4}, {dur: 8}], [F.s19 + 6, {sy: 1.12, r: 0}, {dur: 7}], [F.sigh + 4, {sy: 1.16, sx: 0.96, r: 0}, {dur: 8}],
+        [F.beEnd + 2, {sy: 0.84, sx: 1.08, r: 0}, {dur: 12, ease: "out2"}], [F.beEnd + 20, {sy: 0.93, sx: 1.04, r: 6, y: 6}, {dur: 16}]],
+        jig: [[F.card2, F.t2 + 6, 1.6, 3.2], [F.s9, F.sum + 8, 2.2, 3.6], [F.fire[1] - 3, F.fire[1] + 9, 3, 4.5], [F.legB - 2, F.legB + 8, 2.4, 4.5]], breathe: {f0: F.beEnd + 20, amp: 0.016, period: 54}});
+
+      // b01 slow motion on: the dial lands, its pointer turns from 1× to 慢動作 on 慢; 小單 waits at the phone
+      const dial = S.cDial({x: window.BoboC_G.dial.x, y: window.BoboC_G.dial.y}).in(F.dialIn, "top", {dist: 700});
+      dial.turn(F.slow, "slow", 12).out(F.dialOff, "top", {dist: 700});   // retired after its beat
+      D.look(F.dialIn, 6, -4, 6).pose(F.slow, "waiting").look(F.slow + 2, 0, 0, 6);
+
+      // b02 先不管付款: the payment card is flicked to the wide frame's corner and gets the tag 下一集
+      S.init(M.card.el, {x: P.cardFrom[0], y: P.cardFrom[1], rotation: 0});
+      M.card.in(F.cardPop, "pop");
+      S.tween(M.card.el, F.cardFly0, F.cardPark, {x: P.cardFrom[0], y: P.cardFrom[1], rotation: 0}, {x: 0, y: 0, rotation: -14}, "power3.inOut");
+      M.cardTag.in(F.cardTag, "swing", {from: 55});
+      D.look(F.cardPop - 4, 8, -6, 5).look(F.cardFly0 + 2, 9, 2, 6).look(F.cardTag + 6, 0, 0, 6);
+
+      // b03 ① lands at the phone; 送出 is pressed and the button keeps spinning while the order is away
+      st[0].drop(F.s1);
+      const bp = ph.pt("menu.button");
+      S.finger({scale: 1.0, z: 9}).tap(F.tap, {x: bp.x + 80, y: bp.y + 24});
+      ph.press(F.tap, {page: "menu"}).spin(F.spin0, F.ok, "menu");
+      D.look(F.s1 - 2, 7, 0, 5).pose(F.tap - 8, "neutral").look(F.tap - 8, -8, 2, 5);
+
+      // b04 push toward the phone; 小單 hops and lands wrapped as the parcel 請求 (a bounce on 請求)
+      D.hop(F.wrap0, F.wrap1, {x: P.dan[0], y: P.dan[1]}, {peak: 90}).pose(F.wrapMid, "wrapped").look(F.wrapMid, 0, 0, 3);
+      D.hop(F.req - 7, F.req + 3, {x: P.dan[0], y: P.dan[1]}, {peak: 34});
+
+      // b05 小單 rides the network to 後端, laying the order line; the camera pans a beat behind
+      OUT.draw(F.lead0, F.ride0, {s0: 0, s1: P.sO.dan, ease: "inOut2"});
+      D.ride(F.ride0, F.ride1, OUT, P.sO.dan, P.sO.be, {lay: true});
+
+      // b06 ② at 後端: the parcel opens, 後端 lights, the rule card checks 你是誰 and 門市營業中
+      st[1].drop(F.s2);
+      D.hop(F.atBE - 14, F.atBE, {x: P.danBE, y: P.dan[1]}, {peak: 70}).pose(F.atBE - 7, "curious").look(F.atBE, 7, -6, 6);
+      be.light(F.atBE);
+      const rc = S.cRuleCard({x: P.rule.x, y: P.rule.y, w: P.rule.w, h: P.rule.h, rows: ["你是誰", "門市營業中"], size: 56, rowH: 96});
+      rc.in(F.card2, "flip").row(0, F.r1, F.t1).row(1, F.r2, F.t2).out(F.cardOut, "flip");
+      D.hop(F.t1 - 8, F.t1, {x: P.danBE, y: P.dan[1]}, {peak: 30}).hop(F.t2 - 8, F.t2, {x: P.danBE, y: P.dan[1]}, {peak: 30}).pose(F.t2, "happy");
+
+      // b07 ③ between 後端 and 資料庫; the camera opens to hold both stations
+      st[2].drop(F.s3);
+      D.pose(F.s3, "curious").look(F.q0, 8, -2, 6);
+
+      // b08 the price query rides to 資料庫 (laying that stretch) and $55 comes back
+      const qh = S.cHolder({z: 11});
+      const tag = Bobo.mk("div", "bb-abs", qh, {left: "-58px", top: "-58px", width: "116px", height: "116px"});
+      Bobo.svgBox(tag, Bobo.glyphSvg("pricetag"), "-32 -32 64 64", 116, 116, 0, 0);
+      const c55 = S.chip({text: "$55", kind: "outline", size: 60, parent: qh, anchor: "center"});
+      S.cTrack(qh, [{f0: F.q0, f1: F.q1, line: OUT, s0: P.sO.be, s1: P.sO.far - 40}, {f0: F.back0, f1: F.back1, line: OUT, s0: P.sO.far - 40, s1: P.sO.be + 40}], {dy: -84});
+      Bobo.arrive(S, tag, F.q0, "pop"); Bobo.leave(S, tag, F.qSwap - 1, "flip", {dur: 4});
+      c55.in(F.qSwap + 1, "pop").out(F.s9 - 2, "cut");
+      OUT.draw(F.q0, F.q1 + 2, {s0: P.sO.be, s1: P.sO.L});
+      db.light(F.q1 + 2);
+      S.init(db.pic, {transformOrigin: "50% 100%"});
+      S.tween(db.pic, F.q1 + 2, F.q1 + 6, {scale: 1}, {scale: 1.06}, "power2.out"); S.tween(db.pic, F.q1 + 6, F.q1 + 14, {scale: 1.06}, {scale: 1}, "back.out(2)");
+
+      // b09 後端 does its own sum: $55 × 1 = $55 (the bar shakes while it works)
+      const sum = S.chip({text: "$55 × 1 = $55", kind: "ink", size: 58, x: P.formula[0], y: P.formula[1], anchor: "center", z: 11});
+      sum.in(F.s9, "flip").out(F.fOut, "flip");
+      D.look(F.s9, 0, -8, 6).pose(F.sum, "happy");
+
+      // b10 ④ at 資料庫: 小單 rides there, the camera follows in and the ledger opens; a new row is written
+      st[3].drop(F.s4);
+      D.pose(F.ride4a - 4, "neutral").ride(F.ride4a, F.ride4b, OUT, P.sO.be, P.sO.db);
+      S.set(db.el, F.open - 30, {zIndex: 20}); S.set(db.el, F.close + 10, {zIndex: 5});
+      // 資料庫's own sign rises onto the opened page as its title (as 前端 rose over the counter in S03), and goes back on close
+      const dbPost = db.el.querySelector(".bb-post");
+      S.set(db.plateBox, F.open - 30, {zIndex: 9}); S.set(dbPost, F.open - 30, {opacity: 0});
+      S.init(db.plateBox, {transformOrigin: "0px 0px"});
+      S.tween(db.plateBox, F.open - 30, F.open - 14, {x: 0, y: 0, scale: 1}, {x: P.dbTitle[0], y: P.dbTitle[1], scale: P.dbTitleK}, "power2.inOut");   // up first, then the page opens under it
+      S.tween(db.plateBox, F.close, F.close + 9, {x: P.dbTitle[0], y: P.dbTitle[1], scale: P.dbTitleK}, {x: 0, y: 0, scale: 1}, "power2.inOut");  // home only after the page has closed
+      S.set(dbPost, F.close + 9, {opacity: 1}); S.set(db.plateBox, F.close + 10, {zIndex: 0});
+      const pan = db.open(F.open, {x: P.panel.x, y: P.panel.y, w: P.panel.w, h: P.panel.h, html: LEDGER});
+      const $ = (id) => document.getElementById(id);
+      // the new row is the real row: 小安 · 信義店 · 珍珠奶茶 · $55, written cell by cell until 寫進去
+      Bobo.arrive(S, $("s08-lg-me"), F.open + 4, "mask", {dur: 6});
+      [0, 1, 2, 3].forEach((i) => Bobo.arrive(S, $("s08-lg-c" + i), F.open + 12 + 9 * i, "mask", {dur: 7}));
+      D.pose(F.open - 2, "curious").look(F.open - 2, 6, -8, 6);
+
+      // b11 寫進去了，才算數: 已寫入 is stamped on the row — a zero-frame hit on 才算數 with a small shake
+      const stp = S.stamp({text: "已寫入", x: 430, y: 303, size: 44, color: "ink", rot: -4, parent: pan.inner});  // on the empty page under the new row
+      stp.el.style.background = "#FFFFFF";
+      stp.hit(F.stamp);
+      D.pose(F.stamp, "alarmed").hop(F.stamp, F.stamp + 10, {x: P.danDB, y: P.dan[1]}, {peak: 46}).pose(F.stamp + 14, "happy");
+      pan.close(F.close);
+
+      // b12 ⑤: the camera swings back to 後端 and the return track; 小單 comes back, gets the reply and rides home
+      M.RETP.draw(F.s5 - 6, F.s5 + 4);   // 第五步: the reply route appears from 後端 toward the phone; ⑤ lands on it
+      st[4].in(F.s5, "flip");   // flips in on its line (a drop would pass over ②)
+      D.pose(F.rideBk0 - 2, "neutral").ride(F.rideBk0, F.rideBk1, OUT, P.sO.db, P.sO.be);
+      const pl = S.cPlacard({lines: ["訂單編號", "A0421"], size: 50, stick: 34});
+      S.cOnDan(pl.el, D, {dy: P.placardDy});
+      S.init([pl.box, pl.stick], {opacity: 0});
+      S.set(pl.stick, F.placard - 6, {opacity: 1}); Bobo.arrive(S, pl.box, F.placard, "flipUp");
+      D.pose(F.placard, "happy").ride(F.home0, F.home1, RET, 0, P.sR, {lay: true});
+      RET.draw(F.home1, F.home1 + 6, {s0: P.sR, s1: RET.L, ease: "out2"});
+
+      // b13 ⑥ at the phone: the placard goes into the phone; 訂單成立 on the screen and on the board
+      st[5].in(F.s6, "flip");   // flips in on its line (a drop would cross ①, directly above)
+      D.look(F.slide0 - 4, -8, 0, 6);
+      S.set(pl.el, F.slide0 - 2, {clipPath: "inset(-600px -600px -600px " + (P.phoneEdge - P.dan[0]) + "px)"});
+      S.set(pl.stick, F.slide0, {opacity: 0});
+      S.tween(pl.box, F.slide0, F.slide1, {x: 0}, {x: P.slideX}, "power3.in"); S.set(pl.el, F.slide1 + 1, {opacity: 0});
+      ph.show("confirm", F.ok, "cut");
+      M.board.flip(F.ok, ["訂單成立"], {hl: [[0, 0], [0, 1], [0, 2], [0, 3]], at: [F.ok, F.ok2, F.ok3, F.ok4]});
+      D.hop(F.ok - 8, F.ok + 2, {x: P.danR[0], y: P.danR[1]}, {peak: 60}).look(F.ok, 0, 0, 5);
+
+      // b14 the replay at real speed, the peak: the dial snaps to 1×, the board counts 0.0 → 3.0 秒,
+      //     小單 runs the whole loop and ① … ⑥ fire as it passes; the phone goes 送出 → 訂單成立 again
+      dial.in(F.rp - 7, "top", {dist: 700}); dial.turn(F.rp, "real", 6, "back");   // back for the snap to 1×
+      D.hop(F.hop0, F.hop1, {x: P.dan[0], y: P.dan[1]}, {peak: 100});
+      D.ride(F.rp, F.legA, OUT, P.sO.dan, P.sO.far).ride(F.legA, F.legB, OUT, P.sO.far, P.sO.be).ride(F.legB, F.three, RET, 0, P.sR);
+      M.board.flip(F.zero[0], ["0.0 秒"], {at: F.zero});
+      M.board.flip(F.three, ["3.0 秒"], {hl: "all", stagger: 0});   // under the counter; shows when the counter leaves
+      S.cCounter(M.board, {f0: F.rp, f1: F.idle - 7, steps: F.count, three: F.three});
+      F.fire.forEach((f, i) => { st[i].pulse(f, {s: 1.4}); S.ring({x: P.steps[i][0], y: P.steps[i][1], r0: 50, r1: 170, w: 12, z: 9}).spread(f); });
+      ph.show("menu", F.rp - 2, "cut").press(F.fire[0], {page: "menu", ring: false}).spin(F.fire[0] + 2, F.three, "menu");
+      ph.show("confirm", F.three, "cut");
+      S.tween(db.pic, F.fire[3] - 3, F.fire[3], {scale: 1}, {scale: 1.07}, "power2.out"); S.tween(db.pic, F.fire[3], F.fire[3] + 8, {scale: 1.07}, {scale: 1}, "back.out(2)");
+      D.pose(F.three, "happy").hop(F.three + 1, F.three + 11, {x: P.danR[0], y: P.danR[1]}, {peak: 70});
+
+      // b15 飲料的照片呢: the board rests, the dial leaves, the phone slides back to its menu; a photo pulses
+      dial.out(F.dialOut, "maskUp");
+      M.board.flip(F.idle, [SHOP]);
+      D.hop(F.after0, F.after0 + 14, {x: P.dan[0], y: P.dan[1]}, {peak: 90}).pose(F.after0 + 14, "curious").look(F.s15 - 4, -8, -4, 6);
+      ph.show("menu", F.menu, "slide");
+      [F.photo, F.photo + 12].forEach((f) => { const t = ph.part("menu.photo0"); S.tween(t, f - 5, f, {scale: 1}, {scale: 1.08}, "power2.out"); S.tween(t, f, f + 10, {scale: 1.08}, {scale: 1}, "back.out(2)"); });
+
+      // b16–b18 the photo's own path in blue: it starts from the phone, the phone holds A-12 from 後端,
+      //          then it runs straight to 儲存空間 over 後端's head and the photo comes back
+      BLUE.draw(F.s16, F.s16 + 24, {s0: 0, s1: 300});
+      D.look(F.s16, 8, -8, 6).look(F.s17 - 2, -6, -6, 6);
+      M.tagA12.in(F.s17, "swing", {from: 60});
+      BLUE.draw(F.s18, F.s18 + 25, {s0: 300, s1: BLUE.L});
+      D.look(F.s18 + 2, 9, -6, 6);
+      sto.light(F.s18 + 25);
+      S.init(sto.pic, {transformOrigin: "50% 100%"});
+      S.tween(sto.pic, F.take - 4, F.take, {scale: 1}, {scale: 1.06}, "power2.out"); S.tween(sto.pic, F.take, F.take + 8, {scale: 1.06}, {scale: 1}, "back.out(2)");
+      const phh = S.cHolder({z: 11});
+      const pg = Bobo.mk("div", "bb-abs", phh, {left: "-54px", top: "-54px", width: "108px", height: "108px"});
+      Bobo.svgBox(pg, Bobo.glyphSvg("photo"), "-32 -32 64 64", 108, 108, 0, 0);
+      S.cTrack(phh, [{f0: F.take + 2, f1: F.s19 + 1, line: BLUE, s0: BLUE.L - 30, s1: 70}], {dy: 6});
+      Bobo.arrive(S, pg, F.take, "oversize"); Bobo.leave(S, pg, F.s19 + 2, "cut");
+      S.tween(ph.part("menu.photo0"), F.s19 + 2, F.s19 + 12, {scale: 1.1}, {scale: 1}, "back.out(2)");
+
+      // b19 不用再麻煩後端: back on the whole map with both paths; 後端 stays idle and lets out a long breath
+      S.set(be.node, F.beEnd - 3, {attr: {fill: "#FFFFFF"}});
+      D.look(F.sigh, 8, -2, 8).pose(F.beEnd + 4, "happy");
+      // b03: the payment card and its tag are put away together, off the bottom (set aside for the next episode)
+      M.card.to(F.cardAway - 9, F.cardAway, {y: 320}, "power3.in"); M.cardTag.to(F.cardAway - 9, F.cardAway, {y: 320}, "power3.in");
+      S.set([M.card.el, M.cardTag.el], F.cardAway, {opacity: 0});
+      S.finish();
+      window.__timelines["s08"] = tl;
+    })();
+  </script>
+</template>

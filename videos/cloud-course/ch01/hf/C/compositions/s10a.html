@@ -1,0 +1,82 @@
+<template>
+  <style>
+@font-face { font-family: "NotoTC"; font-weight: 500; src: url("assets/fonts/NotoTC-Medium.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 700; src: url("assets/fonts/NotoTC-Bold.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 900; src: url("assets/fonts/NotoTC-Black.otf") format("opentype"); }
+#root { position: absolute; inset: 0; overflow: hidden; background: #FAFAF7; font-family: "NotoTC", sans-serif; color: #111827;
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+
+  </style>
+  <div id="root" data-composition-id="s10a" data-width="1920" data-height="1080">
+    <i class="clip beat" id="s10a-bt00" data-beat="S10-b01" data-start="0" data-duration="0.5"></i>
+    <i class="clip beat" id="s10a-bt01" data-beat="S10-b02" data-start="1.65" data-duration="0.5"></i>
+    <i class="clip beat" id="s10a-bt02" data-beat="S10-b03" data-start="9.65" data-duration="0.5"></i>
+    <i class="clip beat" id="s10a-bt03" data-beat="S10-b04" data-start="15.9833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s10a-bt04" data-beat="S10-b05" data-start="22.6166666666" data-duration="0.5"></i>
+    <i class="clip beat" id="s10a-bt05" data-beat="S10-b06" data-start="23.9833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s10a-bt06" data-beat="S10-b07" data-start="26.1166666666" data-duration="0.5"></i>
+    <div class="bb-stage" id="s10a-stage" style="background: #FAFAF7">
+      <div class="bb-screen" id="s10a-screen"><div class="bb-cam" id="s10a-cam" data-layout-allow-overflow></div></div>
+    <div class="bb-brand"><img class="bb-brand-logo" src="assets/bobo/vortexcloud-logo.svg" alt="Vortex by VIVOTEK" width="209.32" height="40"></div>
+      <div class="bb-top" id="s10a-top"></div>
+      <div class="bb-hud" id="s10a-hud"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = Bobo.scene("s10a", tl, { dur: 916 });
+      const CUE = {"b01": 2, "b02": 57, "b03": 297, "b04": 487, "b05": 686, "b06": 727, "b07": 791, "b08": 916, "b09": 981, "b10": 1039};
+      const F = {"head": 8, "ep": 12, "mline0": 86, "mline1": 139, "four": [141, 146, 151, 156], "recap": 631, "fe": 182, "be": 204, "db": 225, "st": 252, "stOff": 285, "fe2": 333, "fe2Off": 369, "far": 408, "farOff": 469, "box": 516, "boxOff": 552, "mach": 564, "machOff": 616, "dIn": 689, "dAt": 721, "q1": 774, "q2": 828, "but": 859, "shop": 880};
+
+      // The ink field is already in from S09's last frames; the header reveals on 「最後帶走三句話」.
+      const tk = S.takeawayCard({ep: "第 1 集", margin: 96, g: 66, rows: ["四種角色：前端、後端、資料庫、儲存空間", "前端在你手上，其他都在遠端機房", "方塊是分工，不等於機器數量"]});
+      S.init(tk.el, {opacity: 1});
+      S.cSpread(tk, 918);  // the three rows run to 85 % of the frame height
+      const ep = tk.el.querySelector(".cd-ep"), hd = tk.el.querySelector(".cd-line");
+      Bobo.arrive(S, hd, F.head, "mask", {dur: F.head});
+      Bobo.arrive(S, ep, F.ep, "flip");
+
+      // b02 第一: row 1 flips in; the four places pop as they are named, the map's corner echo (top right),
+      //     and each name's tiles turn yellow while it is spoken
+      tk.row(0, CUE.b02);
+      const mk = S.cMarks({parent: tk.el, y: 250, x0: 780, xs: [880, 1150, 1430, 1720], kinds: ["counter", "bar", "ledger", "stock"],
+        names: ["前端", "後端", "資料庫", "儲存空間"], w: 184, sign: 54});
+      mk.line(F.mline0, F.mline1);                       // 一個雲端產品大致有… the short line draws
+      F.four.forEach((f, i) => mk.pop(i, f));            // 四種角色: four places pop, one per character
+      const NAMES = [F.fe, F.be, F.db, F.st];             // each lights and flips down its name plate as it is spoken
+      NAMES.forEach((f, i) => { mk.light(i, f, i < 3 ? NAMES[i + 1] : F.stOff); mk.name(i, f + 4); });
+      S.cHi(tk, 0, 5, 6, F.fe, F.be); S.cHi(tk, 0, 8, 9, F.be, F.db); S.cHi(tk, 0, 11, 13, F.db, F.st); S.cHi(tk, 0, 15, 18, F.st, F.stOff);
+
+      // b03 第二 / b04 第三: rows 2 and 3, the spoken words lit in turn
+      tk.row(1, CUE.b03); S.cHi(tk, 1, 0, 5, F.fe2, F.fe2Off); S.cHi(tk, 1, 11, 14, F.far, F.farOff);
+      mk.light(0, F.fe2, F.fe2Off); [1, 2, 3].forEach((i) => mk.light(i, F.far + 2 * (i - 1), F.farOff));  // 前端 in your hand · the rest far away
+      tk.row(2, CUE.b04); S.cHi(tk, 2, 0, 4, F.box, F.boxOff); S.cHi(tk, 2, 6, 12, F.mach, F.machOff);
+      // 方塊是分工: two role blocks (後端, 資料庫) stacked on one server rack, drawn as in group B's final comparison
+      const sk = S.cStack({parent: tk.el, x: 1340, y: 704, w: 120, kinds: ["ledger", "bar"]});
+      Bobo.arrive(S, sk.rack, CUE.b04 + 20, "maskUp", {dur: 10});
+      Bobo.arrive(S, sk.pics[1], CUE.b04 + 28, "maskUp", {dur: 8}); Bobo.arrive(S, sk.pics[0], CUE.b04 + 34, "maskUp", {dur: 8});
+      sk.pics.forEach((d) => { S.set(d, F.box, {borderColor: Bobo.C.order}); S.set(d, F.boxOff, {borderColor: Bobo.C.ink}); });   // 方塊 lights the two blocks
+      S.set(sk.top, F.mach, {attr: {fill: Bobo.C.order}}); S.set(sk.top, F.machOff, {attr: {fill: Bobo.C.ink}});                // 機器 lights the one machine
+      S.tween(sk.wrap, F.mach, F.mach + 8, {y: 0}, {y: -10}, "back.out(2)"); S.tween(sk.wrap, F.machOff, F.machOff + 6, {y: -10}, {y: 0}, "power2.inOut");
+      [0, 1, 2, 3].forEach((i) => mk.light(i, F.recap + 5 * i, F.recap + 30));  // 下次跟研發討論: the path lights once, left to right
+
+      // b05 問研發的一句話 turns in over the takeaways; 小單 runs in laying the order line and stops, curious
+      Bobo.leave(S, ep, CUE.b05 - 13, "flip", {dur: 5}); Bobo.leave(S, hd, CUE.b05 - 13, "maskUp", {dur: 6});
+      const q = S.questionCard({ep: "第 1 集", lines: ["這個操作會經過哪幾段？", "資料最後存在哪裡？"], line: {auto: false}, under: false, z: 45, caretHold: 24}).in(CUE.b05, "turn");
+      S.set(tk.el, CUE.b05 + 1, {opacity: 0});
+      const D = S.dan({x: -90, y: q.pt.y, h: 214, hidden: true, seed: 12});
+      S.hud.appendChild(D.el); D.el.style.zIndex = "50";
+      D.show(F.dIn).walk(F.dIn, F.dAt, {x: q.pt.x, y: q.pt.y});
+      S.cLay(q.line, D, F.dAt, F.dAt + 10, {from: F.dIn});
+      D.pose(F.dAt, "curious").look(F.dAt + 2, -9, -7, 6);
+
+      // b06 / b07 the two questions type on as they are spoken; 小單 reads along
+      q.type(0, CUE.b06, F.q1).type(1, CUE.b07, F.q2);
+      D.look(CUE.b07 - 2, -9, -2, 6).pose(F.q2 + 6, "neutral").look(F.q2 + 6, -6, -4, 8);
+      D.pose(F.but, "curious").look(F.but, 9, -1, 6).pose(F.shop + 6, "alarmed");
+      S.finish();
+      window.__timelines["s10a"] = tl;
+    })();
+  </script>
+</template>

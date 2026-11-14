@@ -1,0 +1,38 @@
+<template>
+  <style>
+@font-face { font-family: "NotoTC"; font-weight: 500; src: url("assets/fonts/NotoTC-Medium.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 700; src: url("assets/fonts/NotoTC-Bold.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 900; src: url("assets/fonts/NotoTC-Black.otf") format("opentype"); }
+#root { position: absolute; inset: 0; overflow: hidden; background: #FAFAF7; font-family: "NotoTC", sans-serif; color: #111827;
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+
+  </style>
+  <div id="root" data-composition-id="kit-cards" data-width="1920" data-height="1080">
+    <i class="clip beat" id="kit-cards-bt00" data-beat="kit-cards" data-start="2.4833333333" data-duration="0.5"></i>
+    <div class="bb-stage" id="kit-cards-stage" style="background: #FAFAF7">
+      <div class="bb-screen" id="kit-cards-screen"><div class="bb-cam" id="kit-cards-cam" data-layout-allow-overflow></div></div>
+
+      <div class="bb-top" id="kit-cards-top"></div>
+      <div class="bb-hud" id="kit-cards-hud"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = Bobo.scene("kit-cards", tl, { dur: 90 });
+      const CUE = {};
+      const at = [[38, 24], [980, 24], [38, 550], [980, 550]];
+      const cs = [
+        S.titleCard({ep: "第 1 集", lines: ["一個雲端產品，", "實際由什麼組成？"], course: "雲端產品是怎麼跑起來的", lineY: 450, headY: 128, titleY: 520, size: 168}),
+        S.takeawayCard({ep: "第 1 集", header: "帶走三句話", rows: ["四種角色：前端、後端、資料庫、儲存空間", "前端在你手上，其他都在遠端機房", "方塊是分工，不等於機器數量"]}),
+        S.questionCard({ep: "第 2 集", header: "問研發的一句話", lines: ["哪一段是要等的？", "其中一個慢了，使用者會看到什麼？"], line: {auto: false}, under: false}),
+        S.nextCard({label: "下一集", title: "第 3 集｜Docker 與容器解決什麼問題？", line: {auto: false}, under: false})];
+      cs.forEach((c, i) => { const w = Bobo.mk("div", "bb-abs", S.hud, {width: "1920px", height: "1080px", zIndex: String(40 + i)});
+        w.setAttribute("data-layout-ignore", ""); // a contact sheet of scaled cards (the type floor is judged on the full-size card pages)
+        w.appendChild(c.el); S.init(w, {x: at[i][0], y: at[i][1], scale: 0.47, transformOrigin: "0px 0px"}); });
+      cs[1].row(0, 2).row(1, 2).row(2, 2);
+      S.finish();
+      window.__timelines["kit-cards"] = tl;
+    })();
+  </script>
+</template>

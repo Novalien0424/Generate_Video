@@ -1,0 +1,90 @@
+<template>
+  <style>
+@font-face { font-family: "NotoTC"; font-weight: 500; src: url("assets/fonts/NotoTC-Medium.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 700; src: url("assets/fonts/NotoTC-Bold.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 900; src: url("assets/fonts/NotoTC-Black.otf") format("opentype"); }
+#root { position: absolute; inset: 0; overflow: hidden; background: #FAFAF7; font-family: "NotoTC", sans-serif; color: #111827;
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+
+  </style>
+  <div id="root" data-composition-id="s07b" data-width="1920" data-height="1080">
+    <i class="clip beat" id="s07b-bt03" data-beat="S07-b04" data-start="1.45" data-duration="0.5"></i>
+    <i class="clip beat" id="s07b-bt04" data-beat="S07-b05" data-start="2.9833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s07b-bt05" data-beat="S07-b06" data-start="3.7833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s07b-bt06" data-beat="S07-b07" data-start="5.05" data-duration="0.5"></i>
+    <i class="clip beat" id="s07b-bt07" data-beat="S07-b08" data-start="6.65" data-duration="0.5"></i>
+    <i class="clip beat" id="s07b-bt08" data-beat="S07-b09" data-start="8.1833333333" data-duration="0.5"></i>
+    <div class="bb-stage" id="s07b-stage" style="background: #FAFAF7">
+      <div class="bb-screen" id="s07b-screen"><div class="bb-cam" id="s07b-cam" data-layout-allow-overflow></div></div>
+    <div class="bb-brand"><img class="bb-brand-logo" src="assets/bobo/vortexcloud-logo.svg" alt="Vortex by VIVOTEK" width="209.32" height="40"></div>
+      <div class="bb-top" id="s07b-top"></div>
+      <div class="bb-hud" id="s07b-hud"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = Bobo.scene("s07b", tl, { dur: 304 });
+      const CUE = {"b01": -182, "b02": -105, "b03": -42, "b04": 51, "b05": 97, "b06": 121, "b07": 159, "b08": 207, "b09": 253, "b10": 363, "b11": 558, "b12": 680, "b13": 733, "b14": 805};
+      const W = {"mai": 70, "shop": 37, "er": 150, "bu": 253, "jia": 274};
+
+      S.cam.cut(0, {"cx": 4560, "cy": -1500, "z": 0.85});
+
+      const RK = [3880, 4300, 4720, 5140, 5560], RT = -1440, RW = 280, RH = 440;
+      const mkRack = (x, z) => { const e = Bobo.mk("div", "bb-abs", S.world, {left: Bobo.px(x - RW / 2), top: Bobo.px(RT), width: Bobo.px(RW), height: Bobo.px(RH), zIndex: String(z || 3)}); BK.svg(e, BK.art.rack(RW, RH), "0 0 " + RW + " " + RH, RW, RH, 0, 0); return e; };
+      const floor = S.line({pts: [[2900, -1000 + 7], [6500, -1000 + 7]], color: "ink", w: 14, z: 2}); floor.full(0); // the ground, inside the hall and outside it
+      const leds = () => Array.from(S.world.querySelectorAll(".rk-led"));
+      const blink = (f0, stop) => leds().forEach((c, i) => { const f = f0 + 330, ff = Math.min(f, stop || 1e9), on = Math.sin(ff * 0.21 + i * 1.7) + Math.sin(ff * 0.13 + i * 0.6) > -0.4; c.setAttribute("fill", on ? "#7FB77E" : "#FFFFFF"); });
+      const netW = Bobo.mk("div", "bb-abs", S.world, {left: "2900px", top: "-2300px", width: "3700px", height: "1300px", overflow: "hidden", zIndex: "1"}); // the hall's faint network, down to the floor
+      S.future({x0: 2940, y0: -2260, x1: 6560, y1: -1060, seed: 77, n: 8, parent: Bobo.mk("div", "bb-abs", netW, {left: "-2900px", top: "2300px"})});
+      const mkCard = (parent, kind, name, band, z) => { const c = Bobo.mk("div", "bb-abs", parent, {zIndex: String(z || 6)}); const pic = BK.picCard(S, kind, {x: -150, y: -220, w: 300, h: 220}, c, 1); const pw = Bobo.mk("div", "bb-abs", c, {left: "-150px", top: "18px", zIndex: "2"}); Bobo.plateEl(pw, name, 76, band).style.position = "relative"; return {c, pic, pw}; };
+
+      const wall = S.line({pts: [[3640, -1000], [3640, -1880], [6600, -1880]], color: "ink", w: 14, r: 40, z: 2});
+      const tray = Bobo.mk("div", "bb-abs", S.world, {left: "3660px", top: "-1868px", width: "2920px", height: "90px", zIndex: "3"});
+      BK.svg(tray, '<g stroke="#111827" stroke-width="4" stroke-linecap="round"><rect x="0" y="0" width="2900" height="22" rx="6" fill="#C9A27E"/><path d="M0 32 H2900" fill="none" stroke-width="7"/><path d="M0 44 H2900" fill="none" stroke="#4B5563" stroke-width="7"/><path d="M160 20 V52 M480 20 V52 M800 20 V52 M1120 20 V52 M1440 20 V52 M1760 20 V52 M2080 20 V52 M2400 20 V52 M2720 20 V52" fill="none" stroke-width="5"/></g>', "-10 -10 2920 90", 2920, 90, -10, -10);
+      const ac = Bobo.mk("div", "bb-abs", S.world, {left: Bobo.px(5330), top: "-1830px", width: "210px", height: "116px", zIndex: "4"}); // at the right end, clear of the chore tags
+      BK.svg(ac, BK.art.ac(210, 116), "0 0 210 116", 210, 116, 0, 0);
+      const lab7 = S.label({text: "機房", x: 3700, y: -2066, size: 130, z: 12});
+
+      wall.full(0);
+      RK.slice(0, 4).forEach((x) => mkRack(x));
+      [["bar", "後端", "order"], ["ledger", "資料庫", "order"], ["stock", "儲存空間", "photo"]].forEach((c, i) => { const k = mkCard(S.world, c[0], c[1], c[2], 6); k.c.style.left = Bobo.px([4300, 4720, 5140][i]); k.c.style.top = Bobo.px(-1440); });
+      // ---- b04–b06 不用自己買機器、拉網路、顧冷氣: three chores hang on what they are about; each is struck as it is said
+      const CH = [["買機器", 3880, -1850], ["拉網路", 4720, -1850], ["顧冷氣", 5435, -1714]], ST = [W.mai, CUE.b05, CUE.b06];
+      CH.forEach((c, i) => {
+        const t = S.tag({text: c[0], x: c[1], y: c[2], size: 66, z: 10}).in(W.shop + 4 + i * 7); // they swing in as the shop is named, each clean well before its strike
+        const cy = c[2] + 46 + 3 + 0.28 * 66 + 66 / 2, w = c[0].length * 66 / 2 + 14; // through the middle of the word, thin enough to leave it readable
+        const k = S.strike({x0: c[1] - w, y0: cy + 9, x1: c[1] + w, y1: cy - 9, w: 6, z: 11}).hit(ST[i]);
+        t.out(CUE.b06 + 22 + i * 2, "flip", {dur: 6}); Bobo.leave(S, k.el, CUE.b06 + 21 + i * 2, "cut"); // gone before the push
+      });
+      // ---- b07 跟雲端廠商租: a 租用 tag on one machine; push to it
+      S.tag({text: "租用", x: 3880, y: -1440, size: 64, z: 10}).in(CUE.b07);
+      S.cam.move(CUE.b07 - 18, CUE.b07 + 2, {"cx": 4140, "cy": -1370, "z": 1.15}, {ease: "inOut2"});
+      // ---- b08 用多少算多少: a usage meter on that machine ticks up and down with the load; b09 不夠再加: it pegs, another machine slides in
+      const gz = Bobo.mk("div", "bb-abs", S.world, {left: Bobo.px(3880), top: Bobo.px(-1440 + 250), zIndex: "9"});
+      BK.svg(gz, BK.art.gauge(78), "-90 -90 180 180", 180, 180, -90, -90);
+      Bobo.arrive(S, gz, CUE.b08 - 4, "pop", {dur: 8});
+      const needle = gz.querySelector(".gauge-n");
+      const load = (f) => (f < CUE.b08 ? -55 : f < W.bu ? -20 + 34 * Math.sin((f - CUE.b08) * 0.22) * Math.sin((f - CUE.b08) * 0.05 + 0.6) : f < W.jia ? Bobo.lerp(-20, 68, Bobo.EASE.out3(Math.min(1, (f - W.bu) / 8))) + 3 * Math.sin(f * 2.4) : Bobo.lerp(68, -12, Bobo.EASE.out3(Math.min(1, (f - W.jia) / 12))));
+      S.each((f) => { needle.setAttribute("transform", "rotate(" + load(f).toFixed(1) + ")"); blink(f); });
+      const r5 = mkRack(5560);
+      r5.setAttribute("data-layout-allow-overflow", ""); S.init(r5, {x: 1100});
+      S.tween(r5, W.jia - 12, W.jia + 2, {x: 1100}, {x: 0}, "power2.out"); // slides in from the side on 加, decelerating into the row
+      S.cam.move(221 + 6, W.jia + 2, {"cx": 4720, "cy": -1500, "z": 0.85}, {ease: "inOut2"}); // follows 小單's dash along the row; the meter stays in view
+      // ---- 小單, the viewer's stand-in: watches each chore struck off; climbs onto the first machine and hangs 租用 on it; watches the
+      //      meter from up there; jumps down and dashes to the end of the row; hops aside as the new machine slides in
+      const D = S.dan({x: 4090, y: -1000, h: 180, pose: "happy", seed: 21, z: 6});
+      D.look(-1, -5, -8, 1).pose(W.shop - 6, "curious").look(W.shop, -7, -7, 6).look(W.shop + 7, 1, -9, 6).look(W.shop + 14, 8, -7, 6); // each chore tag as it swings in
+      [[W.mai, -7], [CUE.b05, 0], [CUE.b06, 8]].forEach((q) => D.hop(q[0] - 3, q[0] + 6, {x: 4090, y: -1000}, {peak: 22}).pose(q[0] - 3, "happy").look(q[0] - 6, q[1], -8, 4).pose(q[0] + 10, "curious"));
+      D.look(CUE.b07 - 30, -6, -6, 5).hop(CUE.b07 - 25, CUE.b07 - 13, {x: 3812, y: -1440}, {peak: 170}).pose(CUE.b07 - 13, "happy");
+      D.lean(CUE.b07 - 13, 13, 4).look(CUE.b07 - 13, 8, 7, 4).lean(CUE.b07 - 1, 0, 6); // leans over the edge: hangs 租用 on the machine
+      D.pose(CUE.b08 - 6, "curious").lean(CUE.b08 - 4, 9, 6).look(CUE.b08 - 4, 4, 9, 5).look(CUE.b08 + 6, -3, 9, 6).look(CUE.b08 + 13, 6, 9, 6);
+      D.lean(221 - 4, 0, 4).hop(221, 221 + 8, {x: 4090, y: -1000}, {peak: 60}).walk(221 + 8, W.bu + 2, {x: 5440, y: -1000});
+      D.pose(W.bu + 2, "alarmed").look(W.bu + 2, -8, -3, 4).look(W.jia - 13, 9, 0, 3).hop(W.jia - 10, W.jia, {x: 5330, y: -1000}, {peak: 90});
+      D.pose(W.jia + 2, "happy").look(W.jia + 4, 8, -3, 6);
+      // ---- 還有一件事常被誤會: pull back over the whole hall
+      S.finish();
+      window.__timelines["s07b"] = tl;
+    })();
+  </script>
+</template>

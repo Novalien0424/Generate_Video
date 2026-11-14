@@ -1,6 +1,6 @@
 ---
 name: render-to-real
-description: Prepare, quote, submit, recover or verify paid fal.ai restyles of CG shots using this repository's job ledger. Use only when the user explicitly asks for a paid fal run (video-generation APIs are opt-in; local video generation is retired).
+description: Prepare fal restyle quotes, recover existing jobs and verify takes. Submit only after the user names fal and approves the exact batch and USD cap.
 ---
 
 # Paid render to real
@@ -9,7 +9,7 @@ Run `.venv-mv/bin/python skills/render-to-real/scripts/<tool>.py --help` from re
 Exception: run `qa_face.py` with `~/.venvs/restyle-qa/bin/python` (OpenCV/face dependencies).
 `--project` takes the project's `restyle/restyle.json`, not its directory. Begin with
 `status.py --project <config>` to reuse existing plans/jobs. Local video generation was retired
-on 2026-10-15; this skill runs only on the user's explicit instruction with a quoted, capped batch.
+on 2026-10-15. Preparation and read-only recovery do not authorize uploads or paid submissions.
 
 Read only the reference needed for the stage:
 

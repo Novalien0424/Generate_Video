@@ -1,0 +1,58 @@
+{
+  "date": "2026-10-22",
+  "folder_id": "1loTymBT4xzzJrm1Pweig7g-WIYtA-NTN",
+  "files": [
+    {
+      "id": "1YrxFU16kYfrliCzNiBgUZUulo45IfIrQ",
+      "title": "V3_Copilot商務版介面_37秒預覽.mp4",
+      "mime_type": "video/mp4",
+      "size": "1922424",
+      "url": "https://drive.google.com/file/d/1YrxFU16kYfrliCzNiBgUZUulo45IfIrQ/view?usp=drivesdk",
+      "display_url": "https://drive.google.com/file/d/1YrxFU16kYfrliCzNiBgUZUulo45IfIrQ/view?usp=drivesdk",
+      "file_or_folder": "file",
+      "created_time": null,
+      "modified_time": null,
+      "parent_ids": [
+        "1loTymBT4xzzJrm1Pweig7g-WIYtA-NTN"
+      ],
+      "drive_id": null,
+      "current_user_can_share": null,
+      "has_augmented_permissions": null,
+      "shared": null,
+      "permissions": null,
+      "source_visibility_status": "access_not_verified",
+      "local_path": "renders/v3/copilot-ui-preview.mp4",
+      "sha256": "078ce804146c83c4ef96ddd82a5c83010a5f3ad46c1ca857d64b48dc164cac9f"
+    },
+    {
+      "id": "1i6o85L_ubx1zcWykDYgJueoYx3M9Il6L",
+      "title": "V3_AI協作思考_Copilot商務介面修正版_1080p.mp4",
+      "mime_type": "video/mp4",
+      "size": "55441714",
+      "url": "https://drive.google.com/file/d/1i6o85L_ubx1zcWykDYgJueoYx3M9Il6L/view?usp=drivesdk",
+      "display_url": "https://drive.google.com/file/d/1i6o85L_ubx1zcWykDYgJueoYx3M9Il6L/view?usp=drivesdk",
+      "file_or_folder": "file",
+      "created_time": null,
+      "modified_time": null,
+      "parent_ids": [
+        "1loTymBT4xzzJrm1Pweig7g-WIYtA-NTN"
+      ],
+      "drive_id": null,
+      "current_user_can_share": null,
+      "has_augmented_permissions": null,
+      "shared": null,
+      "permissions": null,
+      "source_visibility_status": "access_not_verified",
+      "local_path": "renders/v3/final-drive.mp4",
+      "sha256": "6831dd595f49ccf1cbf48aa611b2cb470bb226da42fa4e87e80f2465db5a1adf"
+    }
+  ],
+  "readback_verified": true,
+  "sharing_changed": false,
+  "transcript": "Unchanged; existing V2_TRANSCRIPT.txt, V2_SUBTITLES.srt, V2_DIALOGUE.txt, V2_CHAPTERS.txt remain valid.",
+  "local_master": {
+    "path": "renders/v3/final.mp4",
+    "bytes": 193696500,
+    "sha256": "334d26cf4b4f280c45104a263115e73858da83fff3257634c8255d8b24a0df06"
+  }
+}

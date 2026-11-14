@@ -12,22 +12,72 @@ Use `skills/sync.sh install` to put the reviewed repo versions on a new Mac.
 | `mac-fleet` | split work across the Mac minis over Tailscale (`scripts/fleet.py`: check, jobs, remote upscale, cleanup, `retire-h3`) |
 | `elevenlabs-v4` | ElevenLabs Eleven v4 narration: voice audition, emotion tags at key lines only, request stitching, character timestamps for captions/timing, spend ledger; paid calls need `--max-usd` and `--authorized-by` |
 
-Third-party packs (gstack, HyperFrames, Remotion, media skills) come from their own installers and are not kept here.
+Third-party packs come from their own sources. Codex engine references are restored into the
+ignored `skills/vendor/` cache from reviewed commits and content hashes.
 Secrets never live in skills: keys stay in the git-ignored `.env`.
+
+## Claude Code
+
+Keep using `CLAUDE.md`, the four maintained skill folders above and the existing installed
+engine/polish skills. Claude's launcher, cost guard, model settings and hooks are unchanged.
+The Codex entrypoints, configuration, reference cache and smoke dependencies are separate;
+`sync.sh` never installs them into Claude. Shared root working agreements still apply.
 
 ## Codex
 
 Codex discovers the compact entrypoints in [`../.agents/skills/`](../.agents/skills/).
 They reuse this directory's scripts and selected references; no global installation or copying
-of Python code is needed. `video-pipeline` is the Codex counterpart of `opus-video-pipeline`;
-the other four keep their names. Do not install both versions into Codex's skill catalog.
+of shared Python code is needed. `video-pipeline` corresponds to `opus-video-pipeline`;
+the other three first-party skills keep their names. Five additional entrypoints cover
+HyperFrames, Remotion, Manim/Blender/FFmpeg, Traditional Chinese and English script polishing.
+Do not install the legacy Claude entrypoints into Codex's skill catalog.
+
+`elevenlabs-voice` adds expressive V4 narration direction, offline quotes and explicitly approved
+API batches via `skills/codex-harness/elevenlabs_voice.py`. It does not authorize spending or
+change the free-demo-first rule. Run `check-env` to inspect credential presence without exposing it;
+read its skill for model-specific controls and approval/QA requirements. No live paid validation
+is implied by the offline tests.
 
 Edit Codex instructions in `.agents/skills/` and project `AGENTS.md` files directly.
-`sync.sh pull` refreshes only the five legacy Claude folders and uses `rsync --delete`:
+`sync.sh pull` refreshes only the four legacy Claude folders and uses `rsync --delete`:
 review differences first so it cannot erase uninstalled repo script changes. It never syncs
-the Codex entrypoints. Third-party engine skills remain separately managed; HyperFrames is
-already installed in this Mac's Codex skill catalog. Remotion is optional and was only found
-in the Claude catalog during the audit; install it for Codex if a task actually needs it.
+the Codex entrypoints. The two engine routers load the pinned upstream references on demand;
+all 21 HyperFrames skill directories and Remotion's comprehensive bundle remain available.
+`.codex/config.toml` selects GPT-6 Astra for trusted project sessions; it does not change a
+running session or grant permissions. Newly added skills appear on the next turn; restart
+Codex if discovery has not refreshed.
+
+From the repository root, restore/check the reference bundles:
+
+```bash
+.venv-mv/bin/python skills/codex-harness/setup.py install
+.venv-mv/bin/python skills/codex-harness/setup.py check
+```
+
+The installer uses Codex's system `skill-installer` (override its path with `--installer`).
+It verifies the entire downloaded bundle and preserves any existing drifted installation.
+It does not install Python, Blender or npm dependencies. Use `video-doctor` for missing runtimes;
+keep Python 3.12 and torch/torchaudio 2.8.*. This Mac has Blender 5.2.2 LTS and MPFB installed.
+
+Reproduce the local render checks (first install the locked fixture dependencies):
+
+```bash
+npm ci --prefix skills/codex-harness/smoke --ignore-scripts --no-audit --no-fund
+caffeinate -i .venv-mv/bin/python skills/codex-harness/smoke.py
+```
+
+The runner uses macOS `say`, HyperFrames, Remotion, Manim, Blender and FFmpeg. It saves dated
+outputs under `videos/_codex-smoke/`; `--engine` selects individual engines and `--output`
+can resume a fixture directory beneath `videos/_codex-smoke/` (other paths are rejected).
+Check `results.json`, logs, sheets and final audio. Automated
+passes leave perceptual review marked pending. These are technical fixtures, not a finished
+creative film or verification of every production asset/provider.
+
+Harness regression checks (including Claude launcher/guard and sync isolation in a temporary HOME):
+
+```bash
+.venv-mv/bin/python -m unittest discover -s skills/codex-harness/tests -v
+```
 
 After changing shared fal code, its offline suite is:
 

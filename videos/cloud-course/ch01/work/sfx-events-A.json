@@ -1,0 +1,446 @@
+[
+ {
+  "t": 0.433,
+  "kind": "pop",
+  "note": "cart count bumps to 1",
+  "scene": "S01"
+ },
+ {
+  "t": 2.933,
+  "kind": "tap",
+  "note": "finger presses 送出訂單; ring spreads",
+  "scene": "S01"
+ },
+ {
+  "t": 4.833,
+  "kind": "tick",
+  "note": "counter 1 (slides out of the phone edge)",
+  "scene": "S01"
+ },
+ {
+  "t": 5.433,
+  "kind": "tick",
+  "note": "counter 2",
+  "scene": "S01"
+ },
+ {
+  "t": 6.033,
+  "kind": "tick",
+  "note": "counter 3 秒",
+  "scene": "S01"
+ },
+ {
+  "t": 7.233,
+  "kind": "confirm",
+  "note": "screen changes to 訂單成立 (hard change)",
+  "scene": "S01"
+ },
+ {
+  "t": 7.233,
+  "kind": "flap",
+  "note": "board tile 訂 lands (each tile lands on its spoken character)",
+  "scene": "S01"
+ },
+ {
+  "t": 7.5,
+  "kind": "flap",
+  "note": "board tile 單",
+  "scene": "S01"
+ },
+ {
+  "t": 7.733,
+  "kind": "flap",
+  "note": "board tile 成",
+  "scene": "S01"
+ },
+ {
+  "t": 7.833,
+  "kind": "flap",
+  "note": "board tile 立",
+  "scene": "S01"
+ },
+ {
+  "t": 8.2,
+  "kind": "whoosh",
+  "note": "board hoisted to the top of the frame; camera rises with 小單",
+  "scene": "S01"
+ },
+ {
+  "t": 8.533,
+  "kind": "pop",
+  "note": "小單 climbs out of the top of the phone",
+  "scene": "S01"
+ },
+ {
+  "t": 10.067,
+  "kind": "slide",
+  "note": "the dotted route starts running out across the frame",
+  "scene": "S01"
+ },
+ {
+  "t": 10.833,
+  "kind": "pop",
+  "note": "？ stop 1 pops; 小單 turns to it",
+  "scene": "S01"
+ },
+ {
+  "t": 11.1,
+  "kind": "pop",
+  "note": "？ stop 2 pops",
+  "scene": "S01"
+ },
+ {
+  "t": 11.4,
+  "kind": "pop",
+  "note": "？ stop 3 pops",
+  "scene": "S01"
+ },
+ {
+  "t": 13.033,
+  "kind": "slide",
+  "note": "board hoisted out of the top of the frame",
+  "scene": "S01"
+ },
+ {
+  "t": 13.233,
+  "kind": "step",
+  "note": "小單 sets off along the route",
+  "scene": "S01"
+ },
+ {
+  "t": 14.667,
+  "kind": "whoosh",
+  "note": "title card rises from the line",
+  "scene": "S01"
+ },
+ {
+  "t": 15.4,
+  "kind": "flap",
+  "note": "title characters flip down",
+  "scene": "S01"
+ },
+ {
+  "t": 20.0,
+  "kind": "pop",
+  "note": "course stop 1 pops",
+  "scene": "S02"
+ },
+ {
+  "t": 20.1,
+  "kind": "pop",
+  "note": "course stop 2 pops",
+  "scene": "S02"
+ },
+ {
+  "t": 20.233,
+  "kind": "pop",
+  "note": "course stop 3 pops",
+  "scene": "S02"
+ },
+ {
+  "t": 20.333,
+  "kind": "pop",
+  "note": "course stop 4 pops",
+  "scene": "S02"
+ },
+ {
+  "t": 20.433,
+  "kind": "pop",
+  "note": "course stop 5 pops",
+  "scene": "S02"
+ },
+ {
+  "t": 20.533,
+  "kind": "pop",
+  "note": "course stop 6 pops",
+  "scene": "S02"
+ },
+ {
+  "t": 20.667,
+  "kind": "pop",
+  "note": "course stop 7 pops",
+  "scene": "S02"
+ },
+ {
+  "t": 20.767,
+  "kind": "pop",
+  "note": "course stop 8 pops",
+  "scene": "S02"
+ },
+ {
+  "t": 21.2,
+  "kind": "pop",
+  "note": "code glyph drops in",
+  "scene": "S02"
+ },
+ {
+  "t": 21.5,
+  "kind": "slide",
+  "note": "chip 不用寫程式 slides in; code glyph set aside",
+  "scene": "S02"
+ },
+ {
+  "t": 23.533,
+  "kind": "flap",
+  "note": "course plates fold away",
+  "scene": "S02"
+ },
+ {
+  "t": 23.733,
+  "kind": "whoosh",
+  "note": "course line shrinks into the corner",
+  "scene": "S02"
+ },
+ {
+  "t": 24.2,
+  "kind": "pop",
+  "note": "storefront piece lands: ground",
+  "scene": "S02"
+ },
+ {
+  "t": 24.333,
+  "kind": "pop",
+  "note": "storefront piece lands: wall",
+  "scene": "S02"
+ },
+ {
+  "t": 24.467,
+  "kind": "pop",
+  "note": "storefront piece lands: roof",
+  "scene": "S02"
+ },
+ {
+  "t": 24.6,
+  "kind": "pop",
+  "note": "storefront piece lands: window",
+  "scene": "S02"
+ },
+ {
+  "t": 24.733,
+  "kind": "pop",
+  "note": "storefront piece lands: door",
+  "scene": "S02"
+ },
+ {
+  "t": 24.867,
+  "kind": "pop",
+  "note": "storefront piece lands: awning",
+  "scene": "S02"
+ },
+ {
+  "t": 25.0,
+  "kind": "pop",
+  "note": "storefront piece lands: plants",
+  "scene": "S02"
+ },
+ {
+  "t": 25.567,
+  "kind": "pop",
+  "note": "tag 虛構案例 swings in",
+  "scene": "S02"
+ },
+ {
+  "t": 26.933,
+  "kind": "chime",
+  "note": "shop sign Vortex 茶鋪 flips down (shop bell)",
+  "scene": "S02"
+ },
+ {
+  "t": 28.3,
+  "kind": "slide",
+  "note": "phone docks beside the shop",
+  "scene": "S02"
+ },
+ {
+  "t": 29.167,
+  "kind": "slide",
+  "note": "the shop sign settles on its posts",
+  "scene": "S02"
+ },
+ {
+  "t": 30.5,
+  "kind": "slide",
+  "note": "the awning ripples",
+  "scene": "S02"
+ },
+ {
+  "t": 32.3,
+  "kind": "whoosh",
+  "note": "facade wipes away (cutaway)",
+  "scene": "S02"
+ },
+ {
+  "t": 32.433,
+  "kind": "pop",
+  "note": "inner block 1 of 4 appears",
+  "scene": "S02"
+ },
+ {
+  "t": 32.7,
+  "kind": "pop",
+  "note": "inner block 2 of 4 appears",
+  "scene": "S02"
+ },
+ {
+  "t": 32.967,
+  "kind": "pop",
+  "note": "inner block 3 of 4 appears",
+  "scene": "S02"
+ },
+ {
+  "t": 33.233,
+  "kind": "pop",
+  "note": "inner block 4 of 4 appears",
+  "scene": "S02"
+ },
+ {
+  "t": 35.4,
+  "kind": "pop",
+  "note": "inner block lights; 研發 speech mark",
+  "scene": "S02"
+ },
+ {
+  "t": 37.1,
+  "kind": "whoosh",
+  "note": "push into the phone",
+  "scene": "S02"
+ },
+ {
+  "t": 39.767,
+  "kind": "tap",
+  "note": "finger touches a drink photo",
+  "scene": "S03"
+ },
+ {
+  "t": 41.267,
+  "kind": "tap",
+  "note": "menu outlined; chip 菜單 lands",
+  "scene": "S03"
+ },
+ {
+  "t": 42.067,
+  "kind": "tap",
+  "note": "button outlined (ink); chip 按鈕 lands",
+  "scene": "S03"
+ },
+ {
+  "t": 42.767,
+  "kind": "tap",
+  "note": "cart outlined; chip 購物車 lands",
+  "scene": "S03"
+ },
+ {
+  "t": 44.867,
+  "kind": "tap",
+  "note": "finger presses the button",
+  "scene": "S03"
+ },
+ {
+  "t": 45.633,
+  "kind": "slide",
+  "note": "the three name chips fold away",
+  "scene": "S03"
+ },
+ {
+  "t": 45.967,
+  "kind": "pop",
+  "note": "label 前端 lands from oversize",
+  "scene": "S03"
+ },
+ {
+  "t": 46.833,
+  "kind": "pop",
+  "note": "counter picture pops",
+  "scene": "S03"
+ },
+ {
+  "t": 47.567,
+  "kind": "whoosh",
+  "note": "counter picture opens into the counter; camera widens",
+  "scene": "S03"
+ },
+ {
+  "t": 49.733,
+  "kind": "flap",
+  "note": "menu board turns to face the viewer",
+  "scene": "S03"
+ },
+ {
+  "t": 50.333,
+  "kind": "write",
+  "note": "the slip is written line by line (pen scratch until 記下來)",
+  "scene": "S03"
+ },
+ {
+  "t": 51.9,
+  "kind": "pop",
+  "note": "小單 wakes up",
+  "scene": "S03"
+ },
+ {
+  "t": 52.4,
+  "kind": "step",
+  "note": "小單 heads for the back, laying the order line",
+  "scene": "S03"
+ },
+ {
+  "t": 53.9,
+  "kind": "slide",
+  "note": "chip 跑在：你的手機、瀏覽器 slides out",
+  "scene": "S03"
+ },
+ {
+  "t": 54.033,
+  "kind": "slide",
+  "note": "小單 peeks back out of the hatch (larger)",
+  "scene": "S03"
+ },
+ {
+  "t": 55.033,
+  "kind": "tick",
+  "note": "phone outlines pulse in turn (menu, button, cart)",
+  "scene": "S03"
+ },
+ {
+  "t": 55.567,
+  "kind": "tick",
+  "note": "phone outlines pulse in turn again",
+  "scene": "S03"
+ },
+ {
+  "t": 55.633,
+  "kind": "pop",
+  "note": "小單 hops in the hatch",
+  "scene": "S03"
+ },
+ {
+  "t": 56.633,
+  "kind": "slide",
+  "note": "小單 goes back into the hatch",
+  "scene": "S03"
+ },
+ {
+  "t": 57.4,
+  "kind": "pop",
+  "note": "shaker and price tag appear over the counter",
+  "scene": "S03"
+ },
+ {
+  "t": 58.233,
+  "kind": "slide",
+  "note": "shaker handed through the hatch",
+  "scene": "S03"
+ },
+ {
+  "t": 59.4,
+  "kind": "slide",
+  "note": "price tag handed through the hatch",
+  "scene": "S03"
+ },
+ {
+  "t": 59.6,
+  "kind": "whoosh",
+  "note": "camera pans toward the back (S04)",
+  "scene": "S03"
+ }
+]

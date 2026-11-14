@@ -14,7 +14,7 @@ use" note; a commercial project for a larger company would need a Remotion Compa
 
 ```bash
 P=videos/<slug>; mkdir -p $P/input/stems $P/work $P/renders
-npx create-video@4.0.535 --yes --blank --no-tailwind $P/remotion   # pin; keep every @remotion/* at the same exact version
+npx create-video@4.0.543 --yes --blank --no-tailwind $P/remotion   # pin; keep every @remotion/* at the same exact version
 cp <skill>/assets/remotion/video-timeline.ts $P/remotion/src/
 ```
 

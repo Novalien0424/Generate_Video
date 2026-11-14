@@ -17,10 +17,10 @@ set -euo pipefail
 ROOT="${VIDEO_TOOLKITS_DIR:-$HOME/.local/share/video-toolkits}"
 
 # name|repo|sha|entry file (read first)
-PINS="take-one|talsiach/take-one|02809449b6f7af838dc85ff0726c0019ebbc158b|SKILL.md
-cinetic|Leonxlnx/cinetic|bee5d7807205d5543472c38312507f9bf366cbbf|README.md
+PINS="take-one|talsiach/take-one|43fd27b8878241deb50a5884a154b173272b858f|SKILL.md
+cinetic|Leonxlnx/cinetic|f4bbfc844877891fe92279d47b7874fb44d485ae|README.md
 claude-animation-base|JohnHeibel/ClaudeAnimationBase|0ac8bf2b31942376cb6b8c4074715595d512acd2|ANIMATION_GUIDE.md
-huashu-art-motion|alchaincyf/huashu-art-motion|2571ee0a9a0467c4d99e935ea9e0fadda19210b0|SKILL.md
+huashu-art-motion|alchaincyf/huashu-art-motion|1468196505a51728686db118d52561aa27a25124|SKILL.md
 pdoom-video|mexicat/pdoom-video|fa164b74fd0b26a99375715b619c55b4a0fb3d05|README.md"
 
 usage() { sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }

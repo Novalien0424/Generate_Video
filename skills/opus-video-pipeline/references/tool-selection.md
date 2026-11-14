@@ -1,4 +1,24 @@
-# Tool selection — research snapshot (2026-10-02, deltas 2026-10-15 and 2026-10-23)
+# Tool selection — research snapshot (2026-10-02, deltas 2026-10-15, 2026-10-23 and 2026-11-13)
+
+## Delta 2026-11-13
+
+| Area | Change | Action |
+|---|---|---|
+| HyperFrames | 0.9.41 latest (2026-11-13; was 0.8.186). Here: `doctor` passes, blank project draft-renders (10 s in 18 s), and every flag this pipeline uses still exists. 0.8.208: video after a cut no longer ~70 ms late. 0.8.222: `render --start/--end` renders one span as its own MP4. 0.9.7: lint flags a `set` inside a running tween. 0.9.25: renders are seeded and `check` replays its last pass for an unchanged project. 0.9.0 removes the old distributed transport (Lambda/Cloud Run only). `check --strict` fails an empty project on `sweep_static`, as expected | New projects pin 0.9.41. Use `render --start/--end` to re-render a changed span. #5415 was not re-tested on 0.9.x: keep `--experimental-fast-capture=false` for delivery |
+| HyperFrames skills | Since 0.9.9 the CLI installs skills at its own release tag (no auto-update across 0.x minors); `hyperframes update --check` (0.9.11). The kept set is 7 skills; `reverse-any-video` and `style-sampling` need a paid HyperFrames plan. Installed here: the 7 kept skills from 2026-10-29, the 14 retired ones from 2026-10-15 | Done 2026-11-13 on the user's instruction: `hyperframes@0.9.41 skills update` → 9 current (the 7 + the two paid-plan skills, which are not used without an explicit instruction); 0.9.41's updater never removes a skill, so the retired 14 (music-to-video route) are still installed. Keep `HYPERFRAMES_SKIP_SKILLS=1` for `init` during a production |
+| Remotion | 4.0.543 (2026-11-11). 4.0.540: `/remotion-license` skill, warning when global skills shadow project skills; `magnify()`, `lightning()`, OpenTimelineIO import. Licences now sold at remotion.dev/pricing; Free License terms for individuals unchanged | engine-remotion.md pins 4.0.543; the 12 installed Remotion skills were updated 2026-11-13 (`npx skills update -g`). `/remotion-license` not installed (personal use is settled) |
+| Claude Code | 2.1.317 (2026-11-02): a sub-agent on a different model uses its agent file's `effort`, else that model's saved level, not the session's. Fable 5.2 (2026-11-09) guide: works well as planner/orchestrator; most of the gain is at `high`. Opus 5.5 guide: default effort `medium`; reserve `xhigh` for a measured gain; name the visual patterns to avoid | `.claude/agents/video-implementer.md` sets `effort: xhigh` (user rule 2026-11-13); delegation.md |
+| ElevenLabs | 2026-10-26: `clone_strength` on TTS; a request under one credit costs one credit. 2026-11-02: SFX v3 `eleven_text_to_sound_v3`; v2 removed 2027-03-01. No change to `eleven_v4` tags or `/with-timestamps` in the changelog. v4 $0.08 / 1k chars (secondary source) | `el.py sfx --model eleven_text_to_sound_v3` when SFX is next used (not yet called here); confirm the price on the pricing page before quoting |
+| Toolkits | cinetic v1.5.1 (2026-11-04: 34-scene Remotion bank, calm default pace); huashu-design v3.3.0 (2026-11-10: polish loop); Take One (character-life and voice-cut rules). Local pins date from 2026-10-16 | Pins bumped 2026-11-13 after a diff review (no new postinstall, licences still MIT): take-one 43fd27b, cinetic f4bbfc8 (v1.5.1+9), huashu-art-motion 1468196 (v1.3.0); claude-animation-base and pdoom-video unchanged upstream. cinetic now takes music/SFX/stock from free web sources and Take One adds affiliate sign-up links: neither is used here (style-menu.md §4). The new upstream scripts were read, not run |
+| Manim CE | 0.22.1 (2026-10-27, bugfix); installed | setup.sh pins 0.22.1 |
+| Python env | edge-tts 7.3.1, whisperx 3.8.6, manim 0.22.1 are current. torch/torchaudio stay at 2.8.* (AGENTS.md), which also holds ctranslate2, onnxruntime and pillow 12 | No change |
+| Google Drive | Over SSH, macOS disables on-demand download for the process, so uncached Drive files fail with "Resource deadlock avoided" | `scripts/drive_run.py <command>` enables it per process (verified: list, read, copy) |
+| Not found | Any Anthropic guidance specific to video/motion; any public write-up of a Fable-plans / Opus-builds video pipeline or animation-map format. X, Reddit, YouTube and Bilibili were not searched | The handoff in delegation.md is our own, from the V5 production |
+
+Sources: npm and GitHub releases for hyperframes and remotion, hyperframes PR #5651, Claude Code
+CHANGELOG and sub-agents/model-config docs, platform.claude.com prompting guides for Fable 5.2 and
+Opus 5.5, elevenlabs.io/docs/changelog, toolkit release pages; local `doctor` and render on
+2026-11-13.
 
 ## Delta 2026-10-23
 

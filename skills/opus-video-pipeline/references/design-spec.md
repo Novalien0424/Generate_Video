@@ -3,7 +3,8 @@
 The goal is video that is beautiful, elegant and eye-catching. Elegance comes from restraint and
 consistency: a small palette, a few type roles, one motif and one motion language. Eye-catching
 comes from a few earned moments of contrast: one rare accent, one signature move, and hooks that
-hit. Decide these before any frame code. Most "AI-looking" video comes from deciding them per
+hit. Fun comes from a few planned beats of surprise or play that the story has earned, not from
+more effects. Decide these before any frame code. Most "AI-looking" video comes from deciding them per
 scene.
 
 The numbers below are defaults for TREATMENT.md, not lint failures: a treatment may break one on
@@ -128,7 +129,8 @@ one judge) costs four sub-agents. Offer it to the user; never run it by default.
 
 `time | concrete object (noun) | what it does (verb) | camera | on-screen text (≤ 8 chars) | engine`
 
-Every visual beat lands on its spoken keyword (cue table).
+Every visual beat lands on its spoken keyword. The full handoff format (purpose, reads, holds and
+a beat table cued by quoted narration) is the animation map in [delegation.md](delegation.md) §2.
 
 **Feeds and hooks:**
 - Frame 0 is a finished picture: no fade-in from black on autoplay feeds.

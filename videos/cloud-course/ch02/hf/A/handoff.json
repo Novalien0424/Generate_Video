@@ -1,0 +1,106 @@
+{
+ "note": "S03's last frame (group frame 2409 = S03 frame 787) is a blurred mid-pan, not a hold: the camera is whip-panning LEFT (toward 訂單服務) at full speed. Group B's S04 opens inside the same move, arriving from the right with the same blur. World px; screen = (p - c)·z + (960, 540). The services are group B's K.svc (stage.props_js()).",
+ "S03_last_frame": {
+  "camera": {
+   "cx": 873,
+   "cy": 790,
+   "z": 1.6
+  },
+  "pan": {
+   "direction": "left (cx decreasing)",
+   "world_px_per_frame": 80,
+   "screen_px_per_frame": 128.0,
+   "blur": "library pan blur: horizontal stdDeviation = |Δcx|·z·0.22 = 28.2 px",
+   "profile": "starts at S03 frame 768 from the hold {\"cx\": 1913, \"cy\": 790, \"z\": 1.6}, accelerates (in2) for 12 frames to full speed at frame 780, constant after"
+  },
+  "hold_before_the_pan": {
+   "cx": 1913,
+   "cy": 790,
+   "z": 1.6
+  },
+  "services": [
+   {
+    "name": "菜單服務",
+    "kind": "menu",
+    "x": 580,
+    "y": 800,
+    "rep": 1,
+    "line_stub": {
+     "from": 470,
+     "to": 690,
+     "color": "blue"
+    },
+    "plateSide": "right",
+    "sign": 56,
+    "pw": 220,
+    "store": "K.store (ledger 96 px, white frame)"
+   },
+   {
+    "name": "訂單服務",
+    "kind": "spike",
+    "x": 903,
+    "y": 800,
+    "rep": 3,
+    "line_stub": {
+     "from": 793,
+     "to": 1013,
+     "color": "order"
+    },
+    "plateSide": "right",
+    "sign": 56,
+    "pw": 220,
+    "store": "K.store (ledger 96 px, white frame)"
+   },
+   {
+    "name": "付款服務",
+    "kind": "till",
+    "x": 1750,
+    "y": 800,
+    "rep": 3,
+    "line_stub": {
+     "from": 1410,
+     "to": 1860,
+     "color": "order"
+    },
+    "plateSide": "left",
+    "sign": 56,
+    "pw": 220,
+    "store": "K.store (ledger 96 px, white frame)"
+   },
+   {
+    "name": "通知服務",
+    "kind": "bell",
+    "x": 2040,
+    "y": 800,
+    "rep": 1,
+    "line_stub": {
+     "from": 1930,
+     "to": 2150,
+     "color": "green"
+    },
+    "plateSide": "right",
+    "sign": 56,
+    "pw": 220,
+    "store": "K.store (ledger 96 px, white frame)"
+   }
+  ],
+  "k_svc_call": "K.svc(S, {kind, name, x, y: 800, line: 'order', rep, plateSide}); after the line parts: 菜單服務 node + band blue, 通知服務 node + band green",
+  "in_frame_at_the_last_frame": "mid-pan between 付款服務 and 訂單服務 (blurred): 付款服務 ×3 sliding right, 訂單服務 ×3 entering from the left",
+  "notify_card": {
+   "x": 2184,
+   "y": 588,
+   "w": 292,
+   "h": 128,
+   "note": "white card right of 通知服務's picture: 4 px ink border, radius 22, bell glyph, two ink-2 bars, tail pointing left to the bell"
+  },
+  "out_of_frame_but_in_the_world": {
+   "board": "週五 12:00 at (1480, 160), 8 tiles g 56, 12:00 yellow",
+   "label": "微服務 at (700, 140) size 120",
+   "ghost": "dashed outline of the old block, shrunk ×0.52 to centre (1398, 429); wiped away on b10",
+   "menu": "菜單服務 x 580"
+  },
+  "future_network": "GEO.NET in ch02/hf/A/geo_a.py: {x0: -1500, y0: -700, x1: 3600, y1: 1700, seed: 22, n: 24}",
+  "xiaodan": "none on screen (小單 and the rush went into 訂單服務 and 付款服務 before b09)",
+  "still": "ch02/hf/A/stills/A-f2409.png (with A-f2407, A-f2408)"
+ }
+}

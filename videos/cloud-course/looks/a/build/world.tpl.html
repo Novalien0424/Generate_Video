@@ -1,0 +1,241 @@
+<template>
+  <style>
+    @font-face { font-family: "GSR"; font-weight: 900; src: url("assets/fonts/GenSenRounded2TW-H.otf") format("opentype"); }
+    @font-face { font-family: "GSR"; font-weight: 700; src: url("assets/fonts/GenSenRounded2TW-B.otf") format("opentype"); }
+    @font-face { font-family: "NotoTC"; font-weight: 500; src: url("assets/fonts/NotoTC-Medium.otf") format("opentype"); }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "NotoTC", sans-serif; color: %%INK%%; }
+    #cam { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+    #w-base, #w-top { position: absolute; left: %%WX%%px; top: %%WY%%px; overflow: visible; }
+    /* the phone */
+    #phone { position: absolute; }
+    #ph-in { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+    .ph-body { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border-radius: 70px; background: %%INK%%; }
+    .ph-screen { position: absolute; left: 18px; top: 18px; width: 424px; height: 884px; border-radius: 54px;
+      background: #FFFFFF; overflow: hidden; }
+    .ui { position: absolute; }
+    .brand { font: 900 50px/60px "GSR"; letter-spacing: 0.02em; white-space: nowrap; }
+    .badge { width: 24px; height: 24px; font: 700 17px/24px "GSR"; color: #fff; text-align: center; }
+    .hero { width: 376px; height: 380px; border-radius: 36px; background: #F6ECDF; }
+    .hero-cup { position: absolute; left: 93px; top: 54px; }
+    .item { font: 700 50px/60px "GSR"; white-space: nowrap; }
+    .qty { font: 500 30px/36px "NotoTC"; color: #56716C; }
+    .price { font: 500 40px/48px "NotoTC"; }
+    .btn { width: 376px; height: 104px; border-radius: 52px; background: %%INK%%; color: #fff; overflow: hidden;
+      display: flex; align-items: center; justify-content: center; font: 700 46px/1 "GSR"; letter-spacing: 0.02em; }
+    .btn span { position: relative; top: -3px; }
+    #btn-pg { position: absolute; left: 44px; right: 44px; bottom: 14px; height: 8px; border-radius: 4px;
+      background: %%TANG%%; clip-path: inset(0% 100% 0% 0%); }
+    #tap { position: absolute; width: 64px; height: 64px; border-radius: 50%; background: %%TANG%%;
+      border: 4px solid %%INK%%; opacity: 0; }
+    #cf { position: absolute; left: 0; top: 0; width: 424px; height: 884px; background: #FFFFFF;
+      clip-path: circle(0px at 354px 768px); }
+    #cf-badge { opacity: 0; transform-origin: 50% 50%; }
+    #cf-txt { left: 0; top: 330px; width: 424px; text-align: center; font: 900 76px/90px "GSR"; color: %%COBALT%%;
+      letter-spacing: 0.04em; clip-path: inset(0% 100% 0% 0%); }
+    #cf-slot { left: 92px; top: 596px; width: 240px; height: 16px; border-radius: 8px; background: %%INK%%; opacity: 0; }
+    .notch { left: 152px; top: 14px; width: 120px; height: 32px; border-radius: 16px; background: %%INK%%; }
+    .home { left: 152px; top: 864px; width: 120px; height: 6px; border-radius: 3px; background: #C7D3D0; }
+    /* 小單 */
+    #xd, #xd-s, #xd-pr, #xd-sw, #xd-sq { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+    #xd-mask { position: absolute; left: 0; top: 0; width: 0; height: 0;
+      clip-path: polygon(-200px 0px, 200px 0px, 200px 320px, -200px 320px); }
+    /* room names */
+    .lbl { position: absolute; height: 72px; font: 500 %%LBLFS%%px/72px "NotoTC"; white-space: nowrap; overflow: hidden; }
+    .lch { display: inline-block; width: %%LBLFS%%px; text-align: center; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="world" data-width="1920" data-height="1080" lang="zh-Hant-TW">
+    <div id="cam">
+      <svg id="w-base" data-layout-allow-overflow width="%%WW%%" height="%%WH%%" viewBox="%%WX%% %%WY%% %%WW%% %%WH%%">
+        %%GRID%%
+        <g id="rooms">%%ROOMS%%</g>
+        <g id="rails">%%RAILS%%</g>
+      </svg>
+      %%PHONE%%
+      <div id="xd"><div id="xd-s"><div id="xd-mask"><div id="xd-pr"><div id="xd-sw"><div id="xd-sq">%%XD%%</div></div></div></div></div></div>
+      <svg id="w-top" data-layout-allow-overflow width="%%WW%%" height="%%WH%%" viewBox="%%WX%% %%WY%% %%WW%% %%WH%%">%%LBLSVG%%</svg>
+      %%LBLHTML%%
+    </div>
+  </div>
+  <script>
+    (() => {
+      const DATA = %%DATA%%;
+      const CAM = DATA.cams, T = DATA.T, DD = DATA.D, R = DATA.route;
+      const tl = gsap.timeline({ paused: true });
+      const fromTo = (sel, a, b, t) => tl.fromTo(sel, a, Object.assign({ immediateRender: false }, b), t);
+      const appear = (sel, t, dur = 0.12) => fromTo(sel, { opacity: 0 }, { opacity: 1, duration: dur, ease: "power1.out" }, t);
+      // things are built and placed: they drop in from above and settle
+      const drop = (sel, t, dist = 150, dur = 0.42) => {
+        fromTo(sel, { y: -dist }, { y: 0, duration: dur, ease: "back.out(1.3)" }, t);
+        appear(sel, t, 0.06);
+      };
+      const camMove = (a, b, t, dur, ease = "power2.inOut") =>
+        fromTo("#cam", { x: a.x, y: a.y, scale: a.scale }, { x: b.x, y: b.y, scale: b.scale, duration: dur, ease }, t);
+
+      // frame 0
+      gsap.set("#cam", { transformOrigin: "0px 0px", x: CAM.phone.x, y: CAM.phone.y, scale: CAM.phone.scale });
+      gsap.set("#xd", { x: DATA.slot[0], y: DATA.slot[1] });
+      gsap.set("#xd-s", { transformOrigin: "0px 0px", scale: 1.4 });
+      gsap.set("#xd-sw", { transformOrigin: "0px 0px" });
+      gsap.set("#xd-sq", { transformOrigin: "0px 106px" });
+      gsap.set("#xd-pr", { y: -126 });
+      gsap.set(["#xd-el", "#xd-er"], { transformOrigin: "50% 50%", scaleY: 0.14 });
+
+      // 小單 rides the route polyline; the lit rail is revealed up to where it is
+      const cum = [0];
+      for (let i = 1; i < R.length; i++) cum.push(cum[i - 1] + Math.hypot(R[i][0] - R[i - 1][0], R[i][1] - R[i - 1][1]));
+      const LEN = cum[cum.length - 1];
+      const lit = document.getElementById("lit");
+      lit.style.strokeDasharray = LEN + " " + (LEN + 100);
+      lit.style.strokeDashoffset = LEN;
+      const pos = (d) => {
+        let i = 1;
+        while (i < cum.length - 1 && d > cum[i]) i++;
+        const u = (d - cum[i - 1]) / (cum[i] - cum[i - 1]);
+        return [R[i - 1][0] + (R[i][0] - R[i - 1][0]) * u, R[i - 1][1] + (R[i][1] - R[i - 1][1]) * u];
+      };
+      const prox = { d: 0 };
+      const place = () => {
+        const p = pos(prox.d);
+        gsap.set("#xd", { x: p[0], y: p[1] });
+        lit.style.strokeDashoffset = LEN - prox.d;
+      };
+      // the hanging ticket lags on departure and swings forward on arrival
+      const swing = (t, dur, dir) => {
+        fromTo("#xd-sw", { rotation: 0 }, { rotation: 10 * dir, duration: dur * 0.3, ease: "power2.out" }, t);
+        fromTo("#xd-sw", { rotation: 10 * dir }, { rotation: 3 * dir, duration: dur * 0.35, ease: "sine.inOut" }, t + dur * 0.3);
+        fromTo("#xd-sw", { rotation: 3 * dir }, { rotation: -13 * dir, duration: dur * 0.35, ease: "power2.in" }, t + dur * 0.65);
+        fromTo("#xd-sw", { rotation: -13 * dir }, { rotation: 0, duration: 0.62, ease: "elastic.out(1, 0.45)" }, t + dur);
+      };
+      const look = (t, x0, x1, y0 = 0, y1 = 0, dur = 0.16) =>
+        fromTo("#xd-eyes", { x: x0, y: y0 }, { x: x1, y: y1, duration: dur, ease: "power2.out" }, t);
+      const ride = (d0, d1, t, dur, dir, ease = "power2.inOut") => {
+        fromTo(prox, { d: d0 }, { d: d1, duration: dur, ease, onUpdate: place }, t);
+        swing(t, dur, dir);
+      };
+      const blink = (t) => {
+        fromTo(["#xd-el", "#xd-er"], { scaleY: 1 }, { scaleY: 0.1, duration: 0.06, ease: "power1.in" }, t);
+        fromTo(["#xd-el", "#xd-er"], { scaleY: 0.1 }, { scaleY: 1, duration: 0.1, ease: "power1.out" }, t + 0.07);
+      };
+      // a room's name: pin, leader, rule, then the characters drop onto the rule
+      const label = (k, t) => {
+        tl.set("#lg-" + k, { opacity: 1 }, t);
+        fromTo("#lc-" + k, { scale: 1.8, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.18, ease: "power2.out" }, t);
+        fromTo("#ll-" + k, { strokeDashoffset: 115 }, { strokeDashoffset: 0, duration: 0.18, ease: "power2.out" }, t + 0.04);
+        fromTo("#lu-" + k, { strokeDashoffset: 115 }, { strokeDashoffset: 0, duration: 0.22, ease: "power2.out" }, t + 0.14);
+        fromTo(`#lt-${k} .lch`, { y: -76 }, { y: 0, duration: 0.28, ease: "back.out(1.4)", stagger: 0.04 }, t + 0.1);
+        fromTo(`#lt-${k} .lch`, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "power1.out", stagger: 0.04 }, t + 0.1);
+      };
+      const labelOut = (k, t) => {
+        fromTo("#lg-" + k, { opacity: 1 }, { opacity: 0, duration: 0.2, ease: "power1.in" }, t);
+        fromTo("#lt-" + k, { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(6px)", duration: 0.2, ease: "power1.in" }, t);
+      };
+
+      // ================= ACT 1: the phone (0.0–6.5)
+      camMove(CAM.phone, CAM.phone2, 0, 1.5, "power1.inOut");
+      fromTo("#tap", { x: 64, y: 104, scale: 1.9, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.55, ease: "power2.inOut" }, T.tap - 0.55);
+      fromTo("#tap", { scale: 1 }, { scale: 0.86, duration: 0.07, ease: "power2.out" }, T.tap);
+      fromTo("#tap", { scale: 0.86, opacity: 1 }, { scale: 1.4, opacity: 0, duration: 0.26, ease: "power2.in" }, T.tap + 0.12);
+      fromTo("#btn", { y: 0, scale: 1 }, { y: 5, scale: 0.975, duration: 0.07, ease: "power2.out" }, T.tap);
+      fromTo("#btn", { y: 5, scale: 0.975 }, { y: 0, scale: 1, duration: 0.22, ease: "power2.out" }, T.tap + 0.09);
+      fromTo("#btn-pg", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 2.75, ease: "none" }, T.tap + 0.05);
+      // confirmation: iris from the button, the cobalt stamp, 訂單成立
+      fromTo("#cf", { clipPath: "circle(0px at 354px 768px)" }, { clipPath: "circle(1000px at 354px 768px)", duration: 0.32, ease: "power3.out" }, T.iris);
+      fromTo("#cf-badge", { scale: 1.45, opacity: 0 }, { scale: 0.96, opacity: 1, duration: 0.2, ease: "power3.in" }, 4.55);
+      fromTo("#cf-badge", { scale: 0.96 }, { scale: 1, duration: 0.16, ease: "power2.out" }, 4.75);
+      fromTo("#cf-check", { strokeDashoffset: 115 }, { strokeDashoffset: 0, duration: 0.22, ease: "power2.out" }, 4.72);
+      fromTo("#cf-txt", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.34, ease: "power2.out" }, 4.74);
+      appear("#cf-slot", 4.86, 0.1);
+      tl.set("#cart", { opacity: 0 }, T.iris + 0.34);
+      // 小單 prints out of the slot, wakes, gets ready
+      fromTo("#xd-pr", { y: -126 }, { y: -14, duration: 0.6, ease: "steps(7)" }, 4.98);
+      camMove(CAM.phone2, CAM.phone3, 4.4, 1.95, "power1.inOut");
+      fromTo(["#xd-el", "#xd-er"], { scaleY: 0.14 }, { scaleY: 1, duration: 0.12, ease: "power2.out" }, 5.8);
+      look(6.0, 0, 4);
+      fromTo("#xd-sq", { scaleX: 1, scaleY: 1 }, { scaleX: 1.08, scaleY: 0.88, duration: 0.16, ease: "power2.out" }, 6.1);
+
+      // ================= ACT 2: through the shop (6.5–12.55)
+      const slot = DATA.slot, A0 = R[0], peak = A0[1] - 40;
+      tl.set("#xd-mask", { clipPath: "polygon(-600px -600px, 600px -600px, 600px 600px, -600px 600px)" }, T.hop - 0.02);
+      fromTo("#xd-sq", { scaleX: 1.08, scaleY: 0.88 }, { scaleX: 1, scaleY: 1, duration: 0.24, ease: "back.out(2)" }, T.hop);
+      fromTo("#xd", { x: slot[0] }, { x: A0[0], duration: 0.5, ease: "power1.out" }, T.hop);
+      fromTo("#xd", { y: slot[1] }, { y: peak, duration: 0.24, ease: "power2.out" }, T.hop);
+      fromTo("#xd", { y: peak }, { y: A0[1], duration: 0.26, ease: "power2.in" }, T.hop + 0.24);
+      fromTo("#xd-pr", { y: -14 }, { y: 0, duration: 0.3, ease: "power2.out" }, T.hop);
+      fromTo("#xd-s", { scale: 1.4, filter: "blur(0px)" }, { scale: 1, filter: "blur(2.5px)", duration: 0.25, ease: "power2.in" }, T.hop);
+      fromTo("#xd-s", { filter: "blur(2.5px)" }, { filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, T.hop + 0.25);
+      appear("#xd-hg", T.hop + 0.2, 0.15);
+      fromTo("#xd-sw", { rotation: 0 }, { rotation: -14, duration: 0.25, ease: "power2.out" }, T.hop);
+      fromTo("#xd-sw", { rotation: -14 }, { rotation: 0, duration: 0.3, ease: "power2.out" }, T.hop + 0.26);
+      camMove(CAM.phone3, CAM.front, 6.25, 1.15);
+      appear("#rl-dock", 6.36, 0.08);
+      fromTo("#rl-0", { strokeDashoffset: DATA.l0 }, { strokeDashoffset: 0, duration: 0.32, ease: "power2.out" }, 6.38);
+      tl.set("#lit", { opacity: 1 }, 6.84);
+
+      // 前端: built piece by piece
+      const b1 = T.b1;
+      const build = (b, list) => list.forEach(([sel, dt, dist, dur]) => drop(sel, b + dt, dist, dur));
+      build(b1, [["#f-floor", 0.03, 170, 0.45], ["#f-wallr", 0.13], ["#f-walll", 0.2], ["#rl-1", 0.26, 120, 0.4], ["#f-shelf", 0.3, 110],
+        ["#f-counter", 0.36], ["#f-menu", 0.42, 70, 0.36], ["#f-items", 0.48, 90], ["#f-stools", 0.52, 90]]);
+      ride(0, DD.S1, b1 + 0.42, 0.56, 1);
+      look(b1 + 1.2, 4, 0);
+      label("front", b1 + 0.78);
+
+      // 後端: the closed shop drops in and its lid lifts (the signature move); the phone leaves
+      const b2 = T.b2;
+      camMove(CAM.front, CAM.back, b2, 1.0);
+      fromTo("#ph-in", { y: 0 }, { y: DATA.phoneExit, duration: 0.5, ease: "power3.in" }, b2 - 0.02);
+      tl.set("#ph-in", { opacity: 0 }, b2 + 0.5);
+      drop("#b-floor", b2, 170, 0.42);
+      drop("#b-lid", b2 + 0.06, 240, 0.44);
+      tl.set("#b-inner", { opacity: 1 }, b2 + 0.52);
+      fromTo("#b-lid", { y: 0 }, { y: -340, duration: 0.5, ease: "power3.out" }, b2 + 0.55);
+      tl.set("#rl-2", { opacity: 1 }, b2 + 0.6);
+      look(b2 + 0.45, 0, 3);
+      ride(DD.S1, DD.S2, b2 + 0.5, 0.56, 1);
+      label("back", b2 + 0.8);
+      look(b2 + 1.3, 3, 0);
+      fromTo("#b-lid", { y: -340 }, { y: -1500, duration: 0.5, ease: "power2.in" }, 9.62);
+      fromTo("#b-lid", { opacity: 1 }, { opacity: 0, duration: 0.15 }, 9.97);
+
+      // 資料庫: built piece by piece
+      const b3 = T.b3;
+      camMove(CAM.back, CAM.db, b3, 1.0);
+      build(b3, [["#d-floor", 0.03, 170, 0.45], ["#d-wallr", 0.12], ["#d-walll", 0.19], ["#d-shelfr", 0.27], ["#rl-3", 0.3, 120, 0.4],
+        ["#d-shelfl", 0.34], ["#d-desk", 0.42], ["#d-cab", 0.46], ["#d-ledger", 0.5, 60, 0.34]]);
+      look(b3 + 0.4, 0, 3);
+      ride(DD.S2, DD.S3, b3 + 0.45, 0.55, 1);
+      label("db", b3 + 0.8);
+
+      // 儲存空間: the side trip; the stockroom is stacked carton by carton
+      const b4 = T.b4;
+      camMove(CAM.db, CAM.store, b4, 1.0);
+      build(b4, [["#s-floor", 0.03, 170, 0.45], ["#s-wallr", 0.12], ["#s-walll", 0.19], ["#rl-4", 0.26, 120, 0.4], ["#s-c1", 0.3, 170],
+        ["#s-c4", 0.36, 170], ["#s-c5", 0.42, 170], ["#s-c3", 0.46, 170], ["#s-sacks", 0.5, 120], ["#s-c2", 0.52, 200],
+        ["#s-c6", 0.58, 200], ["#s-crate", 0.62, 120]]);
+      look(b4 + 0.3, 3, -3);
+      ride(DD.S3, DD.S4, b4 + 0.38, 0.56, -1);
+      label("store", b4 + 0.7);
+      look(b4 + 1.25, -3, 0);
+
+      // ================= ACT 3: the path runs out of the shop and becomes the title rule (12.55–20)
+      camMove(CAM.store, CAM.title, T.pull, 1.05);
+      ["front", "back", "db", "store"].forEach((k, i) => labelOut(k, T.pull + 0.02 + i * 0.05));
+      fromTo("#rl-5", { strokeDashoffset: DATA.l5 }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 13.0);
+      appear("#rl-cap", 13.76, 0.1);
+      fromTo("#xd-s", { scale: 1 }, { scale: 1.6, duration: 1.0, ease: "power2.inOut" }, T.pull + 0.1);
+      look(T.ride5 - 0.1, 0, 3);
+      ride(DD.S4, DD.S5, T.ride5, T.ride5_end - T.ride5, 1, "sine.inOut");
+      // 小單 acts on the title card, then everything holds still
+      look(T.ride5_end + 0.2, 3, 0);
+      blink(16.1);
+      look(16.6, 0, -3, 0, -2, 0.2);
+      fromTo("#xd-sw", { rotation: 0 }, { rotation: -7, duration: 0.16, ease: "power2.out" }, 17.2);
+      fromTo("#xd-sw", { rotation: -7 }, { rotation: 6, duration: 0.2, ease: "sine.inOut" }, 17.36);
+      fromTo("#xd-sw", { rotation: 6 }, { rotation: 0, duration: 0.5, ease: "elastic.out(1, 0.5)" }, 17.56);
+      blink(17.95);
+      look(18.3, -3, 0, -2, 0, 0.2);
+
+      window.__timelines["world"] = tl;
+    })();
+  </script>
+</template>

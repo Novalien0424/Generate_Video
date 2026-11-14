@@ -1,6 +1,6 @@
 ---
 name: mac-fleet
-description: Dispatch and recover this project's renders or upscales on the user's configured Mac minis over Tailscale SSH, and retire leftover local H3 installs. Use when remote compute, another Mac or splitting a render queue is requested.
+description: Dispatch, monitor and retrieve renders or upscales on the configured Mac minis. Use for requested remote compute or render queue splitting.
 ---
 
 # Mac fleet
@@ -18,7 +18,8 @@ before cleanup, then run `clean HOST --scratch` when no pending work needs those
 
 Local video generation (H3 in ComfyUI, LTX) was retired on 2026-10-15. When `check` reports
 `H3 LEFTOVER`, `retire-h3 HOST` (or `retire-h3 local`) removes `~/ComfyUI-H3` and the weights its
-model symlinks point to; it refuses while a ComfyUI server is running.
+model symlinks point to; it refuses while a ComfyUI server is running. Run this destructive
+operation only when the user explicitly authorizes removal of that installation and its weights.
 
 Touch only tool-owned `~/fleet` scratch (and `~/ComfyUI-H3` when retiring it); unrelated remote
 projects are out of scope. Ask before large provisioning on a host not already authorized for

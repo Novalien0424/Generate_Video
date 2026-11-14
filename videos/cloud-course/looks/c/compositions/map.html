@@ -1,0 +1,300 @@
+<template>
+  <style>
+    @font-face { font-family: "NotoTC"; font-weight: 500; src: url("assets/fonts/NotoTC-Medium.otf") format("opentype"); }
+    @font-face { font-family: "NotoTC"; font-weight: 700; src: url("assets/fonts/NotoTC-Bold.otf") format("opentype"); }
+    @font-face { font-family: "NotoTC"; font-weight: 900; src: url("assets/fonts/NotoTC-Black.otf") format("opentype"); }
+
+    #root { position: absolute; inset: 0; overflow: hidden; background: #fafaf7; font-family: "NotoTC", sans-serif; color: #111827;
+      --ink: #111827; --red: #e4002b; --blue: #0072ce; --yel: #ffd100; --rule: #d9dce1; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+  </style>
+
+  <div id="root" data-composition-id="map" data-width="1920" data-height="1080">
+    <!-- review beats (each sampled at start + 0.3 s) -->
+    <div class="clip beat" id="bt-tap" data-beat="tap" data-start="1.25" data-duration="0.6"></div>
+    <div class="clip beat" id="bt-count" data-beat="counter" data-start="2.9" data-duration="0.6"></div>
+    <div class="clip beat" id="bt-ok" data-beat="order-ok" data-start="4.9" data-duration="0.6"></div>
+    <div class="clip beat" id="bt-print" data-beat="xiaodan" data-start="5.95" data-duration="0.6"></div>
+    <div class="clip beat" id="bt-leave" data-beat="leaves" data-start="7.05" data-duration="0.6"></div>
+    <div class="clip beat" id="bt-fe" data-beat="frontend" data-start="7.9" data-duration="0.6"></div>
+    <div class="clip beat" id="bt-be" data-beat="backend" data-start="9.25" data-duration="0.6"></div>
+    <div class="clip beat" id="bt-db" data-beat="database" data-start="10.75" data-duration="0.6"></div>
+    <div class="clip beat" id="bt-tr" data-beat="transfer" data-start="11.65" data-duration="0.6"></div>
+    <div class="clip beat" id="bt-st" data-beat="storage" data-start="13.0" data-duration="0.6"></div>
+    <div class="clip beat" id="bt-pull" data-beat="pullback" data-start="14.1" data-duration="0.6"></div>
+
+    <svg class="fx" width="0" height="0" aria-hidden="true">
+      <filter id="mb" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feGaussianBlur id="mb-g" stdDeviation="0 0" /></filter>
+    </svg>
+    <div id="screen">
+    <div id="cam" data-layout-allow-overflow>
+      <!-- lines and station nodes, in world px -->
+      <svg id="mapsvg" width="4200" height="2400" viewBox="-600 -800 4200 2400">
+        <path id="ln-red" class="ln red" d="M 0 0" />
+        <path id="ln-blue" class="ln blue" d="M 0 0" />
+        <circle id="nd-fe" class="nd red" cx="980" cy="520" r="22" stroke-width="8" />
+        <circle id="nd-db" class="nd red" cx="2300" cy="640" r="22" stroke-width="8" />
+        <circle id="nd-st" class="nd blue" cx="2320" cy="120" r="22" stroke-width="8" />
+        <circle id="nd-be" class="nd" cx="1580" cy="520" r="34" stroke="#111827" stroke-width="10" />
+      </svg>
+
+      <!-- station signs: plate top = line centre + 62 -->
+      <div class="sg" id="sg-fe" style="left: 972px; top: 582px">
+        <i class="sg-post" id="sg-fe-post" style="top: -36px; height: 36px"></i>
+        <div class="sg-plate" id="sg-fe-p"><i class="sg-bar"></i><b>前端</b></div>
+      </div>
+      <div class="sg" id="sg-be" style="left: 1572px; top: 582px">
+        <i class="sg-post" id="sg-be-post" style="top: -24px; height: 24px"></i>
+        <div class="sg-plate" id="sg-be-p"><i class="sg-bar split"><i></i><i id="sg-be-blue"></i></i><b>後端</b></div>
+      </div>
+      <div class="sg" id="sg-db" style="left: 2292px; top: 702px">
+        <i class="sg-post" id="sg-db-post" style="top: -36px; height: 36px"></i>
+        <div class="sg-plate" id="sg-db-p"><i class="sg-bar"></i><b>資料庫</b></div>
+      </div>
+      <div class="sg" id="sg-st" style="left: 2312px; top: 182px">
+        <i class="sg-post" id="sg-st-post" style="top: -36px; height: 36px"></i>
+        <div class="sg-plate" id="sg-st-p"><i class="sg-bar" style="background: var(--blue)"></i><b>儲存空間</b></div>
+      </div>
+
+      <!-- the phone: 波波茶舖 app -->
+      <div id="phone">
+        <div class="ph-body"></div>
+        <div class="ph-screen">
+          <div class="ph-head">
+            <svg width="46" height="60" viewBox="-2 -10 48 64">
+              <path d="M 22 -8 L 22 10" stroke="#111827" stroke-width="4" stroke-linecap="round" />
+              <path d="M 0 10 L 44 10" stroke="#e4002b" stroke-width="6" stroke-linecap="round" />
+              <path d="M 5 12 L 9 52 L 35 52 L 39 12" fill="none" stroke="#111827" stroke-width="4" stroke-linejoin="round" />
+              <circle cx="15" cy="44" r="3.5" fill="#111827" /><circle cx="22" cy="46" r="3.5" fill="#111827" /><circle cx="29" cy="44" r="3.5" fill="#111827" />
+            </svg>
+            <b data-layout-ignore>波波茶舖</b>
+          </div>
+          <i class="ph-rule"></i>
+
+          <div class="ph-page" id="pgA" data-layout-allow-occlusion>
+            <!-- 珍珠奶茶, drawn: straw, lid, cup, pearls -->
+            <svg class="abs" style="left: 115px; top: 14px" width="150" height="240" viewBox="0 0 150 240">
+              <path d="M 88 4 L 88 54" stroke="#111827" stroke-width="6" stroke-linecap="round" />
+              <path d="M 24 68 L 38 230 L 112 230 L 126 68 Z" fill="#eef0f2" />
+              <path d="M 8 52 L 142 52 L 142 68 L 8 68 Z" fill="#111827" />
+              <path d="M 24 68 L 38 230 L 112 230 L 126 68" fill="none" stroke="#111827" stroke-width="6" stroke-linejoin="round" />
+              <g fill="#111827">
+                <circle cx="56" cy="212" r="9" /><circle cx="76" cy="215" r="9" /><circle cx="96" cy="212" r="9" />
+                <circle cx="66" cy="194" r="9" /><circle cx="86" cy="194" r="9" /><circle cx="50" cy="194" r="9" opacity="0" />
+              </g>
+            </svg>
+            <div class="it-name">珍珠奶茶</div>
+            <div class="it-qty" data-layout-ignore>×1</div>
+            <div class="it-price">$65</div>
+            <div id="btn">
+              <div class="btn-base" data-layout-allow-overlap data-layout-allow-occlusion>送出訂單</div>
+              <div id="btn-fill" data-layout-allow-overlap data-layout-allow-occlusion>送出訂單</div>
+            </div>
+          </div>
+
+          <div class="ph-page" id="pgB" data-layout-allow-occlusion>
+            <svg class="abs" id="chk" style="left: 120px; top: 10px" width="140" height="140" viewBox="-70 -70 140 140">
+              <circle r="62" fill="#e4002b" />
+              <path id="chk-path" d="M -28 2 L -10 20 L 26 -16" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="110" />
+            </svg>
+            <i class="abs" style="left: 94px; top: 185px; width: 192px; height: 10px; border-radius: 5px; background: #111827"></i>
+            <svg class="abs" style="left: 40px; top: 460px" width="300" height="40" viewBox="0 0 300 40">
+              <path d="M 4 4 L 4 20 Q 4 32 16 32 L 284 32 Q 296 32 296 20 L 296 4" fill="none" stroke="#111827" stroke-width="4" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <!-- app tab bar (icons only) -->
+          <div class="ph-tabs">
+            <svg class="abs" style="left: 0; top: 0" width="380" height="80" viewBox="0 0 380 80">
+              <g fill="none" stroke="#111827" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M 44 40 L 60 24 L 76 40 M 49 35 L 49 54 L 71 54 L 71 35" />
+                <path d="M 136 30 L 139 56 L 157 56 L 160 30 Z M 132 30 L 164 30 M 151 30 L 151 20" />
+                <path d="M 314 54 Q 314 41 330 41 Q 346 41 346 54" /><circle cx="330" cy="30" r="7" />
+              </g>
+              <path d="M 226 22 L 254 22 L 254 52 L 249 56 L 245 52 L 240 56 L 235 52 L 231 56 L 226 52 Z" fill="none" stroke="#e4002b" stroke-width="4" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </div>
+        <i class="ph-speaker"></i>
+        <i class="ph-home"></i>
+      </div>
+
+      <!-- platform sign: counter 1 → 2 → 3 秒, then 訂單成立 -->
+      <div id="cs">
+        <i class="cs-hang" style="left: 170px"></i>
+        <i class="cs-hang" style="left: 562px"></i>
+        <div class="cs-plate">
+          <i class="cs-band"></i>
+          <svg class="cs-badge" viewBox="-48 -48 96 96">
+            <circle r="46" fill="#e4002b" />
+            <g transform="scale(1.5)">
+              <path d="M -14 -18 Q -14 -22 -10 -22 L 10 -22 Q 14 -22 14 -18 L 14 13 L 10.5 17 L 7 13 L 3.5 17 L 0 13 L -3.5 17 L -7 13 L -10.5 17 L -14 13 Z" fill="#fff" />
+              <circle cx="-5.5" cy="-5" r="3" fill="#e4002b" /><circle cx="5.5" cy="-5" r="3" fill="#e4002b" />
+            </g>
+          </svg>
+          <div class="tile" id="tile0" style="left: 154px"></div>
+          <div class="tile" id="tile1" style="left: 296px"></div>
+          <div class="tile" id="tile2" style="left: 438px"></div>
+          <div class="tile" id="tile3" style="left: 580px"></div>
+        </div>
+      </div>
+
+      <div id="finger">
+        <div class="fg-body"></div>
+        <div class="fg-nail"></div>
+      </div>
+    </div>
+    </div>
+
+    <div id="tklayer">
+      <!-- 小單: an order slip with a face; feet at (60,140) of this box -->
+      <div id="tk">
+        <svg width="120" height="150" viewBox="-60 -140 120 150">
+          <g id="tk-body">
+            <line id="tk-legL" x1="-13" y1="-16" x2="-13" y2="0" stroke="#111827" stroke-width="5" stroke-linecap="round" />
+            <line id="tk-legR" x1="13" y1="-16" x2="13" y2="0" stroke="#111827" stroke-width="5" stroke-linecap="round" />
+            <path d="M -42 -113 Q -42 -125 -30 -125 L 30 -125 Q 42 -125 42 -113 L 42 -18 L 35 -12 L 28 -18 L 21 -12 L 14 -18 L 7 -12 L 0 -18 L -7 -12 L -14 -18 L -21 -12 L -28 -18 L -35 -12 L -42 -18 Z" fill="#fff" />
+            <path d="M -42 -113 Q -42 -125 -30 -125 L 30 -125 Q 42 -125 42 -113 L 42 -102 L -42 -102 Z" fill="#e4002b" />
+            <path d="M -42 -113 Q -42 -125 -30 -125 L 30 -125 Q 42 -125 42 -113 L 42 -18 L 35 -12 L 28 -18 L 21 -12 L 14 -18 L 7 -12 L 0 -18 L -7 -12 L -14 -18 L -21 -12 L -28 -18 L -35 -12 L -42 -18 Z" fill="none" stroke="#111827" stroke-width="4" stroke-linejoin="round" />
+            <path d="M -24 -40 L 24 -40 M -24 -30 L 6 -30" stroke="#cdd0d5" stroke-width="4" stroke-linecap="round" />
+            <g id="tk-face">
+              <g id="tk-eyes-open">
+                <ellipse cx="-15" cy="-78" rx="5.5" ry="8" fill="#111827" />
+                <ellipse cx="15" cy="-78" rx="5.5" ry="8" fill="#111827" />
+              </g>
+              <path id="tk-eyes-shut" d="M -21 -77 L -9 -77 M 9 -77 L 21 -77" stroke="#111827" stroke-width="4" stroke-linecap="round" />
+              <path id="tk-eyes-happy" d="M -21 -75 Q -15 -86 -9 -75 M 9 -75 Q 15 -86 21 -75" fill="none" stroke="#111827" stroke-width="4" stroke-linecap="round" />
+              <path id="tk-mouth" d="M -9 -60 Q 0 -51 9 -60" fill="none" stroke="#111827" stroke-width="4" stroke-linecap="round" />
+              <ellipse id="tk-mouth-o" cx="0" cy="-57" rx="5" ry="6" fill="#111827" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const C = window.LookC;
+      // ---------------- geometry (world px; 24 px lines read 14 px on the overview) ----------------
+      const RED = C.buildPath([[400, 520], [1800, 520], [1920, 640], [2300, 640]], 70);
+      const BLUE = C.buildPath([[1580, 520], [1980, 120], [2320, 120]], 70);
+      const lnRed = document.getElementById("ln-red"), lnBlue = document.getElementById("ln-blue");
+      lnRed.setAttribute("d", RED.d);
+      lnBlue.setAttribute("d", BLUE.d);
+      const S_LAND = 70, S_FE = RED.sOf([980, 520]), S_BE = RED.sOf([1580, 520]);
+
+      // ---------------- schedule (seconds) ----------------
+      const LEGS = [
+        { p: RED, t0: 7.05, t1: 7.75, s0: S_LAND, s1: S_FE },   // phone → 前端
+        { p: RED, t0: 8.38, t1: 9.18, s0: S_FE, s1: S_BE },     // → 後端
+        { p: RED, t0: 9.75, t1: 10.5, s0: S_BE, s1: RED.L },    // → 資料庫
+        { p: RED, t0: 11.2, t1: 11.6, s0: RED.L, s1: S_BE },    // back to the interchange
+        { p: BLUE, t0: 11.7, t1: 12.55, s0: 0, s1: BLUE.L },    // side trip → 儲存空間
+      ];
+      const rig = C.ticket({
+        RED, LEGS, S_LAND, HALF_LINE: 12, SCALE: 1.45, WAKE: 5.95,
+        PRINT: { t0: 5.25, t1: 5.7, y0: 340, y1: 527, slot: 340 },
+        DROP: { t0: 5.74, t1: 5.86, y1: 640 },
+        HOP: { ta: 6.42, t0: 6.6, t1: 7.0, x0: 200, y0: 640, x1: 400 + S_LAND, y1: 508, peak: 230 },
+        FINAL_HOP: { ta: 18.15, t0: 18.25, t1: 18.52 },
+        scaleAt: (t) => 1 + 0.15 * C.inOut2(C.clamp01((t - 13.85) / 1.1)),
+        // where it looks: reads each sign, looks back once, transfers, finally looks up at the title
+        LOOK: [
+          [0, [0, 0]], [6.12, [0, 0]], [6.24, [3.5, -0.5]], [7.05, [3.5, -0.5]], [7.15, [3.5, 0]],
+          [7.75, [3.5, 0]], [7.85, [1, 3]], [8.26, [1, 3]], [8.36, [3.5, 0]],
+          [9.18, [3.5, 0]], [9.28, [0, 3]], [9.65, [0, 3]], [9.75, [3.5, 1]],
+          [10.5, [3.5, 1]], [10.6, [1, 3]], [10.95, [1, 3]], [11.05, [-3.5, -1.5]],
+          [11.2, [-3.5, -1]], [11.6, [-3.5, -1]], [11.66, [2.5, -3]],
+          [11.7, [3, -2]], [12.55, [3, -2]], [12.65, [0, 0]], [17.55, [0, 0]], [17.7, [-3.5, -2.5]],
+        ],
+        BLINKS: [9.55, 13.45, 16.9],
+        HAPPY: [[12.6, 13.15]],
+        MOUTH_O: [[5.72, 5.92], [6.58, 7.02], [10.98, 11.2]],
+      });
+      // camera: hold on the phone, track each leg at the line's own speed (blurred pans), pull back for the map
+      const cam = (cx, cy, s) => ({ x: 960 - s * cx, y: 540 - s * cy, scale: s });
+      const follow = (p) => C.trap(p, 0.3), sine = (p) => -(Math.cos(Math.PI * p) - 1) / 2;
+      const CAM = C.camera(cam(615, 400, 1.3), [
+        { t0: 6.7, t1: 7.95, to: cam(780, 440, 1.3), ease: sine },                  // 前端 (phone still in shot)
+        { t0: 8.55, t1: 9.4, to: cam(1380, 440, 1.3), ease: follow, blur: true },   // 後端
+        { t0: 9.9, t1: 10.8, to: cam(2077, 562, 1.3), ease: follow, blur: true },   // 資料庫
+        { t0: 11.25, t1: 11.75, to: cam(1553, 440, 1.3), ease: follow, blur: true }, // back at 後端, room for the branch
+        { t0: 12.05, t1: 12.85, to: cam(2120, 160, 1.3), ease: follow, blur: true }, // 儲存空間
+        { t0: 13.85, t1: 14.95, to: cam(1493, 275, 0.6), ease: C.inOut2 },          // whole map
+      ]);
+      const camEl = document.getElementById("cam"), screenEl = document.getElementById("screen"), mbG = document.getElementById("mb-g");
+      const drawn = (L, t) => (t < L.t0 ? null : t <= L.t1 ? C.lerp(L.s0, L.s1, C.trap((t - L.t0) / (L.t1 - L.t0), 0.28)) : L.s1);
+      function render(t) {
+        // the line is laid under 小單's feet as it goes, and stays drawn behind it
+        let red = t >= 6.92 ? S_LAND * C.clamp01((t - 6.92) / 0.1) : 0;
+        if (t >= LEGS[2].t1) red = RED.L;
+        else for (let i = 0; i < 3; i++) { const v = drawn(LEGS[i], t); if (v !== null) red = v; }
+        lnRed.setAttribute("stroke-dasharray", Math.max(0.001, red).toFixed(2) + " 100000");
+        lnBlue.setAttribute("stroke-dasharray", Math.max(0.001, drawn(LEGS[4], t) || 0).toFixed(2) + " 100000");
+        const k = CAM.at(t);
+        camEl.style.transform = "translate(" + k.x.toFixed(2) + "px," + k.y.toFixed(2) + "px) scale(" + k.scale.toFixed(5) + ")";
+        const [bx, by] = CAM.blurAt(t, 30);
+        mbG.setAttribute("stdDeviation", bx.toFixed(2) + " " + by.toFixed(2));
+        screenEl.style.filter = bx + by > 0.6 ? "url(#mb)" : "none";
+        rig.draw(t, k);
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      // master clock: a setter runs on every seek (sub-frame blur seeks included), events or not
+      const clock = { _t: 0, get t() { return this._t; }, set t(v) { this._t = v; render(v); } };
+      tl.fromTo(clock, { t: 0 }, { t: 20, duration: 20, ease: "none" }, 0);
+
+      tl.to("#phone", { scale: 0.6, transformOrigin: "400px 520px", duration: 1.1, ease: "power2.inOut" }, 13.85);
+
+      // the tap
+      gsap.set("#finger", { rotation: -45, transformOrigin: "42px 42px" });
+      tl.fromTo("#finger", { x: 560, y: 560 }, { x: 0, y: 0, duration: 1.0, ease: "power3.out" }, 0.42);
+      tl.to("#finger", { x: -7, y: -7, duration: 0.06, ease: "power2.in" }, 1.44);
+      tl.to("#finger", { x: 0, y: 0, duration: 0.1, ease: "power2.out" }, 1.5);
+      tl.to("#finger", { x: 640, y: 640, duration: 0.42, ease: "power2.in" }, 1.66);
+      tl.to("#btn", { scale: 0.95, duration: 0.06, ease: "power2.in" }, 1.44);
+      tl.to("#btn", { scale: 1, duration: 0.2, ease: "back.out(2)" }, 1.5);
+      // the button empties and refills at constant speed while the counter runs
+      tl.fromTo("#btn-fill", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 2.95, ease: "none", immediateRender: false }, 1.5);
+
+      // platform sign: 1 → 2 → 3 秒, then 訂單成立 (the one yellow moment), cleared as 小單 leaves
+      const Y = { bg: "#ffd100", fg: "#111827" }, W = { bg: "#1f2937", fg: "#ffffff" };
+      C.flapBoard(tl, "tile", [
+        [["", W], [4.7, "訂", Y], [6.22, "", W]],
+        [["", W], [2.05, "1", W], [2.95, "2", W], [3.85, "3", W], [4.76, "單", Y], [6.27, "", W]],
+        [["", W], [2.11, "秒", W], [4.82, "成", Y], [6.32, "", W]],
+        [["", W], [4.88, "立", Y], [6.37, "", W]],
+      ]);
+      tl.to("#cs", { y: -980, duration: 0.5, ease: "power2.in" }, 6.5);
+      tl.set("#cs", { opacity: 0 }, 7.01);
+
+      // the screen changes to the confirmation
+      tl.to("#pgA", { x: -380, duration: 0.36, ease: "power3.inOut" }, 4.8);
+      tl.fromTo("#pgB", { x: 380 }, { x: 0, duration: 0.36, ease: "power3.inOut" }, 4.8);
+      tl.fromTo("#chk", { scale: 1.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "expo.out" }, 5.02);
+      tl.to("#chk-path", { strokeDashoffset: 0, duration: 0.24, ease: "power2.out" }, 5.12);
+      // off camera from 9.75 s until the pull-back: hidden so the off-frame check stays meaningful
+      tl.set("#phone", { opacity: 0 }, 9.75);
+      tl.set("#phone", { opacity: 1 }, 13.85);
+
+      // stations pop as the line reaches them; their signs flip down
+      function station(id, t) {
+        tl.fromTo("#nd-" + id, { scale: 1.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "expo.out", transformOrigin: "50% 50%" }, t);
+        tl.fromTo("#sg-" + id + "-post", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.08, ease: "none" }, t + 0.05);
+        tl.fromTo("#sg-" + id + "-p", { rotationX: -92, opacity: 0 }, { rotationX: 0, duration: 0.3, ease: "back.out(1.7)", transformOrigin: "50% 0%", transformPerspective: 900 }, t + 0.1);
+        tl.to("#sg-" + id + "-p", { opacity: 1, duration: 0.06, ease: "none" }, t + 0.1);
+      }
+      station("fe", 7.68);
+      station("be", 9.11);
+      station("db", 10.43);
+      station("st", 12.48);
+      // 後端 becomes an interchange: the blue half of its bar appears at the transfer
+      tl.fromTo("#sg-be-blue", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.18, ease: "power2.out" }, 11.62);
+
+      render(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["map"] = tl;
+    })();
+  </script>
+</template>

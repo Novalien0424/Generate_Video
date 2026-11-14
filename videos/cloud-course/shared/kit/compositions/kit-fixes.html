@@ -1,0 +1,35 @@
+<template>
+  <style>
+@font-face { font-family: "NotoTC"; font-weight: 500; src: url("assets/fonts/NotoTC-Medium.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 700; src: url("assets/fonts/NotoTC-Bold.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 900; src: url("assets/fonts/NotoTC-Black.otf") format("opentype"); }
+#root { position: absolute; inset: 0; overflow: hidden; background: #FAFAF7; font-family: "NotoTC", sans-serif; color: #111827;
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+
+  </style>
+  <div id="root" data-composition-id="kit-fixes" data-width="1920" data-height="1080">
+    <i class="clip beat" id="kit-fixes-bt00" data-beat="kit-fixes" data-start="1.4833333333" data-duration="0.5"></i>
+    <div class="bb-stage" id="kit-fixes-stage" style="background: #FAFAF7">
+      <div class="bb-screen" id="kit-fixes-screen"><div class="bb-cam" id="kit-fixes-cam" data-layout-allow-overflow></div></div>
+    <div class="bb-brand"><img class="bb-brand-logo" src="assets/bobo/vortexcloud-logo.svg" alt="Vortex by VIVOTEK" width="209.32" height="40"></div>
+      <div class="bb-top" id="kit-fixes-top"></div>
+      <div class="bb-hud" id="kit-fixes-hud"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = Bobo.scene("kit-fixes", tl, { dur: 60 });
+      const CUE = {};
+      S.future({x0: -200, y0: -100, x1: 2100, y1: 1200, seed: 13, n: 6});
+      const D = S.desk({x: 110, y: 110, w: 860, rows: [{name: "付款服務", val: "1 秒", at: 0.1}, {name: "通知服務", val: "1 秒", at: 0.1}]});
+      D.slide(0, 8, 28, {at: 0.85, val: "8 秒"});
+      S.tick({x: 1180, y: 190, size: 96}).show(2);
+      S.text({text: "tick.show · desk.slide · mask on a 0×0 wrapper", x: 110, y: 420, size: 30, color: "ink2"});
+      S.line({pts: [[980, 760], [1900, 760]]}).full(1);
+      S.station({kind: "till", name: "付款服務", x: 1400, y: 760, hidden: false}).in(30, "mask");
+      S.finish();
+      window.__timelines["kit-fixes"] = tl;
+    })();
+  </script>
+</template>

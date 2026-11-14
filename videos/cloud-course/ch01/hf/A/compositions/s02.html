@@ -1,0 +1,107 @@
+<template>
+  <style>
+@font-face { font-family: "NotoTC"; font-weight: 500; src: url("assets/fonts/NotoTC-Medium.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 700; src: url("assets/fonts/NotoTC-Bold.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 900; src: url("assets/fonts/NotoTC-Black.otf") format("opentype"); }
+#root { position: absolute; inset: 0; overflow: hidden; background: #FAFAF7; font-family: "NotoTC", sans-serif; color: #111827;
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1920" data-height="1080">
+    <i class="clip beat" id="s02-bt00" data-beat="S02-b01" data-start="0" data-duration="0.5"></i>
+    <i class="clip beat" id="s02-bt01" data-beat="S02-b02" data-start="1.5833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s02-bt02" data-beat="S02-b03" data-start="5.0833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s02-bt03" data-beat="S02-b04" data-start="8.3833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s02-bt04" data-beat="S02-b05" data-start="12.3833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s02-bt05" data-beat="S02-b06" data-start="15.4833333333" data-duration="0.5"></i>
+    <div class="bb-stage" id="s02-stage" style="background: #FAFAF7">
+      <div class="bb-screen" id="s02-screen"><div class="bb-cam" id="s02-cam" data-layout-allow-overflow></div></div>
+    <div class="bb-brand"><img class="bb-brand-logo" src="assets/bobo/vortexcloud-logo.svg" alt="Vortex by VIVOTEK" width="209.32" height="40"></div>
+      <div class="bb-top" id="s02-top"></div>
+      <div class="bb-hud" id="s02-hud"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = Bobo.scene("s02", tl, { dur: 569 });
+      const CUE = {"b01": 2, "b02": 55, "b03": 160, "b04": 259, "b05": 379, "b06": 472};
+      const W = {"ba": 33, "xu": 177, "bobo": 218, "na": 511};
+
+      S.future({x0: -700, y0: -500, x1: 3700, y1: 1600, seed: 21, n: 16});
+      // the title card from S01's last frame closes onto its line (frames 0–4; its lockup goes with it), which
+      // stays as the course line (b01 is frame 2 in this take: the stops start popping as the ends draw in)
+      S.titleCard({ep: "第 1 集", lines: ["一個雲端產品，", "實際由什麼組成？"], course: "雲端產品是怎麼跑起來的", lineY: 450, headY: 128, titleY: 520, size: 168, under: true, hold: true}).show(0).out(4, {dur: 4});
+
+      // b01 eight stops pop along the course line; stop 1 is lit
+      const course = Bobo.mk("div", "bb-abs", S.hud, {zIndex: "4"});
+      const CL = S.line({pts: [[-80, 450], [2000, 450]], parent: course, z: 1});
+      CL.full(0);
+      // the title card's full-bleed line draws in its ends to the course line (x 80–1840): a round-cornered clip
+      S.tween(CL.el, 4, 16, {clipPath: "inset(52px 0px 52px 0px round 12px)"}, {clipPath: "inset(52px 224px 52px 224px round 12px)"}, "power2.inOut");
+      const NAMES = ["1 產品組成", "2 微服務", "3 容器", "4 多服務協作", "5 Kubernetes", "6 雲與地", "7 發布", "8 上線之後"];
+      // stop x: spaced by plate width so neighbours on the same side keep ≥ 40 px clear (5 Kubernetes is the widest)
+      const SX = [170, 348, 526, 704, 882, 1110, 1340, 1525];
+      const stops = NAMES.map((n, i) => S.station({name: n, x: SX[i], y: 450, pic: false, sign: 48, parent: course,
+        band: i ? "ink2" : "order", plate: {side: i % 2 ? "above" : "below"}}));
+      const popF = stops.map((st, i) => Math.round(CUE.b01 + 8 + (i * (W.ba - CUE.b01 - 8)) / 7)); // after the doors close; stop 8 on 八
+      stops.forEach((st, i) => st.pop(popF[i]));
+      // the light travels along the line: each plate's band turns tangerine as it lands and hands it to the next
+      stops.forEach((st, i) => { if (!i) return; const band = st.plate._band;
+        S.set(band, popF[i] + 9, {backgroundColor: "#FF6B3D"}); S.set(band, i < 7 ? popF[i + 1] + 9 : W.ba + 10, {backgroundColor: "#4B5563"}); });
+      stops[0].light(W.ba + 8);
+
+      // b02 不用寫程式 lands from the edge; the code glyph is set aside, small
+      const code = S.glyph("code", {x: 640, y: 790, size: 150, z: 6, hud: true});
+      code.in(CUE.b02 - 9, "drop", {dist: 110}); // starts below the plates
+      code.to(CUE.b02 - 1, CUE.b02 + 10, {x: -110, y: 96, rotation: -16, scale: 0.62}, "power3.out");
+      const chip = S.chip({text: "不用寫程式", x: 110, y: 690, kind: "ink", size: 68, z: 7, hud: true}).in(CUE.b02, "left");
+
+      // b03 the plates fold, the course line shrinks to the top-left corner; the shop is built piece by piece
+      stops.forEach((st, i) => st.unplate(CUE.b03 - 44 + i));
+      // corner cluster: mini course line (y 96), the chip under it, the code glyph beside the chip, spaced
+      S.tween(course, CUE.b03 - 38, CUE.b03 - 4, {x: 0, y: 0, scale: 1}, {x: 24, y: 6, scale: 0.2, transformOrigin: "0px 0px"}, "power3.inOut");
+      chip.to(CUE.b03 - 34, CUE.b03 - 2, {x: -70, y: -558, scale: 0.62, transformOrigin: "0% 0%"}, "power3.inOut");
+      code.to(CUE.b03 - 30, CUE.b03, {x: -568, y: -550, rotation: 0, scale: 0.42}, "power3.inOut"); // under the chip, clear of the wider sign
+      const shop = S.storefront({x: 360, y: 340, w: 700, sign: "Vortex 茶鋪", signSize: 64, z: 3});
+      shop.build(CUE.b03 - 32, CUE.b03);
+      shop.sign(W.bobo);
+      S.tag({text: "虛構案例", x: 1056, y: 366, size: 40, len: 18, z: 8}).in(W.xu); // beside the (wider) sign, clear of the awning
+      S.cam.move(CUE.b03, CUE.b04, {cx: 940, cy: 660, z: 1.3}, {ease: "inOut2"}); // room between shop and phone for 研發
+
+      // b04 the phone with the app docks next to the shop
+      const ph = S.phone({x: 1320, y: 300, h: 640, screen: "menu", z: 6});
+      ph.in(CUE.b04, "right", {dist: 900});
+
+      // while the shop is described: the sign settles on its posts, then the awning ripples (no stretch > 2 s still)
+      S.tween(shop.signEl, CUE.b04 + 26, CUE.b04 + 34, {rotation: 0, transformOrigin: "50% 0%"}, {rotation: 3}, "sine.out");
+      S.tween(shop.signEl, CUE.b04 + 34, CUE.b04 + 44, {rotation: 3}, {rotation: -1.5}, "sine.inOut");
+      S.tween(shop.signEl, CUE.b04 + 44, CUE.b04 + 56, {rotation: -1.5}, {rotation: 0}, "sine.inOut");
+      const awning = shop.art.querySelector(".p-awning");
+      S.tween(awning, CUE.b04 + 66, CUE.b04 + 74, {scaleY: 1, transformOrigin: "50% 0%"}, {scaleY: 1.08}, "sine.out");
+      S.tween(awning, CUE.b04 + 74, CUE.b04 + 90, {scaleY: 1.08}, {scaleY: 1}, "back.out(2)");
+
+      // b05 a cutaway: the facade (awning included) wipes away between the roof and the ground line, and four
+      //     blocks fill the interior, 2 × 2, each about a fifth of the frame wide, in ink line, their pictures
+      //     unnamed (counter, bar / ledger, stock); no connectors
+      const blocks = shop.xray(CUE.b05, {blocks: [[50, 166, 260, 178], [330, 166, 260, 178], [50, 358, 260, 178], [330, 358, 260, 178]],
+        links: null, awning: false, stroke: "ink", strokeWidth: 3, silColor: "ink", silWidth: 4.5, boldWidth: 5,
+        pics: ["counter", "bar", "ledger", "stock"]});
+      blocks.forEach((b, i) => { const f = CUE.b05 + 4 + 8 * i, sil = b.parentNode.querySelector(".xs" + i);
+        S.init(b, {opacity: 0}); S.set(b, f, {opacity: 1}); S.init(sil, {attr: {opacity: 0}}); S.set(sil, f + 3, {attr: {opacity: 1}});
+        S.tween(b, f, f + 8, {scale: 1.25, transformOrigin: "50% 50%"}, {scale: 1}, "expo.out"); });
+
+      // b06 the bar's block lights in full colour; a large 研發 speech mark, between shop and phone, points into it
+      shop.lightBlock(1, CUE.b06); // the bar's block (top right): tangerine edge, its picture in full line and colour
+      S.bubble({text: "研發", x: 1058, y: 498, size: 56, tail: [-92, 62], z: 9}).pop(CUE.b06);
+      // a slow push from the last block's landing through the lit block (no still stretch between b05 and b06)
+      S.cam.move(CUE.b05 + 30, CUE.b06 + 28, {zMul: 1.06}, {ease: "inOut2"});
+
+      // pad: the corner cluster leaves and the camera pushes into the phone (S03 opens on it)
+      [course, chip.el, code.el].forEach((e) => { e.setAttribute("data-layout-allow-overflow", ""); S.to(e, W.na + 16, W.na + 24, {y: "-=420"}, "power3.in"); S.set(e, W.na + 24, {opacity: 0}); });
+      S.cam.move(W.na + 12, S.dur, {cx: 1791.2, cy: 600, z: 1.95}, {ease: "inOut3"});
+      S.finish();
+      window.__timelines["s02"] = tl;
+    })();
+  </script>
+</template>

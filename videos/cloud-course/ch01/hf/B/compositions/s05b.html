@@ -1,0 +1,95 @@
+<template>
+  <style>
+@font-face { font-family: "NotoTC"; font-weight: 500; src: url("assets/fonts/NotoTC-Medium.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 700; src: url("assets/fonts/NotoTC-Bold.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 900; src: url("assets/fonts/NotoTC-Black.otf") format("opentype"); }
+#root { position: absolute; inset: 0; overflow: hidden; background: #FAFAF7; font-family: "NotoTC", sans-serif; color: #111827;
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+
+  </style>
+  <div id="root" data-composition-id="s05b" data-width="1920" data-height="1080">
+    <i class="clip beat" id="s05b-bt02" data-beat="S05-b03" data-start="0.45" data-duration="0.5"></i>
+    <i class="clip beat" id="s05b-bt03" data-beat="S05-b04" data-start="0.95" data-duration="0.5"></i>
+    <i class="clip beat" id="s05b-bt04" data-beat="S05-b05" data-start="1.9833333333" data-duration="0.5"></i>
+    <i class="clip beat" id="s05b-bt05" data-beat="S05-b06" data-start="2.85" data-duration="0.5"></i>
+    <i class="clip beat" id="s05b-bt06" data-beat="S05-b07" data-start="5.4166666666" data-duration="0.5"></i>
+    <i class="clip beat" id="s05b-bt07" data-beat="S05-b08" data-start="7.4166666666" data-duration="0.5"></i>
+    <i class="clip beat" id="s05b-bt08" data-beat="S05-b09" data-start="8.55" data-duration="0.5"></i>
+    <i class="clip beat" id="s05b-bt09" data-beat="S05-b10" data-start="10.6166666666" data-duration="0.5"></i>
+    <i class="clip beat" id="s05b-bt10" data-beat="S05-b11" data-start="13.1833333333" data-duration="0.5"></i>
+    <div class="bb-stage" id="s05b-stage" style="background: #FAFAF7">
+      <div class="bb-screen" id="s05b-screen"><div class="bb-cam" id="s05b-cam" data-layout-allow-overflow></div></div>
+    <div class="bb-brand"><img class="bb-brand-logo" src="assets/bobo/vortexcloud-logo.svg" alt="Vortex by VIVOTEK" width="209.32" height="40"></div>
+      <div class="bb-top" id="s05b-top"></div>
+      <div class="bb-hud" id="s05b-hud"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = Bobo.scene("s05b", tl, { dur: 482 });
+      const CUE = {"b01": -253, "b02": -132, "b03": 21, "b04": 36, "b05": 67, "b06": 93, "b07": 170, "b08": 230, "b09": 264, "b10": 326, "b11": 403};
+      const W = {"bi": 127, "da": 240, "kai": 244, "zuo": 280, "ku2": 436, "kan": 379};
+
+      S.future({x0: 3700, y0: -900, x1: 7000, y1: 2000, seed: 41, n: 14});
+      S.cam.cut(0, {"cx": 5380, "cy": 560, "z": 1.0});
+      const LB = S.line({pts: [[3700, 720], [4772, 720]], w: 20, z: 6}); LB.full(0);
+      const LP = BK.panel(S, {x: 4760, y: 260, w: 1200, h: 700, html: "<svg width=\"1192\" height=\"692\" viewBox=\"0 0 1192 692\" style=\"position:absolute;left:0;top:0;\"><g stroke=\"#111827\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"0\" y=\"0\" width=\"1192\" height=\"58\" fill=\"#111827\" stroke=\"none\"/><rect x=\"60\" y=\"20\" width=\"44\" height=\"18\" rx=\"9\" fill=\"#FAFAF7\" stroke=\"none\"/><rect x=\"180\" y=\"20\" width=\"44\" height=\"18\" rx=\"9\" fill=\"#FAFAF7\" stroke=\"none\"/><rect x=\"300\" y=\"20\" width=\"44\" height=\"18\" rx=\"9\" fill=\"#FAFAF7\" stroke=\"none\"/><rect x=\"420\" y=\"20\" width=\"44\" height=\"18\" rx=\"9\" fill=\"#FAFAF7\" stroke=\"none\"/><rect x=\"540\" y=\"20\" width=\"44\" height=\"18\" rx=\"9\" fill=\"#FAFAF7\" stroke=\"none\"/><rect x=\"660\" y=\"20\" width=\"44\" height=\"18\" rx=\"9\" fill=\"#FAFAF7\" stroke=\"none\"/><rect x=\"780\" y=\"20\" width=\"44\" height=\"18\" rx=\"9\" fill=\"#FAFAF7\" stroke=\"none\"/><rect x=\"900\" y=\"20\" width=\"44\" height=\"18\" rx=\"9\" fill=\"#FAFAF7\" stroke=\"none\"/><rect x=\"1020\" y=\"20\" width=\"44\" height=\"18\" rx=\"9\" fill=\"#FAFAF7\" stroke=\"none\"/><rect x=\"1140\" y=\"20\" width=\"44\" height=\"18\" rx=\"9\" fill=\"#FAFAF7\" stroke=\"none\"/><path d=\"M40 80 V692\" stroke=\"#C9A27E\" stroke-width=\"4\" fill=\"none\"/><path d=\"M30 560 H1162\" stroke=\"#E5E7EB\" stroke-width=\"3\" fill=\"none\"/><path d=\"M30 604 H1162\" stroke=\"#E5E7EB\" stroke-width=\"3\" fill=\"none\"/><path d=\"M30 648 H1162\" stroke=\"#E5E7EB\" stroke-width=\"3\" fill=\"none\"/><rect x=\"30\" y=\"80\" width=\"1132\" height=\"66\" fill=\"#C9A27E\"/><path d=\"M250 146 V512\" stroke=\"#E5E7EB\" stroke-width=\"3\" fill=\"none\"/><path d=\"M520 146 V512\" stroke=\"#E5E7EB\" stroke-width=\"3\" fill=\"none\"/><path d=\"M860 146 V512\" stroke=\"#E5E7EB\" stroke-width=\"3\" fill=\"none\"/><path d=\"M1150 58 V330 L1136 314 L1122 330 V58\" fill=\"#7FB77E\"/></g></svg><div id=\"s05b-h0\" style=\"position:absolute;white-space:nowrap;line-height:1;color:#111827;font-weight:900;left:92px;top:87.0px;font-size:52px;opacity:0\">誰</div><div id=\"s05b-h1\" style=\"position:absolute;white-space:nowrap;line-height:1;color:#111827;font-weight:900;left:272px;top:87.0px;font-size:52px;opacity:0\">門市</div><div id=\"s05b-h2\" style=\"position:absolute;white-space:nowrap;line-height:1;color:#111827;font-weight:900;left:542px;top:87.0px;font-size:52px;opacity:0\">品項</div><div id=\"s05b-h3\" style=\"position:absolute;white-space:nowrap;line-height:1;color:#111827;font-weight:900;left:882px;top:87.0px;font-size:52px;opacity:0\">金額</div><div id=\"s05b-row0\" style=\"position:absolute;left:30px;top:146px;width:1132px;height:32px;border-bottom:3px solid #E5E7EB;box-sizing:border-box\"><svg width=\"1132\" height=\"32\" viewBox=\"30 146 1132 32\" style=\"position:absolute;left:0;top:0\"><path d=\"M92 162.0 H164\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M272 162.0 H425\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M542 162.0 H721\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M882 162.0 H1026\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/></svg></div><div id=\"s05b-row1\" style=\"position:absolute;left:30px;top:178px;width:1132px;height:32px;border-bottom:3px solid #E5E7EB;box-sizing:border-box\"><svg width=\"1132\" height=\"32\" viewBox=\"30 178 1132 32\" style=\"position:absolute;left:0;top:0\"><path d=\"M92 194.0 H184\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M272 194.0 H413\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M542 194.0 H748\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M882 194.0 H991\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/></svg></div><div id=\"s05b-row2\" style=\"position:absolute;left:30px;top:210px;width:1132px;height:32px;border-bottom:3px solid #E5E7EB;box-sizing:border-box\"><svg width=\"1132\" height=\"32\" viewBox=\"30 210 1132 32\" style=\"position:absolute;left:0;top:0\"><path d=\"M92 226.0 H181\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M272 226.0 H451\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M542 226.0 H798\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M882 226.0 H998\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/></svg></div><div id=\"s05b-row3\" style=\"position:absolute;left:30px;top:242px;width:1132px;height:32px;border-bottom:3px solid #E5E7EB;box-sizing:border-box\"><svg width=\"1132\" height=\"32\" viewBox=\"30 242 1132 32\" style=\"position:absolute;left:0;top:0\"><path d=\"M92 258.0 H192\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M272 258.0 H454\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M542 258.0 H696\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M882 258.0 H1062\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/></svg></div><div id=\"s05b-row4\" style=\"position:absolute;left:30px;top:274px;width:1132px;height:32px;border-bottom:3px solid #E5E7EB;box-sizing:border-box\"><svg width=\"1132\" height=\"32\" viewBox=\"30 274 1132 32\" style=\"position:absolute;left:0;top:0\"><path d=\"M92 290.0 H151\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M272 290.0 H382\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M542 290.0 H724\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M882 290.0 H1034\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/></svg></div><div id=\"s05b-row5\" style=\"position:absolute;left:30px;top:306px;width:1132px;height:32px;border-bottom:3px solid #E5E7EB;box-sizing:border-box\"><svg width=\"1132\" height=\"32\" viewBox=\"30 306 1132 32\" style=\"position:absolute;left:0;top:0\"><path d=\"M92 322.0 H188\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M272 322.0 H413\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M542 322.0 H767\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M882 322.0 H978\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/></svg></div><div id=\"s05b-row6\" style=\"position:absolute;left:30px;top:338px;width:1132px;height:32px;border-bottom:3px solid #E5E7EB;box-sizing:border-box\"><svg width=\"1132\" height=\"32\" viewBox=\"30 338 1132 32\" style=\"position:absolute;left:0;top:0\"><path d=\"M92 354.0 H166\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M272 354.0 H419\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M542 354.0 H683\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M882 354.0 H1002\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/></svg></div><div id=\"s05b-row7\" style=\"position:absolute;left:30px;top:370px;width:1132px;height:32px;border-bottom:3px solid #E5E7EB;box-sizing:border-box\"><svg width=\"1132\" height=\"32\" viewBox=\"30 370 1132 32\" style=\"position:absolute;left:0;top:0\"><path d=\"M92 386.0 H208\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M272 386.0 H376\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M542 386.0 H767\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M882 386.0 H1016\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/></svg></div><div id=\"s05b-row8\" style=\"position:absolute;left:30px;top:402px;width:1132px;height:32px;border-bottom:3px solid #E5E7EB;box-sizing:border-box\"><svg width=\"1132\" height=\"32\" viewBox=\"30 402 1132 32\" style=\"position:absolute;left:0;top:0\"><path d=\"M92 418.0 H164\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M272 418.0 H463\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M542 418.0 H796\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M882 418.0 H974\" stroke=\"#4B5563\" stroke-width=\"8\" stroke-linecap=\"round\"/></svg></div><div id=\"s05b-me\" style=\"position:absolute;left:30px;top:434px;width:1132px;height:78px;border:4px solid #111827;border-radius:10px;background:#FFFFFF;overflow:hidden\"><i style=\"position:absolute;left:0;top:0;width:16px;height:100%;background:#FF6B3D\"></i><div id=\"s05b-c0\" style=\"position:absolute;white-space:nowrap;line-height:1;color:#111827;font-weight:900;font-weight:700;left:62px;top:11.0px;font-size:48px;opacity:0\">小安</div><div id=\"s05b-c1\" style=\"position:absolute;white-space:nowrap;line-height:1;color:#111827;font-weight:900;font-weight:700;left:242px;top:11.0px;font-size:48px;opacity:0\">信義店</div><div id=\"s05b-c2\" style=\"position:absolute;white-space:nowrap;line-height:1;color:#111827;font-weight:900;font-weight:700;left:512px;top:11.0px;font-size:48px;opacity:0\">珍珠奶茶</div><div id=\"s05b-c3\" style=\"position:absolute;white-space:nowrap;line-height:1;color:#111827;font-weight:900;font-weight:700;left:852px;top:11.0px;font-size:48px;opacity:0\">$55</div></div>", z: 5});
+      S.label({text: "資料庫", x: 4530, y: 60, size: 130, z: 12});
+      // ---- b03–b06 誰 · 在哪一家店 · 點了什麼 · 付了多少: each header flips in on its words, then 小單's cell fills
+      [3, 4, 5, 6].forEach((b, i) => {
+        Bobo.arrive(S, document.getElementById("s05b-h" + i), CUE["b0" + b], "flip");
+        Bobo.arrive(S, document.getElementById("s05b-c" + i), CUE["b0" + b] + 7, "mask", {dur: 6});
+      });
+      S.cam.move(Math.max(1, CUE.b03 - 20), CUE.b03, {cx: {"cx": 5380, "cy": 560, "z": 1.0}.cx, cy: 528, z: 1.06}, {ease: "inOut2"}); // 資料庫 stays whole at the top
+      // ---- 一筆一筆記下來: the records answer one at a time, top to bottom
+      const recs = [...Array(9)].map((_, k) => document.getElementById("s05b-row" + k)).concat([document.getElementById("s05b-me")]);
+      recs.forEach((e, k) => { const f = W.bi + k * 3; S.tween(e, f, f + 4, {scaleY: 1}, {scaleY: 1.3, transformOrigin: "50% 50%"}, "power2.out"); S.tween(e, f + 4, f + 10, {scaleY: 1.3}, {scaleY: 1}, "power2.inOut"); });
+      // ---- b07 之後要查也很快: the lens zips down the rows and 小單's row snaps out in an instant
+      const lensEl = Bobo.mk("div", "bb-abs", S.top, {zIndex: "8", width: "10px", height: "10px"});
+      BK.svg(lensEl, BK.art.lens(70), "-110 -110 300 300", 300, 300, -110, -110);
+      const lp = BK.kf([[CUE.b07 - 16, [4760 + 1500, 260 + 150]], [CUE.b07 - 10, [4760 + 260, 260 + 200], "out3"], [CUE.b07 - 2, [4760 + 260, 698 + 4], "in2"], [CUE.b07 + 8, [4760 + 260, 698 + 4]], [CUE.b07 + 18, [4760 + 1600, 698 - 200], "in3"]]);
+      BK.pin(S, lensEl, (f) => (f < CUE.b07 - 16 || f > CUE.b07 + 18 ? null : {x: lp(f)[0], y: lp(f)[1]}));
+      const card = Bobo.mk("div", "bb-abs", S.world, {left: Bobo.px(4794), top: Bobo.px(698), width: "1132px", height: "78px", zIndex: "9"});
+      card.innerHTML = "<div id=\"s05b-card\" style=\"position:absolute;left:0;top:0;width:1132px;height:78px;border:5px solid #111827;border-radius:12px;background:#FFFFFF;overflow:hidden\"><i style=\"position:absolute;left:0;top:0;width:16px;height:100%;background:#FF6B3D\"></i><div style=\"position:absolute;white-space:nowrap;line-height:1;color:#111827;font-weight:900;font-weight:700;left:62px;top:9.0px;font-size:48px\">小安</div><div style=\"position:absolute;white-space:nowrap;line-height:1;color:#111827;font-weight:900;font-weight:700;left:242px;top:9.0px;font-size:48px\">信義店</div><div style=\"position:absolute;white-space:nowrap;line-height:1;color:#111827;font-weight:900;font-weight:700;left:512px;top:9.0px;font-size:48px\">珍珠奶茶</div><div style=\"position:absolute;white-space:nowrap;line-height:1;color:#111827;font-weight:900;font-weight:700;left:852px;top:9.0px;font-size:48px\">$55</div></div>";
+      S.init(card, {opacity: 0, transformOrigin: "50% 50%"});
+      S.set(card, CUE.b07 - 2, {opacity: 1});
+      S.tween(card, CUE.b07 - 2, CUE.b07 + 2, {scale: 1, y: 0}, {scale: 1.04, y: 104}, "expo.out");
+      // ---- b08 隔天打開 App: the order line goes in; the day flips 週五 → 週六; the phone comes up and opens 訂單紀錄
+      Bobo.leave(S, LB.el, CUE.b08 - 22, "mask", {dur: 8});
+      S.cam.move(CUE.b08 - 26, CUE.b08 + 2, {"cx": 5000, "cy": 600, "z": 0.9}, {ease: "inOut2"});
+      const day = S.board({x: 4100, y: 120, cols: 2, g: 60, idle: ["週五"], z: 6});
+      day.in(CUE.b08 - 10, "top", {dist: 700});
+      day.flip(CUE.b08, ["週六"], {hl: [[0, 1]]});
+      const ph = S.phone(Object.assign({screen: "menu", orders: [{"name": "珍珠奶茶", "price": "$55", "note": "週五"}], z: 4}, {"x": 4250, "y": 330, "h": 640}));
+      ph.in(W.da + 2, "bottom", {dist: 900});
+      const ent = BK.phoneEntry(ph, "珍珠奶茶", "$55"); S.init(ent, {opacity: 0});
+      ph.show("orders", W.kai + 4, "slide");
+      // ---- b09 還看得到昨天的訂單: where it is, the row turns over into a list item at full size; it travels under 小單's row
+      //      and up to the phone at that size, and shrinks only as it docks into 訂單紀錄
+      S.line({pts: [[4800, 736], [4700, 736], [4620, 656], [4570, 656]], w: 20, z: 6}).draw(CUE.b09 - 4, CUE.b09 + 12);
+      S.tween(card, CUE.b09, CUE.b09 + 4, {scaleY: 1.04}, {scaleY: 0.04}, "power2.in"); S.set(card, CUE.b09 + 4, {opacity: 0});
+      const tw = Bobo.mk("div", "bb-abs", S.world, {left: "0px", top: "0px", width: "372px", height: "108px", zIndex: "9"});
+      BK.entryEl(tw, "珍珠奶茶", "$55");
+      const F9 = [CUE.b09 + 4, CUE.b09 + 8, W.zuo + 4, W.zuo + 12], P0 = [5360.0, 841], C1 = [4300, 920], C2 = [4520, 600], P1 = [4660, 556], DK = [4403.3, 546.0];
+      BK.drive(S, tw, (f) => {
+        if (f < F9[0] || f >= F9[3]) return {o: 0};
+        let c = P0, s = 1, sy = 1;
+        if (f < F9[1]) sy = Math.max(0.03, Bobo.EASE.back((f - F9[0]) / (F9[1] - F9[0])));
+        else if (f < F9[2]) { const t = Bobo.EASE.inOut2((f - F9[1]) / (F9[2] - F9[1])), a = (1 - t) * (1 - t) * (1 - t), b = 3 * (1 - t) * (1 - t) * t, d = 3 * (1 - t) * t * t, e = t * t * t; c = [a * P0[0] + b * C1[0] + d * C2[0] + e * P1[0], a * P0[1] + b * C1[1] + d * C2[1] + e * P1[1]]; }
+        else { const u = Bobo.EASE.inOut2((f - F9[2]) / (F9[3] - F9[2])); c = [Bobo.lerp(P1[0], DK[0], u), Bobo.lerp(P1[1], DK[1], u)]; s = Bobo.lerp(1, 0.6666666666666666, u); }
+        return {x: c[0] - 186 * s, y: c[1] - 54 * s * sy, s, sy};
+      });
+      S.set(ent, F9[3], {opacity: 1});
+      // ---- b10 換一支手機登入: a blue phone slides in from the side with the same order
+      S.cam.move(CUE.b10 - 22, CUE.b10 + 2, {"cx": 4905, "cy": 610, "z": 0.86}, {ease: "inOut2"});
+      const ph2 = S.phone(Object.assign({body: "blue", screen: "orders", orders: [{"name": "珍珠奶茶", "price": "$55", "note": "週五"}], z: 4}, {"x": 3870, "y": 360, "h": 640})); ph2.in(CUE.b10, "left", {dist: 900});
+      const ent2 = BK.phoneEntry(ph2, "珍珠奶茶", "$55"); Bobo.arrive(S, ent2, W.kan, "flip"); // the same order loads on 看得到
+      // ---- b11 因為訂單記在資料庫裡: the second phone is tied to the ledger too; chip
+      S.line({pts: [[4023, 1000], [4023, 1060], [4640, 1060], [4800, 900]], w: 20, z: 6}).draw(CUE.b11, CUE.b11 + 24);
+      S.chip({text: "記在資料庫", x: 4930, y: 990, kind: "outline", size: 56, z: 11}).in(W.ku2, "left", {dist: 300});
+      S.finish();
+      window.__timelines["s05b"] = tl;
+    })();
+  </script>
+</template>

@@ -36,15 +36,17 @@ from them is copied.
 
 ## 3. Reviewer — one fresh sub-agent per round
 
-A new sub-agent each round, with no history. It reads only the pack, never the code or earlier
-reviews. It scores 0–10 on these axes, with timestamps for every issue:
+A new sub-agent each round, with no history and no model override (it runs on the main session's
+model; a cheaper model's pass is evidence, not a verdict). It reads only the pack, never the code
+or earlier reviews. The main session reads the same stills and makes the call. It scores 0–10 on these axes, with timestamps for every issue:
 
 1. **Hook:** frame 0 and the first 3 s pull you in.
 2. **Readability:** every word is readable at phone size and is on screen long enough to read.
 3. **Motion:** easing, speed, blur only on snaps, no strobing (judge from the strips).
 4. **Composition and type:** hierarchy, grid, CJK typesetting, contrast.
 5. **Style consistency:** the palette/type/motif from TREATMENT.md hold; the rare accent appears once.
-6. **Distinctiveness:** would anyone remember this look tomorrow, or is it template-safe? This axis
+6. **Distinctiveness and delight:** would anyone remember this look tomorrow, and is it fun to
+   watch (a reveal, a visual joke, a playful beat that pays off), or is it template-safe? This axis
    stops "everything ≥ 8" from converging on sameness.
 7. **Sync, pacing and variety:** visuals land on words and beats, there is no dead air, and choruses
    escalate.

@@ -78,7 +78,7 @@ if [[ $TTS -eq 1 ]]; then
   # HyperFrames `tts` imports kokoro_onnx from HYPERFRAMES_PYTHON (this venv); doctor.sh checks it
   "${PIP[@]}" kokoro-onnx && ok "kokoro-onnx (offline Kokoro voices; model downloads on first use)"
 fi
-if [[ $MANIM -eq 1 ]]; then "${PIP[@]}" "manim==0.22.0" && ok "manim 0.22.0 (needs cairo/pango; LaTeX for MathTex)" || warn "manim install failed — macOS: brew install cairo pango pkg-config, then re-run"; fi
+if [[ $MANIM -eq 1 ]]; then "${PIP[@]}" "manim==0.22.1" && ok "manim 0.22.1 (needs cairo/pango; LaTeX for MathTex)" || warn "manim install failed — macOS: brew install cairo pango pkg-config, then re-run"; fi
 
 echo "== agent skills (${SCOPE[*]:-project scope})"
 if [[ "$ENGINE" == "hyperframes" || "$ENGINE" == "both" ]]; then

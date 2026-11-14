@@ -1,0 +1,79 @@
+{
+ "note": "S07's last frame (group frame 3495, film frame 5316), for group C. Settled: the comparison of beat 14 is complete and holds still through the pad (rack LEDs freeze after 多); nothing leaves the frame. Group C opens on a hard cut, so nothing here has to continue. The bottom-right 290 x 104 px is kept free for the Vortex corner mark. World px; camera = centre + zoom.",
+ "S07_last_frame": {
+  "camera": {
+   "cx": 4715,
+   "cy": -1363,
+   "z": 0.74
+  },
+  "floor": {
+   "y": -1000,
+   "line": "ink, 14 px, across the frame"
+  },
+  "hall": "a faint future network (rule grey, seed 77) fills the background behind the racks, from the top of the frame down to the floor line; the roof (wall line, cable tray), the AC and the 機房 sign went during beats 10–11",
+  "left_group": {
+   "machine_x": 3880,
+   "rack": {
+    "top_y": -1440,
+    "w": 280,
+    "h": 440
+   },
+   "blocks": "後端 picture-block on the machine, 資料庫 picture-block stacked on it (picture bottoms at y -1440 and -1800)",
+   "bracket": {
+    "x0": 3770,
+    "x1": 3990,
+    "y": -960,
+    "line": "ink 8 px, ends turned up to the floor"
+   },
+   "tag": {
+    "text": "方塊 2・機器 1",
+    "pin": [
+     3880,
+     -960
+    ],
+    "size": 66,
+    "string": 18
+   }
+  },
+  "right_group": {
+   "machines_x": [
+    4720,
+    5140,
+    5560
+   ],
+   "rack": {
+    "top_y": -1440,
+    "w": 280,
+    "h": 440
+   },
+   "blocks": "one 後端 picture-block on each machine",
+   "bracket": {
+    "x0": 4610,
+    "x1": 5670,
+    "y": -960,
+    "line": "ink 8 px under all three machines"
+   },
+   "tag": {
+    "text": "方塊 1・機器 3",
+    "pin": [
+     5140,
+     -960
+    ],
+    "size": 66,
+    "string": 18
+   }
+  },
+  "tags_on_screen": "both tag tops at the same height; bottoms about y 925 px of 1080 (clear of the bottom 12 %)",
+  "chip": {
+   "text": "方塊是分工",
+   "x": 4859,
+   "y": -2045,
+   "size": 90,
+   "kind": "outline"
+  },
+  "block": "picture card 300 × 220 (station picture, 3 px ink line, white field) with an ink sign plate size 76 hanging below it; tangerine band",
+  "palette_in_use": "ink plates with tangerine bands; no red, no yellow, no blue in the last frame",
+  "xiaodan": "in S07 until beat 9 (lifts the cloud lid, hangs 租用, hops aside for the new machine); it walks out right before beat 10",
+  "still": "ch01/hf/B/stills/B-f3495.png"
+ }
+}

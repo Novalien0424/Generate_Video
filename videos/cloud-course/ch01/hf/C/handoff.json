@@ -1,0 +1,106 @@
+{
+ "note": "Group C is the last group of ch01 (film frames 5317–9072, 3756 frames). Its last frame is the 下一集 end card held over S10's pad.",
+ "S10_last_frame": {
+  "card": "S.nextCard({label: '下一集', title: '第 2 集｜為什麼要拆成微服務？', line: {auto: false}, under: false, hold: true}) fully in",
+  "xiaodan": "on the card's order line at nc.pt (library default), h 128, pose happy, looking right at the next stop node nc.nodePt",
+  "camera": {
+   "cx": 960,
+   "cy": 540,
+   "z": 1
+  }
+ },
+ "world_map_S08_S09": {
+  "phone": {
+   "x": 60,
+   "y": 220,
+   "h": 1080
+  },
+  "order_out": [
+   [
+    520,
+    1030
+   ],
+   [
+    1950,
+    1030
+   ]
+  ],
+  "return": [
+   [
+    1150,
+    1030
+   ],
+   [
+    990,
+    1190
+   ],
+   [
+    520,
+    1190
+   ]
+  ],
+  "photo_line": [
+   [
+    520,
+    560
+   ],
+   [
+    1950,
+    560
+   ]
+  ],
+  "stations": {
+   "後端": [
+    1150,
+    1030
+   ],
+   "資料庫": [
+    1950,
+    1030
+   ],
+   "儲存空間": [
+    1950,
+    560
+   ]
+  },
+  "steps": [
+   [
+    790,
+    1030
+   ],
+   [
+    990,
+    1030
+   ],
+   [
+    1440,
+    1030
+   ],
+   [
+    1810,
+    1030
+   ],
+   [
+    1015,
+    1165
+   ],
+   [
+    790,
+    1190
+   ]
+  ],
+  "wide_camera": {
+   "cx": 1168,
+   "cy": 745,
+   "z": 0.82
+  },
+  "board_idle": "Vortex 茶鋪",
+  "reserved_corner_screen_px": [
+   1630,
+   960,
+   1920,
+   1080
+  ],
+  "note": "S08's finished map with both paths: ch01/hf/C/stills/C-f1562.png"
+ }
+}

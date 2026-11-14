@@ -1,0 +1,34 @@
+{
+ "note": "Last group of unit 2: the film ends on the next-episode card (下一集 · 第 3 集｜Docker 與容器解決什麼問題？), held from S09 beat 11 to the end, 小單 standing on its line looking toward the next stop.",
+ "S07_end_stage_state": {
+  "cam": "whole",
+  "sliders": {
+   "bell": [
+    0.97,
+    "30 秒"
+   ]
+  },
+  "slow": [
+   "bell"
+  ],
+  "dashed": [
+   "greenTail"
+  ],
+  "queue": 7,
+  "limitSize": 52,
+  "left": "confirm",
+  "right": "menu",
+  "counter": null,
+  "clock": true,
+  "limit": true,
+  "hand": 0,
+  "board": null,
+  "demo": true,
+  "window": "open",
+  "menuTick": true,
+  "chip1s": true,
+  "tabLeft": [
+   "bell"
+  ]
+ }
+}

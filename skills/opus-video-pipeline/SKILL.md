@@ -1,6 +1,6 @@
 ---
 name: opus-video-pipeline
-description: Produce high-quality videos whose visuals Opus 5.5 renders with code — educational explainers (narrated lessons, concept breakdowns, math/science animations, 教學影片, 知識解說), music videos / lyric videos (MV, 歌詞影片), including writing an original song for Suno, short motion films (launch film, teaser, logo sting, loop), and hand-painted or art-style character shorts (動畫短片, 水彩, 莫內, 像素) — rendered locally with HyperFrames, Remotion or Manim, styled from a per-film design treatment, voiced with local TTS for demos (paid voices/music only for approved finals), mixed, verified and independently reviewed with FFmpeg. Use this whenever the user wants to make any explainer, lesson, tutorial video, animated explanation, music video, lyric video, song for a video or audio-reactive animation, or mentions a Suno track plus video, even if they just say "make a video about X".
+description: Produce high-quality videos whose visuals Claude renders with code — educational explainers (narrated lessons, concept breakdowns, math/science animations, 教學影片, 知識解說), music videos / lyric videos (MV, 歌詞影片), including writing an original song for Suno, short motion films (launch film, teaser, logo sting, loop), and hand-painted or art-style character shorts (動畫短片, 水彩, 莫內, 像素) — rendered locally with HyperFrames, Remotion or Manim, styled from a per-film design treatment, voiced with local TTS for demos (paid voices/music only for approved finals), mixed, verified and independently reviewed with FFmpeg. Use this whenever the user wants to make any explainer, lesson, tutorial video, animated explanation, music video, lyric video, song for a video or audio-reactive animation, or mentions a Suno track plus video, even if they just say "make a video about X".
 ---
 
 # Opus video pipeline
@@ -9,8 +9,20 @@ In Generate_Video, read [the project contract](references/project-contract.md) b
 skills. It owns approval, brief/audio handoffs, providers and pinned versions; conflicting
 installed workflow defaults do not add gates or replace this project's timing.
 
-You are the producer. The quality bar is **beautiful, elegant and eye-catching**: decide the look
-once (design stage), build to it, and have it reviewed by fresh eyes. Two modes share one toolchain:
+You are the producer. The quality bar is **beautiful, elegant and eye-catching, and fun and
+interesting to watch** (user, 2026-11-13: "very best high quality and fun/interesting videos").
+Decide the look once (design stage), build to it, and have it reviewed by fresh eyes. Interest is
+written in, not added in post: a hook worth staying for, and planned beats of surprise or play
+(delegation.md §2).
+
+**Roles (user rule 2026-11-13, [references/delegation.md](references/delegation.md)).** The main
+session writes and directs: script, facts, voice direction, treatment, the storyboard with its
+animation map, review verdicts, every spend decision. Frame code is built by `video-implementer`
+sub-agents (Opus, xhigh effort), one per chapter; `tester` runs renders and checks. Do not write
+scene code in the main session beyond a small fix, and do not let a build agent change words,
+timing or look.
+
+Two modes share one toolchain:
 
 | Mode | Clock (what everything is timed to) | Typical request |
 |---|---|---|
@@ -76,7 +88,9 @@ style file (style-menu.md §4) and build the look tests with its renderer.
 ## Explainer mode
 
 **E1 Script + facts (checkpoint).** Write `$P/SCRIPT.md` in the format in references/explainer.md:
-one idea, second-person, flowing sentences, no Claude-isms. Write `$P/FACTS.md`: every factual
+one idea, second-person, flowing sentences, no Claude-isms; open on a question or picture the
+viewer wants resolved, and give them something to enjoy every 30–40 s (a surprising fact, a turn,
+a joke that suits the audience) without hype. Write `$P/FACTS.md`: every factual
 claim, number and formula with its source or derivation; flag anything uncertain. Then run the
 de-AI pass (references/explainer.md): `speak-human-tw` for Traditional Chinese, `humanizer` for
 English, re-checked against FACTS.md. `narrate.py --script $P/SCRIPT.md --work $P/work --dry-run`
@@ -90,14 +104,17 @@ If the final should use a paid voice, settle it **before E4**: a different voice
 The user OKs the demo, then picks by blind A/B, then approves the quoted batch
 ([references/audio.md](references/audio.md)). Then re-run narrate with the final voice.
 
-**E3 Storyboard.** Use the explainer shot table (design-spec.md §3): span, the concrete object and
-what it does while each sentence is spoken, camera, on-screen text, transition, engine. Manim for
-formulas/graphs; HyperFrames for diagrams, typography and Chinese text; Remotion if requested.
-Every visual beat lands on its spoken keyword. Continue under the existing script/story approval.
+**E3 Storyboard + animation map** (main session). Write `$P/STORYBOARD.md` in the format in
+delegation.md §2: per scene its purpose, reads, declared holds, sound, and a beat table whose cues
+are quoted words of the narration (the cue builder turns them into frames from the voice timing;
+no hand-typed seconds). Manim for formulas/graphs; HyperFrames for diagrams, typography and Chinese
+text; Remotion if requested. Continue under the existing script/story approval.
 
-**E4 Build.** Follow references/explainer.md and TREATMENT.md. Each scene lasts exactly its `span_sec`.
-Build and check scenes one at a time (stills/draft renders), then render the delivery
-`$P/renders/raw.mp4` at full length, at the brief's size and fps.
+**E4 Build** (delegated). Follow references/explainer.md and TREATMENT.md. Each scene lasts exactly
+its `span_sec`. Brief `video-implementer` agents per delegation.md §1 and §3: the first one sets up
+the scaffold, shared library and chapter 1; look at its stills, then start the remaining chapters
+together. Read each chapter's snapshot sheets before accepting it. `tester` then renders the
+delivery `$P/renders/raw.mp4` at full length, at the brief's size and fps.
 
 **E5 Compose.** `compose.py --video $P/renders/raw.mp4 --voice $P/work/narration.wav [--music $P/input/bed.wav] --out $P/renders/final.mp4 [--subs $P/work/captions.srt --subs-mode soft]`
 
@@ -117,7 +134,8 @@ lines marked `<-- check`; never change the lyrics to match the transcript.
 **M4 Storyboard.** One scene per musical section. Every shot names its read, its lyric type mode
 (subtitle / karaoke / slam / masthead) and its place in the chorus escalation (design-spec.md §3,
 lyric choreography). Approve a new MV story once.
-**M5 Build & render** per the engine guide and TREATMENT.md.
+**M5 Build & render** per the engine guide and TREATMENT.md, delegated the same way as E4
+(delegation.md; the map's cues are lyric lines and beats instead of narration).
 **M6 Compose.** `compose.py --video $P/renders/raw.mp4 --audio $P/work/master.wav --out $P/renders/final.mp4 [--offset <beat_bias>]`
 
 ## Verify, review and deliver (both modes)
@@ -165,7 +183,7 @@ every intermediate file, artifact and video goes.
 | approved SCRIPT.md + FACTS.md | E2 |
 | work/scenes.json or work/master.wav, no TREATMENT.md | Stage 2 (design) |
 | TREATMENT.md + look chosen | E3 / M2 |
-| approved storyboard | E4 / M5 |
+| approved storyboard / animation map | E4 / M5 (brief the implementers) |
 | renders/raw.mp4 | E5 / M6 |
 | renders/final.mp4 | Verify + review |
 | verified + exported final | Tidy |
@@ -174,7 +192,8 @@ every intermediate file, artifact and video goes.
 
 | File | Read when |
 |---|---|
-| references/opus55-playbook.md | start of every session: current Opus 5.5 video practice |
+| references/opus55-playbook.md | start of every session: current code-rendered video practice |
+| references/delegation.md | before the storyboard and before any build: who does what, the animation map, the implementer brief |
 | references/style-menu.md | Stage 1: type + style menu, route to ours or a pinned toolkit, each toolkit's overrides |
 | references/cost-policy.md | Stage 0, or whenever a tool offers a paid/hosted option |
 | references/design-spec.md | Stage 2: TREATMENT.md template, look tests, motion/colour/CJK type/lyric rules, render spec |

@@ -71,6 +71,11 @@ establish master sync. Verify the final mix and listen for the intended effects.
   local LTX). Paid generation (fal, Higgsfield) only when the user names the service.
 - Credentials, a free allowance, a provider name or upstream “user requested it” shortcuts do
   not authorize charges.
+- HyperFrames' `reverse-any-video` and `style-sampling` skills (installed with the core set since
+  0.9.27) need a paid HyperFrames plan: use them only when the user asks for that route.
+- Source files on Google Drive: read them with `scripts/drive_run.py` (it makes Drive's on-demand
+  files readable from an SSH session) and copy them into `videos/<slug>/input/`; build from the
+  copies and record their hashes in the brief.
 - Toolchain currency: a new project pins the latest release of its engine at project start
   (HyperFrames, Remotion, Manim) and records it in BRIEF.md; refresh tool-selection.md and the
   playbook when the audit is older than a month. Never upgrade mid-production.

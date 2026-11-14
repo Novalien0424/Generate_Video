@@ -1,0 +1,36 @@
+{
+ "note": "Paid usage for units 1 and 2 of the cloud course. Everything else (picture, music bed, effects, renders, reviews) was made locally by code; no video-generation or music API was called.",
+ "cap_usd": {
+  "elevenlabs_tts_units_1_2": 3.0
+ },
+ "items": [
+  {
+   "unit": "ch01",
+   "service": "ElevenLabs TTS (eleven_v4, voice Yu)",
+   "takes": 10,
+   "retakes": 3,
+   "character_cost_reported": 347,
+   "estimated_usd": 0.1677,
+   "authorized_by": "user: \"also use elevenlabs for speech\" (2026-11-13)",
+   "ledger": "ch01/work/voice/takes/ledger.json",
+   "note": "includes scenes re-recorded on 2026-11-14 for the rename to Vortex 茶鋪 (user: '波波茶鋪need to be Vortex 茶鋪')"
+  },
+  {
+   "unit": "ch02",
+   "service": "ElevenLabs TTS (eleven_v4, voice Yu)",
+   "takes": 9,
+   "retakes": 1,
+   "character_cost_reported": 340,
+   "estimated_usd": 0.1342,
+   "authorized_by": "user: \"also use elevenlabs for speech\" (2026-11-13)",
+   "ledger": "ch02/work/voice/takes/ledger.json",
+   "note": "includes scenes re-recorded on 2026-11-14 for the rename to Vortex 茶鋪 (user: '波波茶鋪need to be Vortex 茶鋪')"
+  }
+ ],
+ "total_estimated_usd": 0.3019,
+ "quota_characters_before_after": [
+  8430,
+  9064
+ ],
+ "estimate_basis": "el.py plan/ledger estimate; the ElevenLabs invoice is the record of actual charges"
+}

@@ -41,25 +41,25 @@ engine or toolkit, so you can see the look before you ask for it.
 | Style | Route | Example |
 |---|---|---|
 | Clean diagrams and kinetic type (Manim for formulas) | ours: HyperFrames / Remotion / Manim | Built here: [`videos/hemorrhoid-surgery-tw`](../../videos/hemorrhoid-surgery-tw/hf-portrait/BRIEF.md), a 9:16 clinic explainer with a mascot (source only; MP4s are not in git) |
-| Explainer grammars: 3b1b, Kurzgesagt, Vox, whiteboard | huashu-art-motion | [Style and grammar overview](https://github.com/alchaincyf/huashu-art-motion/blob/2571ee0a9a0467c4d99e935ea9e0fadda19210b0/assets/showcase/hero.png) |
-| Painted art style (Monet, ink wash, pixel…) | huashu-art-motion | [Painted styles overview](https://github.com/alchaincyf/huashu-art-motion/blob/2571ee0a9a0467c4d99e935ea9e0fadda19210b0/assets/全风格总览.jpg) |
-| Hand-drawn / storybook (crayon, paper cut-out, sketchbook) | Take One | [Style previews](https://github.com/talsiach/take-one/tree/02809449b6f7af838dc85ff0726c0019ebbc158b/assets/previews) (`crayon`, `papercut`, `sketch`, `teach`) |
+| Explainer grammars: 3b1b, Kurzgesagt, Vox, whiteboard | huashu-art-motion | [Style and grammar overview](https://github.com/alchaincyf/huashu-art-motion/blob/1468196505a51728686db118d52561aa27a25124/assets/showcase/hero.png) |
+| Painted art style (Monet, ink wash, pixel…) | huashu-art-motion | [Painted styles overview](https://github.com/alchaincyf/huashu-art-motion/blob/1468196505a51728686db118d52561aa27a25124/assets/全风格总览.jpg) |
+| Hand-drawn / storybook (crayon, paper cut-out, sketchbook) | Take One | [Style previews](https://github.com/talsiach/take-one/tree/43fd27b8878241deb50a5884a154b173272b858f/assets/previews) (`crayon`, `papercut`, `sketch`, `teach`) |
 
 ### Music / lyric video (the song is the clock)
 
 | Style | Route | Example |
 |---|---|---|
-| Kinetic lyric typography on the beat | ours: HyperFrames | [Take One's `lyric` look](https://github.com/talsiach/take-one/blob/02809449b6f7af838dc85ff0726c0019ebbc158b/assets/previews/lyric-a.jpg) is the closest public still |
+| Kinetic lyric typography on the beat | ours: HyperFrames | [Take One's `lyric` look](https://github.com/talsiach/take-one/blob/43fd27b8878241deb50a5884a154b173272b858f/assets/previews/lyric-a.jpg) is the closest public still |
 | Cinematic 3D plates with karaoke lyrics | ours, using the pdoom-video method | [*I'm Upping My P(doom)*, three.js version](https://www.youtube.com/watch?v=5EoO5413dBY) (4K, 60 fps; [source](https://github.com/mexicat/pdoom-video)) |
 | Hand-painted watercolour characters (p5.brush) | claude-animation-base | [*I'm Upping My P(doom)*, watercolour version](https://youtu.be/8j-hR4fJywU) ([source](https://github.com/JohnHeibel/PDoomVideo)); [Clawd's emotions](https://github.com/JohnHeibel/ClaudeAnimationBase/blob/0ac8bf2b31942376cb6b8c4074715595d512acd2/docs/emotions.webp) |
-| Named art look (Van Gogh, riso, pixel, ink wash) | huashu-art-motion or Take One | [Clawd in Van Gogh's wheat field](https://github.com/alchaincyf/huashu-art-motion/blob/2571ee0a9a0467c4d99e935ea9e0fadda19210b0/assets/showcase/clawd-vangogh.gif); Take One's [`riso`](https://github.com/talsiach/take-one/blob/02809449b6f7af838dc85ff0726c0019ebbc158b/assets/previews/riso-a.jpg) and [`pixel`](https://github.com/talsiach/take-one/blob/02809449b6f7af838dc85ff0726c0019ebbc158b/assets/previews/pixel-a.jpg) |
+| Named art look (Van Gogh, riso, pixel, ink wash) | huashu-art-motion or Take One | [Clawd in Van Gogh's wheat field](https://github.com/alchaincyf/huashu-art-motion/blob/1468196505a51728686db118d52561aa27a25124/assets/showcase/clawd-vangogh.gif); Take One's [`riso`](https://github.com/talsiach/take-one/blob/43fd27b8878241deb50a5884a154b173272b858f/assets/previews/riso-a.jpg) and [`pixel`](https://github.com/talsiach/take-one/blob/43fd27b8878241deb50a5884a154b173272b858f/assets/previews/pixel-a.jpg) |
 
 ### Short motion film (launch, teaser, logo sting, loop)
 
 | Style | Route | Example |
 |---|---|---|
-| Premium motion design, one accent colour, beat-locked, 60 fps | cinetic | [Kiln launch teaser](https://raw.githubusercontent.com/Leonxlnx/cinetic/media/kiln-launch-teaser.mp4), [Halden logo sting](https://raw.githubusercontent.com/Leonxlnx/cinetic/media/halden-logo-sting.mp4), [Ledgerly feature loop](https://raw.githubusercontent.com/Leonxlnx/cinetic/media/ledgerly-feature-loop.mp4), [Quire 9:16](https://raw.githubusercontent.com/Leonxlnx/cinetic/media/quire-streaks-vertical.mp4) |
-| Editorial / title sequence / dark premium | Take One | [Take One's demo film](https://github.com/talsiach/take-one/blob/02809449b6f7af838dc85ff0726c0019ebbc158b/README.md) (sound on; at the top of its README); previews [`title`](https://github.com/talsiach/take-one/blob/02809449b6f7af838dc85ff0726c0019ebbc158b/assets/previews/title-a.jpg), [`dark`](https://github.com/talsiach/take-one/blob/02809449b6f7af838dc85ff0726c0019ebbc158b/assets/previews/dark-a.jpg) |
+| Premium motion design, one accent colour, beat-locked | cinetic | [Kiln launch teaser](https://raw.githubusercontent.com/Leonxlnx/cinetic/media/kiln-launch-teaser.mp4), [Halden logo sting](https://raw.githubusercontent.com/Leonxlnx/cinetic/media/halden-logo-sting.mp4), [Ledgerly feature loop](https://raw.githubusercontent.com/Leonxlnx/cinetic/media/ledgerly-feature-loop.mp4), [Quire 9:16](https://raw.githubusercontent.com/Leonxlnx/cinetic/media/quire-streaks-vertical.mp4) |
+| Editorial / title sequence / dark premium | Take One | [Take One's demo film](https://github.com/talsiach/take-one/blob/43fd27b8878241deb50a5884a154b173272b858f/README.md) (sound on; at the top of its README); previews [`title`](https://github.com/talsiach/take-one/blob/43fd27b8878241deb50a5884a154b173272b858f/assets/previews/title-a.jpg), [`dark`](https://github.com/talsiach/take-one/blob/43fd27b8878241deb50a5884a154b173272b858f/assets/previews/dark-a.jpg) |
 | Simple motion graphic under ~30 s | ours: `/motion-graphics` | (none published) |
 
 ### Story / character short (the song or a voice track is the clock)
@@ -67,8 +67,8 @@ engine or toolkit, so you can see the look before you ask for it.
 | Style | Route | Example |
 |---|---|---|
 | Hand-painted watercolour cartoon | claude-animation-base | [*I'm Upping My P(doom)*, watercolour version](https://youtu.be/8j-hR4fJywU) |
-| Storybook looks (crayon, paper cut-out, pencil test, animated short) | Take One | Previews [`penciltest`](https://github.com/talsiach/take-one/blob/02809449b6f7af838dc85ff0726c0019ebbc158b/assets/previews/penciltest-a.jpg), [`short`](https://github.com/talsiach/take-one/blob/02809449b6f7af838dc85ff0726c0019ebbc158b/assets/previews/short-a.jpg) |
-| Painted art style | huashu-art-motion | [Clawd's night at the museum](https://github.com/alchaincyf/huashu-art-motion/releases/latest) (98 s, painted scenes, code-made music; [clips](https://github.com/alchaincyf/huashu-art-motion/blob/2571ee0a9a0467c4d99e935ea9e0fadda19210b0/assets/showcase/clawd-clips.md)) |
+| Storybook looks (crayon, paper cut-out, pencil test, animated short) | Take One | Previews [`penciltest`](https://github.com/talsiach/take-one/blob/43fd27b8878241deb50a5884a154b173272b858f/assets/previews/penciltest-a.jpg), [`short`](https://github.com/talsiach/take-one/blob/43fd27b8878241deb50a5884a154b173272b858f/assets/previews/short-a.jpg) |
+| Painted art style | huashu-art-motion | [Clawd's night at the museum](https://github.com/alchaincyf/huashu-art-motion/releases/latest) (98 s, painted scenes, code-made music; [clips](https://github.com/alchaincyf/huashu-art-motion/blob/1468196505a51728686db118d52561aa27a25124/assets/showcase/clawd-clips.md)) |
 
 Some huashu examples (the Super Mario short, and the Monet and Egypt time-travel clips) put
 AI-generated character frames over code-painted scenes. That image route stays off here unless you

@@ -1,0 +1,31 @@
+<template>
+  <style>
+    @font-face { font-family: "GSR"; font-weight: 900; src: url("assets/fonts/GenSenRounded2TW-H.otf") format("opentype"); }
+    @font-face { font-family: "GSR"; font-weight: 700; src: url("assets/fonts/GenSenRounded2TW-B.otf") format("opentype"); }
+    @font-face { font-family: "NotoTC"; font-weight: 500; src: url("assets/fonts/NotoTC-Medium.otf") format("opentype"); }
+    #root { position: absolute; inset: 0; color: #18322F; }
+    #t-tag { position: absolute; height: 62px; padding: 0 26px; border-radius: 31px; background: #18322F; color: #fff;
+      font: 700 36px/62px "GSR"; white-space: nowrap; opacity: 0; }
+    .tline { position: absolute; height: 128px; font: 900 96px/128px "GSR"; white-space: nowrap; overflow: hidden; }
+    .tch { display: inline-block; width: 96px; text-align: center; opacity: 0; }
+    #t-sub { position: absolute; font: 500 38px/50px "NotoTC"; color: #3E5955; white-space: nowrap;
+      letter-spacing: 0.06em; clip-path: inset(0% 100% 0% 0%); }
+  </style>
+  <div id="root" data-composition-id="title" data-width="1920" data-height="1080" lang="zh-Hant-TW"><div id="t-tag" style="left:892px;top:278.6px;"><span>第 1 集</span></div><div class="tline" id="tl1" data-layout-allow-overflow style="left:892px;top:353.6px;"><span class="tch" id="t1-0">一</span><span class="tch" id="t1-1">個</span><span class="tch" id="t1-2">雲</span><span class="tch" id="t1-3">端</span><span class="tch" id="t1-4">產</span><span class="tch" id="t1-5">品</span><span class="tch" id="t1-6">，</span></div><div class="tline" id="tl2" data-layout-allow-overflow style="left:892px;top:486.6px;"><span class="tch" id="t2-0">實</span><span class="tch" id="t2-1">際</span><span class="tch" id="t2-2">由</span><span class="tch" id="t2-3">什</span><span class="tch" id="t2-4">麼</span><span class="tch" id="t2-5">組</span><span class="tch" id="t2-6">成</span><span class="tch" id="t2-7">？</span></div><div id="t-sub" style="left:895px;top:728.6px;">雲端產品是怎麼跑起來的</div></div>
+  <script>
+    (() => {
+      const D = {"tchars": [["#t1-0", 1.231], ["#t1-1", 1.321], ["#t1-2", 1.411], ["#t1-3", 1.503], ["#t1-4", 1.598], ["#t1-5", 1.7], ["#t1-6", 1.816], ["#t2-0", 1.231], ["#t2-1", 1.321], ["#t2-2", 1.411], ["#t2-3", 1.503], ["#t2-4", 1.598], ["#t2-5", 1.7], ["#t2-6", 1.816], ["#t2-7", 1.959]], "tagT": 1.229, "subT": 2.2};
+      const tl = gsap.timeline({ paused: true });
+      const fromTo = (sel, a, b, t) => tl.fromTo(sel, a, Object.assign({ immediateRender: false }, b), t);
+      // 第 1 集 is placed first; each title character drops into its line just after 小單 passes under it
+      fromTo("#t-tag", { y: -60 }, { y: 0, duration: 0.36, ease: "back.out(1.3)" }, D.tagT);
+      fromTo("#t-tag", { opacity: 0 }, { opacity: 1, duration: 0.06 }, D.tagT);
+      D.tchars.forEach(([sel, t]) => {
+        fromTo(sel, { y: -112 }, { y: 0, duration: 0.38, ease: "back.out(1.3)" }, t);
+        fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "power1.out" }, t);
+      });
+      fromTo("#t-sub", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.36, ease: "power2.out" }, D.subT);
+      window.__timelines["title"] = tl;
+    })();
+  </script>
+</template>

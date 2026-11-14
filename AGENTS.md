@@ -12,7 +12,7 @@ tools requiring newer torch (audio-separator) use separate environments.
   run only on the user's explicit instruction naming the service, with a quoted batch and USD cap.
   No local video generation (H3/ComfyUI, LTX).
 - Audio: code/local tools for the first demo. Paid audio is allowed for the final mix after the
-  user has explicitly OK'd the local demo (Claude's own review does not count). Credits inside a
+  user has explicitly OK'd the local demo (agent review does not count). Credits inside a
   plan the user named (e.g. Suno downloads): state the use and proceed. Metered APIs (ElevenLabs,
   Azure TTS): quote the batch and ask first. A credential alone is never spending permission.
 - For new videos, get script/facts or story approval once. Existing approval carries forward:
@@ -32,18 +32,34 @@ tools requiring newer torch (audio-separator) use separate environments.
   is unavailable, disclose the missing review; do not claim a substitute is Fable.
 - Keep harness changes versioned. Do not switch branches under running batches or stage secrets,
   generated media, weights or personal photos; preserve unrelated working-tree changes.
+  Commit only when requested; if the destination is unspecified, ask branch/PR versus main once.
 
 ## Load only what the task needs
 
-Repo skills are in `.agents/skills/`: `video-pipeline` (production), `video-doctor` (repair),
-`render-to-real` (paid fal jobs, explicit instruction only), `mac-fleet` (remote compute).
+**Claude Code:** use maintained skills in `skills/` (`opus-video-pipeline`, `video-doctor`,
+`render-to-real`, `mac-fleet`) and its existing installed engine/polish skills. Keep Claude's
+model settings, hooks, cost guard and launcher; Codex-specific exemptions do not apply.
+The main session writes the script, voice direction and animation map and judges the result;
+`video-implementer` sub-agents (Opus, xhigh; `.claude/agents/`) build the frames and `tester` runs
+renders and checks (`skills/opus-video-pipeline/references/delegation.md`).
+
+**Codex:** repo skills are in `.agents/skills/`: `video-pipeline` (production), `video-doctor` (repair),
+`render-to-real` (fal quotes/recovery and authorized paid jobs), `mac-fleet` (remote compute),
+`hyperframes`, `remotion-best-practices`, `video-code-render` (engines), `speak-human-tw`
+and `humanizer` (script polishing), plus `elevenlabs-voice` (expressive TTS, quotes and approved
+paid batches). Upstream engine references are pinned in
+`skills/codex-harness/engines.lock.json`; restore missing bundles with
+`.venv-mv/bin/python skills/codex-harness/setup.py install`.
+`.agents/`, `.codex/`, `skills/codex-harness/` and `skills/vendor/` are Codex-only; do not sync
+them into Claude's installation. The workflow agreements and production scripts are shared.
 Local video generation (H3/ComfyUI, LTX) was retired on 2026-10-15 after failing the quality round.
 Preserve the requested or existing engine: Blender, Manim, Remotion, FFmpeg and custom code
 are valid routes. Use the installed `hyperframes` router when HyperFrames is selected or the
 engine is undecided; reading it does not require migrating another engine.
 For video work, read [the workflow contract](skills/opus-video-pipeline/references/project-contract.md)
 before engine workflows. It explicitly overrides their repeated approval gates, automatic
-updates and provider defaults in this repository. `video-pipeline` owns audio and delivery
+updates and provider defaults in this repository. The active pipeline (`opus-video-pipeline`
+in Claude, `video-pipeline` in Codex) owns audio and delivery
 when used; rendering engines consume its timing and never regenerate its narration.
 Read the applicable nested `AGENTS.md` when working inside a video, including from repo root.
 
@@ -52,3 +68,5 @@ Claude `SKILL.md`, billing wrappers and setup scripts are not Codex prerequisite
 Use each script's `--help` for arguments. Scope checks to changed behavior; documentation-only
 work needs link/frontmatter checks, not a video render. For media changes, inspect the rendered
 frames and audio as well as the automated checks.
+Harness checks and synthetic render fixtures may run without another creative approval.
+Review relevant changes yourself before delivery; report evidence and untested capabilities.

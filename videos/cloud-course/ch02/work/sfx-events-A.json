@@ -1,0 +1,974 @@
+[
+ {
+  "t": 1.0,
+  "kind": "flap",
+  "note": "board tile flips: 11:59 → 12:00 (1)",
+  "scene": "S01"
+ },
+ {
+  "t": 1.067,
+  "kind": "flap",
+  "note": "board tile flips: 11:59 → 12:00 (2)",
+  "scene": "S01"
+ },
+ {
+  "t": 1.167,
+  "kind": "flap",
+  "note": "board tile flips: 11:59 → 12:00 (:)",
+  "scene": "S01"
+ },
+ {
+  "t": 1.267,
+  "kind": "flap",
+  "note": "board tile flips: 11:59 → 12:00 (0)",
+  "scene": "S01"
+ },
+ {
+  "t": 1.333,
+  "kind": "flap",
+  "note": "board tile flips: 11:59 → 12:00 (0)",
+  "scene": "S01"
+ },
+ {
+  "t": 1.333,
+  "kind": "chime",
+  "note": "noon: the clock reads 12:00",
+  "scene": "S01"
+ },
+ {
+  "t": 2.167,
+  "kind": "whoosh",
+  "note": "rolled banner drops from the top edge",
+  "scene": "S01"
+ },
+ {
+  "t": 3.233,
+  "kind": "pop",
+  "note": "買一送一 banner unfurls",
+  "scene": "S01"
+ },
+ {
+  "t": 3.567,
+  "kind": "whoosh",
+  "note": "camera pulls back for the rush",
+  "scene": "S01"
+ },
+ {
+  "t": 3.567,
+  "kind": "step",
+  "note": "slip 1 of 14 pours in (rising rush of paper)",
+  "scene": "S01"
+ },
+ {
+  "t": 3.767,
+  "kind": "step",
+  "note": "slip 2 of 14 pours in (rising rush of paper)",
+  "scene": "S01"
+ },
+ {
+  "t": 3.967,
+  "kind": "step",
+  "note": "slip 3 of 14 pours in (rising rush of paper)",
+  "scene": "S01"
+ },
+ {
+  "t": 4.133,
+  "kind": "step",
+  "note": "slip 4 of 14 pours in (rising rush of paper)",
+  "scene": "S01"
+ },
+ {
+  "t": 4.3,
+  "kind": "step",
+  "note": "slip 5 of 14 pours in (rising rush of paper)",
+  "scene": "S01"
+ },
+ {
+  "t": 4.433,
+  "kind": "step",
+  "note": "slip 6 of 14 pours in (rising rush of paper)",
+  "scene": "S01"
+ },
+ {
+  "t": 4.567,
+  "kind": "step",
+  "note": "slip 7 of 14 pours in (rising rush of paper)",
+  "scene": "S01"
+ },
+ {
+  "t": 4.667,
+  "kind": "step",
+  "note": "slip 8 of 14 pours in (rising rush of paper)",
+  "scene": "S01"
+ },
+ {
+  "t": 4.8,
+  "kind": "step",
+  "note": "slip 9 of 14 pours in (rising rush of paper)",
+  "scene": "S01"
+ },
+ {
+  "t": 4.9,
+  "kind": "step",
+  "note": "slip 10 of 14 pours in (rising rush of paper)",
+  "scene": "S01"
+ },
+ {
+  "t": 5.0,
+  "kind": "step",
+  "note": "slip 11 of 14 pours in (rising rush of paper)",
+  "scene": "S01"
+ },
+ {
+  "t": 5.067,
+  "kind": "step",
+  "note": "slip 12 of 14 pours in (rising rush of paper)",
+  "scene": "S01"
+ },
+ {
+  "t": 5.167,
+  "kind": "step",
+  "note": "slip 13 of 14 pours in (rising rush of paper)",
+  "scene": "S01"
+ },
+ {
+  "t": 5.233,
+  "kind": "step",
+  "note": "slip 14 of 14 pours in (rising rush of paper)",
+  "scene": "S01"
+ },
+ {
+  "t": 5.5,
+  "kind": "pop",
+  "note": "slip 9 lands on the pile",
+  "scene": "S01"
+ },
+ {
+  "t": 5.567,
+  "kind": "pop",
+  "note": "slip 10 lands on the pile",
+  "scene": "S01"
+ },
+ {
+  "t": 5.633,
+  "kind": "pop",
+  "note": "slip 11 lands on the pile",
+  "scene": "S01"
+ },
+ {
+  "t": 5.667,
+  "kind": "pop",
+  "note": "slip 12 lands on the pile",
+  "scene": "S01"
+ },
+ {
+  "t": 5.767,
+  "kind": "pop",
+  "note": "slip 13 lands on the pile",
+  "scene": "S01"
+ },
+ {
+  "t": 5.8,
+  "kind": "pop",
+  "note": "slip 14 lands on the pile",
+  "scene": "S01"
+ },
+ {
+  "t": 6.033,
+  "kind": "slide",
+  "note": "下單 phone slides in: 結帳中 + spinner",
+  "scene": "S01"
+ },
+ {
+  "t": 6.933,
+  "kind": "delay",
+  "note": "後端 gets the yellow 慢 tab",
+  "scene": "S01"
+ },
+ {
+  "t": 9.167,
+  "kind": "slide",
+  "note": "菜單 phone slides in (bed-map: bed drops out on this cue)",
+  "scene": "S01"
+ },
+ {
+  "t": 9.967,
+  "kind": "whoosh",
+  "note": "finger scrolls the menu",
+  "scene": "S01"
+ },
+ {
+  "t": 11.3,
+  "kind": "whoosh",
+  "note": "second scroll",
+  "scene": "S01"
+ },
+ {
+  "t": 12.033,
+  "kind": "stamp",
+  "note": "the menu stops dead mid-scroll (freeze); spinner appears",
+  "scene": "S01"
+ },
+ {
+  "t": 12.9,
+  "kind": "tap",
+  "note": "a third swipe: nothing moves",
+  "scene": "S01"
+ },
+ {
+  "t": 14.033,
+  "kind": "pop",
+  "note": "？ lands between the phones",
+  "scene": "S01"
+ },
+ {
+  "t": 15.033,
+  "kind": "whoosh",
+  "note": "blue line draws from the 菜單 phone to 後端",
+  "scene": "S01"
+ },
+ {
+  "t": 15.9,
+  "kind": "chime",
+  "note": "both lines end at the one 後端 (ring)",
+  "scene": "S01"
+ },
+ {
+  "t": 16.033,
+  "kind": "whoosh",
+  "note": "camera pushes to 後端; the phones step back to the frame edges",
+  "scene": "S01"
+ },
+ {
+  "t": 18.3,
+  "kind": "pop",
+  "note": "job name 菜單 pops out of the 後端",
+  "scene": "S01"
+ },
+ {
+  "t": 18.433,
+  "kind": "pop",
+  "note": "job name 訂單 pops out of the 後端",
+  "scene": "S01"
+ },
+ {
+  "t": 18.567,
+  "kind": "pop",
+  "note": "job name 付款 pops out of the 後端",
+  "scene": "S01"
+ },
+ {
+  "t": 18.7,
+  "kind": "pop",
+  "note": "job name 通知 pops out of the 後端",
+  "scene": "S01"
+ },
+ {
+  "t": 19.3,
+  "kind": "whoosh",
+  "note": "the four jobs juggle (one swap), then settle",
+  "scene": "S01"
+ },
+ {
+  "t": 20.1,
+  "kind": "whoosh",
+  "note": "title card rises from its line (bed returns: bed-map S01-b09)",
+  "scene": "S01"
+ },
+ {
+  "t": 20.833,
+  "kind": "flap",
+  "note": "title characters flip down",
+  "scene": "S01"
+ },
+ {
+  "t": 22.533,
+  "kind": "whoosh",
+  "note": "title card closes onto its line (the 後端's line)",
+  "scene": "S01"
+ },
+ {
+  "t": 23.033,
+  "kind": "whoosh",
+  "note": "後端 opens into one big block (calm tone)",
+  "scene": "S02"
+ },
+ {
+  "t": 23.633,
+  "kind": "pop",
+  "note": "compartment 菜單 slots in",
+  "scene": "S02"
+ },
+ {
+  "t": 23.867,
+  "kind": "pop",
+  "note": "compartment 訂單 slots in",
+  "scene": "S02"
+ },
+ {
+  "t": 24.1,
+  "kind": "pop",
+  "note": "compartment 付款 slots in",
+  "scene": "S02"
+ },
+ {
+  "t": 24.333,
+  "kind": "pop",
+  "note": "compartment 通知 slots in",
+  "scene": "S02"
+ },
+ {
+  "t": 27.333,
+  "kind": "flap",
+  "note": "name 菜單 drops into its compartment",
+  "scene": "S02"
+ },
+ {
+  "t": 28.133,
+  "kind": "flap",
+  "note": "name 訂單 drops into its compartment",
+  "scene": "S02"
+ },
+ {
+  "t": 28.767,
+  "kind": "flap",
+  "note": "name 付款 drops into its compartment",
+  "scene": "S02"
+ },
+ {
+  "t": 29.4,
+  "kind": "flap",
+  "note": "name 通知 drops into its compartment",
+  "scene": "S02"
+ },
+ {
+  "t": 31.5,
+  "kind": "slide",
+  "note": "chip 簡單 slides out of the block",
+  "scene": "S02"
+ },
+ {
+  "t": 31.5,
+  "kind": "step",
+  "note": "小單 walks in beside the block",
+  "scene": "S02"
+ },
+ {
+  "t": 32.2,
+  "kind": "slide",
+  "note": "chip 好懂",
+  "scene": "S02"
+ },
+ {
+  "t": 32.833,
+  "kind": "slide",
+  "note": "上線 control slides in",
+  "scene": "S02"
+ },
+ {
+  "t": 33.8,
+  "kind": "tap",
+  "note": "小單 jumps on 上線: pressed once; the block deploys",
+  "scene": "S02"
+ },
+ {
+  "t": 35.8,
+  "kind": "pop",
+  "note": "label 單體式架構 lands",
+  "scene": "S02"
+ },
+ {
+  "t": 37.633,
+  "kind": "whoosh",
+  "note": "the block swells (strain creak)",
+  "scene": "S02"
+ },
+ {
+  "t": 39.1,
+  "kind": "strike",
+  "note": "a crack runs through the block",
+  "scene": "S02"
+ },
+ {
+  "t": 39.4,
+  "kind": "strike",
+  "note": "a crack runs through the block",
+  "scene": "S02"
+ },
+ {
+  "t": 39.633,
+  "kind": "strike",
+  "note": "a crack runs through the block",
+  "scene": "S02"
+ },
+ {
+  "t": 39.733,
+  "kind": "whoosh",
+  "note": "push to 菜單",
+  "scene": "S02"
+ },
+ {
+  "t": 41.2,
+  "kind": "tap",
+  "note": "殊 deleted",
+  "scene": "S02"
+ },
+ {
+  "t": 41.567,
+  "kind": "write",
+  "note": "珠 typed in",
+  "scene": "S02"
+ },
+ {
+  "t": 42.2,
+  "kind": "tap",
+  "note": "小單 jumps on 上線 again",
+  "scene": "S02"
+ },
+ {
+  "t": 42.467,
+  "kind": "stamp",
+  "note": "all four compartments go dark (restart sound)",
+  "scene": "S02"
+ },
+ {
+  "t": 43.6,
+  "kind": "confirm",
+  "note": "all four come back together",
+  "scene": "S02"
+ },
+ {
+  "t": 44.167,
+  "kind": "pop",
+  "note": "小單 lands on the block's roof",
+  "scene": "S02"
+ },
+ {
+  "t": 44.233,
+  "kind": "step",
+  "note": "小單 runs along the roof",
+  "scene": "S02"
+ },
+ {
+  "t": 44.667,
+  "kind": "step",
+  "note": "a slip goes into the 後端; 付款 swells",
+  "scene": "S02"
+ },
+ {
+  "t": 44.967,
+  "kind": "step",
+  "note": "a slip goes into the 後端; 付款 swells",
+  "scene": "S02"
+ },
+ {
+  "t": 45.233,
+  "kind": "step",
+  "note": "a slip goes into the 後端; 付款 swells",
+  "scene": "S02"
+ },
+ {
+  "t": 45.467,
+  "kind": "step",
+  "note": "a slip goes into the 後端; 付款 swells",
+  "scene": "S02"
+ },
+ {
+  "t": 45.633,
+  "kind": "pop",
+  "note": "小單 drops into 菜單's compartment",
+  "scene": "S02"
+ },
+ {
+  "t": 45.667,
+  "kind": "step",
+  "note": "a slip goes into the 後端; 付款 swells",
+  "scene": "S02"
+ },
+ {
+  "t": 45.733,
+  "kind": "slide",
+  "note": "board slides in: 機器資源",
+  "scene": "S02"
+ },
+ {
+  "t": 46.233,
+  "kind": "flap",
+  "note": "meter cell fills",
+  "scene": "S02"
+ },
+ {
+  "t": 46.5,
+  "kind": "flap",
+  "note": "meter cell fills",
+  "scene": "S02"
+ },
+ {
+  "t": 46.833,
+  "kind": "flap",
+  "note": "meter cell fills",
+  "scene": "S02"
+ },
+ {
+  "t": 47.167,
+  "kind": "flap",
+  "note": "meter cell fills",
+  "scene": "S02"
+ },
+ {
+  "t": 47.967,
+  "kind": "delay",
+  "note": "小單 squeezed thin as 付款 swells",
+  "scene": "S02"
+ },
+ {
+  "t": 47.967,
+  "kind": "delay",
+  "note": "菜單 squeezed thin, spinner",
+  "scene": "S02"
+ },
+ {
+  "t": 49.3,
+  "kind": "flap",
+  "note": "board flips back to its idle Vortex 茶鋪; compartments settle",
+  "scene": "S02"
+ },
+ {
+  "t": 49.633,
+  "kind": "tap",
+  "note": "cursor 1 reaches in",
+  "scene": "S02"
+ },
+ {
+  "t": 49.767,
+  "kind": "tap",
+  "note": "cursor 2 reaches in",
+  "scene": "S02"
+ },
+ {
+  "t": 49.9,
+  "kind": "tap",
+  "note": "cursor 3 reaches in",
+  "scene": "S02"
+ },
+ {
+  "t": 50.033,
+  "kind": "tap",
+  "note": "cursor 4 reaches in",
+  "scene": "S02"
+ },
+ {
+  "t": 51.8,
+  "kind": "stamp",
+  "note": "cursors collide: 衝突 (four overlapping clicks)",
+  "scene": "S02"
+ },
+ {
+  "t": 52.533,
+  "kind": "stamp",
+  "note": "a second shove on 踩到腳",
+  "scene": "S02"
+ },
+ {
+  "t": 54.4,
+  "kind": "whoosh",
+  "note": "the four cursors pull back out",
+  "scene": "S03"
+ },
+ {
+  "t": 55.0,
+  "kind": "slide",
+  "note": "衝突 wipes away",
+  "scene": "S03"
+ },
+ {
+  "t": 55.067,
+  "kind": "slide",
+  "note": "上線 leaves",
+  "scene": "S03"
+ },
+ {
+  "t": 55.867,
+  "kind": "slide",
+  "note": "label and board come down to frame the block",
+  "scene": "S03"
+ },
+ {
+  "t": 57.033,
+  "kind": "write",
+  "note": "seam 1 drawn between the compartments",
+  "scene": "S03"
+ },
+ {
+  "t": 57.167,
+  "kind": "write",
+  "note": "seam 2 drawn between the compartments",
+  "scene": "S03"
+ },
+ {
+  "t": 57.3,
+  "kind": "write",
+  "note": "seam 3 drawn between the compartments",
+  "scene": "S03"
+ },
+ {
+  "t": 57.4,
+  "kind": "tick",
+  "note": "the compartments shiver",
+  "scene": "S03"
+ },
+ {
+  "t": 57.833,
+  "kind": "slide",
+  "note": "菜單服務 slides out along its seam",
+  "scene": "S03"
+ },
+ {
+  "t": 57.9,
+  "kind": "slide",
+  "note": "單體式架構 shrinks onto the block as its name",
+  "scene": "S03"
+ },
+ {
+  "t": 58.367,
+  "kind": "stamp",
+  "note": "菜單服務 lands (clean separation)",
+  "scene": "S03"
+ },
+ {
+  "t": 58.367,
+  "kind": "pop",
+  "note": "小單 hops out with 菜單服務",
+  "scene": "S03"
+ },
+ {
+  "t": 58.8,
+  "kind": "flap",
+  "note": "sign 菜單服務 flips down",
+  "scene": "S03"
+ },
+ {
+  "t": 59.267,
+  "kind": "slide",
+  "note": "訂單服務 slides out along its seam",
+  "scene": "S03"
+ },
+ {
+  "t": 59.8,
+  "kind": "stamp",
+  "note": "訂單服務 lands (clean separation)",
+  "scene": "S03"
+ },
+ {
+  "t": 60.233,
+  "kind": "flap",
+  "note": "sign 訂單服務 flips down",
+  "scene": "S03"
+ },
+ {
+  "t": 60.733,
+  "kind": "slide",
+  "note": "付款服務 slides out along its seam",
+  "scene": "S03"
+ },
+ {
+  "t": 61.2,
+  "kind": "flap",
+  "note": "後端 sign folds away",
+  "scene": "S03"
+ },
+ {
+  "t": 61.267,
+  "kind": "stamp",
+  "note": "付款服務 lands (clean separation)",
+  "scene": "S03"
+ },
+ {
+  "t": 61.7,
+  "kind": "flap",
+  "note": "sign 付款服務 flips down",
+  "scene": "S03"
+ },
+ {
+  "t": 62.067,
+  "kind": "slide",
+  "note": "通知服務 slides out along its seam",
+  "scene": "S03"
+ },
+ {
+  "t": 62.6,
+  "kind": "stamp",
+  "note": "通知服務 lands (clean separation)",
+  "scene": "S03"
+ },
+ {
+  "t": 62.8,
+  "kind": "write",
+  "note": "the empty shell becomes its dashed ghost",
+  "scene": "S03"
+ },
+ {
+  "t": 63.033,
+  "kind": "flap",
+  "note": "sign 通知服務 flips down",
+  "scene": "S03"
+ },
+ {
+  "t": 64.2,
+  "kind": "tick",
+  "note": "sign 菜單服務 lights",
+  "scene": "S03"
+ },
+ {
+  "t": 64.667,
+  "kind": "tick",
+  "note": "sign 訂單服務 lights",
+  "scene": "S03"
+ },
+ {
+  "t": 65.167,
+  "kind": "tick",
+  "note": "sign 付款服務 lights",
+  "scene": "S03"
+ },
+ {
+  "t": 65.667,
+  "kind": "tick",
+  "note": "sign 通知服務 lights",
+  "scene": "S03"
+ },
+ {
+  "t": 66.133,
+  "kind": "pop",
+  "note": "a ledger drops under its service",
+  "scene": "S03"
+ },
+ {
+  "t": 66.267,
+  "kind": "pop",
+  "note": "a ledger drops under its service",
+  "scene": "S03"
+ },
+ {
+  "t": 66.7,
+  "kind": "pop",
+  "note": "a ledger drops under its service",
+  "scene": "S03"
+ },
+ {
+  "t": 66.9,
+  "kind": "pop",
+  "note": "a ledger drops under its service",
+  "scene": "S03"
+ },
+ {
+  "t": 67.367,
+  "kind": "stamp",
+  "note": "通知 goes dark (restart)",
+  "scene": "S03"
+ },
+ {
+  "t": 68.167,
+  "kind": "confirm",
+  "note": "通知 back; the others never stopped",
+  "scene": "S03"
+ },
+ {
+  "t": 68.767,
+  "kind": "pop",
+  "note": "小單 hops: 通知 is back",
+  "scene": "S03"
+ },
+ {
+  "t": 69.4,
+  "kind": "chime",
+  "note": "微服務 lands in its place (the unit's motif note)",
+  "scene": "S03"
+ },
+ {
+  "t": 71.267,
+  "kind": "step",
+  "note": "a slip rides in toward 訂單服務",
+  "scene": "S03"
+ },
+ {
+  "t": 71.5,
+  "kind": "step",
+  "note": "a slip rides in toward 訂單服務",
+  "scene": "S03"
+ },
+ {
+  "t": 71.667,
+  "kind": "tick",
+  "note": "the board starts to turn",
+  "scene": "S03"
+ },
+ {
+  "t": 71.733,
+  "kind": "flap",
+  "note": "board: 週五 12:00",
+  "scene": "S03"
+ },
+ {
+  "t": 71.733,
+  "kind": "step",
+  "note": "a slip rides in toward 訂單服務",
+  "scene": "S03"
+ },
+ {
+  "t": 71.867,
+  "kind": "flap",
+  "note": "board: 週五 12:00",
+  "scene": "S03"
+ },
+ {
+  "t": 72.0,
+  "kind": "flap",
+  "note": "board: 週五 12:00",
+  "scene": "S03"
+ },
+ {
+  "t": 72.4,
+  "kind": "flap",
+  "note": "board: 週五 12:00",
+  "scene": "S03"
+ },
+ {
+  "t": 72.8,
+  "kind": "pop",
+  "note": "a slip goes into 訂單服務",
+  "scene": "S03"
+ },
+ {
+  "t": 73.0,
+  "kind": "pop",
+  "note": "訂單服務 peels off two copies (×3)",
+  "scene": "S03"
+ },
+ {
+  "t": 73.033,
+  "kind": "pop",
+  "note": "a slip goes into 訂單服務",
+  "scene": "S03"
+ },
+ {
+  "t": 73.067,
+  "kind": "step",
+  "note": "小單 joins the rush into 訂單服務",
+  "scene": "S03"
+ },
+ {
+  "t": 73.267,
+  "kind": "pop",
+  "note": "a slip goes into 訂單服務",
+  "scene": "S03"
+ },
+ {
+  "t": 73.6,
+  "kind": "step",
+  "note": "a slip comes out of 訂單服務 and heads for 付款服務",
+  "scene": "S03"
+ },
+ {
+  "t": 73.667,
+  "kind": "pop",
+  "note": "付款服務 peels off two copies (×3)",
+  "scene": "S03"
+ },
+ {
+  "t": 73.833,
+  "kind": "step",
+  "note": "a slip comes out of 訂單服務 and heads for 付款服務",
+  "scene": "S03"
+ },
+ {
+  "t": 74.067,
+  "kind": "step",
+  "note": "a slip comes out of 訂單服務 and heads for 付款服務",
+  "scene": "S03"
+ },
+ {
+  "t": 74.3,
+  "kind": "step",
+  "note": "小單 comes out and runs on into 付款服務",
+  "scene": "S03"
+ },
+ {
+  "t": 74.6,
+  "kind": "pop",
+  "note": "a slip goes into 付款服務",
+  "scene": "S03"
+ },
+ {
+  "t": 74.833,
+  "kind": "pop",
+  "note": "a slip goes into 付款服務",
+  "scene": "S03"
+ },
+ {
+  "t": 75.067,
+  "kind": "pop",
+  "note": "a slip goes into 付款服務",
+  "scene": "S03"
+ },
+ {
+  "t": 75.733,
+  "kind": "tick",
+  "note": "菜單: tick",
+  "scene": "S03"
+ },
+ {
+  "t": 76.567,
+  "kind": "whoosh",
+  "note": "push to 通知 and 付款",
+  "scene": "S03"
+ },
+ {
+  "t": 76.767,
+  "kind": "pop",
+  "note": "message card pops",
+  "scene": "S03"
+ },
+ {
+  "t": 77.1,
+  "kind": "write",
+  "note": "a line erased",
+  "scene": "S03"
+ },
+ {
+  "t": 77.133,
+  "kind": "whoosh",
+  "note": "the ghost and its name wipe away with the push",
+  "scene": "S03"
+ },
+ {
+  "t": 77.533,
+  "kind": "write",
+  "note": "the line retyped",
+  "scene": "S03"
+ },
+ {
+  "t": 78.133,
+  "kind": "slide",
+  "note": "the line parts into each service's own stub",
+  "scene": "S03"
+ },
+ {
+  "t": 78.267,
+  "kind": "stamp",
+  "note": "通知 redeploys alone",
+  "scene": "S03"
+ },
+ {
+  "t": 79.133,
+  "kind": "confirm",
+  "note": "通知 back; 付款 never flinched",
+  "scene": "S03"
+ },
+ {
+  "t": 79.667,
+  "kind": "whoosh",
+  "note": "whip-pan to the left (S04 continues the same move)",
+  "scene": "S03"
+ }
+]

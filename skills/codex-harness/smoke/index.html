@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Code to motion · Codex render fixture</title>
+  <script src="gsap.min.js"></script>
+  <style>
+    body { margin: 0; background: #101b29; color: #f3f5ef; font-family: sans-serif; }
+    #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+    .scene { position: absolute; inset: 0; }
+    .label { position: absolute; top: 70px; left: 72px; font-size: 18px; letter-spacing: 4px; color: #7ce6cf; }
+    h1 { position: absolute; top: 134px; left: 70px; width: 650px; margin: 0; font-size: 76px; line-height: 1.05; }
+    .detail { position: absolute; top: 376px; left: 74px; font-size: 25px; color: #c4cdd9; }
+    .orbit { position: absolute; left: 884px; top: 204px; width: 230px; height: 230px; border: 2px solid #7ce6cf; border-radius: 50%; }
+    .dot { position: absolute; left: 103px; top: -12px; width: 24px; height: 24px; background: #ffa16b; border-radius: 50%; }
+    #progress { position: absolute; bottom: 66px; left: 74px; height: 4px; width: 1132px; background: #7ce6cf; transform-origin: left; }
+    #footer { position: absolute; bottom: 90px; left: 74px; font-size: 16px; letter-spacing: 2px; color: #c4cdd9; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="smoke" data-start="0" data-duration="__DURATION__" data-width="1280" data-height="720">
+    <div id="scene-one" class="scene clip" data-composition-id="scene-one" data-composition-src="compositions/scene-one.html" data-no-timeline="true" data-start="0" data-duration="__BOUNDARY__" data-track-index="0" data-width="1280" data-height="720"></div>
+    <div id="scene-two" class="scene clip" data-composition-id="scene-two" data-composition-src="compositions/scene-two.html" data-no-timeline="true" data-start="__BOUNDARY__" data-duration="__SECOND__" data-track-index="0" data-width="1280" data-height="720"></div>
+    <div class="orbit" id="orbit"><div class="dot"></div></div>
+    <div id="footer">CODEX / LOCAL RENDER FIXTURE</div>
+    <div id="progress"></div>
+  </div>
+  <script>
+    const timeline = gsap.timeline({paused: true});
+    timeline.to('#orbit', {rotation: 360, duration: __DURATION__, ease: 'none'}, 0);
+    timeline.fromTo('#progress', {scaleX: 0}, {scaleX: 1, duration: __DURATION__, ease: 'none'}, 0);
+    timeline.fromTo('#orbit', {scale: 1}, {scale: 1.18, duration: __SECOND__, ease: 'sine.inOut'}, __BOUNDARY__);
+    window.__timelines = window.__timelines || {};
+    window.__timelines.smoke = timeline;
+  </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<template>
+  <style>
+    @font-face { font-family: "GSR"; font-weight: 900; src: url("assets/fonts/GenSenRounded2TW-H.otf") format("opentype"); }
+    #root { position: absolute; inset: 0; color: #18322F; }
+    #ct { position: absolute; left: 1170px; top: 250px; width: 560px; height: 560px; opacity: 0; }
+    #ct-win { position: absolute; left: 0; top: 0; width: 200px; height: 300px; overflow: hidden; }
+    #ct-roll div { height: 300px; font: 900 290px/300px "GSR"; text-align: center; width: 200px; }
+    #ct-unit { position: absolute; left: 212px; top: 168px; font: 900 118px/1 "GSR"; }
+    #ct-cubes { position: absolute; left: -6px; top: 330px; overflow: visible; }
+  </style>
+  <div id="root" data-composition-id="counter" data-width="1920" data-height="1080">
+    <div id="ct">
+      <div id="ct-win" data-layout-allow-overflow><div id="ct-roll"><div>1</div><div>2</div><div>3</div></div></div>
+      <div id="ct-unit">秒</div>
+      <svg id="ct-cubes" width="460" height="200" viewBox="0 0 460 200"><polygon points="60.0,90.0 112.0,120.0 60.0,150.0 8.0,120.0" fill="#D5E8E1"/><polygon points="210.0,90.0 262.0,120.0 210.0,150.0 158.0,120.0" fill="#D5E8E1"/><polygon points="360.0,90.0 412.0,120.0 360.0,150.0 308.0,120.0" fill="#D5E8E1"/><g id="cube1" style="opacity:0"><polygon points="8.0,120.0 60.0,150.0 60.0,90.0 8.0,60.0" fill="#C9A27E"/><polygon points="112.0,120.0 60.0,150.0 60.0,90.0 112.0,60.0" fill="#A8835F"/><polygon points="60.0,30.0 112.0,60.0 60.0,90.0 8.0,60.0" fill="#E4CAAE"/></g><g id="cube2" style="opacity:0"><polygon points="158.0,120.0 210.0,150.0 210.0,90.0 158.0,60.0" fill="#C9A27E"/><polygon points="262.0,120.0 210.0,150.0 210.0,90.0 262.0,60.0" fill="#A8835F"/><polygon points="210.0,30.0 262.0,60.0 210.0,90.0 158.0,60.0" fill="#E4CAAE"/></g><g id="cube3" style="opacity:0"><polygon points="308.0,120.0 360.0,150.0 360.0,90.0 308.0,60.0" fill="#C9A27E"/><polygon points="412.0,120.0 360.0,150.0 360.0,90.0 412.0,60.0" fill="#A8835F"/><polygon points="360.0,30.0 412.0,60.0 360.0,90.0 308.0,60.0" fill="#E4CAAE"/></g></svg>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const fromTo = (sel, a, b, t) => tl.fromTo(sel, a, Object.assign({ immediateRender: false }, b), t);
+      const drop = (sel, t, dist, dur) => {
+        fromTo(sel, { y: -dist }, { y: 0, duration: dur, ease: "back.out(1.3)" }, t);
+        fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.06, ease: "power1.out" }, t);
+      };
+      // one cube is placed per second; the digit rolls on each
+      drop("#ct", 1.72, 70, 0.45);
+      drop("#cube1", 1.8, 130, 0.42);
+      fromTo("#ct-roll", { y: 0 }, { y: -300, duration: 0.26, ease: "power3.out" }, 2.9);
+      drop("#cube2", 2.86, 130, 0.42);
+      fromTo("#ct-roll", { y: -300 }, { y: -600, duration: 0.26, ease: "power3.out" }, 3.9);
+      drop("#cube3", 3.86, 130, 0.42);
+      // falls away as 小單 gets ready to jump
+      fromTo("#ct", { y: 0, filter: "blur(0px)" }, { y: 520, filter: "blur(5px)", duration: 0.32, ease: "power3.in" }, 6.1);
+      fromTo("#ct", { opacity: 1 }, { opacity: 0, duration: 0.1 }, 6.32);
+      window.__timelines["counter"] = tl;
+    })();
+  </script>
+</template>

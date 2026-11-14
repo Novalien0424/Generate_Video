@@ -1,0 +1,31 @@
+<template>
+  <style>
+@font-face { font-family: "NotoTC"; font-weight: 500; src: url("assets/fonts/NotoTC-Medium.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 700; src: url("assets/fonts/NotoTC-Bold.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 900; src: url("assets/fonts/NotoTC-Black.otf") format("opentype"); }
+#root { position: absolute; inset: 0; overflow: hidden; background: #FAFAF7; font-family: "NotoTC", sans-serif; color: #111827;
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+
+  </style>
+  <div id="root" data-composition-id="kit-question" data-width="1920" data-height="1080">
+    <i class="clip beat" id="kit-question-bt00" data-beat="kit-question" data-start="2.4833333333" data-duration="0.5"></i>
+    <div class="bb-stage" id="kit-question-stage" style="background: #FAFAF7">
+      <div class="bb-screen" id="kit-question-screen"><div class="bb-cam" id="kit-question-cam" data-layout-allow-overflow></div></div>
+    <div class="bb-brand"><img class="bb-brand-logo" src="assets/bobo/vortexcloud-logo.svg" alt="Vortex by VIVOTEK" width="209.32" height="40"></div>
+      <div class="bb-top" id="kit-question-top"></div>
+      <div class="bb-hud" id="kit-question-hud"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = Bobo.scene("kit-question", tl, { dur: 90 });
+      const CUE = {};
+      const Q = S.questionCard({ep: "第 2 集", header: "問研發的一句話", lines: ["哪一段是要等的？", "其中一個慢了，使用者會看到什麼？"], line: true});
+      Q.in(6); Q.type(0, 10, 26); Q.type(1, 30, 52);
+      S.dan({x: Q.pt.x, y: Q.pt.y, h: 180, pose: "curious", seed: 4, hidden: true}).show(30).look(0, -7, -2);
+      S.finish();
+      window.__timelines["kit-question"] = tl;
+    })();
+  </script>
+</template>

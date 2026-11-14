@@ -1,0 +1,46 @@
+<template>
+  <style>
+@font-face { font-family: "NotoTC"; font-weight: 500; src: url("assets/fonts/NotoTC-Medium.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 700; src: url("assets/fonts/NotoTC-Bold.otf") format("opentype"); }
+@font-face { font-family: "NotoTC"; font-weight: 900; src: url("assets/fonts/NotoTC-Black.otf") format("opentype"); }
+#root { position: absolute; inset: 0; overflow: hidden; background: #FAFAF7; font-family: "NotoTC", sans-serif; color: #111827;
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+
+  </style>
+  <div id="root" data-composition-id="kit-status" data-width="1920" data-height="1080">
+    <i class="clip beat" id="kit-status-bt00" data-beat="kit-status" data-start="1.4833333333" data-duration="0.5"></i>
+    <div class="bb-stage" id="kit-status-stage" style="background: #FAFAF7">
+      <div class="bb-screen" id="kit-status-screen"><div class="bb-cam" id="kit-status-cam" data-layout-allow-overflow></div></div>
+    <div class="bb-brand"><img class="bb-brand-logo" src="assets/bobo/vortexcloud-logo.svg" alt="Vortex by VIVOTEK" width="209.32" height="40"></div>
+      <div class="bb-top" id="kit-status-top"></div>
+      <div class="bb-hud" id="kit-status-hud"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = Bobo.scene("kit-status", tl, { dur: 60 });
+      const CUE = {};
+      S.future({x0: -200, y0: -100, x1: 2100, y1: 1200, seed: 5, n: 5});
+      const lab = (t, x, y) => S.text({text: t, x, y, size: 32, weight: 700, color: "ink2"});
+      // row 1: normal · slow · waiting
+      const a = S.line({pts: [[60, 330], [580, 330]]}); a.full(1);
+      S.station({name: "前端", x: 320, y: 330, pic: false}).pop(6); lab("normal", 80, 200);
+      const b = S.line({pts: [[680, 330], [1220, 330]]}); b.full(1); b.slow(14, {s0: 0, s1: 540});
+      S.station({name: "後端", x: 950, y: 330, pic: false}).pop(6).slow(16); lab("slow", 700, 200);
+      const c = S.line({pts: [[1320, 330], [1880, 330]]}); c.full(1);
+      S.station({name: "付款服務", x: 1600, y: 330, pic: false}).pop(6).wait(14, 50); lab("waiting", 1340, 200);
+      S.dan({x: 1600, y: 318, h: 150, pose: "waiting"});
+      // row 2: queued · failed · replica
+      const q = S.line({pts: [[60, 820], [580, 820]], color: "green"}); q.full(1);
+      S.station({name: "通知服務", x: 480, y: 820, pic: false, line: "green"}).pop(6); lab("queued", 80, 640);
+      const Q = S.queue({line: q, s: 330, gap: 76}); [8, 11, 14, 17].forEach((f) => Q.add(f));
+      const d = S.line({pts: [[680, 820], [1220, 820]]}); d.full(1);
+      S.station({name: "資料庫", x: 900, y: 820, pic: false}).pop(6).fail(16, {line: d, s: 220}); lab("failed", 700, 640);
+      const e = S.line({pts: [[1320, 820], [1880, 820]]}); e.full(1);
+      S.station({name: "後端", x: 1600, y: 820, pic: false}).pop(6).replica(20, {n: 3, dy: -100, len: 320}); lab("replica", 1340, 640);
+      S.finish();
+      window.__timelines["kit-status"] = tl;
+    })();
+  </script>
+</template>

@@ -56,6 +56,9 @@ videos/*/blender/tests/*.blend
 
 .DS_Store
 
+# Pinned upstream skill bundles, restored by skills/codex-harness/setup.py
+skills/vendor/
+
 # Secrets (fal key for the render-to-real harness, etc.)
 .env
 .env.*
@@ -72,3 +75,16 @@ videos/*/restyle/h3/runs/*.fleet
 # The project's working notes in work/ (PROGRESS.md checklist, song_map.md) are text: keep them tracked
 !videos/*/work/*.md
 videos/*/restyle/h3/runs_memlog*.txt
+
+# cloud-course keeps one sub-project per unit (videos/cloud-course/chNN/…), one level deeper than
+# the rules above reach. Sources (build.py, generated compositions, timing JSON) stay tracked.
+videos/cloud-course/input/source/
+videos/cloud-course/brand/vortex/partner-kit/
+videos/cloud-course/ch*/renders/
+videos/cloud-course/ch*/work/render-logs/
+videos/cloud-course/ch*/work/voice/takes-before-vortex/
+videos/cloud-course/ch*/hf/*/assets/
+videos/cloud-course/shared/kit/assets/
+videos/cloud-course/**/review/scratch/
+# The paid ElevenLabs takes cannot be regenerated identically and every cue frame depends on them
+!videos/cloud-course/ch*/work/voice/takes/*.mp3

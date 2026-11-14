@@ -1,0 +1,12 @@
+{
+  "reference": "chat-advanced.png",
+  "scale": 1.25,
+  "message_css_px": 16,
+  "message_output_px": 20,
+  "control_css_px": 14,
+  "caption_output_px": 44.8,
+  "chat_shots": 38,
+  "dialogues": 18,
+  "audio": "../v2/narration.wav",
+  "timing": "../v2/scenes.json"
+}

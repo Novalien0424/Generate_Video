@@ -1,0 +1,21 @@
+{
+  "rate_usd_per_1k": "0.08",
+  "rate_source": "https://elevenlabs.io/pricing/api",
+  "verified_date": "2026-10-22",
+  "voice": "Yu - Taiwan Mandarin",
+  "model": "eleven_v4",
+  "voice_multiplier": 1,
+  "sample_characters": 267,
+  "main_characters": 8187,
+  "retake_characters": 58,
+  "total_characters": 8512,
+  "estimated_total_usd": "0.680960",
+  "internal_ceiling_usd": "1.00",
+  "api_requests_completed": 51,
+  "chosen_production_takes": 48,
+  "uncertain_requests": 0,
+  "topups_or_subscription_changes": 0,
+  "billing_limit": "Character-rate usage estimate, not final invoice; account usage counter readback stored separately and not interpreted as USD.",
+  "two_second_revision_extra_api_requests": 0,
+  "two_second_revision_extra_usd": "0.00"
+}

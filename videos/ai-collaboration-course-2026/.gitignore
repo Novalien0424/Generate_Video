@@ -1,0 +1,14 @@
+input/source/
+work/source-review/
+input/delta-work-skill/
+input/delta-work-skill.tar.gz
+input/references/
+work/vo/
+work/voice-test/
+work/plates/
+work/caption-images/
+work/slides-hd/
+work/*.wav
+work/*.mov
+work/*.mp3
+renders/

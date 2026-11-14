@@ -1,0 +1,193 @@
+{
+  "review_id": "v4-look-independent-browse-and-ui",
+  "reviewer": "Fresh independent still-based reviewer; not Fable",
+  "review_type": "look-test",
+  "scope": {
+    "reviewed_files": [
+      "BRIEF.md",
+      "TREATMENT.md",
+      "FACTS.md",
+      "STORYBOARD.md",
+      "timing.md",
+      "report.json",
+      "S01-01.jpg",
+      "B01P04-01.jpg",
+      "S07-03.jpg",
+      "B04P08-01.jpg",
+      "B06P07-01.jpg",
+      "S35-01.jpg",
+      "contact_sheet.jpg",
+      "phone.jpg",
+      "strip-compare.jpg"
+    ],
+    "excluded": [
+      "Production code",
+      "Previous reviews",
+      "Full rendered film",
+      "Original 89 slide files",
+      "Audio listening"
+    ],
+    "evidence": "All nine supplied visual assets were inspected with view_image. Six unique 960px stills, one contact sheet, one phone sheet and one 12-frame comparison strip.",
+    "interpretation": "Native Copilot desktop fidelity and the explicit 20px output text requirement take priority over phone readability. Complete neutral deck browsing and stable reading holds are intentional."
+  },
+  "scores": {
+    "hook": {
+      "score": 8,
+      "confidence": "medium",
+      "reason": "The opening question is immediate and readable. The engineering image supplies credible workplace context, although it is only loosely related to revising slides."
+    },
+    "readability": {
+      "score": 8.2,
+      "confidence": "high within samples",
+      "reason": "Captions have clear contrast and their own whitespace. The sampled full slides remain intact and readable at desktop scale. Comparison table details become too small to inspect comfortably; Copilot's small text is intentional and is not penalized as a phone-size typography defect."
+    },
+    "motion": {
+      "score": 8,
+      "confidence": "low; local strip only",
+      "reason": "The comparison strip shows a controlled reveal of the second version with the first retained. The design supports reading without decorative movement. Full transition smoothness and whole-film motion have not been viewed."
+    },
+    "composition_and_type": {
+      "score": 8.4,
+      "confidence": "high within samples",
+      "reason": "Clear source-slide boundaries, restrained hierarchy, consistent caption clearance and balanced two-up comparison. The Copilot window keeps realistic application proportions."
+    },
+    "style_consistency": {
+      "score": 8.8,
+      "confidence": "high within samples",
+      "reason": "Teacher graphics share the same Delta color, type hierarchy and footer treatment. Original deck styles remain visibly different, appropriately preserving source evidence."
+    },
+    "distinctiveness": {
+      "score": 7.5,
+      "confidence": "medium",
+      "reason": "The visual language is polished but familiar corporate training. The opener's laboratory photo and conventional two-up comparison convey the topic less specifically than the seven-version revision journey could."
+    },
+    "sync_and_variety": {
+      "score": 8,
+      "confidence": "low; visual sequence and timing documentation only",
+      "reason": "The sample set alternates workplace image, original slide, comparison and application UI. The storyboard documents sensible browse-before-analysis ordering. Audiovisual synchronization, voiced emphasis and whole-film pacing were not assessed."
+    },
+    "accuracy": {
+      "score": 8.5,
+      "confidence": "medium; pack-limited",
+      "reason": "Sampled browse captions describe rather than criticize. Version/page counters are outside the originals; the V1 sample retains its assumption language, V4 uses HVAC, and the Copilot footer distinguishes reconstruction and cross-platform instructions. All 89 actual pages and source-text fidelity were not independently verified."
+    }
+  },
+  "requirement_checks": {
+    "sequential_89_pages": {
+      "result": "Documented sequence passes; full-film visual verification outstanding",
+      "counts": [
+        12,
+        12,
+        12,
+        16,
+        12,
+        12,
+        13
+      ],
+      "total": 89,
+      "evidence": "STORYBOARD.md lists contiguous B01 through B07 page runs in ascending page order before each version's analysis.",
+      "sequence": [
+        {
+          "version": "V1",
+          "browse_start_s": 60.63,
+          "browse_end_s": 192.33,
+          "analysis_first": "S03-01"
+        },
+        {
+          "version": "V2",
+          "browse_start_s": 277.47,
+          "browse_end_s": 413.93,
+          "analysis_first": "S07-01"
+        },
+        {
+          "version": "V3",
+          "browse_start_s": 487,
+          "browse_end_s": 623.5,
+          "analysis_first": "S12-01"
+        },
+        {
+          "version": "V4",
+          "browse_start_s": 813.33,
+          "browse_end_s": 980.23,
+          "analysis_first": "S23-01"
+        },
+        {
+          "version": "V5",
+          "browse_start_s": 1067.17,
+          "browse_end_s": 1192.07,
+          "analysis_first": "S29-01"
+        },
+        {
+          "version": "V6",
+          "browse_start_s": 1244.57,
+          "browse_end_s": 1370.93,
+          "analysis_first": "S32-01"
+        },
+        {
+          "version": "V7",
+          "browse_start_s": 1441.47,
+          "browse_end_s": 1579.7,
+          "analysis_first": "S36-01"
+        }
+      ],
+      "limits": "Three original-slide stills cannot establish actual inclusion, neutral narration or natural reading speed for every page. The declared median 10.733 seconds per page is not a perceptual timing test."
+    },
+    "copilot_font_scale": {
+      "result": "Pass within supplied evidence",
+      "evidence": "S35-01 visually resembles a desktop chat window. report.json records 16px body at 1.25 scale, equaling 20px output. Current message height 311.25 is below the reported 581.25 viewport.",
+      "instruction": "Retain 20px message typography; do not enlarge it into presentation cards to satisfy phone legibility."
+    },
+    "subtitle_and_original_page_separation": {
+      "result": "Pass within samples",
+      "evidence": "No subtitle bar, crop or visible caption collision in the three sampled full-page slides. Source page footer and version/page counters remain separate."
+    }
+  },
+  "issues": [
+    {
+      "id": "L01",
+      "shot_id": "S07-03",
+      "timestamp": "07:03.97–07:11.97",
+      "severity": "medium",
+      "blocking": false,
+      "issue": "The two schedule slides communicate one year versus three months, but their table rows are too small for the audience to verify what changed without pausing.",
+      "evidence": "S07-03.jpg and phone.jpg: headings are strong; task and completion-gate text is substantially less legible than the explanatory note.",
+      "concrete_fix": "During this analysis shot, retain the two original thumbnails and expose one corresponding row or completion gate from each in a larger, plainly labeled detail inset. Keep the initial full-deck browse untouched and avoid adding dense explanatory text."
+    },
+    {
+      "id": "L02",
+      "shot_id": "S35-01",
+      "timestamp": "23:42.70–23:55.47",
+      "severity": "low",
+      "blocking": false,
+      "issue": "The simulated-interface and cross-platform provenance statement sits in a very small footer while the original prompt visibly mentions Template and subagent. Its qualification is easy to overlook.",
+      "evidence": "S35-01.jpg: the footer is present and accurate, but much less prominent than the prompt.",
+      "concrete_fix": "Place a short external label such as 'Copilot 介面重建｜原文含其他平台指令' next to the scene heading or just above the window, at the surrounding teacher-graphic metadata scale. Preserve the 20px UI messages and keep the full existing provenance wording available."
+    },
+    {
+      "id": "L03",
+      "shot_id": "S01-01",
+      "timestamp": "00:00.00–00:06.83",
+      "severity": "low",
+      "blocking": false,
+      "issue": "The laboratory photo offers corporate context but does not visually establish the specific slide-revision journey; the opening therefore feels more generic than the content.",
+      "evidence": "S01-01.jpg: two people inspect hardware beside a laptop, with no visible deck evolution.",
+      "concrete_fix": "If refining the opening, reuse the already approved seven-version slide motif in the subsequent opening beat so the first 15–25 seconds visibly establish revision as the central action. Do not change the protected opening wording or introduce a new story."
+    }
+  ],
+  "limits": [
+    "No perceptual audio listening was performed; no claim about Taiwan pronunciation, expressive narration or spoken neutrality across all browse pages.",
+    "No full-film watch was performed; numeric motion and sync/variety scores are provisional and confined to the supplied strip, stills and timing documentation.",
+    "Only three of the 89 original pages are represented by individual browse stills. Complete inclusion, identity and original-slide text preservation require separate full-film/source QA.",
+    "The phone sheet is a stress check, not the target for native desktop Copilot typography.",
+    "No external fact sources or official Copilot screenshots were independently opened because this review was explicitly limited to the look-pack."
+  ],
+  "verdict": {
+    "recommendation": "Proceed to full-film QA; supplied look has no blocking production defect. Consider the targeted readability/provenance refinements.",
+    "full_film_approved": false,
+    "all_scored_axes_at_least_8": false,
+    "below_8_axes": [
+      "distinctiveness"
+    ],
+    "summary": "The strongest result is faithful, uncluttered evidence presentation: original full slides, restrained captions and realistic Copilot scale. Its main visual weakness is conventional presentation, with comparison details smaller than the claims they support."
+  }
+}

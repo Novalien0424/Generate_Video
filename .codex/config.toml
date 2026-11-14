@@ -1,0 +1,2 @@
+# Inherit current model and role routing from ~/.codex/config.toml.
+# Use frontier-codex astra|sol|terra for catalog-resolved launches.
