@@ -21,18 +21,16 @@ Teaching rules that reviews of delivered lessons enforced:
 - **Idea first, name last.** Show the problem and what solves it, then give the term as the last
   thing in its passage. A name that arrives before its idea, or with "we'll explain later", is not
   learnt.
-- **A demonstration shows only what the tool does.** Nothing recovers, restarts or connects by
-  itself on screen unless the thing being taught does that. The verb is the tool's own too:
-  Kubernetes replaces a Pod, it does not move one.
+- **A demonstration shows only what the tool does**, in the tool's own verbs. Nothing recovers,
+  restarts or connects by itself on screen unless the thing being taught does that; Kubernetes
+  replaces a Pod, it does not move one.
 - **Claim what the source supports.** State confirmed facts plainly and word the rest as what the
-  source shows ("the diagram has…"). Keep each simplification in FACTS.md as a decision. Drop
-  absolutes the source does not state: 「公司所有的帳號」 became 「自己有權限的帳號」.
-- **Check the wrong reading.** For each picture, ask what else it could be taken to mean. One
-  card handed between people taught a shared account when the subject was single sign-on (one
-  person, one card, several doors, one door still locked). A table cell whose answer depends on
-  a condition is split in two, not given one answer.
-- **A real product's mark leaves before anything fails.** Beside a switched-off backup or a
-  broken machine, a reference plate reads as a claim about that product.
+  source shows ("the diagram has…"). Keep each simplification in FACTS.md as a decision. No
+  absolutes the source lacks (「所有的帳號」 became 「自己有權限的帳號」).
+- **Check the wrong reading** of each picture. One card passed between people taught a shared
+  account, not single sign-on. Split a table cell whose answer depends on a condition.
+- **A real product's mark leaves before anything fails**: beside a switched-off backup it reads
+  as a claim about that product.
 - **Local vocabulary.** Check technical terms against the audience's usage; for zh-TW avoid
   mainland terms (`secret` is 機密, not 密鑰).
 - **Hold a new name.** A scene that ends on a new term gets a pad of at least 1.2 s after it.

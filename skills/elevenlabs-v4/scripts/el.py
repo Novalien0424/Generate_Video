@@ -370,9 +370,8 @@ def tts_payload(plan: dict, seg: dict, prev_ids: list[str], next_ids: list[str],
 
 
 def keep_old_take(out: Path, seg_id: str, take: int) -> list[Path]:
-    """Rename `<id>.<ext>` to `<id>.take<N>.<ext>` before a retake. Only the current take's own
-    files move: a glob on `<id>.*` also matched `<id>.take1.mp3` and files kept beside it, and a
-    second retake renamed them all onto `.take2`, losing the first kept take (2026-11-15)."""
+    """Before a retake, rename `<id>.<ext>` to `<id>.take<N>.<ext>`. Exact names only: a glob on
+    `<id>.*` also moved `<id>.take1.*` onto `.take2` and lost the first kept take."""
     moves = [(out / f"{seg_id}{ext}", out / f"{seg_id}.take{take}{ext}") for ext in (".mp3", ".wav", ".pcm", ".json")]
     moves = [(old, new) for old, new in moves if old.exists()]
     taken = [new.name for _, new in moves if new.exists()]

@@ -37,8 +37,7 @@ tools requiring newer torch (audio-separator) use separate environments.
 - Keep harness changes versioned. Do not switch branches under running batches or stage secrets,
   generated media, weights or personal photos; preserve unrelated working-tree changes.
   Commit only when requested; if the destination is unspecified, ask branch/PR versus main once.
-  For the cloud course, commit skills, harness and recorded lessons only; the course's own
-  files stay out of commits (user, 2026-11-15).
+  Cloud course: commit only skills, harness and lessons, never the course's own files.
 
 ## Load only what the task needs
 

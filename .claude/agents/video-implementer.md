@@ -28,14 +28,14 @@ name on the word that says it, keep one read at a time, and fill the frame. TREA
 list and the brief's "avoid by name" list are binding: they name the stock looks this film must
 not fall back to.
 
-What reviews of earlier builds caught most, so check these yourself: anything a viewer must read
-is at least 40 px tall at 1080p; no element is cut by the frame edge once a frame has settled; no
-framing is mostly empty; and the picture is never still for more than about 2.5 s unless the map
-declares a hold. Fill a gap with motion that belongs to the idea, not with decoration. Also: a
-number on screen, the things it counts in the frame and the number being spoken agree at every
-moment; a label stays readable for at least 1.5 s; nothing a viewer must read sits under the
-film's fixed marks (logo tab, corner tag); no prop hides the one it belongs to; and a scene
-entered by a hard cut opens on its composed picture, not an empty canvas.
+Reviews of earlier builds caught these most, so check them yourself:
+- Text a viewer must read is at least 40 px tall at 1080p, stays at least 1.5 s, and is not
+  under the film's fixed marks (logo tab, corner tag).
+- No element is cut by the frame edge in a settled frame, no framing is mostly empty, and no
+  prop hides the one it belongs to.
+- A number on screen, the things it counts in the frame and the number being spoken agree.
+- The picture is never still for more than 2.5 s outside a declared hold: fill a gap with motion
+  that belongs to the idea. A scene entered by a hard cut opens fully composed.
 
 Frames are a pure function of time: no `Math.random()`, `Date.now()` or animation-frame loops;
 seeded randomness only; fonts and libraries are local files, never a CDN. Use the engine version
@@ -52,9 +52,8 @@ snapshot sheets (`snapshot --review`), then open the sheets and look: is each re
 width, in order, on its word, clear of the caption band, and on-treatment? Fix what you see before
 moving on. When your part is complete, make one draft render of it, confirm the frame count, and
 run `ffmpeg -i <draft> -vf "freezedetect=n=-50dB:d=2.0" -map 0:v -f null -`; remove every still
-stretch it lists that the map does not declare. The scan is stricter than the 2.5 s rule because
-a draft hides stills that the delivery render shows; motion in a small area (falling rain
-alone) still counts as still. Do not render the whole film.
+stretch it lists that the map does not declare (2.0 because drafts hide stills that delivery
+renders show; rain alone counts as still). Do not render the whole film.
 
 Report back: files changed; the check result (errors, warnings, anything waived and why); the
 draft's path, frame count and freeze-scan list; the paths of the snapshot sheets and of 8–16 stills

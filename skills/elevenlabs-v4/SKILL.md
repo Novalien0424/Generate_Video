@@ -39,9 +39,8 @@ under 50; film/TV excluded. For a company video, compose music in code or get th
    voice is in the account (`voices --mine`) or lint tags, so check both yourself.
 4. `plan`, then `tts --plan … --out-dir takes --max-usd N --authorized-by "<user's words>"`. Requests
    run in order with `previous_request_ids` (last 3, < 2 h old) so prosody carries across segments;
-   `--only ID --retake` redoes one segment with neighbours on both sides and keeps the take it
-   replaces as `ID.take<N>.*`; it stops before spending if that name is taken. `--max-usd` caps
-   one run; the ledger keeps the project total.
+   `--only ID --retake` redoes one segment with neighbours on both sides and keeps the replaced
+   take as `ID.take<N>.*`. `--max-usd` caps one run.
 5. QA every take by measurement: `.venv-mv/bin/python SKILL_DIR/scripts/voice_qa.py takes/*.mp3
    --hint "<the English terms>"` (free, local; `--help` for the rest). It transcribes each take
    twice (plain and with the hint), diffs against `clean_text`, flags a tag read aloud, a stray
@@ -53,13 +52,10 @@ under 50; film/TV excluded. For a company video, compose music in code or get th
      and retake only that segment.
    - Stray tail sound (`TAIL`; 5 of about 70 takes in 2026-11): fade it out with the printed
      `afade` command, keep the original beside it, and rebuild the timeline. The report also
-     prints the tail's noise floor (a clean take is near −87 dBFS). Run the check again on the
-     faded file. If it is still flagged, the sound starts inside the last character's release:
-     start the fade 40 ms earlier (one take needed this), then confirm the last word in the ASR
-     pass.
-   - A character missing or doubled in a long take (「地端」 heard without 「地」; a second 「都有」
-     at the end) is re-transcribed from a clip of a few seconds before it counts as a TTS error:
-     both were heard correctly in the clip.
+     prints the tail's noise floor (a clean take is near −87 dBFS). If the faded file is still
+     flagged, start the fade 40 ms earlier and confirm the last word by ASR.
+   - A character or short phrase missing or doubled in a long take (「地端」 without 「地」) is an
+     ASR slip until a clip of a few seconds shows it too.
    - Flat take: retake at `stability` 0.4 with one more directed turn in the text, then
      `--against` the earlier take; keep the retake only if it measures more varied (3 of 4 did).
    - Give the user a listen list: the lines measurement cannot judge (very quiet, very fast,
@@ -88,11 +84,8 @@ for CJK prefer word-aware splits (jieba) at clause punctuation, ≤ 20 character
 
 - Billed characters (`character-cost` header) were ~22 % of `len(text)` for Traditional Chinese on a
   pay-as-you-go key; trust the header, not the estimate (`plan` deliberately over-estimates).
-- Whisper may drop short repeated phrases ("請支持，請支持…") in one take; re-transcribe pieces before
-  calling it a TTS error.
-- In `.venv-mv`, `faster_whisper` cannot open a file path (its `decode_audio` passes
-  `metadata_errors` to a PyAV that lacks it). Decode with ffmpeg to 16 kHz mono float32 and pass
-  the array, as `voice_qa.py` does.
+- In `.venv-mv`, `faster_whisper` cannot open a file path (PyAV mismatch): pass a 16 kHz mono
+  float32 array, as `voice_qa.py` does.
 - Library voices worked through the API after `add-voice` (free); Yu (Taiwan male) and Anna Su /
   Tiffy (Taiwan female) all followed `[excited]` and `[thoughtful]` measurably.
 
