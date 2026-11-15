@@ -64,3 +64,25 @@ def test_tts_payload_prefers_ids():
     assert p["previous_request_ids"] == ["b", "c", "d"] and "previous_text" not in p
     p = el.tts_payload(plan, {"text": "x"}, [], [], "prev", "next")
     assert p["previous_text"] == "prev" and p["next_text"] == "next"
+
+
+def test_second_retake_keeps_every_earlier_take():
+    with tempfile.TemporaryDirectory() as d:
+        out = Path(d)
+        for name, body in [("S04.mp3", "first"), ("S04.json", "{}"), ("S04x.mp3", "other scene")]:
+            (out / name).write_text(body)
+        assert sorted(p.name for p in el.keep_old_take(out, "S04", 1)) == ["S04.take1.json", "S04.take1.mp3"]
+        (out / "S04.mp3").write_text("second")
+        (out / "S04.with-tail-noise.mp3").write_text("kept beside it")
+        el.keep_old_take(out, "S04", 2)
+        assert (out / "S04.take1.mp3").read_text() == "first"
+        assert (out / "S04.take2.mp3").read_text() == "second"
+        assert (out / "S04.with-tail-noise.mp3").exists() and (out / "S04x.mp3").exists()
+        (out / "S04.mp3").write_text("third")
+        try:  # a name that is already taken stops the run before any request
+            el.keep_old_take(out, "S04", 2)
+        except SystemExit as e:
+            assert "S04.take2.mp3" in str(e)
+        else:
+            raise AssertionError("an existing take was overwritten")
+        assert (out / "S04.mp3").read_text() == "third" and (out / "S04.take2.mp3").read_text() == "second"

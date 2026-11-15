@@ -31,7 +31,11 @@ not fall back to.
 What reviews of earlier builds caught most, so check these yourself: anything a viewer must read
 is at least 40 px tall at 1080p; no element is cut by the frame edge once a frame has settled; no
 framing is mostly empty; and the picture is never still for more than about 2.5 s unless the map
-declares a hold. Fill a gap with motion that belongs to the idea, not with decoration.
+declares a hold. Fill a gap with motion that belongs to the idea, not with decoration. Also: a
+number on screen, the things it counts in the frame and the number being spoken agree at every
+moment; a label stays readable for at least 1.5 s; nothing a viewer must read sits under the
+film's fixed marks (logo tab, corner tag); no prop hides the one it belongs to; and a scene
+entered by a hard cut opens on its composed picture, not an empty canvas.
 
 Frames are a pure function of time: no `Math.random()`, `Date.now()` or animation-frame loops;
 seeded randomness only; fonts and libraries are local files, never a CDN. Use the engine version
@@ -47,8 +51,10 @@ Check your own work the way a viewer would. After each scene, run the pinned eng
 snapshot sheets (`snapshot --review`), then open the sheets and look: is each read legible at phone
 width, in order, on its word, clear of the caption band, and on-treatment? Fix what you see before
 moving on. When your part is complete, make one draft render of it, confirm the frame count, and
-run `ffmpeg -i <draft> -vf "freezedetect=n=-50dB:d=2.5" -map 0:v -f null -`; remove every still
-stretch it lists that the map does not declare. Do not render the whole film.
+run `ffmpeg -i <draft> -vf "freezedetect=n=-50dB:d=2.0" -map 0:v -f null -`; remove every still
+stretch it lists that the map does not declare. The scan is stricter than the 2.5 s rule because
+a draft hides stills that the delivery render shows; motion in a small area (falling rain
+alone) still counts as still. Do not render the whole film.
 
 Report back: files changed; the check result (errors, warnings, anything waived and why); the
 draft's path, frame count and freeze-scan list; the paths of the snapshot sheets and of 8–16 stills

@@ -369,6 +369,20 @@ def tts_payload(plan: dict, seg: dict, prev_ids: list[str], next_ids: list[str],
     return payload
 
 
+def keep_old_take(out: Path, seg_id: str, take: int) -> list[Path]:
+    """Rename `<id>.<ext>` to `<id>.take<N>.<ext>` before a retake. Only the current take's own
+    files move: a glob on `<id>.*` also matched `<id>.take1.mp3` and files kept beside it, and a
+    second retake renamed them all onto `.take2`, losing the first kept take (2026-11-15)."""
+    moves = [(out / f"{seg_id}{ext}", out / f"{seg_id}.take{take}{ext}") for ext in (".mp3", ".wav", ".pcm", ".json")]
+    moves = [(old, new) for old, new in moves if old.exists()]
+    taken = [new.name for _, new in moves if new.exists()]
+    if taken:
+        raise SystemExit(f"stop before spending: {', '.join(taken)} already exist; move them aside first")
+    for old, new in moves:
+        old.rename(new)
+    return [new for _, new in moves]
+
+
 def cmd_tts(args) -> None:
     plan = json.loads(Path(args.plan).read_text())
     if digest({k: v for k, v in plan.items() if k != "plan_sha256"}) != plan["plan_sha256"]:
@@ -408,9 +422,7 @@ def cmd_tts(args) -> None:
             key = key or load_key(args.env_file)
             payload = tts_payload(plan, seg, *neighbours(ledger, segs, n, args.no_stitch_ids))
             if entry and entry.get("status") == "complete":  # --retake: keep the old take
-                for old in out.glob(f"{seg['id']}.*"):
-                    if old.suffix in (".mp3", ".wav", ".pcm", ".json"):
-                        old.rename(out / f"{seg['id']}.take{entry.get('take', 1)}{old.suffix}")
+                keep_old_take(out, seg["id"], entry.get("take", 1))
             take = (entry or {}).get("take", 0) + 1
             ledger["entries"][seg["id"]] = {"status": "submitted", "digest": seg_digest, "time": int(time.time()),
                                             "estimated_usd": seg["estimated_usd"], "take": take}

@@ -15,7 +15,9 @@ intensity, ellipses add weight or hesitation, line breaks and `[pause]` add paus
    storyboard can answer each with a visible reaction. A film with a turn only every two minutes
    measured flat and the user asked for more feeling, without exaggeration (2026-11-14).
 3. Put the peak tag before the exact phrase and a **return tag right after it**; otherwise the energy
-   leaks into the next sentences (and, through request stitching, into the next segment).
+   leaks into the next sentences (and, through request stitching, into the next segment). The
+   phrase runs from one clause boundary to the next: a phrase that starts or stops mid-clause
+   puts a tag inside the clause and splits the sentence.
 4. Open every segment with its own baseline tag so a stitched request does not inherit the last peak.
 5. Make the words carry the peak too: a question, a short sentence, a concrete number.
 
@@ -54,3 +56,12 @@ segments using `[warm] [playful] [curious] [thoughtful] [thoughtful, serious] [c
   with one more directed turn: one became clearly more varied (6.4 st, level range 5.3 vs 3.0 dB),
   two modestly, one not at all (the earlier take was kept).
 - Three takes ended with a stray sound in the last 200 ms (−11 to −60 dB): faded out, originals kept.
+
+## What was measured (2026-11-15, Yu, two more units: 18 takes, 7 retakes)
+
+- No tag read aloud and no take overdone.
+- Two stray tails (one on a retake), both faded; one needed its fade to start 40 ms earlier.
+- Three takes re-recorded at stability 0.4: two measured more varied and were kept, one measured
+  less varied and the earlier take was restored.
+- Four retakes were wording fixes from review (a verb, an absolute, an added term). Each moved
+  only its own scene's timing.

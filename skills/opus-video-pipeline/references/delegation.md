@@ -28,13 +28,17 @@ Model aliases only; never a versioned model id. Effort lives in the agent file: 
 another model does not inherit the session's level. The user set high on 2026-11-15 (it was
 xhigh): six parallel xhigh builders had stopped on the weekly Opus limit, and Anthropic's Opus
 guide reserves xhigh for a measured gain. If builds come back weaker, compare one scene at both
-levels before raising it.
+levels before raising it. First run at high (2026-11-15): eight builders (two kits, six scene
+groups) built two 6–7 minute units in one day with no limit stop, and both units ended their
+second review with no P0 and every axis at 7 or above.
 
 ## 1. Order of work (explainer)
 
 1. Script + facts approved → final voice generated, measured and placed → `work/timeline.json`
    with each section's frames, `clean_text` and per-character times (`elevenlabs-v4`).
-   The voice is final before any cue gets a time: a retake moves every cue after it.
+   The voice is final before any cue gets a time: a retake moves every cue after it. A wording
+   fix from review re-voices one scene: rebuild the timeline, keep the earlier file beside it
+   (`timeline.before-review1.json`), and re-time only the part that holds the scene.
 2. TREATMENT.md and the chosen look.
 3. The main session writes STORYBOARD.md with the animation map, one section per scene.
 4. Brief 1 (one implementer): scaffold, shared library, cue builder and the first chapter. Look at
@@ -111,7 +115,12 @@ Rules for writing it:
   after a dense stretch, keep it true to the facts, and say in the map what should make the viewer
   smile so the implementer can build toward it.
 - **Parts start finished.** The first frame of each separately rendered part is a complete
-  picture, and seams between parts are hard cuts, so parts join by stream copy.
+  picture, and seams between parts are hard cuts, so parts join by stream copy. A scene entered
+  by a hard cut also opens composed: an empty canvas at its frame 0 came back from review.
+- **Counts agree.** A number on screen, the things it counts inside the frame and the number
+  being spoken are the same at every moment. A sheet read 6 over seven boxes while the voice
+  said three; a `6 = 6` punchline sat over four visible boxes. Name the framing that holds them
+  all.
 - Narration, on-screen wording, facts and the treatment are fixed inputs. A beat that cannot be
   built as written comes back as a question, not as a silent change.
 
@@ -145,13 +154,18 @@ Do not have the implementer render the full film, call TTS, fetch music or revie
   readable at phone width, nothing in the caption band, the treatment held.
 - First builds most often miss, in this order: text under 40 px at 1080p, mostly empty framings,
   an element cut by the frame edge in a settled frame, and still stretches. Look for these first.
+  Then (units 5–6 of the cloud course): a count that disagrees with the voice, a prop hiding the
+  one it belongs to (a sheet over its desk), a label that reads as another object's, content
+  under the film's fixed marks (logo tab, corner tag), and a label on screen for under 1.5 s.
 - Accept the structure, then send one consolidated fix list (scene and beat per item) with
   SendMessage to the same agent. An implementer's "check passes" is evidence; the main session
   still judges whether the scene says what the script says.
-- A builder's draft render can pass a freeze scan that its delivery render fails. Scan every
-  delivery render (review.md §1).
+- A builder's draft render can pass a freeze scan that its delivery render fails: three of six
+  parts in one run did, each with a still of 2.6–2.7 s. Builders scan drafts at `d=2.0`; every
+  delivery render is scanned at the gate's 2.5 (review.md §1).
 - Keep the project's PROGRESS.md resumable: it opens with the current state and the next
-  command; per-part state (built / checked / rendered / reviewed) follows.
+  command; per-part state (built / checked / rendered / reviewed) follows. Take its clock times
+  from `date`: times written from memory ran up to 30 minutes late.
 
 ## 5. Several builders at once
 
@@ -160,5 +174,9 @@ Do not have the implementer render the full film, call TTS, fetch music or revie
 - More than two renders at once on one Mac slow each other (four at once: over 27 min for a
   two-minute part). A quiet builder is usually waiting on a render: check the newest file times
   in its folder and its processes before treating it as stuck.
+- A builder with no running process and no new file is not rendering: it is waiting on a
+  permission prompt the user may not have seen. One builder retyped the home folder with a wrong
+  digit and waited 2 h 40 min, then 23 min more. Tell the user as soon as you see it. After the
+  prompt is answered, stop the agent and resume it with SendMessage; it keeps its context.
 - A builder stopped by a usage limit keeps its context: resume it with SendMessage after the
   reset instead of starting a replacement.

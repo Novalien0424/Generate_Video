@@ -15,12 +15,16 @@ from them is copied.
   - Streams, duration, A/V sync and loudness.
   - Size/fps against BRIEF.md (`--expect-size`, `--expect-fps`).
   - Black/frozen spans.
-  - One-frame flashes (WARN; a legitimate hard cut is a single spike and is not flagged).
+  - One-frame flashes (WARN; a legitimate hard cut is a single spike and is not flagged). A
+    snap-zoom or a plate landing can trip it (twice in one film, luminance moving under
+    1.3 %): read the six frames around the time before sending it back.
   - Stills in `qa/frames/`.
 - **Still picture:** on the delivery render of every part (a draft render can pass where the
   delivery render fails):
   `ffmpeg -i <part.mp4> -vf "freezedetect=n=-50dB:d=2.5" -map 0:v -f null -`
   Each span it lists is either a hold declared in the storyboard or goes back to the builder.
+  Motion in a small area still counts as still at −50 dB (falling rain alone was listed): the
+  stretch needs a move a viewer would notice.
 
 ## 2. Review pack (stills only, never video)
 
@@ -36,6 +40,9 @@ from them is copied.
 - `timing.md`: hook words against their beats, from lyrics.json/captions.json.
 - `BRIEF.md`, `TREATMENT.md`, the storyboard; `SCRIPT.md` and `FACTS.md` for explainers (wording
   and order-of-explanation issues only show against the script).
+
+Build each round's pack in an emptied folder: stills left from the round before are scored as
+if they were current.
 
 ## 3. Reviewer — one fresh sub-agent per round
 
@@ -60,7 +67,15 @@ these axes, with timestamps for every issue:
 It returns JSON: `{"scores": {...}, "issues": [{"p": "P0|P1|P2", "t": 12.4, "axis": "...", "problem": "...", "fix": "..."}]}`.
 
 Fix the P0/P1 issues and re-check them with the scripts in §1 and the main session's own read of
-frames from the final file, not with another agent. Fix P2 issues when cheap.
+frames from the final file, not with another agent. Fix P2 issues when cheap. For that read, cut
+two or three frames at each changed cue and tile them 4×3; keep a list of what each tile shows
+(an ffmpeg built without `drawtext` cannot label them).
+
+On a taught subject, ask the reviewer for the wrong reading each picture allows. In one unit
+the two rounds raised two P0s and two P1s on accuracy after the main session had read every
+sheet: a picture of single sign-on that read as a shared account, a real product's mark beside
+a switched-off control, a table cell with one answer where the answer depends, and an absolute
+in the words (explainer.md, teaching rules).
 
 - **Pass:** every axis ≥ 8 and no P0.
 - **Round caps:** look test or demo ≤ 1 round; final ≤ 3 rounds; each unit of a series ≤ 2, the
