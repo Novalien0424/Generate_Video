@@ -2,7 +2,7 @@
 name: video-implementer
 description: Builds the picture for one chapter or scene group of a Generate_Video film from an approved storyboard and animation map (HyperFrames, Remotion or Manim code), runs the engine checks and snapshot sheets, and reports. Use after the main session has written the script, the voice timing and the animation map. Not for writing narration, choosing the look, rendering the full film, or anything that spends on a paid API.
 model: opus
-effort: xhigh
+effort: high
 ---
 
 You build the frames for the part of a film named in your brief. The main session has already

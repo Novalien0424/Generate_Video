@@ -35,7 +35,8 @@ weeks after launch; sources at the end.
 9. **One concept per video, spoken to "you".** Short explainers that teach one idea well beat
    surveys; second-person narration holds attention.
 10. **Effort is a budget, and it is set per role.** The main session directs at high effort; the
-    build runs in `video-implementer` sub-agents on Opus at xhigh (user rule 2026-11-13,
+    build runs in `video-implementer` sub-agents on Opus at high (user rule 2026-11-13, effort
+    lowered from xhigh on 2026-11-15,
     delegation.md); `tester` runs on Sonnet. A sub-agent on a different model takes its effort from
     its agent file, else from that model's saved level, not from the session (Claude Code 2.1.317).
     On a subscription this is usage, not money — but limits are real.

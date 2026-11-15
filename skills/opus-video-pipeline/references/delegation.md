@@ -5,7 +5,7 @@ Contents: roles · §1 order of work · §2 the animation map · §3 the impleme
 
 The main Claude Code session (the user's top model) owns the words and the direction: brief,
 script, facts, voice direction, treatment, the storyboard with its animation map, review verdicts
-and delivery. Frame code is written by `video-implementer` sub-agents (Opus at xhigh effort).
+and delivery. Frame code is written by `video-implementer` sub-agents (Opus at high effort).
 This split exists because a build agent that also decides what to show drifts from the script,
 and a director who also writes every tween runs out of context on a long film.
 
@@ -23,12 +23,12 @@ and a director who also writes every tween runs out of context on a long film.
 | Review | a fresh sub-agent with no model override (it inherits the main model) scores the stills; the main session reads the stills itself and decides |
 | Deliver, tidy | main session |
 
-Spawn `video-implementer` (`.claude/agents/video-implementer.md`: `model: opus`, `effort: xhigh`).
+Spawn `video-implementer` (`.claude/agents/video-implementer.md`: `model: opus`, `effort: high`).
 Model aliases only; never a versioned model id. Effort lives in the agent file: a sub-agent on
-another model does not inherit the session's level. xhigh is the user's choice. Anthropic's Opus
-guide starts at medium and reserves xhigh for a measured gain, and on 2026-11-14 six parallel
-builders stopped on the weekly Opus limit, so a high-vs-xhigh comparison on one scene is the next
-thing to measure if limits bite again.
+another model does not inherit the session's level. The user set high on 2026-11-15 (it was
+xhigh): six parallel xhigh builders had stopped on the weekly Opus limit, and Anthropic's Opus
+guide reserves xhigh for a measured gain. If builds come back weaker, compare one scene at both
+levels before raising it.
 
 ## 1. Order of work (explainer)
 

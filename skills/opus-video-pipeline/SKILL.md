@@ -18,7 +18,7 @@ written in, not added in post: a hook worth staying for, and planned beats of su
 **Roles (user rule 2026-11-13, [references/delegation.md](references/delegation.md)).** The main
 session writes and directs: script, facts, voice direction, treatment, the storyboard with its
 animation map, review verdicts, every spend decision. Frame code is built by `video-implementer`
-sub-agents (Opus, xhigh effort), one per chapter; scripted render chains run as a background shell
+sub-agents (Opus, high effort), one per chapter; scripted render chains run as a background shell
 job and `tester` runs the checks whose output must be read. Do not write scene code in the main
 session beyond a small fix, and do not let a build agent change words, timing or look.
 
