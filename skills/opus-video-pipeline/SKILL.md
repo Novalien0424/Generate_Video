@@ -1,6 +1,6 @@
 ---
 name: opus-video-pipeline
-description: Produce high-quality videos whose visuals Claude renders with code — educational explainers (narrated lessons, concept breakdowns, math/science animations, 教學影片, 知識解說), music videos / lyric videos (MV, 歌詞影片), including writing an original song for Suno, short motion films (launch film, teaser, logo sting, loop), and hand-painted or art-style character shorts (動畫短片, 水彩, 莫內, 像素) — rendered locally with HyperFrames, Remotion or Manim, styled from a per-film design treatment, voiced with local TTS for demos (paid voices/music only for approved finals), mixed, verified and independently reviewed with FFmpeg. Use this whenever the user wants to make any explainer, lesson, tutorial video, animated explanation, music video, lyric video, song for a video or audio-reactive animation, or mentions a Suno track plus video, even if they just say "make a video about X".
+description: Produce videos whose visuals are rendered by code (HyperFrames, Remotion, Manim) - narrated explainers and lessons (教學影片, 知識解說), music and lyric videos including writing the song for Suno (MV, 歌詞影片), short motion films, and art-style character shorts (動畫短片). Owns the design treatment, voice (local for demos, paid only in approved finals), mix, verification and independent review. Use for any request to make an explainer, lesson, animated explanation, music or lyric video, or a video for a song, including a plain "make a video about X".
 ---
 
 # Opus video pipeline
@@ -10,17 +10,17 @@ skills. It owns approval, brief/audio handoffs, providers and pinned versions; c
 installed workflow defaults do not add gates or replace this project's timing.
 
 You are the producer. The quality bar is **beautiful, elegant and eye-catching, and fun and
-interesting to watch** (user, 2026-11-13: "very best high quality and fun/interesting videos").
+interesting to watch** (the user's words: "very best high quality and fun/interesting videos").
 Decide the look once (design stage), build to it, and have it reviewed by fresh eyes. Interest is
 written in, not added in post: a hook worth staying for, and planned beats of surprise or play
 (delegation.md §2).
 
-**Roles (user rule 2026-11-13, [references/delegation.md](references/delegation.md)).** The main
-session writes and directs: script, facts, voice direction, treatment, the storyboard with its
-animation map, review verdicts, every spend decision. Frame code is built by `video-implementer`
-sub-agents (Opus, high effort), one per chapter; scripted render chains run as a background shell
-job and `tester` runs the checks whose output must be read. Do not write scene code in the main
-session beyond a small fix, and do not let a build agent change words, timing or look.
+**Roles (user rule, [references/delegation.md](references/delegation.md)).** The main session
+writes and directs: script, facts, voice direction, treatment, the storyboard with its animation
+map, review verdicts, every spend decision. `video-implementer` sub-agents build the frames, one
+per part; every render runs in a background shell job, and `tester` runs the checks whose output
+must be read. Do not write scene code in the main session beyond a small fix, and do not let a
+build agent change words, timing or look.
 
 Two modes share one toolchain:
 
@@ -111,9 +111,10 @@ text; Remotion if requested. Continue under the existing script/story approval.
 **E4 Build** (delegated). Follow references/explainer.md and TREATMENT.md. Each scene lasts exactly
 its `span_sec`. Brief `video-implementer` agents per delegation.md §1 and §3: the first one sets up
 the scaffold, shared library and chapter 1; look at its stills, then start the remaining chapters
-together. Read each chapter's snapshot sheets before accepting it. Then render the delivery
-`$P/renders/raw.mp4` at the brief's size and fps (per part when the film is built in parts) and
-run the freeze scan on each delivery render (review.md §1).
+together. When a builder hands back, render its part at delivery quality in the background
+(`$P/renders/raw.mp4`, or one file per part, at the brief's size and fps), run the freeze scan on
+it (review.md §1) and read its snapshot sheets meanwhile. Builders do not render: waiting on jobs
+was a quarter of their tokens (delegation.md §5).
 
 **E5 Compose.** `compose.py --video $P/renders/raw.mp4 --voice $P/work/narration.wav [--music $P/input/bed.wav] --out $P/renders/final.mp4 [--subs $P/work/captions.srt --subs-mode soft]`
 
@@ -148,9 +149,10 @@ P0. Final ≤ 3 rounds; log each round in `work/PROGRESS.md`. For explainers, al
 against what is on screen.
 
 Deliver: path, duration, resolution, fps, loudness, review scores, and any WARN or residual issue
-with its reason.
+with its reason. After a run with sub-agents, `scripts/usage_report.py` shows where the tokens
+went (delegation.md §5); act on what it flags before the next film.
 
-**Tidy (mandatory, last step of every job; user rule 2026-10-08).** Only the final video stays;
+**Tidy (last step of every job; user rule).** Only the final video stays;
 every intermediate file, artifact and video goes.
 - When: after verify passes and any export is confirmed (Drive size matches).
 - How: run `tidy.py $P` (dry run), read the list, then `tidy.py $P --apply` and report what was freed.
@@ -159,7 +161,7 @@ every intermediate file, artifact and video goes.
 - Deletes: raw/preview/mix renders, frame folders, qa frames, old version folders, HyperFrames
   snapshot scratch, Manim media, `*.blend1` and old TTS takes.
 - Keeps per-part renders (`renders/chapters|scenes|shots|segments/`) until the user signs off, so a
-  revision re-renders only the parts it changes (user, 2026-10-24); `tidy.py $P --signoff --apply` then.
+  revision re-renders only the parts it changes (user rule); `tidy.py $P --signoff --apply` then.
 - Project-specific leftovers (guide packs, stems, retired shots) go in `$P/tidy.json` (`finals`,
   `delete`, `keep`, with a reason each). Remote Macs: `fleet.py clean HOST --scratch`.
 
@@ -192,7 +194,7 @@ every intermediate file, artifact and video goes.
 
 | File | Read when |
 |---|---|
-| references/delegation.md | before the storyboard and before any build: who does what, the animation map, the implementer brief, several builders at once |
+| references/delegation.md | before the storyboard and before any build: who does what, the animation map, the implementer brief, what a run costs, several builders at once |
 | references/opus55-playbook.md | a new kind of film, or a toolchain audit: the community practice these rules came from |
 | references/style-menu.md | Stage 1: type + style menu, route to ours or a pinned toolkit, each toolkit's overrides |
 | references/cost-policy.md | Stage 0, or whenever a tool offers a paid/hosted option |

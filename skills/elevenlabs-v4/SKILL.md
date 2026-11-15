@@ -93,4 +93,5 @@ Changelog check 2026-11-13 (not exercised with a paid call): SFX v3 is `eleven_t
 and v2 is removed on 2027-03-01, so pass `sfx --model eleven_text_to_sound_v3`; a request priced
 under one credit now costs one credit; no change to `eleven_v4` tags or `/with-timestamps`.
 
-API details, prices, limits and sources: [references/api.md](references/api.md).
+API details, prices, limits and sources: [references/api.md](references/api.md) (734 lines: read
+§0 Quick reference, then only the numbered section you need).

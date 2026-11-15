@@ -17,8 +17,8 @@ weeks after launch; sources at the end.
 4. **A frame is a pure function of time.** Seekable `seek(t)` / `useCurrentFrame()`; no wall clock,
    no animation-frame loops, no unseeded randomness. Headless browser screenshots each frame, FFmpeg
    encodes. This is what makes re-renders identical and fixes surgical.
-5. **Preview cheaply, then render.** Stills / snapshot sheets / draft-quality renders first; full
-   delivery render once. Each full render of a long video spends real subscription usage.
+5. **Preview cheaply, then render.** Builders work from stills and snapshot sheets; renders run
+   in the main session's background chain, where they cost machine time and no agent turns.
    On HyperFrames ≥0.8.185, `snapshot --review` writes the scene, cut-strip and phone-width
    sheets in one run. After every edit, snapshot what changed before replying: HyperFrames'
    maintainers measured Opus 5.5 skipping this in 22 of 38 eval runs (#5651, 2026-10-21).
@@ -34,12 +34,10 @@ weeks after launch; sources at the end.
    derivation; the user signs off before narration is generated.
 9. **One concept per video, spoken to "you".** Short explainers that teach one idea well beat
    surveys; second-person narration holds attention.
-10. **Effort is a budget, and it is set per role.** The main session directs at high effort; the
-    build runs in `video-implementer` sub-agents on Opus at high (user rule 2026-11-13, effort
-    lowered from xhigh on 2026-11-15,
-    delegation.md); `tester` runs on Sonnet. A sub-agent on a different model takes its effort from
-    its agent file, else from that model's saved level, not from the session (Claude Code 2.1.317).
-    On a subscription this is usage, not money — but limits are real.
+10. **Effort is a budget, and it is set per role**, in each agent's file (delegation.md). A
+    sub-agent on a different model takes its effort from that file, else from that model's saved
+    level, not from the session. On a subscription this is usage, not money, but limits are
+    real, and turns times context costs far more than effort does (delegation.md §5).
 11. **Separate what Opus made from what other tools made.** Viral demos often hide a TTS voice or a
     video model (e.g. one viral MV used fal/Seedance base clips). Here the visuals are code. Audio is
     local for demos and paid only for approved finals (cost-policy.md).

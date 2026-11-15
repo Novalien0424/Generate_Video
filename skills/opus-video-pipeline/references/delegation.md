@@ -1,11 +1,11 @@
-# Roles and handoff — the main session directs, an Opus sub-agent builds (user rule 2026-11-13)
+# Roles and handoff — the main session directs, an Opus sub-agent builds (user rule)
 
 Contents: roles · §1 order of work · §2 the animation map · §3 the implementer brief ·
-§4 accepting work · §5 several builders at once
+§4 accepting work · §5 what a run costs · §6 several builders at once
 
 The main Claude Code session (the user's top model) owns the words and the direction: brief,
 script, facts, voice direction, treatment, the storyboard with its animation map, review verdicts
-and delivery. Frame code is written by `video-implementer` sub-agents (Opus at high effort).
+and delivery. Frame code is written by `video-implementer` sub-agents.
 This split exists because a build agent that also decides what to show drifts from the script,
 and a director who also writes every tween runs out of context on a long film.
 
@@ -18,16 +18,17 @@ and a director who also writes every tween runs out of context on a long film.
 | Shared kit: recurring objects, characters and cards, with a stills sheet | one `video-implementer`, before the fan-out |
 | STORYBOARD.md + animation map (§2) | main session |
 | Chapter / scene builds, their `check` and snapshot sheets | `video-implementer`, one per chapter |
-| Render → join → sound → compose → verify | the project's scripts, chained in one background shell job; no agent |
+| Every render, the freeze scan, join → sound → compose → verify | the project's scripts, chained in one background shell job started by the main session; no agent waits on them |
 | Checks whose output has to be read (voice QA, reproductions, review packs) | `tester` (reports facts only) |
 | Review | a fresh sub-agent with no model override (it inherits the main model) scores the stills; the main session reads the stills itself and decides |
 | Deliver, tidy | main session |
 
-Spawn `video-implementer` (`.claude/agents/video-implementer.md`: `model: opus`, `effort: high`).
-Model aliases only; never a versioned model id. Effort lives in the agent file: a sub-agent on
-another model does not inherit the session's level. High is the user's setting (2026-11-15):
-six xhigh builders stopped on the weekly Opus limit; eight at high built two 6–7 minute units in
-a day with no P0 at the second review. Compare one scene at both levels before raising it.
+Spawn `video-implementer`. Its model and effort are set in `.claude/agents/video-implementer.md`
+and stated nowhere else (a sub-agent on another model does not inherit the session's level;
+aliases only, never a versioned model id). The user chose high after six xhigh builders stopped
+on the weekly limit. Effort is not the main cost: from xhigh to high the builders' output fell
+17 % while their turns and input stayed the same (§5). Compare one scene at two levels before
+changing it.
 
 ## 1. Order of work (explainer)
 
@@ -43,11 +44,14 @@ a day with no P0 at the second review. Compare one scene at both levels before r
    builders draw the same thing. Show that a kit change leaves delivered parts unchanged
    (re-snapshot a sample of their frames; pixel difference 0).
 5. Remaining parts in parallel, all started in one message (a second wave nearly doubles the
-   wall time). One builder per part of about two minutes (3–4 scenes); up to ~6 short scenes can
-   go to one builder.
-6. Per part: read the builder's sheets → one fix list → delivery render → freeze scan
-   (review.md §1) → join, sound, compose, verify → review. Fixes go back to the **same**
-   implementer with SendMessage so it keeps its context; re-render only what changed.
+   wall time). One builder per part of at most three scenes, about two minutes (§5).
+6. Per part: when the builder hands back, start its delivery-quality render and freeze scan
+   (review.md §1) in the background and read its sheets meanwhile → one fix list covering both
+   → render and scan again → join, sound, compose, verify → review. Re-render only what
+   changed. Who gets the fix list: §5.
+7. A series: prefer one unit per session, starting the next from PROGRESS.md in a fresh
+   session. Two units in one director session share the builders' wall time, but the director
+   re-reads both units on every turn.
 
 Reference implementations (copy and adapt; promote a script into this skill only after a second
 film uses it unchanged):
@@ -126,7 +130,9 @@ The agent file carries the standing rules, so a brief holds only what is specifi
 Goal: build chapter <N> (scenes S..–S..) of videos/<slug> to the animation map. Done = `check`
 passes with --strict and the snapshot sheets exist.
 Read: videos/<slug>/BRIEF.md, TREATMENT.md, STORYBOARD.md (your scenes), work/timeline.json,
-work/cues.json, hf/shared/ (library + conventions from chapter 1), and <engine reference section>.
+work/cues.json, the shared library's doc (not its source), one short scene file as the example,
+and, on a film without its own conventions file, <the engine reference section> and
+skills/opus-video-pipeline/references/project-contract.md.
 Write only: videos/<slug>/hf/ch<NN>/ (+ scripts/scenes_<NN>.py if scenes are generated).
 Scratch: <scratchpad>/<part>/ (yours alone).
 Engine pin: hyperframes@<pin from BRIEF.md>.
@@ -140,7 +146,7 @@ With two or more builders, write the part they share once as a file in the proje
 is, the read list, rules, checks, report) and send each builder a few lines: its part, its frame
 count, its scratch folder, and that file's path. Briefs stay identical and the main session does
 not retype them. Keep the read list to what the part needs: every file is read by every builder.
-Do not have the implementer render the full film, call TTS, fetch music or review its own look.
+Do not have the implementer render, call TTS, fetch music or review its own look.
 
 ## 4. Accepting work
 
@@ -150,22 +156,56 @@ Do not have the implementer render the full film, call TTS, fetch music or revie
   an element cut by the frame edge in a settled frame, still stretches; then a count that
   disagrees with the voice, a prop hiding its owner, text under the logo tab or a corner tag,
   and labels shown for under 1.5 s. Look for these first.
-- Accept the structure, then send one consolidated fix list (scene and beat per item) with
-  SendMessage to the same agent. An implementer's "check passes" is evidence; the main session
-  still judges whether the scene says what the script says.
-- A draft render can pass a freeze scan that its delivery render fails (three of six parts
-  did): builders scan drafts at `d=2.0`; scan every delivery render at 2.5 (review.md §1).
+- Accept the structure, then send one consolidated fix list (scene and beat per item); §5 says
+  which builder gets it. An implementer's "check passes" is evidence; the main session still
+  judges whether the scene says what the script says.
+- Builders do not render. A builder's draft passed the freeze scan where the delivery render
+  failed in three of six parts, and waiting on jobs took a quarter of the builders' input
+  (§5). The gate is the scan of the delivery-quality render (review.md §1).
 - Keep the project's PROGRESS.md resumable: it opens with the current state and the next
   command; per-part state (built / checked / rendered / reviewed) follows. Clock times come
   from `date`, not memory.
 
-## 5. Several builders at once
+## 5. What a run costs
+
+Every turn re-reads the agent's whole context, so an agent costs about its turns times its
+context size, and a sub-agent's prompt cache lasts five minutes: a longer pause rewrites the
+whole context. After a run, `scripts/usage_report.py` prints this per agent (turns, peak
+context, the share spent waiting and after the first hand-back, files read). Two units built by
+eight builders measured: 1,859 turns, 945 M input tokens, contexts of 450–865 k; 26 % of the
+input went to turns that only waited on a job; 57 % came after the first hand-back; the
+director's own 736 turns ran mostly above 450 k. The rules that follow from it:
+
+- **No agent waits on a long job.** Renders and other jobs over four minutes run in the main
+  session's background chain, which costs no turns and reports when it exits. The builder that
+  blocked ten minutes at a time took no waiting turns and still cost the most, in cache
+  rewrites.
+- **The director acts on notifications**, not on check-in turns, and reads a part's stills in
+  one turn.
+- **Fix rounds.** The first fix list goes to the same builder with SendMessage: it knows its
+  scenes and its context is still moderate. Each resume after five minutes rewrites the
+  builder's whole context before it does anything. A later list (delivery stills, review findings)
+  goes to a fresh builder briefed with the list by scene and beat, the part's folder and the
+  kit doc: it starts near 100 k where the original holds several hundred. Resume the original
+  instead when a fix depends on why something was built that way. Fresh-builder fix rounds
+  are a projection from these numbers, not yet compared on quality: read the first one's
+  stills closely.
+- **Small parts.** A builder's cost grows faster than its turn count. Three scenes is the most
+  for one builder; two builders of two scenes cost less than one of four.
+- **Short read lists.** A file in the brief is read by every builder and re-read on each of its
+  turns: a 60 KB conventions file in front of 300 turns is about 5 M tokens per builder. Keep
+  what every builder needs in a short file, per-kit detail in its own doc, and point at one
+  short scene file as the example, not a whole earlier build.
+
+## 6. Several builders at once
 
 - Each builder writes only its own folder and its own scratch sub-folder, and stops only
   processes it started, by PID. A pattern kill (`pkill -f`) has taken down other builders' checks.
 - More than two renders at once on one Mac slow each other (four at once: over 27 min for a
-  two-minute part). A quiet builder is usually waiting on a render: check the newest file times
-  in its folder and its processes before treating it as stuck. No process and no new file means
-  a permission prompt (a mistyped home path cost 2 h 40 min): tell the user at once.
+  two-minute part): queue them in the background chain.
+- A builder with no running process and no new file is waiting on a permission prompt (a
+  mistyped home path cost 2 h 40 min): tell the user at once.
 - A stopped builder keeps its context. After a usage limit resets or a prompt is answered,
   stop it if needed and resume it with SendMessage instead of starting a replacement.
+- A builder spawned in the same turn as an edit to its agent file still got the old file. Edit
+  the agent file, then spawn from a later turn.

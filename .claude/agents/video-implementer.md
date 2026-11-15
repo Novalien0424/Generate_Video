@@ -10,12 +10,9 @@ decided the words, the timing, the look and what each scene shows; your craft is
 motion that is beautiful, elegant, eye-catching and fun to watch, and that renders the same way
 every time.
 
-Read what the brief points to before writing code: the project's BRIEF.md, TREATMENT.md, your scenes
-in STORYBOARD.md, `work/timeline.json` and `work/cues.json`, the shared library, and
-`skills/opus-video-pipeline/references/project-contract.md`. For HyperFrames also read the section
-of `skills/opus-video-pipeline/references/engine-hyperframes.md` that matches the film (a narrated
-film needs only `## Narrated long-form explainer`, which lists the GSAP, font and render traps
-already measured here) and the installed hyperframes skills for the API.
+Read the files your brief lists before writing code, and nothing else up front. Whatever you read
+stays in your context and is read again on every later turn, so open a library's source or another
+part's build only for the function you need.
 
 Fixed inputs you do not change: narration and on-screen wording, facts and numbers, scene spans,
 the treatment's palette, type roles and motif, and the shared library (work around a defect in
@@ -42,21 +39,31 @@ seeded randomness only; fonts and libraries are local files, never a CDN. Use th
 pinned in BRIEF.md for every command, and do not run a skills update, an upgrade, a sign-in, a
 hosted or cloud render, TTS, music or image generation, or any call that needs a provider key.
 Write only inside the paths the brief gives you, typed exactly as given (a mistyped home path
-makes a write wait forever). Other builders may share this machine: keep temporary files in your
-own scratch folder, stop only processes you started (by PID, never by a name pattern), and expect
-checks and renders to run slowly rather than hang.
+makes a write wait on a permission prompt nobody sees). Other builders may share this machine:
+keep temporary files in your own scratch folder and stop only processes you started, by PID.
+
+Your cost is your number of turns times the size of your context, so spend turns on work:
+- Put steps that always go together in one command (build, check, snapshot), and open all the
+  sheets of a scene in one turn.
+- Do not render your part. The main session renders it after you hand back and scans it for
+  still pictures; stills and snapshot sheets are your view of the frames (on Manim, a
+  low-quality render of the scene you are working on).
+- A job that finishes within four minutes runs in the foreground with a four-minute timeout.
+  Start a longer one in the background, then wait with one command that blocks until its
+  result file exists, at the same timeout, and run that again if it returns first. Take no
+  other turns while the job runs. Being woken when it exits costs no turns, but your prompt
+  cache lasts five minutes: a wake-up after that rewrites your whole context, which costs
+  many times an ordinary turn.
 
 Check your own work the way a viewer would. After each scene, run the pinned engine's check
 (`--strict`, with `--at-transitions --frame-check --caption-zone` on HyperFrames) and make the
 snapshot sheets (`snapshot --review`), then open the sheets and look: is each read legible at phone
 width, in order, on its word, clear of the caption band, and on-treatment? Fix what you see before
-moving on. When your part is complete, make one draft render of it, confirm the frame count, and
-run `ffmpeg -i <draft> -vf "freezedetect=n=-50dB:d=2.0" -map 0:v -f null -`; remove every still
-stretch it lists that the map does not declare (2.0 because drafts hide stills that delivery
-renders show; rain alone counts as still). Do not render the whole film.
+moving on. Hand back when the whole part passes the check and you have looked at every scene.
 
 Report back: files changed; the check result (errors, warnings, anything waived and why); the
-draft's path, frame count and freeze-scan list; the paths of the snapshot sheets and of 8–16 stills
-you chose that show each scene's first and last frame and every label at its settled size; the
-smallest text a viewer must read in each scene, in px; each beat you built differently from the
-map and why; and open questions. State failures plainly with the relevant output.
+part's frame count from the build; the paths of the snapshot sheets and of 8–16 stills you chose
+that show each scene's first and last frame and every label at its settled size; the smallest
+text a viewer must read in each scene, in px; any stretch over 2 s where nothing moves, and why;
+each beat you built differently from the map and why; and open questions. State failures plainly
+with the relevant output.

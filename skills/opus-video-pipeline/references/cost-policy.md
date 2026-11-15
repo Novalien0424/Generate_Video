@@ -58,6 +58,10 @@ A key in the environment is never permission by itself; a demo never uses a paid
 
 - Approve the script/song and story once before any frame code; most waste is building the wrong thing.
 - Iterate per scene (`narrate.py --scene`, re-render one scene, re-concat) instead of whole videos.
-- Stills, look tests and draft renders for review; one delivery render at the end.
+- Stills and look tests for review. A render costs machine time, not tokens, as long as no agent
+  waits on it: run renders in the main session's background chain.
 - Review rounds use sub-agents: cap them (references/review.md) and keep fan-out proportional to
   scenes. Big runs are big: a 5-minute agent-swarm MV used ~1.4B tokens (mostly cache reads).
+- Sub-agent cost is turns times context. `scripts/usage_report.py` measures it after a run, and
+  delegation.md §5 holds the rules it led to: no agent waits on a long job, small parts, short
+  read lists, late fix rounds to a fresh builder.

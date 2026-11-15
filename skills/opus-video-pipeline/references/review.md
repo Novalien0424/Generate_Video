@@ -18,8 +18,8 @@ from them is copied.
   - One-frame flashes (WARN; a legitimate hard cut is a single spike and is not flagged). A
     snap-zoom can trip it: read the six frames around the time before sending it back.
   - Stills in `qa/frames/`.
-- **Still picture:** on the delivery render of every part (a draft render can pass where the
-  delivery render fails):
+- **Still picture:** on a delivery-quality render of every part, first build included, made by
+  the main session's background chain (a draft render can pass where the delivery render fails):
   `ffmpeg -i <part.mp4> -vf "freezedetect=n=-50dB:d=2.5" -map 0:v -f null -`
   Each span it lists is either a hold declared in the storyboard or goes back to the builder.
   Small-area motion (rain alone) is listed as still.

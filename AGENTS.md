@@ -45,8 +45,8 @@ tools requiring newer torch (audio-separator) use separate environments.
 `video-doctor`, `render-to-real`, `mac-fleet`) and its existing installed engine/polish skills. Keep Claude's
 model settings, hooks, cost guard and launcher; Codex-specific exemptions do not apply.
 The main session writes the script, voice direction and animation map and judges the result;
-`video-implementer` sub-agents (Opus, high effort; `.claude/agents/`) build the frames; scripted
-render chains run as one background shell job, and `tester` runs checks whose output must be
+`video-implementer` sub-agents (`.claude/agents/`) build the frames; every render runs in one
+background shell job started by the main session, and `tester` runs checks whose output must be
 read (`skills/opus-video-pipeline/references/delegation.md`).
 
 **Codex:** repo skills are in `.agents/skills/`: `video-pipeline` (production), `video-doctor` (repair),
