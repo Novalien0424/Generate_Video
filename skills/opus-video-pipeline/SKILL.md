@@ -171,7 +171,8 @@ every intermediate file, artifact and video goes.
 - Delivered audio is the master/voice mix plus explicit `--sfx` effects-only stems; engine
   audio is a sync reference. See the compose reference for stem timing and offset handling.
 - One caption/lyric layer on screen (engine typography **or** burned subtitles); soft subtitles are fine.
-- Fix a scene, not the video: re-voice with `--scene`, re-render that scene, re-concat.
+- Fix a scene, not the video: re-voice with `--scene`, re-render that scene, re-concat. A
+  delivered film: delegation.md §7.
 - Sync problems: re-render or one global `--offset`; never stretch audio.
 - A 9:16 version is a second project at 1080×1920, never a crop or blur-pad of the 16:9 render.
 
@@ -194,7 +195,7 @@ every intermediate file, artifact and video goes.
 
 | File | Read when |
 |---|---|
-| references/delegation.md | before the storyboard and before any build: who does what, the animation map, the implementer brief, what a run costs, several builders at once |
+| references/delegation.md | before the storyboard and before any build: who does what, the animation map, the implementer brief, what a run costs, several builders at once; §7 before revising a delivered film |
 | references/opus55-playbook.md | a new kind of film, or a toolchain audit: the community practice these rules came from |
 | references/style-menu.md | Stage 1: type + style menu, route to ours or a pinned toolkit, each toolkit's overrides |
 | references/cost-policy.md | Stage 0, or whenever a tool offers a paid/hosted option |

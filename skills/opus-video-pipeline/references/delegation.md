@@ -209,3 +209,26 @@ director's own 736 turns ran mostly above 450 k. The rules that follow from it:
   stop it if needed and resume it with SendMessage instead of starting a replacement.
 - A builder spawned in the same turn as an edit to its agent file still got the old file. Edit
   the agent file, then spawn from a later turn.
+
+## 7. Revising a delivered film
+
+From rewording one sentence in six delivered units (2026-11-16). Edits this small the main
+session makes itself; the chain in §1.6 then runs once per unit in the background.
+
+- Before the first edit, copy the script, storyboard, build, cues and timeline of each touched
+  part to `revisions/<name>/before/`, and move the old part render and final aside, not away.
+- Rebuilding a part re-renders every scene in it. Compare the new render with the old one over
+  the scenes meant to stay the same (review.md §1) before joining: a transition that moved 33
+  frames passed the engine check and `verify.py`, and showed only there.
+- An offset the picture carries outside the timeline (a scene that starts before its own
+  narration, a boundary moved when scenes were inserted without a re-render) belongs in the
+  part's build, computed from the timeline. Left as a note in PROGRESS.md, the next rebuild
+  dropped it.
+- A cue found by searching the scene's text (a comma, a common word, "the nth 你") binds to
+  another occurrence once the sentence changes, with no error. List the changed scene's cues
+  with matched text and time, and read the list before building.
+- Taking a beat out takes its motion out: with the character's reactions to the old line gone,
+  the new card stood still 2.7–4.8 s in all six units. Give the new words their own motion,
+  then run the freeze scan on the rebuilt part.
+- Look at the fresh build (`hyperframes snapshot --at <seconds>`). A stills helper that cuts
+  frames from the last render shows the old picture.

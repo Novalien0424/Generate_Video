@@ -23,6 +23,11 @@ from them is copied.
   `ffmpeg -i <part.mp4> -vf "freezedetect=n=-50dB:d=2.5" -map 0:v -f null -`
   Each span it lists is either a hold declared in the storyboard or goes back to the builder.
   Small-area motion (rain alone) is listed as still.
+- **Rebuilt part (a revision):** compare it with its previous render over the scenes that were
+  not meant to change, and read every frame under 40 dB:
+  `ffmpeg -i <old.mp4> -i <new.mp4> -lavfi "psnr=stats_file=psnr.log" -f null -`
+  Frame numbers line up only up to the first scene whose length changed; `trim` both inputs to
+  compare a later scene. Untouched scenes measured 40.9 dB or more at their worst frame.
 
 ## 2. Review pack (stills only, never video)
 

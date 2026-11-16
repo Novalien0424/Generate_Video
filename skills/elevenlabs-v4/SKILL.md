@@ -60,6 +60,12 @@ under 50; film/TV excluded. For a company video, compose music in code or get th
      `--against` the earlier take; keep the retake only if it measures more varied (3 of 4 did).
    - Give the user a listen list: the lines measurement cannot judge (very quiet, very fast,
      unusual terms). Say that the voice was measured, not heard.
+6. One sentence reworded in a delivered take: voice the new sentence in one request together with
+   the sentences before and after it, cut out only the new sentence at the pauses on both sides,
+   set its level from a neighbour both takes speak, and keep the old take as `ID.take<N>.*`.
+   Every word before it keeps its time; rebuild the timeline and only the part with that scene.
+   Six units cost US$0.05. All passed ASR, yet the new sentence measured 5–12 % higher in pitch
+   than its neighbour and about 20 % faster in three: it goes on the listen list.
 
 ## Emotion (energy only where it matters)
 
