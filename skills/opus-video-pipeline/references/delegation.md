@@ -159,9 +159,15 @@ Do not have the implementer render, call TTS, fetch music or review its own look
 - Accept the structure, then send one consolidated fix list (scene and beat per item); §5 says
   which builder gets it. An implementer's "check passes" is evidence; the main session still
   judges whether the scene says what the script says.
+- Check each fix item like a storyboard line before sending it: against FACTS.md, against the
+  beats before and after it, and that a hold it adds keeps something moving. Three P1s of one
+  review came from fix items (a "slow" state left on under a recovery tally, a link drawn to
+  the wrong service, a hold with nothing moving).
 - Builders do not render. A builder's draft passed the freeze scan where the delivery render
   failed in three of six parts, and waiting on jobs took a quarter of the builders' input
-  (§5). The gate is the scan of the delivery-quality render (review.md §1).
+  (§5). The gate is the scan of the delivery-quality render (review.md §1). Scan each part
+  before writing its first fix list, so the still stretches go in that list: all ten first
+  builds of the next run had one (2.5–4.3 s) after passing the builder's own check.
 - Keep the project's PROGRESS.md resumable: it opens with the current state and the next
   command; per-part state (built / checked / rendered / reviewed) follows. Clock times come
   from `date`, not memory.
@@ -187,9 +193,10 @@ director's own 736 turns ran mostly above 450 k. The rules that follow from it:
   builder's whole context before it does anything. A later list (delivery stills, review findings)
   goes to a fresh builder briefed with the list by scene and beat, the part's folder and the
   kit doc: it starts near 100 k where the original holds several hundred. Resume the original
-  instead when a fix depends on why something was built that way. Fresh-builder fix rounds
-  are a projection from these numbers, not yet compared on quality: read the first one's
-  stills closely.
+  instead when a fix depends on why something was built that way. Measured: a fresh fix
+  builder cost 4–26 M input against 12–34 M for a first build, and its fixes held at the next
+  review (one regression and one unfinished item in two units). Follow-ups after the hand-back
+  took 35–68 % of the input of the six that got one, so send one complete list.
 - **Small parts.** A builder's cost grows faster than its turn count. Three scenes is the most
   for one builder; two builders of two scenes cost less than one of four.
 - **Short read lists.** A file in the brief is read by every builder and re-read on each of its
@@ -197,12 +204,17 @@ director's own 736 turns ran mostly above 450 k. The rules that follow from it:
   what every builder needs in a short file, per-kit detail in its own doc, and point at one
   short scene file as the example, not a whole earlier build.
 
+Applied to the next two units (ten parts of at most two scenes, a 36 KB read list, fresh
+builders for the review fixes): 1,663 builder turns and 403 M input, 11 % of it waiting. Turns
+barely fell; the saving came from smaller contexts (175–530 k).
+
 ## 6. Several builders at once
 
 - Each builder writes only its own folder and its own scratch sub-folder, and stops only
   processes it started, by PID. A pattern kill (`pkill -f`) has taken down other builders' checks.
 - More than two renders at once on one Mac slow each other (four at once: over 27 min for a
-  two-minute part): queue them in the background chain.
+  two-minute part): queue them in the background chain. Chain steps with `&&`: a
+  `while pgrep -f '<pattern>'` wait in the same command line matches its own shell and never ends.
 - A builder with no running process and no new file is waiting on a permission prompt (a
   mistyped home path cost 2 h 40 min): tell the user at once.
 - A stopped builder keeps its context. After a usage limit resets or a prompt is answered,

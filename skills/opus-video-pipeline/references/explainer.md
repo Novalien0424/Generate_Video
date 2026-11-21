@@ -28,9 +28,13 @@ Teaching rules that reviews of delivered lessons enforced:
   source shows ("the diagram has…"). Keep each simplification in FACTS.md as a decision. No
   absolutes the source lacks (「所有的帳號」 became 「自己有權限的帳號」).
 - **Check the wrong reading** of each picture. One card passed between people taught a shared
-  account, not single sign-on. Split a table cell whose answer depends on a condition.
+  account, not single sign-on. Split a table cell whose answer depends on a condition. An
+  arrow, link or slip between two named things states a relation: check each against FACTS.md
+  (an audit-log slip dropped into another service's tray taught a feed that does not exist).
 - **A real product's mark leaves before anything fails**: beside a switched-off backup it reads
   as a claim about that product.
+- **One story across scenes.** Read the script once for the story's facts only: scene 2 had the
+  new version go straight to customers, scene 3 said it had been tested first.
 - **Local vocabulary.** Check technical terms against the audience's usage; for zh-TW avoid
   mainland terms (`secret` is 機密, not 密鑰).
 - **Hold a new name.** A scene that ends on a new term gets a pad of at least 1.2 s after it.

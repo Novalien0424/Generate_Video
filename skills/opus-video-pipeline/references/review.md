@@ -68,7 +68,9 @@ these axes, with timestamps for every issue:
 It returns JSON: `{"scores": {...}, "issues": [{"p": "P0|P1|P2", "t": 12.4, "axis": "...", "problem": "...", "fix": "..."}]}`.
 
 Fix the P0/P1 issues and re-check them with the scripts in §1 and the main session's own read of
-frames from the final file (2–3 per changed cue, tiled 4×3), not with another agent. Fix P2
+frames from the final file (2–3 per changed cue and its neighbours, tiled 4×3), not with another
+agent: a fix breaks what sits next to it (a caption lost when its arrival was re-timed, a hold
+that became a still stretch). Fix P2
 issues when cheap. For explainers, ask the reviewer what wrong reading each picture allows
 (explainer.md, teaching rules): that found two accuracy P0s the main session had read past.
 

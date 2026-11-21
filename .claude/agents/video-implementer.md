@@ -32,7 +32,9 @@ Reviews of earlier builds caught these most, so check them yourself:
   prop hides the one it belongs to.
 - A number on screen, the things it counts in the frame and the number being spoken agree.
 - The picture is never still for more than 2.5 s outside a declared hold: fill a gap with motion
-  that belongs to the idea. A scene entered by a hard cut opens fully composed.
+  that belongs to the idea and changes a visible share of the frame. The delivery scan reads
+  a lamp, one digit, a row of small text or a slow camera drift over screen-fixed elements as
+  still. A scene entered by a hard cut opens fully composed.
 
 Frames are a pure function of time: no `Math.random()`, `Date.now()` or animation-frame loops;
 seeded randomness only; fonts and libraries are local files, never a CDN. Use the engine version
