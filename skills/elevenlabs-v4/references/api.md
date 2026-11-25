@@ -598,6 +598,10 @@ Official guidance:
 - The model reads the whole passage. "Context is key… it ties to preceding and succeeding text" [S50].
 
 **Mandarin specifics are not documented (UNVERIFIED).** Practical adaptation:
+- In Mandarin text eleven_v4 can read unit letters as mainland unit words (`GB` as 吉字節, `MB` as
+  兆字節), twice in a row for the same sentence and not in the next scene. Written with a space
+  between the letters (`G B`) they were read as letters; restore the take's clean text and timing
+  afterwards so cues and captions still say `GB`. `voice_qa.py` shows it as an insertion at the term.
 - Capitalization does nothing for Han characters. It may make English acronyms be spelled letter by letter; avoid caps
   for emphasis.
 - Use full-width 。，？！ and test `……` against `...` and `——` against `-`.
@@ -732,3 +736,10 @@ Official guidance:
 - S51 Numbers/normalization: https://elevenlabs.io/docs/help-center/product/core-capabilities/text-to-speech/why-are-numbers-dates-symbols-and-acronyms-not-properly-pronounced-or-spoken-in-the-correct-language
 - S52 Usage: https://elevenlabs.io/docs/api-reference/analytics/workspace/usage, https://elevenlabs.io/docs/api-reference/legacy/usage/get
 - S53 Changelog 2026-08-22 (hosted MCP): https://elevenlabs.io/docs/changelog/2026/8/22
+
+## English takes (measured 2026-11-24)
+`voice_qa.py --lang en` transcribes in English, compares word by word and ends sentences at `. `. Spelling
+variants are not errors ("backend", "1" for "one", "stock room"). For one American male voice the pitch
+tracker jumped an octave on lively lines (sentence medians 10–17 st apart, a peak flagged OVERDONE at +13 st
+while its own sentence measured −4 st): read level and rate, and put those lines on the listen list.
+

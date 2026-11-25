@@ -53,6 +53,7 @@ while let l = readLine() {
     print(l.applyingTransform(StringTransform(rawValue: "Hans-Hant"), reverse: false) ?? l) }
 """
 np = None  # numpy, imported in run() so --help works without it
+LANG = "zh"  # --lang; "en" compares words, splits sentences at ". " and skips the Hans-Hant step
 
 
 class InputError(Exception):
@@ -114,7 +115,7 @@ def load_take(mp3):
 
 # ---------------------------------------------------------------- ASR, text, terms, tags
 
-def run_asr(takes, hint):
+def run_asr(takes, hint, lang="zh"):
     try:
         from faster_whisper import WhisperModel
         model = WhisperModel(ASR_MODEL, device="cpu", compute_type="int8", local_files_only=True)
@@ -123,7 +124,7 @@ def run_asr(takes, hint):
     for t in takes:
         t0, t["asr"] = time.time(), {}
         for name, prompt in [("plain", None)] + ([("hint", hint)] if hint else []):
-            segs, _ = model.transcribe(t["audio"], language="zh", initial_prompt=prompt, beam_size=5,
+            segs, _ = model.transcribe(t["audio"], language=lang, initial_prompt=prompt, beam_size=5,
                                        word_timestamps=True, condition_on_previous_text=False)
             segs = list(segs)
             t["asr"][name] = {"text": "".join(s.text for s in segs).strip(),
@@ -151,6 +152,13 @@ def to_traditional(lines):
 
 
 def text_diffs(intended, heard):
+    if LANG != "zh":  # word by word; digits and letters only, case ignored
+        words = lambda s: re.findall(r"[a-z0-9]+(?:'[a-z]+)?", s.lower())
+        a, b = words(intended), words(heard)
+        return [{"op": op, "heard": " ".join(b[j1:j2]),
+                 "context": f"{' '.join(a[max(0, i1 - 3):i1])} [{' '.join(a[i1:i2])}] {' '.join(a[i2:i2 + 3])}"}
+                for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes()
+                if op != "equal"]
     cjk = lambda s: re.sub(r"[^一-鿿0-9]", "", re.sub(r"[A-Za-z]+", "", s))
     a, b = cjk(intended), cjk(heard.translate(VARIANTS))
     return [{"op": op, "heard": b[j1:j2], "context": f"{a[max(0, i1 - 3):i1]}[{a[i1:i2]}]{a[i2:i2 + 3]}"}
@@ -165,6 +173,10 @@ def term_table(t, hint_terms):
         pat = rf"(?<![A-Za-z0-9])(?i:{alt})(?![A-Za-z0-9])|[A-Za-z0-9]+"
     else:
         pat = r"[A-Za-z0-9]+(?: [A-Za-z0-9]+)*"
+    if LANG != "zh":  # every word is English: the word diff covers the text, the table only the hint terms
+        if not hint_terms:
+            return []
+        pat = rf"(?<![A-Za-z0-9])(?i:{alt})(?![A-Za-z0-9])"
     key = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
     rows = []
     for m in re.finditer(pat, t["text"]):
@@ -254,8 +266,8 @@ def prosody(t, phrases):
 
     bounds, start, k = [], 0, 0
     while k < len(cs):
-        if cs[k] in SENT_END:
-            while k + 1 < len(cs) and cs[k + 1] in "」』）":  # a closing quote stays with its sentence
+        if cs[k] in SENT_END or (LANG != "zh" and cs[k] == "." and (k + 1 == len(cs) or cs[k + 1] in ' "\n')):
+            while k + 1 < len(cs) and cs[k + 1] in "」』）" + ('"' if LANG != "zh" else ""):  # a closing quote stays with its sentence
                 k += 1
             bounds.append((start, k + 1))
             start = k + 1
@@ -403,8 +415,9 @@ def run(args):
     takes, olds = [load_take(p) for p in args.takes], [load_take(p) for p in args.against]
     asr_note = "--skip-asr"
     if not args.skip_asr:
-        run_asr(takes, ", ".join(hint))  # the prompt keeps the given order: order changes what Whisper hears
-        conv, asr_note = to_traditional([r["text"] for t in takes for r in t["asr"].values()])
+        run_asr(takes, ", ".join(hint), LANG)  # the prompt keeps the given order: order changes what Whisper hears
+        texts = [r["text"] for t in takes for r in t["asr"].values()]
+        conv, asr_note = to_traditional(texts) if LANG == "zh" else (texts, f"ASR language {LANG}")
         for (t, r), text_t in zip([(t, r) for t in takes for r in t["asr"].values()], conv):
             r["text_t"], r["diffs"] = text_t, text_diffs(t["text"], text_t)
         for t in takes:
@@ -450,9 +463,12 @@ def main(argv=None):
     ap.add_argument("--peaks", type=Path, metavar="FILE.json", help='per-take peaks: {"ch04-S04": ["phrase"]}')
     ap.add_argument("--against", action="append", default=[], type=Path, metavar="OLD.mp3",
                     help="earlier take of the same text, for prosody side by side; once per take, in order")
+    ap.add_argument("--lang", default="zh", help="take language for ASR and text comparison: zh (default) or en")
     ap.add_argument("--skip-asr", action="store_true", help="audio-only checks (no text, term or tag check)")
     ap.add_argument("--out", type=Path, metavar="DIR", help="also write DIR/voice_qa.json with every measurement")
     args = ap.parse_args(argv)
+    global LANG
+    LANG = args.lang
     try:
         return run(args)
     except InputError as e:

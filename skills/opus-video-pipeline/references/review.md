@@ -78,6 +78,10 @@ issues when cheap. For explainers, ask the reviewer what wrong reading each pict
 - **Round caps:** look test or demo ≤ 1 round; final ≤ 3 rounds; each unit of a series ≤ 2, the
   second limited to confirming the first round's fixes and the scenes they changed. After the last
   round, deliver with an honest residual list for the user; don't loop.
+- **Scores from different fresh reviewers differ by about a point** on the same film, and a
+  confirming round reads only what the first round named: a third, full review of a delivered unit
+  found a plate on the wrong chart lane that two rounds had passed, and scored four axes lower than
+  the confirming round. Compare rounds by their P0/P1 lists, not by a one-point change in a score.
 - **A reviewer cannot listen.** Voice is checked by measurement (`elevenlabs-v4` `voice_qa.py`);
   the delivery report says so and lists the lines a human ear should check.
 

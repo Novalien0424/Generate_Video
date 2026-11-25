@@ -118,7 +118,10 @@ Rules for writing it:
   entered by a hard cut, is a complete picture. Seams between parts are hard cuts, so parts
   join by stream copy.
 - **Counts agree.** A number on screen, the things it counts in the frame and the number being
-  spoken match (a sheet read 6 over seven boxes while the voice said three).
+  spoken match (a sheet read 6 over seven boxes while the voice said three). A bar or area that
+  stands for a quantity is drawn to scale, or the change of scale is drawn too (a second bar
+  that opens up one cell): "seven hours" filling a third of a bar labelled one month was a P0.
+  A figure appears only when the frame shows the state that gives it.
 - Narration, on-screen wording, facts and the treatment are fixed inputs. A beat that cannot be
   built as written comes back as a question, not as a silent change.
 
@@ -159,6 +162,13 @@ Do not have the implementer render, call TTS, fetch music or review its own look
 - Accept the structure, then send one consolidated fix list (scene and beat per item); §5 says
   which builder gets it. An implementer's "check passes" is evidence; the main session still
   judges whether the scene says what the script says.
+- Look at a kit prop's working state mid-run on the kit sheet, not only at rest: a meter whose
+  digits blurred to dashes while "ticking" read as switched off in three parts, and only the
+  reviewer saw it.
+- A panel fixed to the screen (a running total in a corner) needs its keep-out zone written in
+  the brief with its pixel box: camera pushes slid scene content under it in three of six parts.
+- When a figure and the things it counts change on different cues, the map says which state
+  holds between them (a grid showed fifty lit cells for 3.6 s under a counter still reading 168).
 - Check each fix item like a storyboard line before sending it: against FACTS.md, against the
   beats before and after it, and that a hold it adds keeps something moving. Three P1s of one
   review came from fix items (a "slow" state left on under a recovery tally, a link drawn to
@@ -206,9 +216,24 @@ director's own 736 turns ran mostly above 450 k. The rules that follow from it:
 
 Applied to the next two units (ten parts of at most two scenes, a 36 KB read list, fresh
 builders for the review fixes): 1,663 builder turns and 403 M input, 11 % of it waiting. Turns
-barely fell; the saving came from smaller contexts (175–530 k).
+barely fell; the saving came from smaller contexts (175–530 k). One later unit of ten scenes:
+five first builders 674 turns and 209 M (contexts 460–570 k), five fresh fix builders for both
+review lists 298 turns and 43 M (190–235 k). The unit after it (eleven scenes, six parts): six
+first builders 576 turns and 156 M (270–490 k), six fresh fix builders for both review lists 255
+turns and 34 M (130–210 k), 11 % of the builders' input waiting.
+A further review of that unit after delivery (the user asked for it), with two fix passes sent to
+the same six builders: 538 turns and 134 M (peak contexts 170–510 k), 14 % of it waiting, 33 %
+after the first hand-back. Resuming a builder for a second pass costs its whole context on every
+turn: past about 350 k a fresh builder with a short list is cheaper.
 
 ## 6. Several builders at once
+
+- A recurring element added across parts in a fix round (one device, several builders) comes back
+  in as many layouts as builders: five pair moments returned with four layouts and the sign
+  landing 0–1.5 s after its cue. Give its layout, the frame it lands on and its hold in the list.
+- Stop a part's running render before sending its builder a follow-up: a build during a render
+  changes the files the render reads.
+- Briefs forbid `rm -r` on a typed or computed path: a mistyped scratch path became `rm -rf /r2`.
 
 - Each builder writes only its own folder and its own scratch sub-folder, and stops only
   processes it started, by PID. A pattern kill (`pkill -f`) has taken down other builders' checks.
@@ -216,7 +241,13 @@ barely fell; the saving came from smaller contexts (175–530 k).
   two-minute part): queue them in the background chain. Chain steps with `&&`: a
   `while pgrep -f '<pattern>'` wait in the same command line matches its own shell and never ends.
 - A builder with no running process and no new file is waiting on a permission prompt (a
-  mistyped home path cost 2 h 40 min): tell the user at once.
+  mistyped home path cost 2 h 40 min, then 1 h 45 min a second time): compare the newest file
+  time in its folder with the clock whenever the other builders have handed back. When the
+  prompt comes from the builder's own typo, stop it and resume it with the right path;
+  otherwise tell the user at once.
+- A builder can also finish, write its report as plain text and never hand back: its files stop
+  changing and it shows as waiting on its own background work (76 min lost once). Read only the
+  last text entry of its transcript, then carry on.
 - A stopped builder keeps its context. After a usage limit resets or a prompt is answered,
   stop it if needed and resume it with SendMessage instead of starting a replacement.
 - A builder spawned in the same turn as an edit to its agent file still got the old file. Edit
@@ -244,3 +275,32 @@ session makes itself; the chain in §1.6 then runs once per unit in the backgrou
   then run the freeze scan on the rebuilt part.
 - Look at the fresh build (`hyperframes snapshot --at <seconds>`). A stills helper that cuts
   frames from the last render shows the old picture.
+
+## 8. A second-language version of a delivered unit
+
+Measured on one unit (Traditional Chinese to US English, 14 scenes, six parts, 8.5 min).
+
+- Order: a read-only survey of what assumes the first language (scripts, shared runtime, the
+  unit's own sources) → a language switch in the timeline and caption code and a locale in the
+  shared runtime, both opt-in, with proof that the first language's output is byte-identical → a
+  glossary of every on-screen string, written by the main session → the storyboard ported beat
+  for beat by an agent that also writes a checker (same beats, every cue an exact substring that
+  occurs once, in order) → narration → one port builder per part, starting from a copy of the
+  delivered sources.
+- The example changes with the audience, not only the words (a bubble-tea shop became a coffee
+  shop): choose the one that maps onto every scene of the series, so later units port the same way.
+- Words run two to three times wider and beats change length: every ported part came back with
+  still stretches the first language did not have (15 across six parts). Put "list your long
+  beats and fill them" in the port brief, and expect one freeze list per part.
+- A CJK font draws `’ “ ” × ·` full width in Latin text: keep straight quotes, write `x1`, use
+  commas or brackets as separators.
+- Two tiers of claim that share one word in the first language ("reference") need two wordings
+  when the plate and the mark can both be read (`… reference` for uses, `On …'s diagram`).
+- Parts that freeze on a neighbour's frame are built last: render the story parts, then take
+  the plates, and re-take them after every change to a neighbour's first or last frame.
+- Builders mistyped the home folder three times in one run: give `$HOME` in every brief.
+- Cost: survey 66 turns and 14 M, pipeline switch 55 and 8 M, runtime locale 94 and 22 M,
+  storyboard port 14 and 1.3 M, six port builders 604 turns and 137 M (contexts 240–430 k),
+  three fresh fix builders 221 and 50 M, two reviewers 49 and 6 M. About two thirds of a first
+  build of the same unit.
+

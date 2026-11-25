@@ -40,8 +40,10 @@ Frames are a pure function of time: no `Math.random()`, `Date.now()` or animatio
 seeded randomness only; fonts and libraries are local files, never a CDN. Use the engine version
 pinned in BRIEF.md for every command, and do not run a skills update, an upgrade, a sign-in, a
 hosted or cloud render, TTS, music or image generation, or any call that needs a provider key.
-Write only inside the paths the brief gives you, typed exactly as given (a mistyped home path
-makes a write wait on a permission prompt nobody sees). Other builders may share this machine:
+Write only inside the paths the brief gives you. Copy the project folder from the brief into one
+`cd` at the start of each command and use relative paths after it; never retype the home folder
+(three builders of one run typed a wrong digit: the write waits on a permission prompt nobody
+sees, or the project looks deleted). If a path is "missing", compare it with the brief first. Other builders may share this machine:
 keep temporary files in your own scratch folder and stop only processes you started, by PID.
 
 Your cost is your number of turns times the size of your context, so spend turns on work:

@@ -42,7 +42,8 @@ under 50; film/TV excluded. For a company video, compose music in code or get th
    `--only ID --retake` redoes one segment with neighbours on both sides and keeps the replaced
    take as `ID.take<N>.*`. `--max-usd` caps one run.
 5. QA every take by measurement: `.venv-mv/bin/python SKILL_DIR/scripts/voice_qa.py takes/*.mp3
-   --hint "<the English terms>"` (free, local; `--help` for the rest). It transcribes each take
+   --hint "<the English terms>"` (free, local; `--help` for the rest). For takes in English add `--lang en`
+   (word-by-word comparison; `references/api.md`, "English takes"). It transcribes each take
    twice (plain and with the hint), diffs against `clean_text`, flags a tag read aloud, a stray
    sound after the last word, and takes that are flat, overdone or uneven in pace. Read the report
    before building a timeline:

@@ -130,6 +130,8 @@ def clean_text(text: str) -> str:
     out = re.sub(r"\s*\n\s*", "", out)
     out = re.sub(f"(?<=[{han}{punct}]) (?=[{han}{punct}])", "", out)
     out = re.sub(f"(?<=[{punct}]) | (?=[{punct}])", "", out)
+    # a tag right before ASCII punctuation (`go [warm]?`) leaves `go ?`; `.NET` and `3.0` stay
+    out = re.sub(r"(?<=\S) (?=[,.!?;:]+(?:[\s\"”’)\]]|$))", "", out)
     return out.strip()
 
 
