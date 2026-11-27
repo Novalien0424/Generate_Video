@@ -303,4 +303,13 @@ Measured on one unit (Traditional Chinese to US English, 14 scenes, six parts, 8
   storyboard port 14 and 1.3 M, six port builders 604 turns and 137 M (contexts 240–430 k),
   three fresh fix builders 221 and 50 M, two reviewers 49 and 6 M. About two thirds of a first
   build of the same unit.
-
+- Cheaper, proven on two parts of that unit: generate, then fit. A script copies each part's
+  sources and swaps every on-screen string from a table; the build keeps the first language's
+  frame numbers and the runtime warps the picture to the new narration (knots at shared beats).
+  The build lists what needs a decision (stretched holds, flipped words, dropped beats) and a
+  draft render lists the frozen spans. A fresh builder gets only those lists and a one-page
+  brief, and may not re-time. Measured: 64 and 59 turns, 8.8 M and 11.1 M, against 186 and 157
+  turns, 45 M and 38 M by hand; the tooling cost 27 M once.
+- On that route: put each storyboard cue on the phrase that means the first language's cue (the
+  lead-in, not the list item), or the picture lands seconds off; tell the fit builder to keep
+  the type size and make room before shrinking; expect the first film's long holds to come along.
