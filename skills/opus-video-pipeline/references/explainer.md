@@ -31,6 +31,14 @@ Teaching rules that reviews of delivered lessons enforced:
   account, not single sign-on. Split a table cell whose answer depends on a condition. An
   arrow, link or slip between two named things states a relation: check each against FACTS.md
   (an audit-log slip dropped into another service's tray taught a feed that does not exist).
+- **A picture outlives its sentence.** When the script denies or reverses something an earlier beat
+  drew, clear that drawing on the same beat: a shelf still full of recordings under 「沒有 cloud
+  recording」, and coins left beside the traffic meter while the voice said storage, each taught the
+  opposite. A hypothetical amount is drawn hollow with its condition in words on screen.
+- **A sum card must follow from its own rows** (`4 × 30 ≈ 5,200` lacked the per-day figure), and two
+  rounded figures meet with `≈`, never `＝`.
+- **A figure near a real product's tile reads as that product's**, even after its plate has left:
+  stage the example's costs and counts on the example's own objects.
 - **A real product's mark leaves before anything fails**: beside a switched-off backup it reads
   as a claim about that product.
 - **One story across scenes.** Read the script once for the story's facts only: scene 2 had the

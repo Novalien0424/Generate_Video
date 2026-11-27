@@ -82,6 +82,11 @@ issues when cheap. For explainers, ask the reviewer what wrong reading each pict
   confirming round reads only what the first round named: a third, full review of a delivered unit
   found a plate on the wrong chart lane that two rounds had passed, and scored four axes lower than
   the confirming round. Compare rounds by their P0/P1 lists, not by a one-point change in a score.
+- **Give the reviewer the audience.** Told that viewers work on the real product, the reviewer of a
+  camera unit returned eight wrong readings (accuracy 5) that an 8-scoring build had passed; the
+  confirming round then listed each fix with its time and asked CONFIRMED / PARTLY / NOT FIXED.
+- **Check bilingual signs at full size** when a builder draws its own: a hand-clipped second line cut
+  the descenders (`Relay` read `Relav`) and no gate saw it.
 - **A reviewer cannot listen.** Voice is checked by measurement (`elevenlabs-v4` `voice_qa.py`);
   the delivery report says so and lists the lines a human ear should check.
 
