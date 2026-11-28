@@ -27,22 +27,22 @@ Teaching rules that reviews of delivered lessons enforced:
 - **Claim what the source supports.** State confirmed facts plainly and word the rest as what the
   source shows ("the diagram has…"). Keep each simplification in FACTS.md as a decision. No
   absolutes the source lacks (「所有的帳號」 became 「自己有權限的帳號」).
-- **Check the wrong reading** of each picture. One card passed between people taught a shared
+- **Check the wrong reading** of each picture: a card passed between people teaches a shared
   account, not single sign-on. Split a table cell whose answer depends on a condition. An
   arrow, link or slip between two named things states a relation: check each against FACTS.md
-  (an audit-log slip dropped into another service's tray taught a feed that does not exist).
+  (an audit-log slip dropped into another service's tray teaches a feed that does not exist).
 - **A picture outlives its sentence.** When the script denies or reverses something an earlier beat
   drew, clear that drawing on the same beat: a shelf still full of recordings under 「沒有 cloud
-  recording」, and coins left beside the traffic meter while the voice said storage, each taught the
-  opposite. A hypothetical amount is drawn hollow with its condition in words on screen.
+  recording」 teaches the opposite. A hypothetical amount is drawn hollow with its condition in
+  words on screen.
 - **A sum card must follow from its own rows** (`4 × 30 ≈ 5,200` lacked the per-day figure), and two
   rounded figures meet with `≈`, never `＝`.
 - **A figure near a real product's tile reads as that product's**, even after its plate has left:
   stage the example's costs and counts on the example's own objects.
 - **A real product's mark leaves before anything fails**: beside a switched-off backup it reads
   as a claim about that product.
-- **One story across scenes.** Read the script once for the story's facts only: scene 2 had the
-  new version go straight to customers, scene 3 said it had been tested first.
+- **One story across scenes.** Read the script once for the story's facts only, because scenes
+  drift apart (one sends the new version straight to customers, the next says it was tested first).
 - **Local vocabulary.** Check technical terms against the audience's usage; for zh-TW avoid
   mainland terms (`secret` is 機密, not 密鑰).
 - **Hold a new name.** A scene that ends on a new term gets a pad of at least 1.2 s after it.

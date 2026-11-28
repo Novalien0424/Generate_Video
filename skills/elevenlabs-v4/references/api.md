@@ -3,6 +3,11 @@
 Researched 2026-10-23 from official ElevenLabs docs, the API reference, the changelog, pricing pages and the ElevenLabs blog.
 No paid endpoint was called and no API key was read. I made only two unauthenticated GETs, both free: `GET /v1/voices/accents?language=zh`
 returned 200 with data, and `GET /v1/shared-voices` with filters returned 401 ("You must be logged in to use filters").
+Changelog re-checked 2026-11-13 (no paid call): no change to `eleven_v4` tags or `/with-timestamps`; the credit
+minimum (§5.1) and SFX v3 (§7) are noted where they apply.
+
+How this repository's tools use the API is in `SKILL.md` (`scripts/el.py`, `scripts/voice_qa.py`); this file is the
+service contract and the research behind it.
 
 Conventions:
 - `[Sn]` points to the source list at the end. Doc pages carry no page date, so the date given is the retrieval date
@@ -106,7 +111,7 @@ All calls authenticate with the `xi-api-key` header [S28]. Regional hosts: `api.
   - The docs say nothing about `use_speaker_boost` for v4.
 - **`clone_strength`** (0–1) is a real API field in `voice_settings` [S4] and in dialogue `settings` [S49]. It applies
   only to Professional Voice Clones fine-tuned for v4, and the docs recommend 0 for most use cases.
-  This **contradicts the local note**, which says the helper "does not invent an API field" for it. The field exists.
+  `el.py plan` accepts it beside `stability` and `similarity_boost`.
 - The shared schema still lists `style` (default 0), `speed` (default 1, range 0.7–1.2) and `use_speaker_boost`
   (default true) [S4]. Do not send them for v4.
   - **CONFLICT:** a help-center page says speed "is available for all voices and all models" [S44]. The v4-specific
@@ -138,7 +143,7 @@ All calls authenticate with the `xi-api-key` header [S28]. Regional hosts: `api.
 - `audio_effects` (added 2026-10-12): filter preset, distance, reverb environment, background noise bed and pan.
   Effects are free. Reverb and pan produce stereo and are rejected (400) for `pcm_*`/`ulaw_*`/`alaw_*` [S4, S31].
   Leave this null for clean narration that will be mixed locally.
-- `use_pvc_as_ivc`: no longer deprecated (2026-09-28). Nullable with no default (2026-10-19) [S30, S32].
+- `use_pvc_as_ivc`: not deprecated (changelog 2026-09-28). Nullable with no default (2026-10-19) [S30, S32].
 - Pronunciation:
   - **Inline IPA** for v4: wrap the IPA in slashes inside double quotes, e.g. `"/ˌbaɪoʊˈkemɪstri/"` [S3, S37].
   - **Pronunciation dictionaries** support both **alias and phoneme rules on v4** and v4 Turbo. Pass up to
@@ -151,6 +156,8 @@ All calls authenticate with the `xi-api-key` header [S28]. Regional hosts: `api.
     examples are all English. For a mis-read Chinese term, try an alias rule that swaps in an unambiguous homophone
     first and audition it.
 - Pronunciation dictionaries and tags change the billed character count [S38].
+- `el.py` sends no `pronunciation_dictionary_locators`; with it, pronunciation is fixed in the text (`SKILL.md`,
+  "Pronunciation fixes").
 
 ---
 
@@ -187,6 +194,8 @@ Response 200 (JSON):
   them. Third-party searches found nothing.
 - Treat both cases as possible in code (see §10). Check against one cheap approved sample: compare
   `"".join(alignment.characters)` with the synthesis text, then with the tag-stripped text.
+- Production takes show the tags inside `alignment.characters` (`SKILL.md`, "Timing and captions"); `el.py` drops
+  tag spans before matching either way.
 
 ### 2.4 Forced Alignment API [S8, S9]
 - `POST /v1/forced-alignment`, multipart: `file` (any major audio format) and `text` (plain string).
@@ -250,6 +259,9 @@ Response 200 (JSON):
 5. Keep `voice_id`, `model_id`, `voice_settings`, `language_code` and `output_format` identical across segments. Vary
    only text and tags.
 
+`el.py tts` follows steps 2–5: it sends the IDs of up to 3 completed neighbours on each side when they are under
+110 minutes old, else their clean text (≤ 300 characters); `--no-stitch-ids` forces the text form.
+
 ---
 
 ## 4. Output formats and tiers
@@ -292,6 +304,7 @@ See §0.3.
   - Legacy usage-based billing still exists on old plans.
 - Commercial use requires a paid plan. The Free plan is non-commercial and needs attribution [S12].
 - No free regenerations through the API. The two free regenerations exist only on the website [S46].
+- A request priced under one credit costs one credit (changelog check 2026-11-13).
 - Some Voice Library voices carry a legacy **custom-rate credit multiplier**, e.g. 2×. Check `rate`/`fiat_rate` in
   library results [S17, S47].
 
@@ -331,7 +344,8 @@ free. The docs do not say so explicitly; still UNVERIFIED.
   characters per minute (my estimate), so 12 min ≈ 3,000–3,600 characters before tags.
 - At $0.08/1k one full pass is about **$0.25–0.30**. Three takes of every segment plus tags still come to about $1.
 - CJK billing per character (1 vs 2) is **UNVERIFIED**; one third-party vendor counts CJK as 2. Bill from the
-  `character-cost` header of the first approved request, not from `len(text)`.
+  `character-cost` header of the first approved request, not from `len(text)`. What the header measured in
+  production is in `SKILL.md`, "Costs and environment".
 
 ### 5.4 Provider-side spend caps
 API keys support [S48]:
@@ -387,6 +401,8 @@ A dedicated key scoped to TTS, user and history reads, with a credit quota equal
 ## 7. Sound Effects [S20, S21, S32, S10]
 - `POST /v1/sound-generation`. `model_id` is `eleven_text_to_sound_v2` (default) or `eleven_text_to_sound_v3`.
   - The docs have no description of v3 (UNVERIFIED differences).
+  - Changelog check 2026-11-13 (not exercised with a paid call): SFX v3 is `eleven_text_to_sound_v3` and v2 is
+    removed on 2027-03-01, so pass `sfx --model eleven_text_to_sound_v3`.
 - `duration_seconds`: **0.5–30** [S20]. **CONFLICT:** the capability page says 0.1–30 [S21]. Null means the model
   picks the duration.
 - `prompt_influence` 0–1, default 0.3. Higher follows the prompt more literally and varies less.
@@ -496,8 +512,8 @@ A dedicated key scoped to TTS, user and history reads, with a credit quota equal
    - `clean_text` for subtitles.
    - `synthesis_text` = clean text plus tags, inline IPA and pronunciation respellings.
    - `alignment.characters` as returned.
-   - Build an explicit offset map from synthesis to clean. The local helper's `caption_mapping_verified: false` is the
-     right default.
+   - Build an explicit offset map from synthesis to clean. `el.py` records `clean_coverage` per take, and `captions`
+     refuses a take below `--min-coverage` (default 0.97).
 2. **Mapping algorithm:**
    - Strip tags with `\[[^\]]*\]` while recording which synthesis indices survive.
    - If `"".join(alignment.characters) == synthesis_text`, index directly.
@@ -564,7 +580,6 @@ A dedicated key scoped to TTS, user and history reads, with a credit quota equal
   | Pacing | `[slowly]`, `[rushed]`, `[pause]`, `[long pause]`, `[drawn out]`, `[snappy]`, `[speedy]` |
 
   Other official examples: `[professional]`, `[reassuring]`, `[sympathetic]`, `[questioning]` [S3].
-  The local note claimed only `[curious]` was official; that is out of date.
 - **Risky tags for professional teaching:**
   - **Sound-effect tags** generate SFX: `[applause]`, `[clapping]`, `[footsteps]`, `[gunshot]`, `[thunder rumbling]`
     [S3, S35].
@@ -598,10 +613,7 @@ Official guidance:
 - The model reads the whole passage. "Context is key… it ties to preceding and succeeding text" [S50].
 
 **Mandarin specifics are not documented (UNVERIFIED).** Practical adaptation:
-- In Mandarin text eleven_v4 can read unit letters as mainland unit words (`GB` as 吉字節, `MB` as
-  兆字節), twice in a row for the same sentence and not in the next scene. Written with a space
-  between the letters (`G B`) they were read as letters; restore the take's clean text and timing
-  afterwards so cues and captions still say `GB`. `voice_qa.py` shows it as an insertion at the term.
+- Unit letters (`GB`, `MB`) can be read as mainland unit words; the fix is in `SKILL.md`, "Pronunciation fixes".
 - Capitalization does nothing for Han characters. It may make English acronyms be spelled letter by letter; avoid caps
   for emphasis.
 - Use full-width 。，？！ and test `……` against `...` and `——` against `-`.
@@ -654,31 +666,8 @@ Official guidance:
 - With `previous_request_ids`, the next segment is conditioned on the prior audio. After a peak segment, that may carry
   energy forward (inference, UNVERIFIED), which is why each segment opens with its baseline tag.
 - If a peak sits mid-paragraph, the documented way is an inline tag plus a reset tag **inside one request**. Splitting
-  a paragraph at the peak loses context (S36: v4 works best with passages).
-- **Local helper gap:** `elevenlabs_voice.py` only prepends tags at the start of each take and supports neither inline
-  tags nor `previous_request_ids`/`next_request_ids`.
-
----
-
-## 12. Local 2026-10-22 notes: verdicts
-
-| Local claim (`SKILL.md`, `v4-direction.md`, `elevenlabs_voice.py`) | Verdict 2026-10-23 |
-|---|---|
-| `eleven_v4`, `eleven_v4_turbo`; 10k limit; V4 is not a path | ✅ confirmed [S1, S2] |
-| Only Stability and Similarity; no Style/Speed/SSML | ✅ [S2]. The help center contradicts it on speed [S44]; follow S2 |
-| "Helper does not invent an API field" for clone strength | ❌ **`voice_settings.clone_strength` (0–1) exists** [S4] |
-| Only `[curious]` is an official example; tags free-form | ⚠️ partly outdated: official v4 lists now include `[thoughtful]`, `[optimistic]`, `[proud]`, `[slowly]`, `[pause]`, `[softly]`… [S35]. Free-form confirmed |
-| `language_code` ISO 639-1, use `zh` not `zh-TW` | ✅ but v4 also accepts ISO 639-3 (`yue`…) [S1]; helper regex `[a-z]{2}` is too narrow for a system-wide skill |
-| Taiwan accent needs a Taiwan voice | ✅ plus the library has an explicit `taiwan mandarin` accent filter [S19]; v4 keeps the accent only when languages match [S2] |
-| Price v4 $0.08, Turbo $0.04 /1k | ✅ [S10] |
-| mp3_192 and 44.1 kHz PCM/WAV gated | ✅ Creator+ / Pro+ [S4] |
-| Seed best-effort; logging on by default; ZRM Enterprise | ✅ [S4, S29]; ZRM also disables stitching |
-| Inline IPA for v4; helper has no dictionary support | ✅ IPA; **v4 also supports pronunciation dictionaries (alias + phoneme), ≤3 per request** [S4, S37] |
-| Text to Dialogue ≈ 2,000 chars, separate schema | ✅ [S49]; now also has stitching fields [S30] |
-| Local guard is not a provider-side ceiling | ⚠️ **API keys can carry a credit quota and endpoint scope** [S48]; PAYG has an optional monthly cap [S13] |
-| Helper uses `request-id` header | ✅ header confirmed [S7]; `character-cost` header also available for true billing |
-| Helper sends no stitching fields | ⚠️ v4 supports stitching (≤3 IDs, ≤2 h) [S4, S7, S34]; worth adding for multi-segment narration |
-| One sentence per request sounds choppy | ✅ consistent with "works best with paragraphs" [S36] |
+  a paragraph at the peak loses context (S36: v4 works best with passages). `el.py` sends the segment text as
+  written, so inline peak and return tags reach the model.
 
 ---
 
@@ -736,10 +725,3 @@ Official guidance:
 - S51 Numbers/normalization: https://elevenlabs.io/docs/help-center/product/core-capabilities/text-to-speech/why-are-numbers-dates-symbols-and-acronyms-not-properly-pronounced-or-spoken-in-the-correct-language
 - S52 Usage: https://elevenlabs.io/docs/api-reference/analytics/workspace/usage, https://elevenlabs.io/docs/api-reference/legacy/usage/get
 - S53 Changelog 2026-08-22 (hosted MCP): https://elevenlabs.io/docs/changelog/2026/8/22
-
-## English takes (measured 2026-11-24)
-`voice_qa.py --lang en` transcribes in English, compares word by word and ends sentences at `. `. Spelling
-variants are not errors ("backend", "1" for "one", "stock room"). For one American male voice the pitch
-tracker jumped an octave on lively lines (sentence medians 10–17 st apart, a peak flagged OVERDONE at +13 st
-while its own sentence measured −4 st): read level and rate, and put those lines on the listen list.
-

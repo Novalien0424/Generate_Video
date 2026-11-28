@@ -18,9 +18,9 @@ written in, not added in post: a hook worth staying for, and planned beats of su
 **Roles (user rule, [references/delegation.md](references/delegation.md)).** The main session
 writes and directs: script, facts, voice direction, treatment, the storyboard with its animation
 map, review verdicts, every spend decision. `video-implementer` sub-agents build the frames, one
-per part; every render runs in a background shell job, and `tester` runs the checks whose output
-must be read. Do not write scene code in the main session beyond a small fix, and do not let a
-build agent change words, timing or look.
+per part, and leave words, timing and look as given; every render runs in a background shell job,
+and `tester` runs the checks whose output must be read. The main session makes a few-line fix
+itself and sends new scene code to a builder (when each pays: top of delegation.md).
 
 Two modes share one toolchain:
 
@@ -84,7 +84,8 @@ style file (style-menu.md §4) and build the look tests with its renderer.
 ## Explainer mode
 
 **E1 Script + facts (checkpoint).** Write `$P/SCRIPT.md` in the format in references/explainer.md:
-one idea, second-person, flowing sentences, no Claude-isms; open on a question or picture the
+one idea, second-person, flowing sentences, no Claude-isms (runs of short punchy sentences,
+stacked numbers, hype); open on a question or picture the
 viewer wants resolved, and give them something to enjoy every 30–40 s (a surprising fact, a turn,
 a joke that suits the audience) without hype. Write `$P/FACTS.md`: every factual
 claim, number and formula with its source or derivation; flag anything uncertain. Then run the
@@ -113,8 +114,7 @@ its `span_sec`. Brief `video-implementer` agents per delegation.md §1 and §3: 
 the scaffold, shared library and chapter 1; look at its stills, then start the remaining chapters
 together. When a builder hands back, render its part at delivery quality in the background
 (`$P/renders/raw.mp4`, or one file per part, at the brief's size and fps), run the freeze scan on
-it (review.md §1) and read its snapshot sheets meanwhile. Builders do not render: waiting on jobs
-was a quarter of their tokens (delegation.md §5).
+it (review.md §1) and read its snapshot sheets meanwhile.
 
 **E5 Compose.** `compose.py --video $P/renders/raw.mp4 --voice $P/work/narration.wav [--music $P/input/bed.wav] --out $P/renders/final.mp4 [--subs $P/work/captions.srt --subs-mode soft]`
 
@@ -195,7 +195,7 @@ every intermediate file, artifact and video goes.
 
 | File | Read when |
 |---|---|
-| references/delegation.md | before the storyboard and before any build: who does what, the animation map, the implementer brief, what a run costs, several builders at once; §7 before revising a delivered film |
+| references/delegation.md | before the storyboard and before any build: who does what, the animation map, the implementer brief, what a run costs, several builders at once; §7 before revising a delivered film; §8 before a second-language version |
 | references/opus55-playbook.md | a new kind of film, or a toolchain audit: the community practice these rules came from |
 | references/style-menu.md | Stage 1: type + style menu, route to ours or a pinned toolkit, each toolkit's overrides |
 | references/cost-policy.md | Stage 0, or whenever a tool offers a paid/hosted option |

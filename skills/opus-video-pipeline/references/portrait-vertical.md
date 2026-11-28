@@ -1,6 +1,7 @@
-# Portrait (9:16) versions of an existing explainer — what worked (2026-10-05)
+# Portrait (9:16) versions of an existing explainer
 
-Learned building the 1080x1920 remake of `videos/hemorrhoid-surgery-tw` (project `hf-portrait/`).
+Reference project: `videos/hemorrhoid-surgery-tw/hf-portrait/`, the 1080x1920 remake of that explainer
+(2026-10-05).
 
 ## Set-up
 - A new aspect is a **new HyperFrames project** next to the old one (`hf-portrait/` beside `hf/`), sharing
@@ -8,7 +9,7 @@ Learned building the 1080x1920 remake of `videos/hemorrhoid-surgery-tw` (project
   608 of 1920 px. Same voice clock → no re-recording; music bed and compose flags stay the same.
 - Size: 1080x1920 @ 30 fps is the delivery size for Reels/TikTok/Shorts/LINE VOOM; 4K only helps YouTube Shorts.
   Keep the portrait cut under 3:00 (Reels/Shorts limit).
-- Tooling that paid off: `tools/chars.py` (sticker SVG library: one function per character/prop, expression
+- Reusable tooling: `tools/chars.py` (sticker SVG library: one function per character/prop, expression
   layers toggled by opacity) + `tools/build.py` (expands `<!--@ peach("id", w=…) -->` placeholders in `src/sNN.html`,
   injects `CUE` = cues.json + extra word cues found in transcript.json, shared CSS/JS helpers, writes index.html).
   Render a sticker test sheet with headless Chrome before using the characters.
@@ -29,7 +30,7 @@ Learned building the 1080x1920 remake of `videos/hemorrhoid-surgery-tw` (project
 - Two tweens on one property overlapping by even 0.1 s → `overlapping_gsap_tweens`; leave gaps.
 - Wrapping ambient floaters raise `rotation_pivot_drift` warnings (false positive); harmless.
 
-## Medical-ad humour checks (Fable review caught these)
+## Medical-ad humour checks (from review of that film)
 - No ✓ next to an outcome (e.g. sphincter safe) — reads as a guarantee. No numbers on gag props (battery %, years).
 - Crop clinic photos away from anatomy models; never draw on a real person's photo.
 - Gags must not make first-line advice look futile or put down other care; a "verdict" stamp contradicts

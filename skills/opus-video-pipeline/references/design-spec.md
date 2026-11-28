@@ -54,6 +54,13 @@ Grain (seeded per frame), vignette, halation/glow — amounts.
 <the list that keeps it on-brand: forbidden colours, effects, imagery, words>
 ```
 
+Start the Don't list from the defaults that make a film look generated, each named (HyperFrames
+spec.md): a dark void with floating elements; glow and particles; purple-blue or mesh gradients
+and glass cards; the cream-paper serif-and-mono look; everything centred, or fading and sliding
+up; text that moves while it is read; three cards in a row; a title over a dimmed screenshot.
+Name the patterns: "avoid a generic AI look" only swaps one default for another. Add whatever
+each review round catches.
+
 ## 2. Look tests (before building the whole film)
 
 Build three ~20 s looks of the **hook moment** (the chorus for an MV, the key reveal for an
@@ -67,6 +74,8 @@ one judge) costs four sub-agents. Offer it to the user; never run it by default.
 
 **Motion** (measured in professional motion design; numbers at 30 fps):
 - Median move ~10 frames (0.33 s). Landings ease out; exits ease in; overshoot is rare (< 10 %).
+  Ease by role: arrive `expo.out`, camera `power2.inOut`, exit `power3.in`; exits run 40–50 %
+  shorter than entrances.
 - Nothing grows from scale 0. Arrive from oversize, from the frame edge, or by a mask reveal.
   Transform entries beat opacity fades.
 - Cut on motion, not on rest. At most ~3 frames of total stillness, except deliberate holds. A long

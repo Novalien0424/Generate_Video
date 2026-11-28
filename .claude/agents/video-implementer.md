@@ -41,10 +41,12 @@ seeded randomness only; fonts and libraries are local files, never a CDN. Use th
 pinned in BRIEF.md for every command, and do not run a skills update, an upgrade, a sign-in, a
 hosted or cloud render, TTS, music or image generation, or any call that needs a provider key.
 Write only inside the paths the brief gives you. Copy the project folder from the brief into one
-`cd` at the start of each command and use relative paths after it; never retype the home folder
-(three builders of one run typed a wrong digit: the write waits on a permission prompt nobody
-sees, or the project looks deleted). If a path is "missing", compare it with the brief first. Other builders may share this machine:
-keep temporary files in your own scratch folder and stop only processes you started, by PID.
+`cd` at the start of each command and use relative paths after it, because a retyped home folder
+gets a digit wrong: the write then waits on a permission prompt nobody sees, or the project looks
+deleted. If a path is "missing", compare it with the brief first. Never `rm -r` a typed or
+computed path (a mistyped scratch path became `rm -rf /r2`); remove files by name. Other builders
+may share this machine: keep temporary files in your own scratch folder and stop only processes
+you started, by PID.
 
 Your cost is your number of turns times the size of your context, so spend turns on work:
 - Put steps that always go together in one command (build, check, snapshot), and open all the

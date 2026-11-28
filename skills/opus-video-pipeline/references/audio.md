@@ -40,8 +40,8 @@ videos/ai-collab-course-v5). It searches the Voice Library (`--accent "taiwan ma
 caps spend, generates stitched segments with `/with-timestamps`, maps the alignment to tag-free text
 for captions and cues, and directs emotion with inline tags plus return tags (its `references/emotion.md`).
 Measure each take (ASR, peaks) and place takes by their first character on the master timeline
-instead of running them through `narrate.py`; the old one-shot `narrate.py --engine cmd` curl
-template had no timestamps, stitching or ledger.
+instead of running them through `narrate.py --engine cmd`, which has no timestamps, stitching or
+spend ledger.
 
 Azure TTS needs SSML with XML-escaped text. When it is first chosen, write a 20-line wrapper
 (`scripts/tts_azure.py --text-file --voice --out`, getting `AZURE_SPEECH_KEY` / `AZURE_SPEECH_REGION` via `secret.sh`)

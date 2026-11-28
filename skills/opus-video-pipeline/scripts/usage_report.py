@@ -8,10 +8,11 @@ turns were spent on.
 
   usage_report.py                       latest session of the project the shell is in
   usage_report.py --session ID|PATH     a named session (id or .jsonl path)
-  usage_report.py --since "2026-11-15 08:00"   only agents active since then
+  usage_report.py --since "2026-11-15 08:00"   only turns since then (local time), every agent
   usage_report.py --json out.json       also write the numbers
 """
 import argparse
+import calendar
 import collections
 import glob
 import json
@@ -61,8 +62,16 @@ def result_size(content):
     return chars, images
 
 
-def read_agent(path: Path, name: str) -> dict:
-    """One transcript -> totals, per-turn records and the files it read."""
+def stamp(d: dict) -> float:
+    """A transcript line's UTC timestamp as epoch seconds (0 when it has none)."""
+    try:
+        return calendar.timegm(time.strptime((d.get("timestamp") or "")[:19], "%Y-%m-%dT%H:%M:%S"))
+    except ValueError:
+        return 0.0
+
+
+def read_agent(path: Path, name: str, since: float = 0.0) -> dict:
+    """One transcript -> totals, per-turn records and the files it read; turns before `since` are left out."""
     turns, uses, reads = {}, {}, collections.Counter()
     a = dict(name=name, label="", model="", images=0, handback=None, renders=0, write_5m=0, write_1h=0)
     for line in path.open(errors="replace"):
@@ -73,6 +82,8 @@ def read_agent(path: Path, name: str) -> dict:
         m = d.get("message") or {}
         content = m.get("content")
         if d.get("type") == "assistant":
+            if since and stamp(d) < since:
+                continue
             u, mid = m.get("usage") or {}, m.get("id")
             if mid and mid not in turns:
                 cc = u.get("cache_creation") or {}
@@ -133,10 +144,10 @@ def usd(a: dict):
 
 
 def report(session: Path, since: float = 0.0) -> dict:
-    agents = [read_agent(session, "main")]
+    agents = [read_agent(session, "main", since)]
     for f in sorted(glob.glob(str(session.with_suffix("") / "subagents" / "*.jsonl")), key=os.path.getmtime):
         if os.path.getmtime(f) >= since:
-            agents.append(read_agent(Path(f), Path(f).stem.replace("agent-", "")[:8]))
+            agents.append(read_agent(Path(f), Path(f).stem.replace("agent-", "")[:8], since))
     agents = [a for a in agents if a["turns"]]
     for a in agents:
         a["usd"] = usd(a)
@@ -192,7 +203,7 @@ def render(rep: dict, top: int) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--session", help="session id (prefix) or path to its .jsonl; default: the project's latest")
-    ap.add_argument("--since", help='only sub-agents active since "YYYY-MM-DD HH:MM"')
+    ap.add_argument("--since", help='only turns since "YYYY-MM-DD HH:MM" (local time)')
     ap.add_argument("--top", type=int, default=15, help="how many files to list")
     ap.add_argument("--json", help="write the numbers to this file")
     args = ap.parse_args()

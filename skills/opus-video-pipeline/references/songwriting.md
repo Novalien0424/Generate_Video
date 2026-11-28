@@ -1,8 +1,8 @@
 # M0 — Song stage (original songs)
 
 Use when an MV needs an original song, or an explainer needs a theme song. Skip it when the user
-supplies a finished song. The song is the biggest quality lever in an MV. The strong public Opus-5.5
-MVs iterated lyrics hard before any audio existed, then generated the song in Suno. Visuals come
+supplies a finished song. The song is the biggest quality lever in an MV. The strongest public
+code-rendered MVs iterated lyrics hard before any audio existed, then generated the song in Suno. Visuals come
 after the song is final.
 
 Methods adapted from Take One (talsiach/take-one, MIT) and public Suno v6 documentation; no
@@ -17,7 +17,7 @@ Files (all in `$P/song/`):
 | `sung_lyrics.txt` | what Suno is given: same lines, with pronunciation-safe substitutions (below). Line-for-line with `lyrics.txt` |
 | `STYLE.md` | Suno style prompt, model, BPM, take log (take id, what changed, verdict) |
 
-## 1. Write (Opus) → critique (fresh sub-agent) → approve (user)
+## 1. Write (main session) → critique (fresh sub-agent) → approve (user)
 
 1. **Concept first.** One idea a listener can repeat. The hook phrase is the title, or contains it.
 2. **Structure.** `[Intro] [Verse 1] [Pre-Chorus] [Chorus] [Verse 2] [Pre-Chorus] [Chorus] [Bridge]

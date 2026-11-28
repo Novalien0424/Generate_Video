@@ -69,8 +69,8 @@ in Claude, `video-pipeline` in Codex) owns audio and delivery
 when used; rendering engines consume its timing and never regenerate its narration.
 Read the applicable nested `AGENTS.md` when working inside a video, including from repo root.
 
-Shared executable code stays in `skills/`; the Codex entrypoints call it directly. The legacy
-Claude `SKILL.md`, billing wrappers and setup scripts are not Codex prerequisites.
+Shared executable code stays in `skills/`; the Codex entrypoints call it directly. The Claude
+`SKILL.md`, billing wrappers and setup scripts are not Codex prerequisites.
 Use each script's `--help` for arguments. Scope checks to changed behavior; documentation-only
 work needs link/frontmatter checks, not a video render. For media changes, inspect the rendered
 frames and audio as well as the automated checks.

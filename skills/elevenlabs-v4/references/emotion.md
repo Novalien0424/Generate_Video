@@ -12,8 +12,8 @@ intensity, ellipses add weight or hesitation, line breaks and `[pause]` add paus
 1. Mark every scene with one baseline (`warm` explaining, `thoughtful` for caveats).
 2. Give each scene (30–60 s) one or two turns: the hook question, the "aha", the warning, a
    playful moment, the reversal, the close. Mark them in the script (a PEAK line) so the
-   storyboard can answer each with a visible reaction. A film with a turn only every two minutes
-   measured flat and the user asked for more feeling, without exaggeration (2026-11-14).
+   storyboard can answer each with a visible reaction. A turn only every two minutes measured
+   flat, and the user asked for more feeling without exaggeration.
 3. Put the peak tag before the exact phrase and a **return tag right after it**; otherwise the energy
    leaks into the next sentences (and, through request stitching, into the next segment). The
    phrase runs clause boundary to clause boundary: a tag inside a clause splits the sentence.
@@ -28,13 +28,15 @@ intensity, ellipses add weight or hesitation, line breaks and `[pause]` add paus
 | Self-correction, irony | `[playful]` | `[warm]` |
 | Key recommendation / close | `[confident]` | end |
 
-Avoid for training narration: reaction or sound tags (`[laughs]`, `[sighs]`, `[applause]`), `[shouts]`,
-`[whispers]`, anxious/scared families. Chinese-language tags are unverified; keep tags in English.
+Leave out of training narration: reaction or sound tags (`[laughs]`, `[sighs]`, `[applause]`), which
+v4 renders as sounds, and `[shouts]`, `[whispers]` and the anxious/scared families, which do not fit
+a calm teacher. Chinese-language tags are unverified; keep tags in English.
 
-## What was measured (2026-10-23, Taiwan Mandarin, stability 0.5 / similarity 0.75)
+## Measured results (Taiwan Mandarin, stability 0.5 / similarity 0.75)
 
-Same 176-character line per voice with `[curious] … [warm] … [excited] … [thoughtful] … [warm]`:
-median pitch on the `[excited]` sentence vs the `[thoughtful]` one, and RMS level difference.
+Voice audition, 2026-10-23: the same 176-character line per voice with
+`[curious] … [warm] … [excited] … [thoughtful] … [warm]`; median pitch on the `[excited]` sentence vs
+the `[thoughtful]` one, and RMS level difference.
 
 | Voice | Pitch lift | Level lift | Note |
 |---|---|---|---|
@@ -43,20 +45,14 @@ median pitch on the `[excited]` sentence vs the `[thoughtful]` one, and RMS leve
 | Ian (male) | +12.7 st | +12.1 dB | very dramatic; risk of over-acting |
 | Tiffy (female, bilingual) | +4.9 st | +3.6 dB | steadiest |
 
-All four read "Microsoft Copilot", "HVAC", "HEVC" correctly; no tag was spoken aloud in 52 production
-segments using `[warm] [playful] [curious] [thoughtful] [thoughtful, serious] [confident]
-[optimistic] [excited] [pause]`. These are measurements, not a listening test.
+All four read "Microsoft Copilot", "HVAC", "HEVC" correctly. These are measurements, not a listening test.
 
-## What was measured (2026-11-14, Yu, per-scene turns, about 45 takes of 30–60 s)
-
-- No tag read aloud; no take overdone (largest turn +5.7 st against the take's median; the
-  overdone line is +8 st or +12 dB).
-- The four least varied takes (sentence pitch range 3.4–4.3 st) were re-recorded at stability 0.4
-  with one more directed turn: one became clearly more varied (6.4 st, level range 5.3 vs 3.0 dB),
-  two modestly, one not at all (the earlier take was kept).
-- Three takes ended with a stray sound in the last 200 ms (−11 to −60 dB): faded out, originals kept.
-
-## What was measured (2026-11-15, Yu, 18 takes and 7 retakes)
-
-- No tag read aloud, no take overdone; two stray tails, faded.
-- Stability 0.4 retakes: two of three measured more varied; the third was discarded.
+Production with Yu, 2026-10-23 to 2026-11-15 (about 115 takes, from single segments to 30–60 s
+scenes with per-scene turns), using `[warm] [playful] [curious] [thoughtful] [thoughtful, serious]
+[confident] [optimistic] [excited] [pause]`:
+- No tag was read aloud.
+- No take was overdone: the largest turn was +5.7 st against the take's median (`voice_qa.py` flags
+  OVERDONE at +8 st or +12 dB).
+- The least varied takes measured a sentence pitch range of 3.4–4.3 st. A stability 0.4 retake with
+  one more directed turn helped most of them (best: 6.4 st, level range 5.3 vs 3.0 dB); keep the
+  earlier take when the retake measures no more varied.

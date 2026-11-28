@@ -32,7 +32,7 @@ content in those two files (or a `<seg>.override.txt`), never in the job folders
 | LTX render-to-real | `3DREAL.` + one action sentence + style block; the first-frame anchor does the identity | `num_frames` 8k+1, 720p <= ~6 s |
 | Image edit (anchors) | `IMAGE 1 is the ONLY source of truth for geometry and composition ...`, roles of images 2-N, what image 1 shows, style block, people, self-check clause | inputs padded to 16:9; several candidates; keep >= 17 dB edge PSNR |
 
-## Identity across 62 separate takes
+## Identity across separate takes
 
 - Approve the hero look first (HY26 headshot from N16), then derive the other ages from it with image edits
   ("the same woman nine years younger", same mole); check same-person scores with `qa_face.py`.

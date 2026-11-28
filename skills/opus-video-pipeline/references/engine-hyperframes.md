@@ -7,18 +7,16 @@ HyperFrames' own `music-to-video` skill does the creative middle of the pipeline
 storyboard, one frame-worker sub-agent per scene, assembly, render. This skill wraps it: it
 prepares the Suno audio and lyrics before, and replaces the audio, verifies and packages after.
 
-> Upstream retired `music-to-video` and the other workflow skills in 0.8.185 (#5651,
-> 2026-10-21). This repo keeps them through the pinned pack (`skills/codex-harness/engines.lock.json`).
-> Run every `init` / `skills` command with `HYPERFRAMES_SKIP_SKILLS=1`: an unpinned
-> `skills update` prunes retired skills that `~/.agents/.skill-lock.json` attributes to
-> heygen-com/hyperframes.
+> `music-to-video` and the other workflow skills are retired upstream (0.8.185, #5651). They stay
+> installed here (the core skills are at the 0.9.41 tag) and the Codex pack pins them
+> (`skills/codex-harness/engines.lock.json`). Run every `init` / `skills` command with
+> `HYPERFRAMES_SKIP_SKILLS=1`: 0.8.185's `skills update` prunes retired skills that
+> `~/.agents/.skill-lock.json` attributes to heygen-com/hyperframes (0.9.41's never removes one).
 
-> 2026-11-13: latest is 0.9.41 (new projects pin it; verified here with `doctor` and a draft
-> render). `render --start <s> --end <s>` re-renders one span as its own MP4; renders are seeded
-> since 0.9.25. The fast-capture bug #5415 was not re-tested on 0.9.x, so the delivery command below
-> keeps fast capture off. The installed core skills were refreshed to the 0.9.41 tag on
-> 2026-11-13; that version's `skills update` never removes a skill, so the retired workflow skills
-> below are still installed.
+> New projects pin 0.9.41, the latest at the 2026-11-13 audit (`doctor` and a draft render
+> pass). `render --start <s> --end <s>` re-renders one span as its own MP4, and renders are
+> seeded. The fast-capture bug #5415 is untested on 0.9.x, so the delivery command below keeps
+> fast capture off.
 
 Requirements: Node ≥22, FFmpeg, Python 3.10+ with librosa (setup.sh). `npx hyperframes@<pin> doctor`
 must pass; Chrome Headless Shell is fetched on first local render. Since 0.8.178, check, snapshot and

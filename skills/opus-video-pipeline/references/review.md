@@ -72,21 +72,22 @@ frames from the final file (2–3 per changed cue and its neighbours, tiled 4×3
 agent: a fix breaks what sits next to it (a caption lost when its arrival was re-timed, a hold
 that became a still stretch). Fix P2
 issues when cheap. For explainers, ask the reviewer what wrong reading each picture allows
-(explainer.md, teaching rules): that found two accuracy P0s the main session had read past.
+(explainer.md, teaching rules): it finds accuracy faults the main session reads past.
 
 - **Pass:** every axis ≥ 8 and no P0.
 - **Round caps:** look test or demo ≤ 1 round; final ≤ 3 rounds; each unit of a series ≤ 2, the
   second limited to confirming the first round's fixes and the scenes they changed. After the last
   round, deliver with an honest residual list for the user; don't loop.
-- **Scores from different fresh reviewers differ by about a point** on the same film, and a
-  confirming round reads only what the first round named: a third, full review of a delivered unit
-  found a plate on the wrong chart lane that two rounds had passed, and scored four axes lower than
-  the confirming round. Compare rounds by their P0/P1 lists, not by a one-point change in a score.
-- **Give the reviewer the audience.** Told that viewers work on the real product, the reviewer of a
-  camera unit returned eight wrong readings (accuracy 5) that an 8-scoring build had passed; the
-  confirming round then listed each fix with its time and asked CONFIRMED / PARTLY / NOT FIXED.
-- **Check bilingual signs at full size** when a builder draws its own: a hand-clipped second line cut
-  the descenders (`Relay` read `Relav`) and no gate saw it.
+- **Scores from different fresh reviewers differ by about a point** on the same film: compare
+  rounds by their P0/P1 lists, not by a one-point change in a score. A confirming round reads
+  only what the first round named, so it can pass a fault a full review catches (a plate on the
+  wrong chart lane passed two rounds).
+- **Give the reviewer the audience** and what it already knows (for example, that viewers work
+  on the real product): that decides which readings count as wrong, and without it a build
+  scored 8 on accuracy while showing eight wrong readings. In a confirming round, list each fix
+  with its time and ask CONFIRMED / PARTLY / NOT FIXED.
+- **Check bilingual signs at full size** when a builder draws its own: no gate sees a
+  hand-clipped second line that cuts the descenders (`Relay` read `Relav`).
 - **A reviewer cannot listen.** Voice is checked by measurement (`elevenlabs-v4` `voice_qa.py`);
   the delivery report says so and lists the lines a human ear should check.
 

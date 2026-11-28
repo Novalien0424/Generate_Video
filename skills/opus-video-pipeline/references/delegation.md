@@ -1,13 +1,22 @@
 # Roles and handoff — the main session directs, an Opus sub-agent builds (user rule)
 
-Contents: roles · §1 order of work · §2 the animation map · §3 the implementer brief ·
-§4 accepting work · §5 what a run costs · §6 several builders at once
+Contents: roles and when to delegate · §1 order of work · §2 the animation map · §3 the
+implementer brief · §4 accepting work · §5 what a run costs · §6 several builders at once ·
+§7 revising a delivered film · §8 a second-language version
 
 The main Claude Code session (the user's top model) owns the words and the direction: brief,
 script, facts, voice direction, treatment, the storyboard with its animation map, review verdicts
 and delivery. Frame code is written by `video-implementer` sub-agents.
 This split exists because a build agent that also decides what to show drifts from the script,
 and a director who also writes every tween runs out of context on a long film.
+
+**When delegating pays.** A builder costs about its turns times its context (§5), knows only its
+brief, and hands back only a report and stills. That cost pays for new frame code of a scene or
+more: the director's context stays on the words and the review, and parts build in parallel. A
+change of a few lines that needs no new motion (a reworded label, a moved cue, a wrong colour)
+the main session makes itself, because briefing a builder and reading its work back would cost
+more than the edit. Renders cost no turns in a background shell job; checks whose output only
+needs reporting go to `tester`.
 
 | Work | Who |
 |---|---|
@@ -23,12 +32,11 @@ and a director who also writes every tween runs out of context on a long film.
 | Review | a fresh sub-agent with no model override (it inherits the main model) scores the stills; the main session reads the stills itself and decides |
 | Deliver, tidy | main session |
 
-Spawn `video-implementer`. Its model and effort are set in `.claude/agents/video-implementer.md`
-and stated nowhere else (a sub-agent on another model does not inherit the session's level;
-aliases only, never a versioned model id). The user chose high after six xhigh builders stopped
-on the weekly limit. Effort is not the main cost: from xhigh to high the builders' output fell
-17 % while their turns and input stayed the same (§5). Compare one scene at two levels before
-changing it.
+Spawn `video-implementer`. Its model and effort live only in `.claude/agents/video-implementer.md`
+(aliases, never a versioned model id); a sub-agent on another model takes its effort from that
+file, not from the session. Effort is high by the user's choice: six builders at xhigh ran into
+the weekly usage limit, and high cut their output by 17 % with the same turns and input, so effort
+is not the main cost (§5). Compare one scene at two levels before changing it.
 
 ## 1. Order of work (explainer)
 
@@ -118,10 +126,10 @@ Rules for writing it:
   entered by a hard cut, is a complete picture. Seams between parts are hard cuts, so parts
   join by stream copy.
 - **Counts agree.** A number on screen, the things it counts in the frame and the number being
-  spoken match (a sheet read 6 over seven boxes while the voice said three). A bar or area that
-  stands for a quantity is drawn to scale, or the change of scale is drawn too (a second bar
-  that opens up one cell): "seven hours" filling a third of a bar labelled one month was a P0.
-  A figure appears only when the frame shows the state that gives it.
+  spoken match. A bar or area that stands for a quantity is drawn to scale, or the change of
+  scale is drawn too (a second bar that opens up one cell): "seven hours" filling a third of a
+  bar labelled one month taught the wrong size. A figure appears only when the frame shows the
+  state that gives it.
 - Narration, on-screen wording, facts and the treatment are fixed inputs. A beat that cannot be
   built as written comes back as a question, not as a silent change.
 
@@ -130,13 +138,14 @@ Rules for writing it:
 The agent file carries the standing rules, so a brief holds only what is specific:
 
 ```
-Goal: build chapter <N> (scenes S..–S..) of videos/<slug> to the animation map. Done = `check`
+Goal: build chapter <N> (scenes S..–S..) of the film to the animation map. Done = `check`
 passes with --strict and the snapshot sheets exist.
-Read: videos/<slug>/BRIEF.md, TREATMENT.md, STORYBOARD.md (your scenes), work/timeline.json,
+Project folder: $HOME/Projects/Generate_Video/videos/<slug>
+Read: BRIEF.md, TREATMENT.md, STORYBOARD.md (your scenes), work/timeline.json,
 work/cues.json, the shared library's doc (not its source), one short scene file as the example,
 and, on a film without its own conventions file, <the engine reference section> and
 skills/opus-video-pipeline/references/project-contract.md.
-Write only: videos/<slug>/hf/ch<NN>/ (+ scripts/scenes_<NN>.py if scenes are generated).
+Write only: hf/ch<NN>/ (+ scripts/scenes_<NN>.py if scenes are generated).
 Scratch: <scratchpad>/<part>/ (yours alone).
 Engine pin: hyperframes@<pin from BRIEF.md>.
 Already decided / ruled out: <e.g. captions are burned at compose, keep the band clear; no
@@ -145,11 +154,15 @@ Avoid by name: <TREATMENT.md's Don't list, plus what earlier chapters' reviews c
 Report: as the agent file lists, plus <anything specific>.
 ```
 
+Write the project folder with `$HOME`, never the expanded home path: builders who retype it
+mistype its digits, and the write then waits on a permission prompt nobody sees (§6).
+
 With two or more builders, write the part they share once as a file in the project (what the film
 is, the read list, rules, checks, report) and send each builder a few lines: its part, its frame
 count, its scratch folder, and that file's path. Briefs stay identical and the main session does
 not retype them. Keep the read list to what the part needs: every file is read by every builder.
-Do not have the implementer render, call TTS, fetch music or review its own look.
+The implementer does not render, call TTS, fetch music or judge its own look: renders run in the
+main session's chain, audio belongs to the main session, and the look is judged by fresh eyes.
 
 ## 4. Accepting work
 
@@ -162,51 +175,52 @@ Do not have the implementer render, call TTS, fetch music or review its own look
 - Accept the structure, then send one consolidated fix list (scene and beat per item); §5 says
   which builder gets it. An implementer's "check passes" is evidence; the main session still
   judges whether the scene says what the script says.
-- Look at a kit prop's working state mid-run on the kit sheet, not only at rest: a meter whose
-  digits blurred to dashes while "ticking" read as switched off in three parts, and only the
-  reviewer saw it.
+- Look at a kit prop mid-action on the kit sheet, not only at rest: motion can turn it into
+  something else (a ticking meter's digits blurred to dashes and read as switched off).
 - A panel fixed to the screen (a running total in a corner) needs its keep-out zone written in
-  the brief with its pixel box: camera pushes slid scene content under it in three of six parts.
+  the brief with its pixel box, because camera pushes slide scene content under it.
 - When a figure and the things it counts change on different cues, the map says which state
-  holds between them (a grid showed fifty lit cells for 3.6 s under a counter still reading 168).
+  holds between them (otherwise a grid of fifty lit cells sits under a counter still reading 168).
 - Check each fix item like a storyboard line before sending it: against FACTS.md, against the
-  beats before and after it, and that a hold it adds keeps something moving. Three P1s of one
-  review came from fix items (a "slow" state left on under a recovery tally, a link drawn to
-  the wrong service, a hold with nothing moving).
-- Builders do not render. A builder's draft passed the freeze scan where the delivery render
-  failed in three of six parts, and waiting on jobs took a quarter of the builders' input
-  (§5). The gate is the scan of the delivery-quality render (review.md §1). Scan each part
-  before writing its first fix list, so the still stretches go in that list: all ten first
-  builds of the next run had one (2.5–4.3 s) after passing the builder's own check.
-- Keep the project's PROGRESS.md resumable: it opens with the current state and the next
-  command; per-part state (built / checked / rendered / reviewed) follows. Clock times come
-  from `date`, not memory.
+  beats before and after it, and that a hold it adds keeps something moving. Fix items cause new
+  faults as readily as first builds: a state left on under a later tally, a link drawn to the
+  wrong service, a hold with nothing moving.
+- The still-picture gate is the freeze scan of the delivery-quality render (review.md §1), not
+  the builder's draft, which can pass where the delivery render fails. Scan each part before
+  writing its first fix list so its still stretches go in that list: most first builds have one
+  (2.5–4.3 s) even after the builder's own check passes.
+- PROGRESS.md (AGENTS.md) also tracks per-part state (built / checked / rendered / reviewed).
+  Clock times come from `date`, not memory.
 
 ## 5. What a run costs
 
 Every turn re-reads the agent's whole context, so an agent costs about its turns times its
-context size, and a sub-agent's prompt cache lasts five minutes: a longer pause rewrites the
-whole context. After a run, `scripts/usage_report.py` prints this per agent (turns, peak
-context, the share spent waiting and after the first hand-back, files read). Two units built by
-eight builders measured: 1,859 turns, 945 M input tokens, contexts of 450–865 k; 26 % of the
-input went to turns that only waited on a job; 57 % came after the first hand-back; the
-director's own 736 turns ran mostly above 450 k. The rules that follow from it:
+context size. A sub-agent's prompt cache lasts five minutes: a turn after a longer pause rewrites
+the whole context, at many times an ordinary turn's cost. `scripts/usage_report.py` prints per
+agent the turns, peak context, files read, and the share of input spent waiting and after the
+first hand-back; run it after a film and act on what it flags.
+
+Planning figures for a unit of ten or eleven scenes in five or six parts (cloud course,
+2026-11): a first build costs about 100–135 turns and 12–42 M input per builder (peak contexts
+270–570 k); a fresh fix builder about 40–60 turns and 4–26 M (130–235 k); all builders together
+190–250 M. With the rules below about 11–14 % of builder input goes to waiting. Before them, two
+units built by eight builders took 945 M input, 26 % of it waiting on jobs and 57 % after the
+first hand-back; the next two units, under these rules, took 403 M. Turns barely fell: the saving
+came from smaller contexts.
 
 - **No agent waits on a long job.** Renders and other jobs over four minutes run in the main
-  session's background chain, which costs no turns and reports when it exits. The builder that
-  blocked ten minutes at a time took no waiting turns and still cost the most, in cache
-  rewrites.
+  session's background chain, which costs no turns and reports when it exits. A builder that
+  blocks on a job takes no waiting turns but pays in cache rewrites each time it wakes.
 - **The director acts on notifications**, not on check-in turns, and reads a part's stills in
-  one turn.
+  one turn. Its own context ran above 450 k for most of a two-unit session, so each extra turn
+  costs that much.
 - **Fix rounds.** The first fix list goes to the same builder with SendMessage: it knows its
-  scenes and its context is still moderate. Each resume after five minutes rewrites the
-  builder's whole context before it does anything. A later list (delivery stills, review findings)
+  scenes and its context is still moderate. A later list (delivery stills, review findings)
   goes to a fresh builder briefed with the list by scene and beat, the part's folder and the
-  kit doc: it starts near 100 k where the original holds several hundred. Resume the original
-  instead when a fix depends on why something was built that way. Measured: a fresh fix
-  builder cost 4–26 M input against 12–34 M for a first build, and its fixes held at the next
-  review (one regression and one unfinished item in two units). Follow-ups after the hand-back
-  took 35–68 % of the input of the six that got one, so send one complete list.
+  kit doc: it starts near 100 k where the original holds several hundred, and its fixes held at
+  the next review (one regression and one unfinished item across two units). Resume the original instead when a fix depends on why something was built
+  that way; past about 350 k of context a fresh builder with a short list is cheaper. Send one
+  complete list: follow-ups after a hand-back took 35–68 % of a builder's input.
 - **Small parts.** A builder's cost grows faster than its turn count. Three scenes is the most
   for one builder; two builders of two scenes cost less than one of four.
 - **Short read lists.** A file in the brief is read by every builder and re-read on each of its
@@ -214,65 +228,53 @@ director's own 736 turns ran mostly above 450 k. The rules that follow from it:
   what every builder needs in a short file, per-kit detail in its own doc, and point at one
   short scene file as the example, not a whole earlier build.
 
-Applied to the next two units (ten parts of at most two scenes, a 36 KB read list, fresh
-builders for the review fixes): 1,663 builder turns and 403 M input, 11 % of it waiting. Turns
-barely fell; the saving came from smaller contexts (175–530 k). One later unit of ten scenes:
-five first builders 674 turns and 209 M (contexts 460–570 k), five fresh fix builders for both
-review lists 298 turns and 43 M (190–235 k). The unit after it (eleven scenes, six parts): six
-first builders 576 turns and 156 M (270–490 k), six fresh fix builders for both review lists 255
-turns and 34 M (130–210 k), 11 % of the builders' input waiting.
-A further review of that unit after delivery (the user asked for it), with two fix passes sent to
-the same six builders: 538 turns and 134 M (peak contexts 170–510 k), 14 % of it waiting, 33 %
-after the first hand-back. Resuming a builder for a second pass costs its whole context on every
-turn: past about 350 k a fresh builder with a short list is cheaper.
-
 ## 6. Several builders at once
 
-- A recurring element added across parts in a fix round (one device, several builders) comes back
-  in as many layouts as builders: five pair moments returned with four layouts and the sign
-  landing 0–1.5 s after its cue. Give its layout, the frame it lands on and its hold in the list.
+- A recurring element added across parts in a fix round (one device, several builders) needs
+  its layout, the frame it lands on and its hold in the list; otherwise each builder invents its
+  own layout and lands it at its own time.
 - Stop a part's running render before sending its builder a follow-up: a build during a render
   changes the files the render reads.
-- Briefs forbid `rm -r` on a typed or computed path: a mistyped scratch path became `rm -rf /r2`.
-
+- No `rm -r` on a typed or computed path (the implementer's agent file says so; put it in any
+  other agent's brief): a mistyped scratch path became `rm -rf /r2`.
 - Each builder writes only its own folder and its own scratch sub-folder, and stops only
-  processes it started, by PID. A pattern kill (`pkill -f`) has taken down other builders' checks.
+  processes it started, by PID: a pattern kill (`pkill -f`) takes down other builders' checks.
 - More than two renders at once on one Mac slow each other (four at once: over 27 min for a
   two-minute part): queue them in the background chain. Chain steps with `&&`: a
   `while pgrep -f '<pattern>'` wait in the same command line matches its own shell and never ends.
-- A builder with no running process and no new file is waiting on a permission prompt (a
-  mistyped home path cost 2 h 40 min, then 1 h 45 min a second time): compare the newest file
-  time in its folder with the clock whenever the other builders have handed back. When the
-  prompt comes from the builder's own typo, stop it and resume it with the right path;
-  otherwise tell the user at once.
+- A builder with no running process and no new file is waiting on a permission prompt, which
+  nobody sees and which has held builders for hours. Whenever the other builders have handed
+  back, compare the newest file time in its folder with the clock. When the prompt comes from
+  the builder's own typo, stop it and resume it with the right path; otherwise tell the user at
+  once.
 - A builder can also finish, write its report as plain text and never hand back: its files stop
-  changing and it shows as waiting on its own background work (76 min lost once). Read only the
-  last text entry of its transcript, then carry on.
+  changing and it shows as waiting on its own background work. Read only the last text entry of
+  its transcript, then carry on.
 - A stopped builder keeps its context. After a usage limit resets or a prompt is answered,
   stop it if needed and resume it with SendMessage instead of starting a replacement.
-- A builder spawned in the same turn as an edit to its agent file still got the old file. Edit
-  the agent file, then spawn from a later turn.
+- A builder spawned in the same turn as an edit to its agent file gets the old file. Edit the
+  agent file, then spawn from a later turn.
 
 ## 7. Revising a delivered film
 
-From rewording one sentence in six delivered units (2026-11-16). Edits this small the main
-session makes itself; the chain in §1.6 then runs once per unit in the background.
+A revision of a few sentences the main session makes itself (when delegating pays: top of this
+file); the chain in §1.6 then runs once per unit in the background.
 
 - Before the first edit, copy the script, storyboard, build, cues and timeline of each touched
   part to `revisions/<name>/before/`, and move the old part render and final aside, not away.
 - Rebuilding a part re-renders every scene in it. Compare the new render with the old one over
-  the scenes meant to stay the same (review.md §1) before joining: a transition that moved 33
-  frames passed the engine check and `verify.py`, and showed only there.
+  the scenes meant to stay the same (review.md §1) before joining: a moved transition passes the
+  engine check and `verify.py` and shows only in that comparison.
 - An offset the picture carries outside the timeline (a scene that starts before its own
   narration, a boundary moved when scenes were inserted without a re-render) belongs in the
-  part's build, computed from the timeline. Left as a note in PROGRESS.md, the next rebuild
-  dropped it.
+  part's build, computed from the timeline: a note in PROGRESS.md gets dropped by the next
+  rebuild.
 - A cue found by searching the scene's text (a comma, a common word, "the nth 你") binds to
   another occurrence once the sentence changes, with no error. List the changed scene's cues
   with matched text and time, and read the list before building.
-- Taking a beat out takes its motion out: with the character's reactions to the old line gone,
-  the new card stood still 2.7–4.8 s in all six units. Give the new words their own motion,
-  then run the freeze scan on the rebuilt part.
+- Taking a beat out takes its motion out: without the reactions to the old line, the new card
+  stands still for seconds. Give the new words their own motion, then run the freeze scan on
+  the rebuilt part.
 - Look at the fresh build (`hyperframes snapshot --at <seconds>`). A stills helper that cuts
   frames from the last render shows the old picture.
 
@@ -289,20 +291,18 @@ Measured on one unit (Traditional Chinese to US English, 14 scenes, six parts, 8
   delivered sources.
 - The example changes with the audience, not only the words (a bubble-tea shop became a coffee
   shop): choose the one that maps onto every scene of the series, so later units port the same way.
-- Words run two to three times wider and beats change length: every ported part came back with
-  still stretches the first language did not have (15 across six parts). Put "list your long
-  beats and fill them" in the port brief, and expect one freeze list per part.
+- Words run two to three times wider and beats change length, so every ported part comes back
+  with still stretches the first language did not have. Put "list your long beats and fill
+  them" in the port brief, and expect one freeze list per part.
 - A CJK font draws `’ “ ” × ·` full width in Latin text: keep straight quotes, write `x1`, use
   commas or brackets as separators.
 - Two tiers of claim that share one word in the first language ("reference") need two wordings
   when the plate and the mark can both be read (`… reference` for uses, `On …'s diagram`).
 - Parts that freeze on a neighbour's frame are built last: render the story parts, then take
   the plates, and re-take them after every change to a neighbour's first or last frame.
-- Builders mistyped the home folder three times in one run: give `$HOME` in every brief.
-- Cost: survey 66 turns and 14 M, pipeline switch 55 and 8 M, runtime locale 94 and 22 M,
-  storyboard port 14 and 1.3 M, six port builders 604 turns and 137 M (contexts 240–430 k),
-  three fresh fix builders 221 and 50 M, two reviewers 49 and 6 M. About two thirds of a first
-  build of the same unit.
+- Cost by hand: about two thirds of a first build of the same unit. Survey, pipeline switch,
+  runtime locale and storyboard port together 45 M; six port builders 604 turns and 137 M
+  (contexts 240–430 k); three fresh fix builders 50 M; two reviewers 6 M.
 - Cheaper, proven on two parts of that unit: generate, then fit. A script copies each part's
   sources and swaps every on-screen string from a table; the build keeps the first language's
   frame numbers and the runtime warps the picture to the new narration (knots at shared beats).
@@ -313,3 +313,13 @@ Measured on one unit (Traditional Chinese to US English, 14 scenes, six parts, 8
 - On that route: put each storyboard cue on the phrase that means the first language's cue (the
   lead-in, not the list item), or the picture lands seconds off; tell the fit builder to keep
   the type size and make room before shrinking; expect the first film's long holds to come along.
+- A whole unit on that route (11 scenes, five parts, 7.4 min): five fit builders plus one fresh
+  fix builder 423 turns and 80 M, text and film reviewers 1.4 M, the main session 68 M; about
+  0.43 of the hand port by list-price weight. Over half of the builders' input came after their
+  first hand-back, in three rounds (contact-sheet review, frozen spans at the delivery render,
+  the independent review). A fit edit can freeze the picture and a fit builder does not render:
+  draft-render and freeze-scan each fitted part before answering its first hand-back, and send
+  the sheet comments and the freeze list as one round.
+- The swap table sees only first-language text: list by hand what is already in the target
+  script or is a number (prices and units in a phone screen, a term whose two sign lines become
+  the same word), and the flap boards whose tile count the new word does not fit.

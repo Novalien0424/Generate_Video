@@ -12,6 +12,8 @@ Scripts in `scripts/` (Python 3.10+; run with the project venv, which has numpy 
 `qa_face.py` runs with `~/.venvs/restyle-qa/bin/python`). Every script has `--help`. Project files live in
 `<project>/restyle/`: `restyle.json`, `bible.json`, `beats.json` ([project-setup.md](references/project-setup.md)).
 Model contracts: `models/<id>.json`, each with a dated `verified` block.
+Shot IDs (N10–N16, HY26), the 62-shot counts and the film totals in these files come from the first film,
+*Y sin embargo* (offline dry run, 2026-10-04); read them as examples.
 
 ## Stages
 

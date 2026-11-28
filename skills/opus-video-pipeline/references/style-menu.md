@@ -102,7 +102,7 @@ brief's fps.
 - Tested only on macOS (fine here). Needs Node ≥ 18, Chrome and ffmpeg; `scripts/doctor.sh` only
   checks. It installs playwright-core per film (`new-canvas-project.sh`), or once with
   `toolkits.sh deps take-one`.
-- Its `text-audit.mjs` (now also NaN-style broken values), `plate-audit.mjs` (pictures upscaled or
+- Its `text-audit.mjs` (text faults, including NaN-style broken values), `plate-audit.mjs` (pictures upscaled or
   frame-blended) and `edge-audit.mjs` (items cut by an edge) are extra automated gates;
   `references/character-life.md` with `scripts/life.js` covers blinks and settling limbs.
 
