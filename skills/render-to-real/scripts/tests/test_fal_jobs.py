@@ -1,6 +1,6 @@
 """Offline tests for fal_jobs.py against a local mock of fal's hosts. No network, no key, no cost.
 
-Run: python3 -m unittest discover -s ~/.claude/skills/render-to-real/scripts/tests -v
+Run: python3 -m unittest discover -s skills/render-to-real/scripts/tests -v
 """
 import json
 import os

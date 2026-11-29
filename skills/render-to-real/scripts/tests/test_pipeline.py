@@ -2,7 +2,7 @@
 
 Every render frame is a flat grey whose level encodes (shot, frame), so frame order and exact cuts can be
 checked by decoding pixels instead of trusting the code that produced them.
-Run: <project venv python> -m unittest discover -s ~/.claude/skills/render-to-real/scripts/tests -v
+Run: <project venv python> -m unittest discover -s skills/render-to-real/scripts/tests -v
 """
 import json
 import shutil

@@ -9,7 +9,7 @@ silently upgrade an approved production. No live paid generation was used for th
 |---|---|
 | Quality-first narration | `eleven_v4`; the separate `eleven_v4_turbo` variant targets latency. The model catalog lists a 10,000-character V4 request limit. [Models](https://elevenlabs.io/docs/overview/models) |
 | Model versus API version | Use `POST /v1/text-to-speech/{voice_id}/with-timestamps`, explicitly setting `model_id`; never invent `/v4/text-to-speech`. [Timing API](https://elevenlabs.io/docs/api-reference/text-to-speech/convert-with-timestamps) |
-| V4 controls | The model-specific page lists Stability and Similarity; V4 lacks Style/Speed sliders and SSML. Avoid generic settings examples that imply otherwise. PVC clone strength is described in the UI, but this helper does not invent an API field for it. [V4](https://elevenlabs.io/docs/overview/capabilities/text-to-speech/eleven-v4) |
+| V4 controls | The model-specific page lists Stability and Similarity; V4 lacks Style/Speed sliders and SSML. Avoid generic settings examples that imply otherwise. `clone_strength` (0–1) is an API field in `voice_settings` since 2026-10-26; this helper does not send it. [V4](https://elevenlabs.io/docs/overview/capabilities/text-to-speech/eleven-v4) |
 | Tag reliability | Audio tags guide performance, not deterministic commands. Delivery and sound-effect interpretations can be confused; use clear vocal instructions and audition them. Punctuation and phrasing guide pauses; SSML breaks are unsupported. [Prompting](https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices) |
 | Taiwan accent | V4 supports Mandarin. Same-language reference accents and cross-language behavior differ; choose a Mandarin/Taiwan reference rather than assuming a language flag recreates Taiwan speech. [V4 accent behavior](https://elevenlabs.io/docs/overview/capabilities/text-to-speech/eleven-v4) |
 | Price snapshot | Public V4 API rate: USD 0.08 / 1,000 characters; V4 Turbo: USD 0.04. Rates exclude taxes; confirm the actual account and any voice-specific costs. Count every planned take; assume none is free. [API pricing](https://elevenlabs.io/pricing/api) |
@@ -33,7 +33,8 @@ at a time within a quoted batch. These numbers are a testing baseline, not prove
 | Useful discovery | Let the benefit register | `[pleased, lightly animated]` | Laughter on a serious fact |
 | Call to action | Calm confidence | `[confident, encouraging delivery]` | Shouting or rushing |
 
-Only `curious` above is an example explicitly listed in the prompting guide; the compound
+The v4 guide's own examples now include `[curious]`, `[thoughtful]`, `[optimistic]`, `[proud]`, `[slowly]`,
+`[pause]` and `[softly]` (checked 2026-11-13); the compound
 directions are our experimental prompts, not guaranteed enum values. Tags are free-form text,
 not a supported-tag registry. Keep one short tag per change and test whether it is performed,
 ignored or spoken. Do not inject emotional words into the approved spoken script.

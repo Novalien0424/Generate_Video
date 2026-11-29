@@ -76,8 +76,8 @@ establish master sync. Verify the final mix and listen for the intended effects.
   version suffix, never onto an existing file, then confirm the copy's size or sha256 against
   the local final.
 - Toolchain currency: a new project pins the latest release of its engine at project start
-  (HyperFrames, Remotion, Manim) and records it in BRIEF.md; refresh tool-selection.md and the
-  playbook when the audit is older than a month. Never upgrade mid-production.
+  (HyperFrames, Remotion, Manim) and records it in BRIEF.md; refresh tool-selection.md and
+  community-practice.md when the audit is older than a month. Never upgrade mid-production.
 - Use the project's pinned CLI (package scripts or `hyperframes@<pin>`), including checks.
   Skip upstream automatic upgrades and `skills update` during production. An installed
   skill may describe newer APIs: confirm commands against the pinned CLI's `--help` and

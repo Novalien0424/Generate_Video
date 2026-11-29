@@ -54,7 +54,7 @@
 
 ## 這次的檢核與更新重點
 
-- 對照 9 月底到今天的社群做法（Deedy 的工作流、彙整 1,242 篇 Opus 5.5 影片的研究、180 個影片 skills 的清單），整理成 `references/opus55-playbook.md`。核心原則：先文字後畫面、旁白當時鐘、每格畫面是時間的函數、先看縮圖再完整算圖、事實與公式要另外把關。
+- 對照 9 月底到今天的社群做法（Deedy 的工作流、彙整 1,242 篇 Opus 5.5 影片的研究、180 個影片 skills 的清單），整理成 `references/community-practice.md`。核心原則：先文字後畫面、旁白當時鐘、每格畫面是時間的函數、先看縮圖再完整算圖、事實與公式要另外把關。
 - 新增教學模式：`narrate.py`、`compose.py --voice --music`（旁白與音樂混音，自動壓低音樂）、Remotion 的 `useNarration()`、Manim／HyperFrames／Remotion 的分工指南。
 - 新增費用防護：`cost_guard.sh`、`safe-claude.sh`（2026-10-15 起：做最終版付費配音時改用 `safe-claude.sh --with-audio-keys`）。
 - `setup.sh` 只安裝需要的 21 個 HyperFrames skills（原本 40 個），減少每次對話佔用的使用量。

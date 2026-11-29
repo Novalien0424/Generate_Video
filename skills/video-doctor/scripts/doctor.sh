@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Health check for the Opus video pipeline toolchain on this Mac.
-#   bash ~/.claude/skills/video-doctor/scripts/doctor.sh [--smoke]
+#   bash skills/video-doctor/scripts/doctor.sh [--smoke]      (from the repository root)
 #   --smoke   also run a 2-scene end-to-end explainer (say → manim → compose → verify), offline
 # Exit 1 if a required piece is broken; optional pieces only WARN.
 set -uo pipefail
 
 VIDEO_HOME="${VIDEO_HOME:-$HOME/Projects/Generate_Video}"
 PY="$VIDEO_HOME/.venv-mv/bin/python"
-SK="$HOME/.claude/skills/opus-video-pipeline/scripts"
+SK="$(cd "$(dirname "$0")/../../opus-video-pipeline/scripts" && pwd)"  # the copy beside this skill
 SDK_FIX="/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk"
 SMOKE=0; [[ "${1:-}" == "--smoke" ]] && SMOKE=1
 fail=0

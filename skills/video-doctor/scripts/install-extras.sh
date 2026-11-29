@@ -2,7 +2,7 @@
 # One-shot installer for every free/local tool the video skills can use on this Mac, including the
 # steps that need sudo. Run it as yourself (NOT with sudo); it asks for your password once.
 #
-#   bash ~/.claude/skills/video-doctor/scripts/install-extras.sh [--no-models] [--no-acestep] [--switch-clt]
+#   bash skills/video-doctor/scripts/install-extras.sh [--no-models] [--no-acestep] [--switch-clt]
 #
 #   (default)     TeX for Manim (sudo) · ffmpeg-full (libass) · OCR/audio/media CLIs · fonts ·
 #                 local AI tools (Parakeet ASR, FLUX image gen, upscaler, scene/silence cutters) ·
@@ -336,7 +336,7 @@ bash "$HERE/doctor.sh" --smoke | tail -4
 echo
 if [[ $warned -eq 0 ]]; then echo "ALL DONE."; else echo "DONE WITH WARNINGS — logs in $WORK"; fi
 echo "Next: open a new terminal (PATH changed), then restart Claude Code with"
-echo "      bash ~/.claude/skills/opus-video-pipeline/scripts/safe-claude.sh"
+echo "      bash skills/opus-video-pipeline/scripts/safe-claude.sh"
 echo "Manual extras (no CLI exists for these):"
 echo "  · System Settings → Accessibility → Spoken Content → System Voice → Manage Voices →"
 echo "    download Meijia (Enhanced/Premium) for better offline zh-TW narration with --engine say"

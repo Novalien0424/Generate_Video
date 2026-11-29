@@ -331,8 +331,11 @@ Notes:
 
 Recovering an uncertain TTS request:
 1. List with `source=TTS`, `voice_id`, `date_after_unix`.
-2. Match on `request_id`.
+2. Match on `request_id` when the error body gave one, else on text and time (the ledger learns the id only
+   from a completed response).
 3. Fetch `/history/{id}/audio`. The alignment is in the item JSON.
+4. `el.py resolve --billed | --not-billed` closes the ledger entry; `tts --only ID` then takes the segment again
+   (el.py does not rebuild a take from a history item).
 
 History can lag a fresh generation slightly (old blog, UNVERIFIED today).
 
@@ -399,10 +402,11 @@ A dedicated key scoped to TTS, user and history reads, with a credit quota equal
 ---
 
 ## 7. Sound Effects [S20, S21, S32, S10]
-- `POST /v1/sound-generation`. `model_id` is `eleven_text_to_sound_v2` (default) or `eleven_text_to_sound_v3`.
+- `POST /v1/sound-generation`. `model_id` is `eleven_text_to_sound_v2` (the API's default) or `eleven_text_to_sound_v3`
+  (both listed on the API reference, checked 2026-11-28).
   - The docs have no description of v3 (UNVERIFIED differences).
-  - Changelog check 2026-11-13 (not exercised with a paid call): SFX v3 is `eleven_text_to_sound_v3` and v2 is
-    removed on 2027-03-01, so pass `sfx --model eleven_text_to_sound_v3`.
+  - Changelog check 2026-11-13: v2 is removed on 2027-03-01, so `el.py sfx` defaults to v3 (not exercised with a
+    paid call).
 - `duration_seconds`: **0.5–30** [S20]. **CONFLICT:** the capability page says 0.1–30 [S21]. Null means the model
   picks the duration.
 - `prompt_influence` 0–1, default 0.3. Higher follows the prompt more literally and varies less.
@@ -532,7 +536,7 @@ A dedicated key scoped to TTS, user and history reads, with a credit quota equal
    - Normalize full-width and half-width punctuation consistently between the script and the synthesis text. Check
      whether the API echoes them unchanged (UNVERIFIED).
 5. **Caption cues:**
-   - Split clean text at 。！？；, then at ，、： when a line exceeds about 16–18 Han characters (zh-TW convention).
+   - Split clean text at 。！？；, then at ，、： when a line exceeds 18 Han characters (zh-TW convention; `captions --max-chars` default).
    - Cue start = first character's start; cue end = last non-punctuation character's end. Add about 80–120 ms of lead
      and tail, merge gaps under 200 ms, and enforce a minimum of about 0.8 s on screen.
 6. **Visual cues:**
@@ -634,14 +638,16 @@ Official guidance:
   - Keep similarity at 0.75. Raise it only if the Taiwan accent drifts; lower it if the voice sounds stiff.
   - UNVERIFIED: whether high stability damps how strongly tags are followed. That is the main thing the grid should
     reveal.
-- Keep one stability value for the whole film. Vary the tags, not the settings, between segments. That keeps voice
-  identity constant.
+- Keep one stability value for a film's first takes. Vary the tags, not the settings, between segments. That keeps
+  voice identity constant. The one exception is the retake of a flat take at 0.4 (SKILL.md), kept only when
+  `voice_qa.py --against` measures it more varied.
 
 ### 11d. Emotion map method for a 12-minute lesson (proposal; tags from S3/S35 unless noted as mine)
 1. **Baseline (about 85–90% of the runtime):** warm, clear, mid-pace. Open every segment with
    `[warm, clear, measured narration]`. This descriptive tag is mine, built on the official pattern
    `[Quiet, measured narration]`. Or use no tag at all and let context carry it.
-2. **Peaks:** 4–6 in 12 minutes, about one every 2–3 minutes. Scope each to 1–2 sentences, then reset to baseline.
+2. **Peaks:** one or two turns per scene of 30–60 s (emotion.md; a turn only every two minutes measured flat and
+   the user asked for more feeling without exaggeration). Scope each to 1–2 sentences, then reset to baseline.
 
 | Peak | Purpose | Candidate tags | Then |
 |---|---|---|---|

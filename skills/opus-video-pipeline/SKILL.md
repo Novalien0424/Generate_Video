@@ -145,7 +145,7 @@ lyric choreography). Approve a new MV story once.
 
 Then run the independent review ([references/review.md](references/review.md)): automated gates,
 a stills-only review pack, and one fresh reviewer sub-agent per round. Pass = all axes ≥ 8 with no
-P0. Final ≤ 3 rounds; log each round in `work/PROGRESS.md`. For explainers, also re-read FACTS.md
+P0. Final ≤ 3 rounds; log each round in the project's `PROGRESS.md`. For explainers, also re-read FACTS.md
 against what is on screen.
 
 Deliver: path, duration, resolution, fps, loudness, review scores, and any WARN or residual issue
@@ -196,7 +196,7 @@ every intermediate file, artifact and video goes.
 | File | Read when |
 |---|---|
 | references/delegation.md | before the storyboard and before any build: who does what, the animation map, the implementer brief, what a run costs, several builders at once; §7 before revising a delivered film; §8 before a second-language version |
-| references/opus55-playbook.md | a new kind of film, or a toolchain audit: the community practice these rules came from |
+| references/community-practice.md | a new kind of film, or a toolchain audit: the community practice these rules came from |
 | references/style-menu.md | Stage 1: type + style menu, route to ours or a pinned toolkit, each toolkit's overrides |
 | references/cost-policy.md | Stage 0, or whenever a tool offers a paid/hosted option |
 | references/design-spec.md | Stage 2: TREATMENT.md template, look tests, motion/colour/CJK type/lyric rules, render spec |

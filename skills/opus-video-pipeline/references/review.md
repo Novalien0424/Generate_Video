@@ -97,5 +97,5 @@ Review spends subscription usage: a reviewer reads stills, never full video.
 
 - Per round: one reviewer, no parallel re-animator swarm.
 - Re-render only the changed scenes, then rebuild the pack.
-- Log each round in `work/PROGRESS.md`: round, scores, P0/P1 count, scenes changed, and the
+- Log each round in the project's `PROGRESS.md`: round, scores, P0/P1 count, scenes changed, and the
   `/usage` reading when available.

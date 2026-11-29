@@ -322,4 +322,39 @@ Measured on one unit (Traditional Chinese to US English, 14 scenes, six parts, 8
   the sheet comments and the freeze list as one round.
 - The swap table sees only first-language text: list by hand what is already in the target
   script or is a number (prices and units in a phone screen, a term whose two sign lines become
-  the same word), and the flap boards whose tile count the new word does not fit.
+  the same word), and the flap boards whose tile count the new word does not fit. It also swaps
+  what must not change: a component key that happens to be a word (a card column named like a
+  sign) and a literal that times a lookup on the first-language narration; give keys their own
+  entries and split a literal that is both shown and looked up. Example-specific art can sit in
+  any part, not only where the script names it: search every part's drawings.
+- Two units side by side on that route (9 scenes and three parts each, 6.1 and 6.4 min): about
+  0.33 of the hand port per unit. A third of it was the independent review and its fixes, so send
+  the reviewer's P2 list in the same round as its P1s. A one-item fix goes to a fresh builder with
+  a narrow brief (under 100k context) rather than back to a 250k builder. Every later round that
+  moves a framing can freeze a span or push something under a reserved corner: read a sheet of the
+  changed framings and freeze-scan the delivery render after each round.
+- Four units and 16 parts in one session held the same rate (about a third of a hand port per film
+  minute). What the scale showed:
+  - One porting agent per unit (cues, string table, glossary, anchors, generated builds, one fit
+    list per part) takes that work off the lead, but resume it for a second phase and it rereads
+    everything (about 500k context; over half its cost came after its first hand-back). Start a
+    fresh agent for the second phase and hand it the first phase's files.
+  - Check how many renders the engine runs at once before planning. HyperFrames locks to one per
+    user account, so 70 renders ran in single file and set the wall-clock. Queue a render only
+    for a part that is final, and drop the as-generated draft when the build notes already list
+    the stretched holds.
+  - A `//` comment added in the middle of a multi-statement line swallows the statements after it.
+    Six animations vanished that way, from the port and from builders' notes, with every check
+    green. Brief comments onto their own line and scan each part for code after `//` before its
+    first render.
+  - A freeze fix must change the whole frame. Small props do not clear `freezedetect`; ask the
+    builder for the mean difference of two consecutive snapshots (about 0.8 of 255 is the line).
+  - Put in the fit brief what the lead's sheet reads keep finding: text cut at a frame edge while
+    a camera settles, a character standing on a wrapped card row, a sign whose plate is tall and
+    empty before its gloss types, glosses complete for under 1.5 s, highlights that drop a word or
+    swallow punctuation.
+  - Cap the film reviewer's tool calls. Three reviews ran about 230 turns each and cost three
+    times the fourth, which found as much.
+  - Do not edit a helper script that queued jobs are running; the shell reads it as it goes.
+  - Delete drafts, joins and mixes as each step ends (the user asked for it mid-run): let the
+    render and delivery helpers do it.

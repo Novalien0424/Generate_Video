@@ -5,8 +5,9 @@ description: Run compute on the user's other Mac minis (a Mac mini M4 and a seco
 
 # mac-fleet: separate computing on the user's Mac minis
 
-Tool: `~/.claude/skills/mac-fleet/scripts/fleet.py` (stdlib Python, uses the system `ssh` and
-`rsync`). Run `python3 ~/.claude/skills/mac-fleet/scripts/fleet.py --help` for every command
+Tool: `skills/mac-fleet/scripts/fleet.py` in this repository, not an installed copy under
+`~/.claude/skills` (stdlib Python, uses the system `ssh` and `rsync`). Run
+`python3 skills/mac-fleet/scripts/fleet.py --help` for every command
 (hosts, check, sh, push, pull, job start/status/tail/wait/stop, usage, upscale, clean, retire-h3).
 
 ## The fleet (tailnet tailf9113c.ts.net)

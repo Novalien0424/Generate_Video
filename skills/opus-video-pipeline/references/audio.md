@@ -9,7 +9,7 @@ needs the user's OK of the demo and is called explicitly.
 | English narration | Kokoro (installed, via HyperFrames `tts`) or `say` | ElevenLabs `eleven_v4` (~$0.08 / 1k chars ≈ $0.07/min) |
 | Song with vocals | ACE-Step 1.5 sketch (references/songwriting.md §3) | Suno v6 on the user's plan (exported by hand) |
 | Instrumental bed | Tone.js rendered offline (`Tone.Offline` in headless Chrome); Stable Audio 3 Small (Mac support unverified). MusicGen (CC-BY-NC) is not installed | Suno v6 instrumental or ElevenLabs Music |
-| SFX | Local libraries / Stable Audio 3 Small | ElevenLabs SFX v2 |
+| SFX | Local libraries / Stable Audio 3 Small | ElevenLabs SFX v3 (`eleven_text_to_sound_v3`, `el.py sfx` default) |
 
 Prices and model ids change: confirm them on the provider's pricing/docs page before quoting a batch.
 

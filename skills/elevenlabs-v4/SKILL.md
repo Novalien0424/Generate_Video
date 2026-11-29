@@ -6,20 +6,24 @@ description: Use when generating narration, voiceover or speech with the ElevenL
 # ElevenLabs v4
 
 A stdlib-only CLI wraps the API: `python3 SKILL_DIR/scripts/el.py [--env-file PATH] <command> --help`
-(`SKILL_DIR` = this skill's folder, e.g. `~/.claude/skills/elevenlabs-v4`; the global `--env-file`
-goes **before** the subcommand).
+(`SKILL_DIR` = this skill's folder in the repository, `skills/elevenlabs-v4`, not an installed copy
+under `~/.claude/skills`; the global `--env-file` goes **before** the subcommand).
 Free: `check` (key present, quota, v4 available) · `voices` (Voice Library search) · `add-voice` ·
-`previews` · `plan` (validate + cost) · `captions` · `history` (recover by request id).
+`previews` · `plan` (validate + cost) · `captions` · `history` (find a generation) · `resolve` (close an
+uncertain request in the ledger).
 Paid: `tts` · `sfx` · `music` · `forced-align`, each needing `--max-usd` and `--authorized-by`.
-For `sfx`, pass `--model eleven_text_to_sound_v3`: el.py's default, v2, is removed on 2027-03-01.
+`sfx` defaults to `eleven_text_to_sound_v3` (v2 is removed on 2027-03-01); not yet exercised with a paid call.
 
 ## Spend rule (non-negotiable)
 
 An API key, a free allowance or a skill request is never permission to spend. Run a paid command only
 after the user explicitly authorizes ElevenLabs for this job; quote the batch first (`plan` prints
 characters and USD) unless the user already authorized the work, and record their own words in
-`--authorized-by`. No automatic retries: an interrupted request stays "submitted" in the ledger until
-`history --request-id` recovers it. Never print the key; it is read from `$ELEVENLABS_API_KEY`, an
+`--authorized-by`. No automatic retries: an interrupted request stays "submitted" in the ledger and blocks
+that segment. Look for it with `history --voice-id V` (match the text and time; `--request-id` when the
+error gave one; `--download ID.recovered.mp3` keeps what was generated), then close it with
+`resolve --out-dir takes --id ID --billed | --not-billed --note "<what history showed>"` and take the
+segment again with `tts --only ID`. Never print the key; it is read from `$ELEVENLABS_API_KEY`, an
 owner-only `.env`, or the Keychain item `ELEVENLABS_API_KEY`.
 
 Music: Starter–Pro terms are individual use only; Scale covers entities under 10 employees, Business
@@ -115,7 +119,7 @@ arrays, so always map to clean text (coverage is reported; refuse < 0.97). Place
 master timeline by its first character, never stretch audio, and let scenes grow to fit. `captions
 --timeline T.json --out-json C.json [--out-srt C.srt]` builds cues from segment JSONs and their start
 times (`[{"id": …, "json": path, "start": seconds}]`); `--max-chars` defaults to 18, a CJK line, so
-raise it for English. For CJK prefer word-aware splits (jieba) at clause punctuation, ≤ 20
+raise it for English. For CJK prefer word-aware splits (jieba) at clause punctuation, at most 18
 characters per line.
 
 ## Costs and environment

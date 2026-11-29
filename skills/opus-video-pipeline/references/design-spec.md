@@ -45,7 +45,7 @@ close type, chorus = full-frame scale, bridge = stripped to one colour>
 
 ## Motion language
 Easing family, entry style, the ONE primary transition, the signature move (used ~3 times),
-transition vocabulary (6–8 types, each ≤ 2 uses), camera rules.
+transition vocabulary (3–5 kinds per film, each caused by something on screen), camera rules.
 
 ## Texture
 Grain (seeded per frame), vignette, halation/glow — amounts.

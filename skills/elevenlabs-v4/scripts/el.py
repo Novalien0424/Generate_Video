@@ -414,7 +414,7 @@ def cmd_tts(args) -> None:
                 continue
             if entry and entry.get("status") == "submitted":
                 raise SystemExit(f"{seg['id']} has an uncertain request {entry.get('request_id')}; "
-                                 "recover it with `history` before any retry")
+                                 "look for it with `history`, then close it with `resolve` before any retry")
             spent = Decimal(ledger["spent_estimate_usd"])
             cost = Decimal(seg["estimated_usd"])
             if run_spent + cost > cap:
@@ -492,6 +492,23 @@ def cmd_history(args) -> None:
         detail, _ = call(key, "GET", f"/v1/history/{items[0]['history_item_id']}")
         Path(args.download).with_suffix(".history.json").write_bytes(detail)
     say(rows)
+
+
+def cmd_resolve(args) -> None:
+    """Close an entry that a broken request left "submitted", once `history` has shown whether it was generated."""
+    out = Path(args.out_dir)
+    with (out / ".lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        ledger_path = out / "ledger.json"
+        ledger = json.loads(ledger_path.read_text())
+        entry = ledger["entries"].get(args.id)
+        if not entry or entry.get("status") != "submitted":
+            raise SystemExit(f"{args.id} has no uncertain request (status: {(entry or {}).get('status')})")
+        if args.not_billed:  # history has no such item: give the estimate back
+            ledger["spent_estimate_usd"] = str(Decimal(ledger["spent_estimate_usd"]) - Decimal(entry["estimated_usd"]))
+        entry.update({"status": "lost", "billed": args.billed, "resolved": int(time.time()), "note": args.note})
+        dump(ledger_path, ledger)
+    say({"id": args.id, "status": "lost", "billed": args.billed, "spent_estimate_usd": ledger["spent_estimate_usd"]})
 
 
 # ---------------------------------------------------------------- paid: SFX, music, alignment
@@ -592,10 +609,17 @@ def main() -> None:
     h.add_argument("--request-id"); h.add_argument("--voice-id"); h.add_argument("--limit", type=int, default=20)
     h.add_argument("--download", help="write the audio of the single match here")
 
+    r = sub.add_parser("resolve", help="free: close an uncertain request in the ledger so `tts` may take it again")
+    r.add_argument("--out-dir", required=True); r.add_argument("--id", required=True, help="segment id")
+    billed = r.add_mutually_exclusive_group(required=True)
+    billed.add_argument("--billed", action="store_true", help="history shows the generation: keep its estimate")
+    billed.add_argument("--not-billed", action="store_true", help="history has no such item: subtract its estimate")
+    r.add_argument("--note", required=True, help="what `history` showed")
+
     s = sub.add_parser("sfx", help="PAID: sound effect (saved immediately; not in history)")
     s.add_argument("--prompt", required=True); s.add_argument("--out", required=True)
     s.add_argument("--duration", type=float); s.add_argument("--influence", type=float, default=0.3)
-    s.add_argument("--loop", action="store_true"); s.add_argument("--model", default="eleven_text_to_sound_v2")
+    s.add_argument("--loop", action="store_true"); s.add_argument("--model", default="eleven_text_to_sound_v3")
     s.add_argument("--format", default="mp3_44100_128")
 
     m = sub.add_parser("music", help="PAID: instrumental music (check licensing first)")
@@ -614,7 +638,8 @@ def main() -> None:
 
     args = p.parse_args()
     {"check": cmd_check, "voices": cmd_voices, "add-voice": cmd_add_voice, "previews": cmd_previews,
-     "plan": cmd_plan, "tts": cmd_tts, "captions": cmd_captions, "history": cmd_history, "sfx": cmd_sfx,
+     "plan": cmd_plan, "tts": cmd_tts, "captions": cmd_captions, "history": cmd_history, "resolve": cmd_resolve,
+     "sfx": cmd_sfx,
      "music": cmd_music, "forced-align": cmd_forced_align}[args.cmd](args)
 
 
