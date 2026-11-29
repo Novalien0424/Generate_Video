@@ -47,8 +47,9 @@ writes the lyrics → a sung song → p5.brush animation) runs here as songwriti
 Whatever the route, our pipeline keeps the approval, the audio clock, compose, verify and review.
 
 **Not used unless you name the service:** generated AI footage or avatar presenters (visuals are
-code-rendered). Suno has no public API: Claude writes the lyrics and style prompt, you generate and
-export. Sound effects: supply files or a local model (HyperFrames' SFX library is HeyGen-hosted).
+code-rendered). Suno: Claude writes the lyrics and style prompt; through Suno's MCP server (the `suno`
+skill, after you sign in once with `/mcp`) it can also generate takes and fetch the audio when you ask,
+otherwise you generate and export. Sound effects: supply files or a local model (HyperFrames' SFX library is HeyGen-hosted).
 
 ## Example requests
 
@@ -91,7 +92,7 @@ Each video lives in `videos/<slug>/` with `input/`, `work/`, `renders/`.
   (`speak-human-tw` for 繁中, `humanizer` for English; zh-TW fixes listed for you to pick) **✓ you approve** →
   demo voice → (final paid voice: **✓ you OK the demo**, blind A/B, quoted batch) → design treatment
   + look tests (stills shown) → storyboard → build → compose → verify + independent review rounds.
-- **MV:** (original song: lyrics **✓ you approve** → you generate takes in Suno → **✓ you pick the
+- **MV:** (original song: lyrics **✓ you approve** → takes in Suno (you, or Claude through the `suno` skill) → **✓ you pick the
   take**) → audio prep → lyric timing (`<-- check` lines) → design + look tests → storyboard → build
   → compose → verify + review.
 

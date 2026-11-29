@@ -75,9 +75,11 @@ Files (all in `$P/song/`):
 - **Fix order.** Lyric text → Remaster → section edit / Replace Section on the smallest region →
   full regenerate. After 3 failed repairs of the same spot, change strategy.
 - **Export once, at the end.** WAV + stems from the chosen take: that counts as one of the plan's
-  monthly downloads (Pro: 20, Premier: 60). Then hand off per [suno-handoff.md](suno-handoff.md).
+  monthly downloads (Pro: 20, Premier: 60, Platinum: 120). Then hand off per [suno-handoff.md](suno-handoff.md).
 
-Suno has no public API (the partner programme is invite-only). The user generates and exports by hand.
+Generating and exporting: the `suno` skill (Suno's official MCP server) when the user asked for the
+song to be generated; otherwise they generate on suno.com and name the take. Tempo in the style
+prompt is a request (124 BPM asked came back near 90): measure each take.
 
 ## 3. Demo audio before Suno (optional, local)
 

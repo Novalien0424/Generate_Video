@@ -1,6 +1,8 @@
 """Offline tests: text layers, alignment mapping, captions, plan validation (no network)."""
-import json, subprocess, sys, tempfile
+import argparse, json, subprocess, sys, tempfile
 from pathlib import Path
+
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import el  # noqa: E402
@@ -56,6 +58,20 @@ def test_plan_rejects_style_on_v4_and_estimates():
                             capture_output=True, text=True, check=True)
         plan = json.loads(Path(d, "p.json").read_text())
         assert plan["total_chars"] == 1000 and plan["estimated_usd"] == "0.0800"
+
+
+def test_plan_request_limit_per_model():
+    with tempfile.TemporaryDirectory() as d:
+        def plan(model, n):
+            Path(d, "b.json").write_text(json.dumps({"voice_id": "v", "model_id": model,
+                                                     "segments": [{"id": "S1", "text": "好" * n}]}))
+            el.cmd_plan(argparse.Namespace(batch=f"{d}/b.json", out=f"{d}/p.json", rate=None, rate_date=None))
+            return json.loads(Path(d, "p.json").read_text())["total_chars"]
+        assert plan("eleven_v4", 100_000) == 100_000  # 10,000 until 2026-11-23
+        assert plan("eleven_v4_turbo", 100_000) == 100_000
+        for model, n in [("eleven_v4", 100_001), ("eleven_v3", 5_001)]:
+            with pytest.raises(SystemExit, match="request limit"):
+                plan(model, n)
 
 
 def test_tts_payload_prefers_ids():

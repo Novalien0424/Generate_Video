@@ -5,16 +5,34 @@ No paid endpoint was called and no API key was read. I made only two unauthentic
 returned 200 with data, and `GET /v1/shared-voices` with filters returned 401 ("You must be logged in to use filters").
 Changelog re-checked 2026-11-13 (no paid call): no change to `eleven_v4` tags or `/with-timestamps`; the credit
 minimum (§5.1) and SFX v3 (§7) are noted where they apply.
+Fact-checked 2026-11-29 against the docs, API reference, changelog and pricing pages (no paid call); changes cite S54–S64.
 
 How this repository's tools use the API is in `SKILL.md` (`scripts/el.py`, `scripts/voice_qa.py`); this file is the
 service contract and the research behind it.
 
 Conventions:
 - `[Sn]` points to the source list at the end. Doc pages carry no page date, so the date given is the retrieval date
-  (2026-10-23). Blog posts, the changelog and the terms pages show their own dates.
+  (2026-10-23, or 2026-11-29 where marked). Blog posts, the changelog and the terms pages show their own dates.
 - **UNVERIFIED** marks a claim the official sources do not state. Many of these are my inferences or rely on secondary
   sources. Test them before relying on them.
 - **CONFLICT** marks a point where two official sources disagree.
+
+## Contents
+
+| § | Title | Read when |
+|---|---|---|
+| 0 | Quick reference | you need an endpoint, a price or an output format fast |
+| 1 | Eleven v4 TTS | choosing the model, request limits, voice settings, tags, pronunciation |
+| 2 | Timing and alignment | timing captions from TTS, Forced Alignment, Speech to Text |
+| 3 | Continuity across requests | splitting a long narration, stitching, replacing a segment |
+| 4 | Output formats and tiers | picking an output format for the plan |
+| 5 | Pricing, credits, quota | estimating cost, reading quota, key limits and spend caps |
+| 6 | Voice discovery | finding, previewing or adding a voice |
+| 7 | Sound Effects | generating SFX |
+| 8 | Music | generating music, stems, licence terms |
+| 9 | Rate limits, errors, retries, retention | 429s and errors, retries, retention, keys, MCP |
+| 10 | Syncing a code-rendered video to TTS | building captions and visual cues from timings |
+| 11 | Directing emotion with v4 | writing tags and punctuation, stability, an emotion map |
 
 ---
 
@@ -27,19 +45,21 @@ Conventions:
 | TTS + char timing | `POST /v1/text-to-speech/{voice_id}/with-timestamps` | body: `text`, `model_id`, `language_code`, `voice_settings`, `seed`, `previous_text`, `next_text`, `previous_request_ids`, `next_request_ids`, `pronunciation_dictionary_locators` (≤3), `apply_text_normalization`, `audio_effects`, `use_pvc_as_ivc`; query: `output_format`, `enable_logging` | per character (v4 API $0.08/1k) | S4, S10 |
 | TTS stream + timing | `POST /v1/text-to-speech/{voice_id}/stream/with-timestamps` | same body; returns a stream of JSON chunks | same | S5 |
 | TTS (audio only) | `POST /v1/text-to-speech/{voice_id}` | same body; returns the audio file | same | S6 |
-| Forced alignment | `POST /v1/forced-alignment` (multipart) | `file`, `text` | Speech to Text rate ($0.22/h on Scribe v2 API) | S8, S9, S10 |
+| Forced alignment | `POST /v1/forced-alignment` (multipart) | `file`, `text` | Speech to Text rate, so $0.20/h by inference (UNVERIFIED, §2.4); `el.py` estimates $0.22/h | S8, S9, S10, S57 |
 | Subscription/quota | `GET /v1/user/subscription` | none | no charge documented (UNVERIFIED that it is free) | S14 |
 | History list | `GET /v1/history` | `page_size` (≤1000), `start_after_history_item_id`, `voice_id`, `model_id` (needs `source`), `date_after_unix`, `date_before_unix`, `sort_direction`, `search`, `source` (`TTS`/`STS`/`Flows`) | no charge documented | S15 |
 | History item | `GET /v1/history/{history_item_id}` | returns `request_id`, `text`, `settings`, `alignments`, `character_count_change_from/to`… | no charge documented | S15 |
 | History audio | `GET /v1/history/{history_item_id}/audio` | none | no charge documented | S15 |
 | History bulk download | `POST /v1/history/download` | `history_item_ids[]`, `output_format` (`wav` or default) | no charge documented | S15 |
 | My voices | `GET /v2/voices` | `search`, `voice_type`, `category`, `language[]`, `accent`, `gender`, `age`, `use_cases[]`, `page_size` (≤100), `next_page_token`, `voice_ids[]` | free read (no charge documented) | S16 |
-| Voice Library search | `GET /v1/shared-voices` | `language`, `accent`, `locale`, `gender`, `age`, `use_cases[]`, `descriptives[]`, `category`, `search`, `featured`, `min_notice_period_days`, `include_custom_rates`, `include_live_moderated`, `sort`, `page`, `page_size` (≤100); **filters require an API key** | free read | S17, live 401 |
+| Voice Library search | `GET /v1/shared-voices` | `language`, `accent`, `locale`, `gender`, `age`, `use_cases[]`, `descriptives[]`, `category`, `search`, `featured`, `min_notice_period_days`, `include_custom_rates`, `include_live_moderated`, `sort`, `page`, `page_size` (≤100); **filters require an API key** | free read; rate-limited (§6) | S17, S58, live 401 |
 | Accent vocabulary | `GET /v1/voices/accents` | `language`, `model_id` | free; worked unauthenticated on 2026-10-23 | S19, S33 |
 | Add a library voice | `POST /v1/voices/add/{public_user_id}/{voice_id}` | body `new_name` (req), `bookmarked` | no credit charge documented; does **not** use a custom voice slot | S18, S12 |
 | Sound effect | `POST /v1/sound-generation` | `text`, `duration_seconds` (0.5–30), `prompt_influence` (0–1, default 0.3), `loop`, `model_id`; query `output_format`, `enable_logging` | API $0.12/min (S10); UI: 200 credits per generation with automatic duration, 40 credits/s with a set duration (S10 tooltip, S21) | S20, S21 |
-| Music | `POST /v1/music` | `prompt` XOR `composition_plan`, `music_length_ms` (3,000–600,000), `model_id` (`music_v1` default, `music_v2`, `music_v2_5`), `force_instrumental`, `seed` (plan only), `finetune_id`, `store_for_inpainting`, `sign_with_c2pa`; query `output_format` (`auto` default) | API $0.15/min; paid plans only | S22, S10, S23 |
+| Music | `POST /v1/music` | `prompt` XOR `composition_plan`, `music_length_ms` (3,000–600,000), `model_id` (`music_v1` default but deprecated, `music_v2`, `music_v2_5` recommended), `force_instrumental`, `seed` (plan only), `finetune_id`, `store_for_inpainting`, `sign_with_c2pa`; query `output_format` (`auto` default) | API $0.15/min; paid plans only | S22, S10, S23, S1 |
 | Music plan | `POST /v1/music/plan` | `prompt`, `music_length_ms`, `source_composition_plan`, `model_id` | **free (no credits)**; tier rate limits apply | S24 |
+| Stem separation | `POST /v1/music/stem-separation` (multipart) | `file`, `stem_variation_id` (`two_stems_v1` or `six_stems_v1`, the default); returns a ZIP; high latency | price not published (UNVERIFIED) | S61 |
+| Voice Isolator | `POST /v1/audio-isolation` (and `/stream`) | an audio file up to 500 MB and 1 h; not for vocals in music (§8) | $0.12/min | S62, S10 |
 | Usage stats | `POST /v1/workspace/analytics/query/usage-by-product-over-time` (legacy `GET /v1/usage/character-stats` is deprecated) | time window, metric | read | S52 |
 
 All calls authenticate with the `xi-api-key` header [S28]. Regional hosts: `api.us.elevenlabs.io`, `api.eu.residency.elevenlabs.io`,
@@ -53,7 +73,7 @@ All calls authenticate with the `xi-api-key` header [S28]. Regional hosts: `api.
 | Eleven v4 Turbo (`eleven_v4_turbo`) | **$0.04 / 1k chars** | real-time variant |
 | v3 / Multilingual v2 | $0.08 / 1k | |
 | v3 Conversational / Flash / Turbo | $0.04 / 1k | |
-| Scribe v2 STT (also the Forced Alignment rate) | $0.22 / hour | S8 says FA uses the STT rate |
+| Speech to Text, every Scribe model (since 2026-11-17) | $0.20 / hour batch, $0.22 / hour realtime | Forced Alignment is "same rate as STT" [S8] but not listed, so its $0.20/h is UNVERIFIED [S57] |
 | Sound Effects | $0.12 / minute | the same page's FAQ says SFX is "billed per generation" (ambiguous) |
 | Music | $0.15 / minute | finetune $1.50 |
 | Plans/month | Free $0, Starter $6, Creator $22, Pro $99, Scale $299, Business $990 | S11 |
@@ -77,8 +97,8 @@ All calls authenticate with the `xi-api-key` header [S28]. Regional hosts: `api.
 ### 1.1 Model IDs, limits, languages
 - `eleven_v4`: "our highest-quality model, ideal for content creation, audiobooks…" [S2, S41].
   `eleven_v4_turbo`: low-latency variant, median inference ~100 ms [S1, S2]. Both launched 2026-09-28 [S30, S34].
-- **10,000 characters per request for `eleven_v4`** (~10 min of English audio) [S1, S39]. The docs list no limit for
-  v4 Turbo [S1].
+- **100,000 characters per request for `eleven_v4` and `eleven_v4_turbo`** since 2026-11-23 (was 10,000) [S58]; the
+  Turbo figure is only in the changelog. Segments of 150–600 characters stay the working practice (§3).
 - Text to Dialogue is a separate endpoint. Keep the total at or below **2,000 chars** "for reliable generation" [S49].
 - Other current IDs [S1]: `eleven_v3` (5k limit), `eleven_v3_conversational`, `eleven_multilingual_v2` (10k),
   `eleven_flash_v2_5` (40k), `eleven_flash_v2` (30k). `eleven_turbo_v2_5` and `eleven_turbo_v2` are deprecated.
@@ -136,14 +156,15 @@ All calls authenticate with the `xi-api-key` header [S28]. Regional hosts: `api.
 ### 1.5 Other request fields
 - `seed`: integer 0–4,294,967,295. "Best effort… Determinism is not guaranteed" [S4].
 - `apply_text_normalization`: `auto` (default), `on` or `off`. It spells out numbers, dates and similar [S4, S51].
-  - `apply_language_text_normalization` works only for Japanese [S4].
+  - `apply_language_text_normalization` works only for Japanese [S4] and is deprecated since 2026-11-17 [S57].
   - Normalization adds latency [S51].
   - For a Mandarin script, the most reliable approach is to **write numbers, units and symbols out the way they should
     be spoken** [S51].
 - `audio_effects` (added 2026-10-12): filter preset, distance, reverb environment, background noise bed and pan.
   Effects are free. Reverb and pan produce stereo and are rejected (400) for `pcm_*`/`ulaw_*`/`alaw_*` [S4, S31].
   Leave this null for clean narration that will be mixed locally.
-- `use_pvc_as_ivc`: not deprecated (changelog 2026-09-28). Nullable with no default (2026-10-19) [S30, S32].
+- `use_pvc_as_ivc`: nullable with no default (2026-10-19) [S32]. Deprecated on Text to Dialogue since 2026-10-26 [S54];
+  the TTS reference does not mark it deprecated [S4].
 - Pronunciation:
   - **Inline IPA** for v4: wrap the IPA in slashes inside double quotes, e.g. `"/ˌbaɪoʊˈkemɪstri/"` [S3, S37].
   - **Pronunciation dictionaries** support both **alias and phoneme rules on v4** and v4 Turbo. Pass up to
@@ -211,10 +232,22 @@ Response 200 (JSON):
 - Languages: the page lists the 29 "multilingual v2" languages, which include Chinese [S8].
   - How CJK "words" are segmented (per character or per lexical word) is **UNVERIFIED**.
   - Test with one short clip before relying on `words[]` for Chinese. `characters[]` is the safer level.
-- Price: "same rate as the Speech to Text API" [S8], which is $0.22/hour of audio on the API for Scribe v2 [S10].
-  A 12-minute master is about $0.044 by my arithmetic. Subscription credits for STT are 330 credits/min in the UI [S11].
+- Price: "same rate as the Speech to Text API" [S8]. STT batch is $0.20/hour since 2026-11-17 [S57], but the pricing
+  page does not list Forced Alignment, so $0.20/h is UNVERIFIED. `el.py` estimates $0.22/h, a deliberate over-estimate.
+  A 12-minute master is about $0.04 by my arithmetic. Subscription credits for STT are 330 credits/min in the UI [S11].
 - Use it to re-time a **clean display transcript** against the **final mixed or edited master** after trims, crossfades
-  or pickups. A local WhisperX alignment gives the same result at no cost.
+  or pickups. For speech, a local WhisperX alignment gives the same result at no cost.
+- Songs: the docs page says nothing about singing. A blog post says Forced Alignment runs on the "Cue" model and covers
+  lyric timing: on 22 songs (EN/FR/ES/DE) 92.7% of words were within 0.3 s, but the mean start error was 0.82 s; Mandarin
+  singing is untested, and it does not say whether vocals were isolated [S60]. A candidate cross-check for sung lyrics,
+  not ground truth.
+
+### 2.5 Speech to Text (Scribe) [S56, S57, S59]
+- `scribe_v3` and `scribe_v3_live` (2026-11-09) claim 27% fewer word errors than v2. They add
+  `timestamps_granularity=character`, `secondary_language_codes` and `numbers_format`, and take files up to 5 GB.
+- Spanish is in the ≤5% WER tier, Mandarin in the 5–10% tier. Nothing is stated about singing.
+- **CONFLICT** on max duration: 15 h [S59] vs 10 h in the official skills repo [S63].
+- Every Scribe model costs $0.20/h batch and $0.22/h realtime since 2026-11-17 [S57, S10]. `el.py` has no `stt` command.
 
 ---
 
@@ -245,7 +278,7 @@ Response 200 (JSON):
    - "Eleven v4 works best when used for paragraphs or passages of text" [S36].
    - Generating one sentence per request isolates the model from context.
    - A 12-minute zh-TW script is roughly 3,000–3,600 Han characters (my estimate, see §5.3), which is well under one
-     10k request.
+     request (100k on v4).
    - Splitting is still useful for retakes and timing. A practical unit is one scene or beat of about 150–600 chars,
      not 45 single sentences.
 2. Generate **sequentially** in one session, all within 2 h:
@@ -355,11 +388,15 @@ API keys support [S48]:
 - **scope restriction** (limit the endpoints a key can reach)
 - a **credit quota** per key
 - IP allowlisting
-- expiry from 15 min to 30 days, for user keys only
+- expiry from 15 min to 30 days on user keys, and 15 min to 90 days on service-account keys (2026-10-26) [S54]
+
+A per-member monthly credit limit is set with `PUT /v1/workspace/members/{user_id}/usage-limit`; personal limits count
+API-key usage since 2026-11-09 [S56].
 
 A dedicated key scoped to TTS, user and history reads, with a credit quota equal to the approved batch, gives a real
 **provider-side ceiling**. The local helper's guard is client-side only. PAYG also has an optional monthly spend cap
-[S13].
+[S13]. History downloads need the `speech_history_read` scope (2026-11-02) [S55], so a scoped key used with
+`el.py history --download` must include it.
 
 ---
 
@@ -380,6 +417,7 @@ A dedicated key scoped to TTS, user and history reads, with a credit quota equal
     "educational" is UNVERIFIED, so filter client-side.
   - Filtering requires authentication: an unauthenticated call returned 401 `"You must be logged in to use filters."`
     (live, 2026-10-23).
+  - Rate limit since 2026-11-23: 600 tokens/min, each request costing `1 + page*page_size//50` tokens [S58].
   - Fields to check per candidate:
     - `verified_languages[]`: `language`, `accent`, `locale`, `model_id` and a **per-language `preview_url`**
     - `rate`/`fiat_rate`: a non-null value means a credit multiplier
@@ -405,8 +443,8 @@ A dedicated key scoped to TTS, user and history reads, with a credit quota equal
 - `POST /v1/sound-generation`. `model_id` is `eleven_text_to_sound_v2` (the API's default) or `eleven_text_to_sound_v3`
   (both listed on the API reference, checked 2026-11-28).
   - The docs have no description of v3 (UNVERIFIED differences).
-  - Changelog check 2026-11-13: v2 is removed on 2027-03-01, so `el.py sfx` defaults to v3 (not exercised with a
-    paid call).
+  - v3 reached every workspace on 2026-11-02 [S55], but the API default is still v2, which is removed on 2027-03-01
+    (changelog check 2026-11-13); `el.py sfx` defaults to v3 (not exercised with a paid call).
 - `duration_seconds`: **0.5–30** [S20]. **CONFLICT:** the capability page says 0.1–30 [S21]. Null means the model
   picks the duration.
 - `prompt_influence` 0–1, default 0.3. Higher follows the prompt more literally and varies less.
@@ -428,11 +466,19 @@ A dedicated key scoped to TTS, user and history reads, with a credit quota equal
     `/detailed/stream`.
   - `POST /v1/music/plan` creates a plan for free [S24].
   - Also available: video-to-music, stem separation, upload and finetunes [S29, S32].
+  - Stem separation: `POST /v1/music/stem-separation`, multipart `file` and `stem_variation_id` (`two_stems_v1`, or
+    `six_stems_v1` by default); returns a ZIP; the docs warn of high latency; price not published (UNVERIFIED) [S61].
+  - For sung vocals use stems, not the Voice Isolator: it is "Not specifically optimized for isolating vocals from
+    music" [S62].
+  - `POST /v1/music/upload` with `with_timestamps` returns word timestamps for an uploaded song at the price of
+    generating one, after a copyright check (half the cost is still charged if flagged). The official skills repo says
+    Enterprise-only [S63]; the API page does not. Not usable for this work.
 - Params:
   - `prompt` **or** `composition_plan`, never both.
   - `music_length_ms` 3,000–600,000, prompt only.
   - `force_instrumental`, prompt only.
-  - `model_id`: `music_v1` (API default during the transition), `music_v2`, `music_v2_5` (newest).
+  - `model_id`: `music_v1` (still the API default; deprecated, removed 2027-01-31), `music_v2`, `music_v2_5`
+    (recommended; `el.py music` defaults to it) [S23, S1].
   - `seed`, plan only.
   - `output_format` default `auto`, which gives `mp3_44100_128` for v1 and `mp3_48000_192` for v2. Also
     `mp3_48000_240/320`, pcm and opus.
@@ -459,6 +505,9 @@ A dedicated key scoped to TTS, user and history reads, with a credit quota equal
   - Media rights on every non-Enterprise plan cover all online and offline commercial use **except film, TV, radio and
     Studio Games**.
   - Lossless or 192 kbps downloads require Pro+. Music concurrency is 2 on Starter–Pro and 5 on Scale/Business.
+  - Exhibit A also caps generation minutes per month: Free 11, Starter 17, Creator 62, Pro 304.
+  - Section 4.8(d) grants sync to audiovisual content; section 4.4 makes the user responsible for any AI-content
+    disclosure a platform requires.
   - Prompts must not name artists, songwriters, songs, albums, publishers or labels.
   - **A corporate training video made for an employer may fail the "individual use only" eligibility on Pro and
     below.** Flag this to the user. This is a legal judgment, UNVERIFIED.
@@ -480,6 +529,8 @@ A dedicated key scoped to TTS, user and history reads, with a credit quota equal
   - Over the limit, requests queue at about +50 ms of latency; Enterprise is best-effort [S1].
   - Headers `current-concurrent-requests`/`maximum-concurrent-requests` [S1].
   - Free+PAYG gets Starter-level concurrency (3) [S13].
+  - Since 2026-11-09, SFX concurrency is 4 (Free, Starter), 6 (Creator, Pro) and 8 (Scale, Business), with HTTP 429
+    above it; Music is 2 on Starter–Pro [S56, S1].
 - Error envelope: `{"detail": {type, code, message, status (legacy), request_id, param}}` [S26].
 
   | HTTP | Type | Codes |
@@ -508,8 +559,16 @@ A dedicated key scoped to TTS, user and history reads, with a credit quota equal
 - Keys [S48]:
   - Keys leaked to public GitHub are auto-disabled.
   - Use expiring, scoped keys with a credit quota.
-  - The local MCP server is deprecated in favour of the hosted `https://api.elevenlabs.io/v1/mcp` (2026-08-22) [S53].
-  - The CLI can write `SKILL.md` files offline with `elevenlabs generate-skills` [S9 cookbook].
+- MCP and skills [S53, S63, S64]:
+  - The local MCP server repo (`github.com/elevenlabs/elevenlabs-mcp`) is archived. Add the hosted server to Claude Code
+    with `claude mcp add --transport http elevenlabs https://api.elevenlabs.io/v1/mcp`, then `/mcp` for OAuth.
+  - Official skills: `npx skills add elevenlabs/skills` (12 skills, MIT, updated 2026-11-26).
+  - The hosted MCP has no spend cap (per-tool approval in the client is the only control, and every retry is charged),
+    returns signed links that expire in about 2 h instead of saving files, and documents no stitching ids, character
+    alignment, forced alignment, stems or isolation. So `el.py` stays the paid path, and the MCP is only for browsing
+    or designing voices.
+  - `elevenlabs generate-skills` (a CLI that writes `SKILL.md` files offline) [S9 cookbook] could not be verified on
+    2026-11-29: UNVERIFIED.
 
 ## 10. Syncing a code-rendered video to TTS (practical; my engineering advice unless cited)
 1. **Keep three text layers per segment:**
@@ -677,8 +736,8 @@ Official guidance:
 
 ---
 
-## Sources (all retrieved 2026-10-23 unless a page date is given)
-- S1 Models: https://elevenlabs.io/docs/overview/models
+## Sources (all retrieved 2026-10-23 unless a page date or another retrieval date is given)
+- S1 Models (re-checked 2026-11-29): https://elevenlabs.io/docs/overview/models
 - S2 Eleven v4: https://elevenlabs.io/docs/overview/capabilities/text-to-speech/eleven-v4
 - S3 TTS best practices / Prompting Eleven v4: https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices
 - S4 Create speech with timing: https://elevenlabs.io/docs/api-reference/text-to-speech/convert-with-timestamps
@@ -687,7 +746,7 @@ Official guidance:
 - S7 Stitching multiple requests: https://elevenlabs.io/docs/eleven-api/guides/how-to/text-to-speech/request-stitching
 - S8 Forced Alignment overview: https://elevenlabs.io/docs/overview/capabilities/forced-alignment
 - S9 Create Forced Alignment: https://elevenlabs.io/docs/api-reference/forced-alignment/create (cookbook: https://elevenlabs.io/docs/eleven-api/guides/cookbooks/forced-alignment)
-- S10 API pricing: https://elevenlabs.io/pricing/api
+- S10 API pricing (re-checked 2026-11-29): https://elevenlabs.io/pricing/api
 - S11 Plans pricing: https://elevenlabs.io/pricing
 - S12 Billing: https://elevenlabs.io/docs/overview/administration/billing
 - S13 Pay As You Go: https://elevenlabs.io/docs/overview/administration/pay-as-you-go
@@ -700,9 +759,9 @@ Official guidance:
 - S20 Create sound effect: https://elevenlabs.io/docs/api-reference/text-to-sound-effects/convert
 - S21 Sound effects overview: https://elevenlabs.io/docs/overview/capabilities/sound-effects
 - S22 Compose music: https://elevenlabs.io/docs/api-reference/music/compose
-- S23 Eleven Music overview: https://elevenlabs.io/docs/overview/capabilities/music (and composition plans: https://elevenlabs.io/docs/eleven-api/guides/how-to/music/composition-plans)
+- S23 Eleven Music overview (re-checked 2026-11-29): https://elevenlabs.io/docs/overview/capabilities/music (and composition plans: https://elevenlabs.io/docs/eleven-api/guides/how-to/music/composition-plans)
 - S24 Create composition plan: https://elevenlabs.io/docs/api-reference/music/create-composition-plan
-- S25 Music Terms (last updated 09 Oct 2026): https://elevenlabs.io/music-terms
+- S25 Music Terms (last updated 09 Oct 2026; re-read 2026-11-29): https://elevenlabs.io/music-terms
 - S26 Errors: https://elevenlabs.io/docs/eleven-api/resources/errors
 - S27 Help center 429: https://elevenlabs.io/docs/help-center/technical/api-error-code-429
 - S28 Help center 400/401: https://elevenlabs.io/docs/help-center/technical/api-error-code-400-or-401
@@ -731,3 +790,14 @@ Official guidance:
 - S51 Numbers/normalization: https://elevenlabs.io/docs/help-center/product/core-capabilities/text-to-speech/why-are-numbers-dates-symbols-and-acronyms-not-properly-pronounced-or-spoken-in-the-correct-language
 - S52 Usage: https://elevenlabs.io/docs/api-reference/analytics/workspace/usage, https://elevenlabs.io/docs/api-reference/legacy/usage/get
 - S53 Changelog 2026-08-22 (hosted MCP): https://elevenlabs.io/docs/changelog/2026/8/22
+- S54 Changelog 2026-10-26 (retrieved 2026-11-29, as are S55–S64): https://elevenlabs.io/docs/changelog/2026/10/26
+- S55 Changelog 2026-11-02: https://elevenlabs.io/docs/changelog/2026/11/2
+- S56 Changelog 2026-11-09: https://elevenlabs.io/docs/changelog/2026/11/9
+- S57 Changelog 2026-11-17: https://elevenlabs.io/docs/changelog/2026/11/17
+- S58 Changelog 2026-11-23: https://elevenlabs.io/docs/changelog/2026/11/23
+- S59 Speech to Text overview: https://elevenlabs.io/docs/overview/capabilities/speech-to-text
+- S60 Blog, Cue aligner (2026-10-28, updated 2026-11-05): https://elevenlabs.io/blog/cue-aligner
+- S61 Separate stems: https://elevenlabs.io/docs/api-reference/music/separate-stems
+- S62 Voice Isolator: https://elevenlabs.io/docs/overview/capabilities/voice-isolator
+- S63 Official skills repository (updated 2026-11-26): https://github.com/elevenlabs/skills
+- S64 MCP server and agent tooling: https://elevenlabs.io/mcp, https://elevenlabs.io/docs/eleven-api/resources/mcp-server, https://elevenlabs.io/docs/eleven-api/resources/agent-tooling

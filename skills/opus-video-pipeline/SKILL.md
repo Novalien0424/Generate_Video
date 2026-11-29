@@ -122,7 +122,8 @@ it (review.md §1) and read its snapshot sheets meanwhile.
 
 **M0 Song** (only when there is no finished song). Follow [references/songwriting.md](references/songwriting.md):
 concept → lyrics → fresh-critic rounds → user approves the lyrics (this is the story approval) →
-Suno v6 style prompt and `sung_lyrics.txt` → the user generates takes → rank them with
+Suno v6 style prompt and `sung_lyrics.txt` → takes (the `suno` skill when the user asked for
+generation, else the user on suno.com) → rank them with
 `align_lyrics.py` → the user picks (song gate) → export WAV + stems once.
 **M1 Audio.** `prep_audio.py --input $P/input/song.wav --stems $P/input/stems --work $P/work`
 (handoff details: references/suno-handoff.md).

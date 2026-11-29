@@ -1,8 +1,9 @@
 # Suno → pipeline handoff
 
-Suno has no public self-serve API (2026-10: partner programme invite-only), so the song enters the
-pipeline as files the user exports. Writing the song first: songwriting.md (M0).
-Ask for these and put them in `<project>/input/`:
+Suno's official MCP server (2026-10-28) reaches the user's library from Claude Code: the `suno` skill
+finds the take and downloads its audio, stems and lyrics. Without it (not signed in), the user
+exports the same files by hand on suno.com. Writing the song first: songwriting.md (M0).
+These go in `<project>/input/`:
 
 | File | Required | How to get it in Suno | Why |
 |---|---|---|---|
@@ -15,7 +16,7 @@ Rules
 - Stems must come from the **same take** as `song.wav` (prep_audio.py warns on length mismatch).
 - If the Suno style prompt states a BPM, pass it as `--bpm-hint` to analyze_music.py.
 - Never edit `lyrics.txt` to match what the ASR heard; fix timing, not words.
-- Commercial use: songs made on a paid plan while subscribed carry commercial rights; free-tier songs do not. Downloads are capped per month (Pro 20, Premier 60; since 2026-09-03), so export once from the chosen take. Record the plan in `BRIEF.md`.
+- Commercial use: songs made on a paid plan while subscribed carry commercial rights; free-tier songs do not. Downloads are capped per month (Pro 20, Premier 60, Platinum 120; since 2026-09-03; one per song whatever the format, stems included), so export from the chosen take only. Record the plan in `BRIEF.md`.
 
 Naming that prep_audio.py recognises in `stems/`: any file whose name contains `vocal`
 (lead preferred over `backing`/`harmony`), and `drum`/`percussion`/`beat`. Other stems are ignored.

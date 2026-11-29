@@ -11,7 +11,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[3]
 SCRIPTS = ROOT / "skills/opus-video-pipeline/scripts"
-CLAUDE_SKILLS = ("mac-fleet", "render-to-real", "opus-video-pipeline", "video-doctor", "elevenlabs-v4")
+CLAUDE_SKILLS = ("mac-fleet", "render-to-real", "opus-video-pipeline", "video-doctor", "elevenlabs-v4", "suno")
 BLOCKED = (
     "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL",
     "CLAUDE_CODE_USE_BEDROCK", "CLAUDE_CODE_USE_VERTEX", "CLAUDE_CODE_USE_FOUNDRY",

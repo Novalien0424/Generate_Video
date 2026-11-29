@@ -4,8 +4,9 @@
 Stdlib only, so it runs from any project. Paid commands (tts, sfx, music, forced-align) need an
 explicit --max-usd ceiling and --authorized-by text quoting the user's instruction; the key alone
 is never permission. Free commands: check, voices, add-voice, previews, plan, captions, history.
-The API key is read from $ELEVENLABS_API_KEY, an owner-only .env (--env-file, or the nearest one
-above the working directory) or the macOS Keychain item ELEVENLABS_API_KEY. It is never printed.
+The API key is read from $ELEVENLABS_API_KEY, an owner-only .env (--env-file, else the nearest one
+above the working directory, else the one above this script) or the macOS Keychain item
+ELEVENLABS_API_KEY. It is never printed.
 Run `el.py <command> --help` for arguments.
 """
 
@@ -31,10 +32,14 @@ from pathlib import Path
 
 API = "https://api.elevenlabs.io"
 KEY_NAME = "ELEVENLABS_API_KEY"
-# USD per 1,000 billed characters, API pay-as-you-go, checked 2026-10-23 (elevenlabs.io/pricing/api).
+# USD per 1,000 billed characters, API pay-as-you-go, checked 2026-11-29 (elevenlabs.io/pricing/api).
 RATES = {"eleven_v4": "0.08", "eleven_v4_turbo": "0.04", "eleven_v3": "0.08",
          "eleven_multilingual_v2": "0.08", "eleven_flash_v2_5": "0.04"}
-RATE_DATE = "2026-10-23"
+RATE_DATE = "2026-11-29"
+# Characters per request (references/api.md §1.1): v4 and v4 Turbo 100,000 since 2026-11-23 (was 10,000).
+# A ceiling, not a target: segments of 150-600 characters stay the working practice (api.md §3).
+MAX_CHARS = {"eleven_v4": 100_000, "eleven_v4_turbo": 100_000, "eleven_v3": 5_000,
+             "eleven_multilingual_v2": 10_000, "eleven_flash_v2_5": 40_000}
 V4_SETTINGS = {"stability", "similarity_boost", "clone_strength"}
 TAG = re.compile(r"\[[^\[\]]{1,80}\]")
 SPLIT_HARD = "。！？；!?;"
@@ -84,11 +89,14 @@ def load_key(env_file: str | None) -> str:
     value = os.environ.get(KEY_NAME, "")
     if value and not placeholder(value):
         return value
-    path = Path(env_file).expanduser() if env_file else find_env(Path.cwd())
-    if path and path.is_file():
-        value = read_env_file(path) or ""
-        if value:
-            return value
+    # without --env-file: the nearest .env above the working directory, then the one above this script
+    # (the repository that keeps the skill), so the CLI also works when called from another project
+    paths = [Path(env_file).expanduser()] if env_file else [find_env(Path.cwd()), find_env(Path(__file__).resolve().parent)]
+    for path in dict.fromkeys(paths):
+        if path and path.is_file():
+            value = read_env_file(path) or ""
+            if value:
+                return value
     if sys.platform == "darwin":
         found = subprocess.run(["security", "find-generic-password", "-s", KEY_NAME, "-w"],
                                capture_output=True, text=True, check=False)
@@ -309,8 +317,9 @@ def cmd_plan(args) -> None:
     segs, total = [], 0
     for seg in batch["segments"]:
         text = seg["text"].strip()
-        if not text or len(text) > 10000:
-            raise SystemExit(f"segment {seg['id']}: empty or over the 10,000-character request limit")
+        if not text or len(text) > MAX_CHARS[model]:
+            raise SystemExit(f"segment {seg['id']}: empty or over the {MAX_CHARS[model]:,}-character "
+                             f"request limit of {model}")
         n = billed_chars(text)
         total += n
         segs.append({"id": seg["id"], "text": text, "clean_text": clean_text(text), "chars": n,
@@ -550,6 +559,8 @@ def cmd_music(args) -> None:
 
 
 def cmd_forced_align(args) -> None:
+    # $0.22/h is a deliberate over-estimate: STT batch is $0.20/h since 2026-11-17 (realtime $0.22/h), and the
+    # pricing page does not list forced alignment, documented only as "same rate as STT" (references/api.md §2.4)
     guard_paid(args, Decimal("0.22") * Decimal(args.minutes or 60) / 60)
     key = load_key(args.env_file)
     boundary = "----el" + hashlib.md5(str(time.time()).encode()).hexdigest()

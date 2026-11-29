@@ -1,13 +1,15 @@
 ---
 name: elevenlabs-v4
-description: Use when generating narration, voiceover or speech with the ElevenLabs API (Eleven v4, eleven_v4, ElevenLabs TTS), choosing or auditioning ElevenLabs voices (e.g. Taiwan Mandarin narrators), directing emotion with audio tags, syncing captions or video to TTS character timestamps, checking ElevenLabs quota or spend, recovering a lost generation from history, or considering ElevenLabs sound effects or music.
+description: Use when generating narration, voiceover or speech with the ElevenLabs API (Eleven v4, eleven_v4, ElevenLabs TTS), choosing or auditioning ElevenLabs voices (e.g. Taiwan Mandarin narrators), directing emotion with audio tags, syncing captions or video to TTS character timestamps, checking ElevenLabs quota or spend, recovering a lost generation from history, or considering ElevenLabs sound effects, music, forced alignment, stems or its MCP server.
 ---
 
 # ElevenLabs v4
 
-A stdlib-only CLI wraps the API: `python3 SKILL_DIR/scripts/el.py [--env-file PATH] <command> --help`
-(`SKILL_DIR` = this skill's folder in the repository, `skills/elevenlabs-v4`, not an installed copy
-under `~/.claude/skills`; the global `--env-file` goes **before** the subcommand).
+A stdlib-only CLI wraps the API: `python3 SKILL_DIR/scripts/el.py [--env-file PATH] <command> --help`.
+`SKILL_DIR` is the repository copy, `~/Projects/Generate_Video/skills/elevenlabs-v4`, from any
+project: run from there, the CLI finds the key in that repository's `.env` when the working
+directory has none (an installed copy under `~/.claude/skills` cannot, and may be older). The global
+`--env-file` goes **before** the subcommand.
 Free: `check` (key present, quota, v4 available) · `voices` (Voice Library search) · `add-voice` ·
 `previews` · `plan` (validate + cost) · `captions` · `history` (find a generation) · `resolve` (close an
 uncertain request in the ledger).
@@ -54,7 +56,8 @@ under 50; film/TV excluded. For a company video, compose music in code or get th
    (last 3, < 2 h old) so prosody carries across segments; `--only ID --retake` redoes one segment
    with neighbours on both sides and keeps the replaced take as `ID.take<N>.*`. `--max-usd` caps one run.
 5. **QA every take by measurement:** `.venv-mv/bin/python SKILL_DIR/scripts/voice_qa.py takes/*.mp3
-   --hint "<the English terms>"` (free, local; `--lang en` for English takes; `--help` for the rest).
+   --hint "<the English terms>"` (free, local; Generate_Video's `.venv-mv`; `--lang en` for English
+   takes; `--help` for the rest).
    It needs faster-whisper `large-v3` cached locally and never downloads it; without it,
    `--skip-asr` runs the audio-only checks. It transcribes each take twice (plain and with the hint),
    diffs against `clean_text`, flags a tag read aloud, a stray sound after the last word, and takes
@@ -122,9 +125,26 @@ times (`[{"id": …, "json": path, "start": seconds}]`); `--max-chars` defaults 
 raise it for English. For CJK prefer word-aware splits (jieba) at clause punctuation, at most 18
 characters per line.
 
+## Songs and music videos
+
+- **Lyric timing comes from the local analysis** of the song (the MV studio measured a 168 ms 95th
+  percentile on word starts). `forced-align` on a sung recording is a second opinion at most:
+  ElevenLabs' own test on 22 songs reports a mean start error of 0.82 s, with Mandarin untested
+  ([references/api.md](references/api.md) §2).
+- **Vocal stems:** Suno's own stems or the local separation. The Voice Isolator is not built for
+  music, and the stem-separation endpoint publishes no price.
+- Sound effects and spoken lines for a film follow the same quote, cap and ledger as narration.
+
+## The hosted MCP server
+
+ElevenLabs hosts one (`https://api.elevenlabs.io/v1/mcp`). It has no spend cap, returns links that
+expire instead of saving files, and exposes neither request stitching nor character timing, so paid
+generation stays with `el.py`. It is not registered in Claude Code here; add it only if the user wants
+to browse or design voices through it (api.md §9).
+
 ## Costs and environment
 
-- `eleven_v4` is US$0.08 per 1,000 characters on the API (checked 2026-10-23). Billed characters
+- `eleven_v4` is US$0.08 per 1,000 characters on the API (checked 2026-11-29). Billed characters
   (`character-cost` header) were ~22 % of `len(text)` for Traditional Chinese on a pay-as-you-go
   key (2026-10-23); trust the header, not the estimate (`plan` deliberately over-estimates). Plans,
   credits and the other products' prices: [references/api.md](references/api.md) §0.2 and §5.
