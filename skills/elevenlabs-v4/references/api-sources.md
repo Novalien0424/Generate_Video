@@ -1,0 +1,69 @@
+# ElevenLabs API: sources
+
+Holds the source list that `[Sn]` tags in §0–§11 (`api-*.md`) point to; conventions are in `api.md`.
+
+## Sources (all retrieved 2026-10-23 unless a page date or another retrieval date is given)
+- S1 Models (re-checked 2026-11-29): https://elevenlabs.io/docs/overview/models
+- S2 Eleven v4: https://elevenlabs.io/docs/overview/capabilities/text-to-speech/eleven-v4
+- S3 TTS best practices / Prompting Eleven v4: https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices
+- S4 Create speech with timing: https://elevenlabs.io/docs/api-reference/text-to-speech/convert-with-timestamps
+- S5 Stream speech with timing: https://elevenlabs.io/docs/api-reference/text-to-speech/stream-with-timestamps
+- S6 Create speech: https://elevenlabs.io/docs/api-reference/text-to-speech/convert
+- S7 Stitching multiple requests: https://elevenlabs.io/docs/eleven-api/guides/how-to/text-to-speech/request-stitching
+- S8 Forced Alignment overview: https://elevenlabs.io/docs/overview/capabilities/forced-alignment
+- S9 Create Forced Alignment: https://elevenlabs.io/docs/api-reference/forced-alignment/create (cookbook: https://elevenlabs.io/docs/eleven-api/guides/cookbooks/forced-alignment)
+- S10 API pricing (re-checked 2026-11-29): https://elevenlabs.io/pricing/api
+- S11 Plans pricing: https://elevenlabs.io/pricing
+- S12 Billing: https://elevenlabs.io/docs/overview/administration/billing
+- S13 Pay As You Go: https://elevenlabs.io/docs/overview/administration/pay-as-you-go
+- S14 Get user subscription: https://elevenlabs.io/docs/api-reference/user/subscription/get
+- S15 History: https://elevenlabs.io/docs/api-reference/history/list, …/history/get, …/history/get-audio, …/history/download
+- S16 List voices (v2): https://elevenlabs.io/docs/api-reference/voices/search
+- S17 List shared voices: https://elevenlabs.io/docs/api-reference/voices/voice-library/get-shared
+- S18 Add shared voice: https://elevenlabs.io/docs/api-reference/voices/voice-library/share
+- S19 Get voice accents: https://elevenlabs.io/docs/api-reference/voices/accents/get, plus live `GET https://api.elevenlabs.io/v1/voices/accents?language=zh` (2026-10-23)
+- S20 Create sound effect: https://elevenlabs.io/docs/api-reference/text-to-sound-effects/convert
+- S21 Sound effects overview: https://elevenlabs.io/docs/overview/capabilities/sound-effects
+- S22 Compose music: https://elevenlabs.io/docs/api-reference/music/compose
+- S23 Eleven Music overview (re-checked 2026-11-29): https://elevenlabs.io/docs/overview/capabilities/music (and composition plans: https://elevenlabs.io/docs/eleven-api/guides/how-to/music/composition-plans)
+- S24 Create composition plan: https://elevenlabs.io/docs/api-reference/music/create-composition-plan
+- S25 Music Terms (last updated 09 Oct 2026; re-read 2026-11-29): https://elevenlabs.io/music-terms
+- S26 Errors: https://elevenlabs.io/docs/eleven-api/resources/errors
+- S27 Help center 429: https://elevenlabs.io/docs/help-center/technical/api-error-code-429
+- S28 Help center 400/401: https://elevenlabs.io/docs/help-center/technical/api-error-code-400-or-401
+- S29 Zero Retention Mode: https://elevenlabs.io/docs/eleven-api/resources/zero-retention-mode
+- S30 Changelog 2026-09-28 (v4 launch, stitching fields on dialogue): https://elevenlabs.io/docs/changelog/2026/9/28
+- S31 Changelog 2026-10-12 (audio_effects): https://elevenlabs.io/docs/changelog/2026/10/12
+- S32 Changelog 2026-10-19 (SFX WAV formats, enable_logging; use_pvc_as_ivc nullable): https://elevenlabs.io/docs/changelog/2026/10/19
+- S33 Changelog 2026-07-27 (voices/accents endpoint): https://elevenlabs.io/docs/changelog/2026/7/27
+- S34 Blog "Introducing Eleven v4" (published 2026-09-28, updated 2026-10-19): https://elevenlabs.io/blog/eleven-v4
+- S35 Blog "The Eleven v4 Audio Tags list" (published 2026-09-30, updated 2026-10-15): https://elevenlabs.io/blog/elevenlabs-audio-tags-list
+- S36 Blog "Emotional Text to Speech… with Eleven v4" (published 2026-09-28, updated 2026-09-29): https://elevenlabs.io/blog/emotional-text-to-speech-with-eleven-v4
+- S37 Blog "Pronunciation dictionary guide… Eleven v4" (published 2026-10-01, updated 2026-10-15): https://elevenlabs.io/blog/pronunciation-dictionary-guide
+- S38 How is character length calculated: https://elevenlabs.io/docs/help-center/account/general/how-is-character-length-calculated
+- S39 Max characters: https://elevenlabs.io/docs/help-center/product/core-capabilities/text-to-speech/whats-the-maximum-amount-of-characters-and-text-i-can-generate
+- S40 Audio tags with v3 and v4: https://elevenlabs.io/docs/help-center/product/core-capabilities/text-to-speech/how-do-audio-tags-work-with-eleven-v3-and-v4
+- S41 What is Eleven v4: https://elevenlabs.io/docs/help-center/product/core-capabilities/text-to-speech/what-is-eleven-v4
+- S42 How can I add pauses: https://elevenlabs.io/docs/help-center/product/core-capabilities/text-to-speech/how-can-i-add-pauses
+- S43 Select language and accent: https://elevenlabs.io/docs/help-center/product/core-capabilities/text-to-speech/how-do-i-select-the-language-and-accent
+- S44 Can I change the pace: https://elevenlabs.io/docs/help-center/product/core-capabilities/text-to-speech/can-i-change-the-pace-of-the-voice
+- S45 TTS playground (voice settings): https://elevenlabs.io/docs/eleven-creative/playground/text-to-speech
+- S46 Preview without losing quota: https://elevenlabs.io/docs/help-center/product/core-capabilities/text-to-speech/is-there-a-way-to-preview-audio-without-losing-quota-before-downloading
+- S47 Voice Library help: https://elevenlabs.io/docs/help-center/product/voices/voice-library/what-are-custom-rates-and-credit-multipliers, …/why-cant-i-use-some-voices-from-the-voice-library, …/what-is-a-notice-period, https://elevenlabs.io/docs/help-center/account/general/have-characters-changed
+- S48 API keys: https://elevenlabs.io/docs/overview/administration/workspaces/api-keys
+- S49 Text to Dialogue convert: https://elevenlabs.io/docs/api-reference/text-to-dialogue/convert
+- S50 How to produce emotions: https://elevenlabs.io/docs/help-center/product/core-capabilities/text-to-speech/how-to-produce-emotions
+- S51 Numbers/normalization: https://elevenlabs.io/docs/help-center/product/core-capabilities/text-to-speech/why-are-numbers-dates-symbols-and-acronyms-not-properly-pronounced-or-spoken-in-the-correct-language
+- S52 Usage: https://elevenlabs.io/docs/api-reference/analytics/workspace/usage, https://elevenlabs.io/docs/api-reference/legacy/usage/get
+- S53 Changelog 2026-08-22 (hosted MCP): https://elevenlabs.io/docs/changelog/2026/8/22
+- S54 Changelog 2026-10-26 (retrieved 2026-11-29, as are S55–S64): https://elevenlabs.io/docs/changelog/2026/10/26
+- S55 Changelog 2026-11-02: https://elevenlabs.io/docs/changelog/2026/11/2
+- S56 Changelog 2026-11-09: https://elevenlabs.io/docs/changelog/2026/11/9
+- S57 Changelog 2026-11-17: https://elevenlabs.io/docs/changelog/2026/11/17
+- S58 Changelog 2026-11-23: https://elevenlabs.io/docs/changelog/2026/11/23
+- S59 Speech to Text overview: https://elevenlabs.io/docs/overview/capabilities/speech-to-text
+- S60 Blog, Cue aligner (2026-10-28, updated 2026-11-05): https://elevenlabs.io/blog/cue-aligner
+- S61 Separate stems: https://elevenlabs.io/docs/api-reference/music/separate-stems
+- S62 Voice Isolator: https://elevenlabs.io/docs/overview/capabilities/voice-isolator
+- S63 Official skills repository (updated 2026-11-26): https://github.com/elevenlabs/skills
+- S64 MCP server and agent tooling: https://elevenlabs.io/mcp, https://elevenlabs.io/docs/eleven-api/resources/mcp-server, https://elevenlabs.io/docs/eleven-api/resources/agent-tooling

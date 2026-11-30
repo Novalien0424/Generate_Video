@@ -63,5 +63,5 @@ A key in the environment is never permission by itself; a demo never uses a paid
 - Review rounds use sub-agents: cap them (references/review.md) and keep fan-out proportional to
   scenes. Big runs are big: a 5-minute agent-swarm MV used ~1.4B tokens (mostly cache reads).
 - Sub-agent cost is turns times context. `scripts/usage_report.py` measures it after a run, and
-  delegation.md §5 holds the rules it led to: no agent waits on a long job, small parts, short
+  delegation-costs.md §5 holds the rules it led to: no agent waits on a long job, small parts, short
   read lists, late fix rounds to a fresh builder.

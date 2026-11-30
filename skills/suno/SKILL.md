@@ -36,19 +36,6 @@ ask first when they did not. Sign-in alone is not a request to spend. Read `acco
 after and record both balances with the take ids in the project's log. Max Mode and making a song
 public happen only when the user names them.
 
-## When the tools are not there
-
-`claude mcp get suno` shows the state.
-
-- **Needs authentication:** `mcp__suno__authenticate` returns a sign-in link. The approval is the
-  user's. On the Mac that runs the session, `open '<link>'` puts the page in its browser and the
-  redirect to `localhost` lands by itself once they approve (worked 2026-11-30). From another device
-  the redirect page fails to load: they paste its address back for
-  `mcp__suno__complete_authentication`. `/mcp` → `suno` does the same from the terminal.
-- **Not listed:** `claude mcp add --transport http --scope user suno https://api.suno.com/mcp`.
-- **Until it works:** the user exports by hand on suno.com (Download → WAV, the stems, the lyrics
-  box copied as is). Say that this is the fallback; do not invent a result.
-
 ## Fetch a finished song for a video
 
 1. Find it by link, id or title. A generation makes two takes with the same title and different
@@ -79,30 +66,12 @@ looked right. Beats carry `bar_position` (1 is the downbeat), with one bar misco
 Use both as a second opinion beside the local analysis, and resolve disagreements by the local
 vocal-stem alignment and the user's ear; lyric highlighting still must not run ahead of the voice.
 
-## Generate a song (only when the user asks for one)
+## More
 
-Writing the lyrics and the style prompt: the `opus-video-pipeline` skill's
-`references/songwriting.md`. `audio-create` in custom mode takes `lyrics`, `style`, `title`,
-`negative_style`, `model`, `duration` with `duration_strict`, `vocal_gender`, `controls` (style
-influence, weirdness, variety) and an `idempotency_key` for a safe retry; `description` alone is
-simple mode and cannot be mixed with `style`. Models on this plan: `v6` (reliable, the default),
-`v6-wild` (exploration), `v6-mini` (fast). Tell the user which model is being sent.
-
-Measured on this account (five generations, 2026-11-28/29):
-
-- **Tempo is a request, not a setting.** A style prompt asking for 124 BPM came back at 88–90 BPM
-  four times. Read every take's tempo (`audio-analysis`) and plan cuts on the measured beats.
-- **Strict duration holds:** 60 s asked gave 60.0 and 60.8 s; 15 s gave 14.8 s.
-- **Endings:** name the ending in the lyrics (`[Complete final chord and short decay]`) and put
-  `fadeout, long outro, incomplete ending` in the negative style; still check the tail of each take.
-- **A song in several parts:** repeat the key, tempo and signature sounds in every part's style
-  prompt, then match tempo locally with pitch preserved (Rubber Band) and crossfade ~160 ms on a
-  phrase boundary.
-- Each generation spends credits whether or not a take is usable, so change one thing at a time.
-
-Claude cannot hear. Rank takes by measurement (`audio-analysis`, local ASR against the lyrics, the
-tail) and by `audio-listen`, which is another model's description; say which, and the user picks by
-ear.
+| File | Read when |
+|---|---|
+| `references/generate.md` | the user asks for a new song, a cover, an extension or an edit: parameters, models, what was measured on this account, ranking takes |
+| `references/sign-in.md` | the `mcp__suno__*` tools are missing or ask for sign-in |
 
 ## Rights
 

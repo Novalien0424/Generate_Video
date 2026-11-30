@@ -1,7 +1,7 @@
 # Directing emotion on Eleven v4
 
 Official guidance (ElevenLabs prompting docs and v4 launch notes, retrieved 2026-10-23; sources in
-api.md §11): tags are natural-language directions in square brackets placed **before** the words they
+api-emotion.md §11): tags are natural-language directions in square brackets placed **before** the words they
 affect; one tag per clause; a tag's emotion **carries forward** until another tag; several directions
 can share one bracket (`[warm, conversational]`). v4 also infers emotion from the text itself, so a
 well-written untagged passage is a valid baseline. Punctuation shapes delivery: `?` lifts, `！` adds

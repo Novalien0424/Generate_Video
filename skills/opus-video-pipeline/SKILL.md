@@ -79,7 +79,7 @@ language, texture, a "Don't" list). Then build three ~20 s look tests of the hoo
 baseline, review them (references/review.md, 1 round), pick one and record it in BRIEF.md. Show the
 user stills as progress, not as a gate, unless they asked to choose. For an MV with an original
 song, the design stage runs after M0. On a toolkit route, seed TREATMENT.md from that toolkit's
-style file (style-menu.md §4) and build the look tests with its renderer.
+style file (style-menu.md §4, then its section of toolkit-routes.md) and build the look tests with its renderer.
 
 ## Explainer mode
 
@@ -151,7 +151,7 @@ against what is on screen.
 
 Deliver: path, duration, resolution, fps, loudness, review scores, and any WARN or residual issue
 with its reason. After a run with sub-agents, `scripts/usage_report.py` shows where the tokens
-went (delegation.md §5); act on what it flags before the next film.
+went (delegation-costs.md §5); act on what it flags before the next film.
 
 **Tidy (last step of every job; user rule).** Only the final video stays;
 every intermediate file, artifact and video goes.
@@ -173,7 +173,7 @@ every intermediate file, artifact and video goes.
   audio is a sync reference. See the compose reference for stem timing and offset handling.
 - One caption/lyric layer on screen (engine typography **or** burned subtitles); soft subtitles are fine.
 - Fix a scene, not the video: re-voice with `--scene`, re-render that scene, re-concat. A
-  delivered film: delegation.md §7.
+  delivered film: delegation-after-delivery.md §7.
 - Sync problems: re-render or one global `--offset`; never stretch audio.
 - A 9:16 version is a second project at 1080×1920, never a crop or blur-pad of the 16:9 render.
 
@@ -196,9 +196,13 @@ every intermediate file, artifact and video goes.
 
 | File | Read when |
 |---|---|
-| references/delegation.md | before the storyboard and before any build: who does what, the animation map, the implementer brief, what a run costs, several builders at once; §7 before revising a delivered film; §8 before a second-language version |
+| references/delegation.md | before the storyboard and before any build: roles (who does what), order of work, the animation map, the implementer brief, accepting work (§1–§4) |
+| references/animation-map-example.md | when writing the first animation map of a film: one scene written out in full, keys and beat table |
+| references/delegation-costs.md | before spawning more than one builder, or when budgeting a run: what a run costs (§5), several builders at once (§6) |
+| references/delegation-after-delivery.md | before revising a delivered film (§7) or making a second-language version of a delivered unit (§8) |
 | references/community-practice.md | a new kind of film, or a toolchain audit: the community practice these rules came from |
-| references/style-menu.md | Stage 1: type + style menu, route to ours or a pinned toolkit, each toolkit's overrides |
+| references/style-menu.md | Stage 1: type + style menu, route to ours or a pinned toolkit |
+| references/toolkit-routes.md | after a toolkit route is chosen: that toolkit's section (its rules, what the contract overrides) |
 | references/cost-policy.md | Stage 0, or whenever a tool offers a paid/hosted option |
 | references/design-spec.md | Stage 2: TREATMENT.md template, look tests, motion/colour/CJK type/lyric rules, render spec |
 | references/review.md | look tests and final: gates, review pack, reviewer rubric, round caps |

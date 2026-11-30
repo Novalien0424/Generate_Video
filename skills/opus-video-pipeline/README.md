@@ -107,7 +107,7 @@ bash scripts/toolkits.sh deps take-one     # npm deps, install scripts disabled
 | huashu-art-motion | [alchaincyf/huashu-art-motion](https://github.com/alchaincyf/huashu-art-motion) |
 | pdoom-video (read only; its song, lyrics and fonts are not MIT) | [mexicat/pdoom-video](https://github.com/mexicat/pdoom-video) |
 
-How each toolkit's own rules are overridden here: [references/style-menu.md](references/style-menu.md).
+How each toolkit's own rules are overridden here: [references/toolkit-routes.md](references/toolkit-routes.md).
 
 ## Setup
 

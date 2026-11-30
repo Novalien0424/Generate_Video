@@ -36,8 +36,8 @@ KEY_NAME = "ELEVENLABS_API_KEY"
 RATES = {"eleven_v4": "0.08", "eleven_v4_turbo": "0.04", "eleven_v3": "0.08",
          "eleven_multilingual_v2": "0.08", "eleven_flash_v2_5": "0.04"}
 RATE_DATE = "2026-11-29"
-# Characters per request (references/api.md §1.1): v4 and v4 Turbo 100,000 since 2026-11-23 (was 10,000).
-# A ceiling, not a target: segments of 150-600 characters stay the working practice (api.md §3).
+# Characters per request (references/api-tts.md §1.1): v4 and v4 Turbo 100,000 since 2026-11-23 (was 10,000).
+# A ceiling, not a target: segments of 150-600 characters stay the working practice (api-tts.md §3).
 MAX_CHARS = {"eleven_v4": 100_000, "eleven_v4_turbo": 100_000, "eleven_v3": 5_000,
              "eleven_multilingual_v2": 10_000, "eleven_flash_v2_5": 40_000}
 V4_SETTINGS = {"stability", "similarity_boost", "clone_strength"}
@@ -560,7 +560,7 @@ def cmd_music(args) -> None:
 
 def cmd_forced_align(args) -> None:
     # $0.22/h is a deliberate over-estimate: STT batch is $0.20/h since 2026-11-17 (realtime $0.22/h), and the
-    # pricing page does not list forced alignment, documented only as "same rate as STT" (references/api.md §2.4)
+    # pricing page does not list forced alignment, documented only as "same rate as STT" (references/api-timing.md §2.4)
     guard_paid(args, Decimal("0.22") * Decimal(args.minutes or 60) / 60)
     key = load_key(args.env_file)
     boundary = "----el" + hashlib.md5(str(time.time()).encode()).hexdigest()

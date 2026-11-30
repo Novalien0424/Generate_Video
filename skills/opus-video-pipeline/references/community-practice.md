@@ -36,7 +36,7 @@ three weeks after Claude Opus 5.5's launch; sources at the end.
    surveys; second-person narration holds attention.
 10. **Effort is set per role**, in each agent's file (delegation.md). On a subscription this is
     usage, not money, but limits are real, and turns times context costs far more than effort
-    does (delegation.md §5).
+    does (delegation-costs.md §5).
 11. **Separate what the model made from what other tools made.** Viral demos often hide a TTS
     voice or a video model (e.g. one viral MV used fal/Seedance base clips). Here the visuals are
     code. Audio is local for demos and paid only for approved finals (cost-policy.md).

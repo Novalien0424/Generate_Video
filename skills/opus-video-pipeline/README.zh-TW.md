@@ -45,7 +45,7 @@
 
 ## 在 Claude Code 裡怎麼開始
 
-開新影片時，它會先問你想做哪一類影片、想要什麼風格（教學解說、MV、短動態片、角色動畫短片，再依類型列出風格選項），再決定用我們自己的引擎，還是交給之前調查過的工具包：Take One（21 種風格，適合風格鮮明的 MV）、cinetic（發表會短片、節拍對齊的動態設計）、claude-animation-base（P(doom) 那種紙感水彩角色動畫）、huashu-art-motion（莫內、梵谷、水墨、像素等 36 種畫風，加上 3b1b、Kurzgesagt 等解說語法）。這些工具包固定在指定版本，存放在本機（`scripts/toolkits.sh list` 可以查看），只負責畫面設計與算圖；核可流程、音訊時間軸、合成、檢查與審片仍由本流程負責。各工具包和本專案規則衝突的地方，以及我們怎麼處理，都寫在 `references/style-menu.md`。
+開新影片時，它會先問你想做哪一類影片、想要什麼風格（教學解說、MV、短動態片、角色動畫短片，再依類型列出風格選項），再決定用我們自己的引擎，還是交給之前調查過的工具包：Take One（21 種風格，適合風格鮮明的 MV）、cinetic（發表會短片、節拍對齊的動態設計）、claude-animation-base（P(doom) 那種紙感水彩角色動畫）、huashu-art-motion（莫內、梵谷、水墨、像素等 36 種畫風，加上 3b1b、Kurzgesagt 等解說語法）。這些工具包固定在指定版本，存放在本機（`scripts/toolkits.sh list` 可以查看），只負責畫面設計與算圖；核可流程、音訊時間軸、合成、檢查與審片仍由本流程負責。各工具包和本專案規則衝突的地方，以及我們怎麼處理，都寫在 `references/toolkit-routes.md`。
 
 > 用 opus-video-pipeline 做一支 2 分鐘的教學影片，主題是「為什麼天空是藍的」，
 > 對象是國中生，台灣華語旁白用 edge-tts，16:9，配一首我從 Suno 做的純音樂 input/bed.wav。

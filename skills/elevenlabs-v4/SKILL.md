@@ -130,7 +130,7 @@ characters per line.
 - **Lyric timing comes from the local analysis** of the song (the MV studio measured a 168 ms 95th
   percentile on word starts). `forced-align` on a sung recording is a second opinion at most:
   ElevenLabs' own test on 22 songs reports a mean start error of 0.82 s, with Mandarin untested
-  ([references/api.md](references/api.md) §2).
+  ([references/api-timing.md](references/api-timing.md) §2).
 - **Vocal stems:** Suno's own stems or the local separation. The Voice Isolator is not built for
   music, and the stem-separation endpoint publishes no price.
 - Sound effects and spoken lines for a film follow the same quote, cap and ledger as narration.
@@ -140,16 +140,28 @@ characters per line.
 ElevenLabs hosts one (`https://api.elevenlabs.io/v1/mcp`). It has no spend cap, returns links that
 expire instead of saving files, and exposes neither request stitching nor character timing, so paid
 generation stays with `el.py`. It is not registered in Claude Code here; add it only if the user wants
-to browse or design voices through it (api.md §9).
+to browse or design voices through it ([references/api-account.md](references/api-account.md) §9).
 
 ## Costs and environment
 
 - `eleven_v4` is US$0.08 per 1,000 characters on the API (checked 2026-11-29). Billed characters
   (`character-cost` header) were ~22 % of `len(text)` for Traditional Chinese on a pay-as-you-go
   key (2026-10-23); trust the header, not the estimate (`plan` deliberately over-estimates). Plans,
-  credits and the other products' prices: [references/api.md](references/api.md) §0.2 and §5.
+  credits and the other products' prices: [references/api-quick.md](references/api-quick.md) §0.2
+  and [references/api-account.md](references/api-account.md) §5.
 - In `.venv-mv`, `faster_whisper` cannot open a file path (PyAV mismatch): pass a 16 kHz mono
   float32 array, as `voice_qa.py` does.
 
-API details, prices, limits and sources: [references/api.md](references/api.md) (read §0 Quick
-reference, then only the numbered section you need).
+References (open only the one you need):
+
+| File | Read when |
+|---|---|
+| [references/emotion.md](references/emotion.md) | tagging a script: the emotion map, tags to leave out, measured results per voice |
+| [references/api.md](references/api.md) | finding which file holds a cited §; the conventions (UNVERIFIED, CONFLICT) |
+| [references/api-quick.md](references/api-quick.md) | §0: an endpoint, a price or an output format, fast |
+| [references/api-tts.md](references/api-tts.md) | §1, §3, §4: model, limits, voice settings, tags, pronunciation; stitching; output formats |
+| [references/api-timing.md](references/api-timing.md) | §2, §10: character timing, Forced Alignment, Speech to Text; captions and visual cues |
+| [references/api-account.md](references/api-account.md) | §5, §9: cost, quota, spend caps; rate limits, errors, retries, retention, keys, MCP |
+| [references/api-voices-sfx-music.md](references/api-voices-sfx-music.md) | §6–§8: finding or adding a voice; sound effects; music, stems, licence terms |
+| [references/api-emotion.md](references/api-emotion.md) | §11: official tag guidance, punctuation, stability tests, emotion map, with sources |
+| [references/api-sources.md](references/api-sources.md) | an `[Sn]` tag needs its URL or date |
