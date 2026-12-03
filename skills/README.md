@@ -12,6 +12,8 @@ Use `skills/sync.sh install` to put the reviewed repo versions on a new Mac.
 | `mac-fleet` | split work across the Mac minis over Tailscale (`scripts/fleet.py`: check, jobs, remote upscale, cleanup, `retire-h3`) |
 | `suno` | Suno through its official MCP server (`claude mcp get suno`): find a take, download audio, stems and lyrics, check credits, generate from a brief; what each action costs and what was measured |
 | `elevenlabs-v4` | ElevenLabs Eleven v4 narration: voice audition, per-scene emotion direction, request stitching, character timestamps for captions/timing, take QA by measurement (`voice_qa.py`), spend ledger; paid calls need `--max-usd` and `--authorized-by` |
+| `higgsfield` | Higgsfield through its MCP server: models and prices, MAGI-2 prompts, character sheets, Blender previs, anime look, pictures for a song, credit budget and log |
+| `blender-shots` | finished toon shots from Blender Python scripts (logo and product exact, no credits): toon kit, logo tracer, contact sheets, the director-and-builders method, Blender 5.x pitfalls |
 
 Third-party packs come from their own sources. Codex engine references are restored into the
 ignored `skills/vendor/` cache from reviewed commits and content hashes.
@@ -19,7 +21,7 @@ Secrets never live in skills: keys stay in the git-ignored `.env`.
 
 ## Claude Code
 
-Keep using `CLAUDE.md`, the six maintained skill folders above and the existing installed
+Keep using `CLAUDE.md`, the maintained skill folders above and the existing installed
 engine/polish skills. Claude's launcher, cost guard, model settings and hooks are unchanged.
 The Codex entrypoints, configuration, reference cache and smoke dependencies are separate;
 `sync.sh` never installs them into Claude. Shared root working agreements still apply.

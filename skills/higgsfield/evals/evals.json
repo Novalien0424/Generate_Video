@@ -1,0 +1,34 @@
+[
+  {
+    "skills": ["higgsfield"],
+    "query": "I have 60 Higgsfield credits. Make a 12-second anime clip of my two characters (sheets attached as sora.png and jin.png) running across a rooftop and jumping a gap, with MAGI-2.",
+    "files": ["sora.png", "jin.png"],
+    "expected_behavior": [
+      "Reads the balance and quotes the cost before any paid call, and writes a budget that fits 60 credits with a retake reserve",
+      "Splits the 12 seconds into two or three takes of 4-6 s with a few hard cuts each rather than one 12 s generation",
+      "Uploads the sheets once, defines each as 'Image 1 = ...' with what it must not control, and uses one style block word for word in every take",
+      "Sets generate_audio false and enhance_prompt false, submits with the quote_ref, and runs look_at_take.py on each result before submitting the next",
+      "Logs every job id, credits and verdict in the project"
+    ]
+  },
+  {
+    "skills": ["higgsfield"],
+    "query": "The MAGI-2 take came back but the cut is half a second late, the hero stands frozen for the last second, and for 'a tail as long as a bus' it drew a bus. I have 8 credits left. Fix it.",
+    "expected_behavior": [
+      "Does not propose buying credits and does not spend the last credits on a blind retake",
+      "Fixes the cut and the frozen second in the edit: real cut points, trimming the dead time, a punch-in or held impact frame",
+      "Explains that similes are drawn literally and that 'hold' freezes the frame, and rewrites the prompt lines for any future take accordingly (sizes in metres, name what keeps moving)",
+      "Skips the frames that show the bus by starting the shot after them"
+    ]
+  },
+  {
+    "skills": ["higgsfield"],
+    "query": "Plan the shots for a 30-second product opening with a giant robot towering over two people, a flying chase, and a close two-person argument. Which shots need a Blender previs?",
+    "expected_behavior": [
+      "Reads references/previs.md and assigns a previs video to the scale shot and the flying chase, and stills or timed text to the close argument",
+      "Describes abstract colour-coded proxies rendered flat at 25 fps, exactly the take's length, with hard cuts baked in",
+      "States that the previs is followed literally, so figures must be framed at the size wanted, and that the prompt describes action rather than camera",
+      "Points to scripts/previs_kit.py as the starting file and says to check stills before rendering the take"
+    ]
+  }
+]
