@@ -105,3 +105,34 @@ Measured on one unit (Traditional Chinese to US English, 14 scenes, six parts, 8
   - Do not edit a helper script that queued jobs are running; the shell reads it as it goes.
   - Delete drafts, joins and mixes as each step ends (the user asked for it mid-run): let the
     render and delivery helpers do it.
+- Four longer units, 23 parts, 43.8 film minutes in one session: about US$12 of list-price weight
+  per film minute (71 sub-agents; the main session a fifth of the total). What it added:
+  - A source file that spans two scenes (written with a longer duration than its scene) ends
+    early in the warped build, because the warp maps one scene: 19 blank frames, page colour,
+    not even the logo. The layout check, verify, black detection and the freeze scan all pass
+    it; the reviewer found it. Join both scenes' maps for such a file, and scan every part
+    render and every final for frames of one flat colour.
+  - Predict the frozen spans before the first render: freeze-scan the first language's part
+    render with a shorter window and map the spans through the warp. A stillness pass on those
+    spans, before any render, fixed 14 of them for nothing. It is a floor: the fit itself made
+    six more (a row or a plate that now arrives before its words).
+  - A fix can undo a neighbour: removing a camera move to clear a frame edge freezes the span;
+    drifting a dark card to clear a freeze moves its background and shows the page at the edge;
+    re-timing a sign can park the character on it. Every fix brief names the frame-edge check,
+    the 15-frame motion pairs and the blank-frame stills, whatever the item is about.
+  - What four reviewers kept finding in the second language only: a gloss typed late, so the
+    complete sign is up under 1.5 s; a sign that lands seconds before its word, because the new
+    sentence puts the term last (land it on the word, not on the beat); wider plates touching
+    their neighbours; the character parked on a plate or in the logo corner; an on-screen label
+    carried over from the first language that the new film's own numbers contradict.
+  - Start fit builders one unit at a time. Twenty at once tripled every layout check and slowed
+    the single render queue; the renders, two to four per part, set the wall-clock again.
+  - A sub-agent's hand-back channel carries one report. Ask for a second round's report by
+    message, in the round message itself, or it is lost.
+  - To change a helper that queued jobs will run, write the new file beside it and rename it over
+    the old one: shells already running keep the old text, later jobs get the new.
+  - A wait loop of the form `while pgrep -f "<command>"; do sleep 5; done` never ends: the
+    loop's own shell carries that text on its command line, so `pgrep -f` finds it. Twelve such
+    loops from builders polled for ten to thirteen hours after their checks had finished and kept
+    their agents open. Brief builders to wait on the job's own pid (`wait`, or `kill -0 <pid>`)
+    or on a line in its log, and list the lead session's child processes before closing a run.

@@ -1,0 +1,657 @@
+#!/usr/bin/env python3
+"""publish-course site: one static folder that plays a course's unlisted YouTube videos. Stdlib only;
+needs ffmpeg and ffprobe on PATH.
+
+  site.py build MANIFEST --out DIR [--state F] [--strict] [--no-posters]
+      DIR/index.html (assets/template.html with the course data inlined), DIR/posters/<key>.jpg
+      (1280 px wide, JPEG q 3, from `poster_at` seconds: episode, else track, else 3.0; one file for the
+      player and the list), DIR/posters/posters.json (what each poster was taken from: film size and
+      mtime, poster_at, width; a poster is remade when any of these changes), DIR/text/<key>.txt (transcript, UTF-8 with a BOM so a server that sends no charset still
+      shows it right) and DIR/text/<key>.srt (captions, UTF-8). Episode key = <track key>-<n, 2 digits>.
+      Video ids come from the uploader's state file, <manifest without .json>.state.json beside the
+      manifest: {"episodes": {"zh-01": {"videoId": "..."}}}. An episode without an id is shown as
+      coming soon; --strict refuses to build while any is missing. Files in posters/ and text/ that no
+      longer belong to an episode are removed (posters.json stays); nothing else in DIR is touched. The page holds no local
+      path or source file name (the build refuses to write one that does).
+  site.py check DIR
+      The data parses and has the agreed shape, every poster and text file it names exists, the page
+      asks no host but www.youtube-nocookie.com (the player, after a click) and links only to
+      www.youtube.com/watch, no http://, no local path, CSP hashes match. Exit 1 with the list.
+  site.py serve DIR [--port 8765] [--password X]
+      Local preview on 127.0.0.1; with --password, HTTP Basic sign-in (any user name) like the server.
+
+Manifest: {"slug", "tracks": [{"key", "label", "lang", "course_title", "tagline"?, "episode_label"
+("第{n}集"), "poster_at"?, "episodes": [{"n", "title", "video", "captions"?, "transcript"?,
+"poster_at"?}]}]}; relative paths are read from the manifest's folder; unknown keys are ignored.
+Page data (the deploy tool reads it): <script id="course-data" type="application/json"> holding
+{"slug", "tracks": [{"key", "label", "lang", "course_title", "tagline", "episode_label", "episodes":
+[{"key", "n", "title", "seconds", "videoId", "poster", "transcript", "captions"}]}]}, paths relative
+to index.html, "<" written as \\u003c.
+"""
+import argparse
+import base64
+import errno
+import hashlib
+import hmac
+import html
+import http.server
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+from urllib.parse import urlsplit
+
+SKILL = Path(__file__).resolve().parents[1]
+TEMPLATE = SKILL / "assets" / "template.html"
+POSTER_WIDTH = 1280
+POSTER_QUALITY = 3  # ffmpeg -q:v; flat-colour 1280x720 frames measured 70-97 KB
+POSTER_RECORD = "posters.json"
+DEFAULT_POSTER_AT = 3.0
+EMBED_HOST = "www.youtube-nocookie.com"
+WATCH_HOST = "www.youtube.com"
+ID_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")
+TRACK_KEY_RE = re.compile(r"^[A-Za-z0-9_]+$")
+DATA_RE = re.compile(r'<script id="course-data" type="application/json">(.*?)</script>', re.S)
+DRIVE_HINT = ("run through skills/opus-video-pipeline/scripts/drive_run.py "
+              "or point the manifest at a local copy")
+BOM = b"\xef\xbb\xbf"
+
+
+class BuildError(Exception):
+    pass
+
+
+def deadlock(path, text=""):
+    """The one-line error for an uncached Google Drive file read from an SSH session (EDEADLK)."""
+    return BuildError(f"cannot read {path}: Resource deadlock avoided (errno {errno.EDEADLK}); {DRIVE_HINT}")
+
+
+def read_bytes(path):
+    try:
+        return Path(path).read_bytes()
+    except OSError as e:
+        if e.errno == errno.EDEADLK:
+            raise deadlock(path)
+        raise BuildError(f"cannot read {path}: {e.strerror or e}")
+
+
+def run_tool(cmd, path):
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True)
+    except FileNotFoundError:
+        raise BuildError(f"{cmd[0]} is not on PATH")
+    if r.returncode != 0 and "Resource deadlock avoided" in r.stderr:
+        raise deadlock(path)
+    return r
+
+
+def load_json(path, what):
+    try:
+        return json.loads(read_bytes(path).decode("utf-8-sig"))
+    except FileNotFoundError:
+        raise BuildError(f"{what} not found: {path}")
+    except (UnicodeDecodeError, json.JSONDecodeError) as e:
+        raise BuildError(f"{what} is not valid UTF-8 JSON: {path} ({e})")
+
+
+def state_path_for(manifest):
+    name = manifest.name[:-5] if manifest.name.endswith(".json") else manifest.name
+    return manifest.with_name(name + ".state.json")
+
+
+def ep_key(track_key, n):
+    return f"{track_key}-{n:02d}"
+
+
+def as_seconds(v, what, problems):
+    if v is None:
+        return None
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or v < 0:
+        problems.append(f"{what}: poster_at must be a number of seconds")
+        return None
+    return float(v)
+
+
+def read_inputs(manifest, state_file):
+    """Validate the manifest and state; return (course, problems, notes) without touching the output."""
+    m = load_json(manifest, "manifest")
+    problems, notes = [], []
+    if not isinstance(m, dict) or not isinstance(m.get("tracks"), list) or not m["tracks"]:
+        raise BuildError(f"manifest needs a non-empty 'tracks' list: {manifest}")
+    ids = {}
+    if state_file.exists():
+        st = load_json(state_file, "state file")
+        eps = st.get("episodes") if isinstance(st, dict) else None
+        if not isinstance(eps, dict):
+            raise BuildError(f"state file has no 'episodes' object: {state_file}")
+        for k, v in eps.items():
+            vid = v.get("videoId") if isinstance(v, dict) else None
+            if vid:
+                if not isinstance(vid, str) or not ID_RE.match(vid):
+                    problems.append(f"state: {k} videoId {vid!r} is not an 11-character YouTube id")
+                else:
+                    ids[k] = vid
+    else:
+        notes.append(f"no state file at {state_file}: every episode is shown as coming soon")
+    base = manifest.parent
+
+    def src(e, field, where):
+        v = e.get(field)
+        if v in (None, ""):
+            return None
+        if not isinstance(v, str):
+            problems.append(f"{where}: {field} must be a path")
+            return None
+        p = Path(os.path.expanduser(v))
+        p = p if p.is_absolute() else (base / p)
+        try:
+            ok = p.is_file()
+        except OSError as err:
+            if err.errno == errno.EDEADLK:
+                problems.append(str(deadlock(p)))
+                return None
+            ok = False
+        if not ok:
+            problems.append(f"{where}: {field} not found: {p}")
+            return None
+        return p.resolve()
+
+    slug = m.get("slug") if isinstance(m.get("slug"), str) and m.get("slug") else "course"
+    tracks, seen_tracks, seen = [], set(), set()
+    for ti, t in enumerate(m["tracks"]):
+        if not isinstance(t, dict):
+            problems.append(f"track {ti + 1}: not an object")
+            continue
+        tk = t.get("key")
+        if not isinstance(tk, str) or not TRACK_KEY_RE.match(tk):
+            problems.append(f"track {ti + 1}: key must be letters, digits or _ (got {tk!r})")
+            continue
+        if tk in seen_tracks:
+            problems.append(f"track {tk}: key used twice")
+            continue
+        seen_tracks.add(tk)
+        for f in ("label", "lang", "course_title"):
+            if not isinstance(t.get(f), str) or not t[f].strip():
+                problems.append(f"track {tk}: {f} is required")
+        lang = t.get("lang") if isinstance(t.get("lang"), str) else ""
+        label = t.get("episode_label")
+        if not isinstance(label, str) or not label.strip():
+            label = "第{n}集" if lang.lower().startswith("zh") else "Episode {n}"
+        tagline = t.get("tagline") if isinstance(t.get("tagline"), str) and t["tagline"].strip() else None
+        t_at = as_seconds(t.get("poster_at"), f"track {tk}", problems)
+        eps = t.get("episodes", [])
+        if not isinstance(eps, list):
+            problems.append(f"track {tk}: episodes must be a list")
+            eps = []
+        out_eps = []
+        for e in eps:
+            if not isinstance(e, dict):
+                problems.append(f"track {tk}: an episode is not an object")
+                continue
+            n = e.get("n")
+            if isinstance(n, bool) or not isinstance(n, int) or n < 1:
+                problems.append(f"track {tk}: episode number must be a whole number from 1 (got {n!r})")
+                continue
+            key = ep_key(tk, n)
+            if key in seen:
+                problems.append(f"{key}: listed twice")
+                continue
+            seen.add(key)
+            title = e.get("title")
+            if not isinstance(title, str) or not title.strip():
+                problems.append(f"{key}: title is required")
+                title = ""
+            at = as_seconds(e.get("poster_at"), key, problems)
+            out_eps.append({
+                "key": key, "n": n, "title": title.strip(),
+                "video": src(e, "video", key), "captions": src(e, "captions", key),
+                "transcript": src(e, "transcript", key),
+                "poster_at": at if at is not None else (t_at if t_at is not None else DEFAULT_POSTER_AT),
+                "videoId": ids.get(key),
+            })
+        tracks.append({"key": tk, "label": (t.get("label") or "").strip(), "lang": lang.strip(),
+                       "course_title": (t.get("course_title") or "").strip(), "tagline": tagline,
+                       "episode_label": label, "episodes": out_eps})
+    extra = sorted(set(ids) - seen)
+    if extra:
+        notes.append("state has ids for episodes not in the manifest: " + ", ".join(extra))
+    return {"slug": slug, "tracks": tracks}, problems, notes
+
+
+def probe_seconds(video):
+    r = run_tool(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                  "-of", "default=noprint_wrappers=1:nokey=1", str(video)], video)
+    try:
+        return float(r.stdout.strip().splitlines()[0])
+    except (ValueError, IndexError):
+        raise BuildError(f"ffprobe could not read the length of {video}: {r.stderr.strip()[-300:]}")
+
+
+def poster_source(video, at):
+    """What a poster is made from; the poster is remade when this differs from its record."""
+    try:
+        st = video.stat()
+    except OSError as e:
+        if e.errno == errno.EDEADLK:
+            raise deadlock(video)
+        raise BuildError(f"cannot read {video}: {e.strerror or e}")
+    return {"source_size": st.st_size, "source_mtime": round(st.st_mtime, 3), "poster_at": at, "width": POSTER_WIDTH}
+
+
+def load_record(path):
+    try:
+        rec = json.loads(path.read_text(encoding="utf-8"))
+        return rec if isinstance(rec, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def make_poster(video, dest, at, seconds):
+    """Extract one frame as a 1280-px JPEG."""
+    tmp = dest.with_name("." + dest.stem + ".part.jpg")
+    last = ""
+    for t in (min(at, max(0.0, seconds - 0.25)), 0.0):
+        r = run_tool(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", f"{t:.3f}", "-i", str(video),
+                      "-frames:v", "1", "-vf", f"scale={POSTER_WIDTH}:-2:flags=lanczos", "-q:v", str(POSTER_QUALITY),
+                      "-update", "1", str(tmp)], video)
+        if r.returncode == 0 and tmp.exists() and tmp.stat().st_size > 0:
+            os.replace(tmp, dest)
+            return True
+        last = r.stderr.strip()[-300:]
+    tmp.unlink(missing_ok=True)
+    raise BuildError(f"ffmpeg could not take a poster from {video}: {last}")
+
+
+def decode_text(raw, path):
+    if raw.startswith((b"\xff\xfe", b"\xfe\xff")):
+        return raw.decode("utf-16")
+    try:
+        return raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        raise BuildError(f"{path} is not UTF-8 (or UTF-16 with a BOM); save it as UTF-8")
+
+
+def write_text(src, dest, bom):
+    data = decode_text(read_bytes(src), src).encode("utf-8")
+    data = (BOM + data) if bom else data
+    if not dest.exists() or dest.read_bytes() != data:
+        dest.write_bytes(data)
+
+
+def payload(data):
+    s = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    for a, b in (("<", "\\u003c"), (">", "\\u003e"), ("&", "\\u0026"),
+                 (" ", "\\u2028"), (" ", "\\u2029")):
+        s = s.replace(a, b)
+    return s
+
+
+def sha(text):
+    return "'sha256-" + base64.b64encode(hashlib.sha256(text.encode("utf-8")).digest()).decode() + "'"
+
+
+def inline_blocks(page):
+    styles = re.findall(r"<style>(.*?)</style>", page, re.S)
+    scripts = [body for attrs, body in re.findall(r"<script([^>]*)>(.*?)</script>", page, re.S)
+               if "application/json" not in attrs]
+    return styles, scripts
+
+
+def csp_for(styles, scripts):
+    return "; ".join([
+        "default-src 'none'", "img-src 'self' data:",
+        "style-src " + " ".join(sha(s) for s in styles),
+        "script-src " + " ".join(sha(s) for s in scripts),
+        f"frame-src https://{EMBED_HOST}", "base-uri 'none'", "form-action 'none'",
+    ])
+
+
+def render(data, template):
+    styles, scripts = inline_blocks(template)
+    if any("%%" in b for b in styles + scripts):
+        raise BuildError("template: no %%placeholder%% may sit inside <style> or <script>")
+    first = data["tracks"][0]
+    values = {"LANG": html.escape(first["lang"], quote=True), "TITLE": html.escape(first["course_title"]),
+              "DATA": payload(data), "CSP": csp_for(styles, scripts)}
+    page, n = re.subn(r"%%(LANG|TITLE|DATA|CSP)%%", lambda mo: values[mo.group(1)], template)
+    if n < 4:
+        raise BuildError(f"template {TEMPLATE} is missing a %%LANG%%, %%TITLE%%, %%DATA%% or %%CSP%% placeholder")
+    return page
+
+
+def leaks(page, paths):
+    needles = {str(Path.home())}
+    for p in paths:
+        needles |= {str(p), p.name, str(p.parent)}
+    return sorted(n for n in needles if len(n) > 3 and n not in ("/", ".") and n in page)
+
+
+def human(n):
+    for unit in ("bytes", "KB", "MB", "GB"):
+        if n < 1024 or unit == "GB":
+            return f"{n:.0f} {unit}" if unit == "bytes" else f"{n:.1f} {unit}"
+        n /= 1024
+
+
+def build(manifest, out, state=None, strict=False, posters=True, log=print):
+    manifest = Path(manifest).expanduser().resolve()
+    state_file = Path(state).expanduser().resolve() if state else state_path_for(manifest)
+    course, problems, notes = read_inputs(manifest, state_file)
+    eps = [e for t in course["tracks"] for e in t["episodes"]]
+    if strict:
+        no_id = [e["key"] for e in eps if not e["videoId"]]
+        no_film = [e["key"] for e in eps if not e["video"]]
+        if no_id:
+            problems.append("no video id yet (--strict): " + ", ".join(no_id))
+        if no_film:
+            problems.append("no film to take a poster and length from (--strict): " + ", ".join(no_film))
+    if problems:
+        raise BuildError("\n".join(problems))
+    for n in notes:
+        log("note: " + n)
+    template = TEMPLATE.read_text(encoding="utf-8")
+    out = Path(out).expanduser().resolve()
+    for sub in ("posters", "text"):
+        (out / sub).mkdir(parents=True, exist_ok=True)
+    keep = {"posters": {POSTER_RECORD}, "text": set()}
+    old_record, record = load_record(out / "posters" / POSTER_RECORD), {}
+    made = 0
+    sources = [manifest, state_file]
+    data = {"slug": course["slug"], "tracks": []}
+    for t in course["tracks"]:
+        t_eps = []
+        for e in t["episodes"]:
+            key, seconds = e["key"], None
+            poster = out / "posters" / f"{key}.jpg"
+            if e["video"]:
+                sources.append(e["video"])
+                seconds = probe_seconds(e["video"])
+                want = poster_source(e["video"], e["poster_at"])
+                if posters and (old_record.get(key) != want or not poster.is_file()):
+                    make_poster(e["video"], poster, e["poster_at"], seconds)
+                    made += 1
+                    record[key] = want
+            if poster.is_file():
+                keep["posters"].add(poster.name)
+                if key not in record and key in old_record:
+                    record[key] = old_record[key]
+            rel = {"poster": f"posters/{key}.jpg" if poster.is_file() else None, "transcript": None, "captions": None}
+            for field, ext, bom in (("transcript", "txt", True), ("captions", "srt", False)):
+                if e[field]:
+                    sources.append(e[field])
+                    write_text(e[field], out / "text" / f"{key}.{ext}", bom)
+                    keep["text"].add(f"{key}.{ext}")
+                    rel[field] = f"text/{key}.{ext}"
+            t_eps.append({"key": key, "n": e["n"], "title": e["title"],
+                          "seconds": round(seconds, 1) if seconds is not None else None,
+                          "videoId": e["videoId"], "poster": rel["poster"],
+                          "transcript": rel["transcript"], "captions": rel["captions"]})
+        data["tracks"].append({"key": t["key"], "label": t["label"], "lang": t["lang"],
+                               "course_title": t["course_title"], "tagline": t["tagline"],
+                               "episode_label": t["episode_label"], "episodes": t_eps})
+    page = render(data, template)
+    leaked = leaks(page, sources)
+    if leaked:
+        raise BuildError("the page would show local paths or file names; change these titles: " + ", ".join(leaked))
+    tmp = out / ".index.html.part"
+    tmp.write_text(page, encoding="utf-8")
+    os.replace(tmp, out / "index.html")
+    rec_text = json.dumps(record, indent=1, sort_keys=True) + "\n"
+    rec_path = out / "posters" / POSTER_RECORD
+    if not rec_path.is_file() or rec_path.read_text(encoding="utf-8") != rec_text:
+        tmp = out / "posters" / ("." + POSTER_RECORD + ".part")
+        tmp.write_text(rec_text, encoding="utf-8")
+        os.replace(tmp, rec_path)
+    removed = []
+    for sub, names in keep.items():
+        for f in sorted((out / sub).iterdir()):
+            if (f.is_file() or f.is_symlink()) and f.name not in names:
+                f.unlink()
+                removed.append(f"{sub}/{f.name}")
+    for t in data["tracks"]:
+        n = len(t["episodes"])
+        mins = round(sum(e["seconds"] or 0 for e in t["episodes"]) / 60)
+        missing = [e["key"] for e in t["episodes"] if not e["videoId"]]
+        log(f"{t['key']} ({t['label']}): {n} episode{'s' if n != 1 else ''}, {mins} min, "
+            f"{len(missing)} without a video id" + (f" ({', '.join(missing)})" if missing else ""))
+    if removed:
+        log(f"removed {len(removed)} stale file{'s' if len(removed) != 1 else ''}: " + ", ".join(removed))
+    files = [p for p in out.rglob("*") if p.is_file()]
+    log(f"posters made: {made}; folder {out}: {human(sum(p.stat().st_size for p in files))} in {len(files)} files")
+    return data
+
+
+# ---------------------------------------------------------------- check
+
+URL_RE = re.compile(r"""(?i)\bhttps?://[^\s"'<>`\\);,]*""")
+REL_RE = re.compile(r"^(posters|text)/[A-Za-z0-9_-]+\.(jpg|txt|srt)$")
+REQUEST_PATTERNS = [
+    (re.compile(r"""(?i)\b(?:src|href|srcset|poster|action|formaction|data|background|ping)\s*=\s*["']?\s*//"""),
+     "a protocol-relative address (//host)"),
+    (re.compile(r"""(?i)url\(\s*["']?\s*(?://|https?:)"""), "a CSS url() to another host"),
+    (re.compile(r"(?i)@import"), "a CSS @import"),
+    (re.compile(r"(?i)<script[^>]*\bsrc\s*="), "an external <script src>"),
+    (re.compile(r"\bfetch\s*\("), "fetch()"),
+    (re.compile(r"XMLHttpRequest"), "XMLHttpRequest"),
+    (re.compile(r"sendBeacon"), "navigator.sendBeacon"),
+    (re.compile(r"\bWebSocket\b"), "WebSocket"),
+    (re.compile(r"\bEventSource\b"), "EventSource"),
+    (re.compile(r"\bimport\s*\("), "a dynamic import()"),
+    (re.compile(r"(?i)file:/|/Users/|/home/|/private/|/Volumes/|/tmp/|\b[A-Z]:\\\\"), "a local path"),
+    (re.compile(r"%%[A-Z]+%%"), "an unfilled template placeholder"),
+]
+TRACK_FIELDS = {"key": str, "label": str, "lang": str, "course_title": str, "tagline": (str, type(None)),
+                "episode_label": str, "episodes": list}
+EP_FIELDS = {"key": str, "n": int, "title": str, "seconds": (int, float, type(None)),
+             "videoId": (str, type(None)), "poster": (str, type(None)), "transcript": (str, type(None)),
+             "captions": (str, type(None))}
+
+
+def check_shape(data, problems):
+    if not isinstance(data, dict) or not isinstance(data.get("slug"), str) or not isinstance(data.get("tracks"), list):
+        problems.append('data: needs {"slug": str, "tracks": list}')
+        return []
+    if not data["tracks"]:
+        problems.append("data: no tracks")
+    eps = []
+    for ti, t in enumerate(data["tracks"]):
+        if not isinstance(t, dict):
+            problems.append(f"data: track {ti + 1} is not an object")
+            continue
+        for f, ty in TRACK_FIELDS.items():
+            if f not in t or not isinstance(t[f], ty) or isinstance(t[f], bool):
+                problems.append(f"data: track {t.get('key', ti + 1)}: {f} missing or wrong type")
+        for e in t.get("episodes") or []:
+            if not isinstance(e, dict):
+                problems.append(f"data: track {t.get('key')}: an episode is not an object")
+                continue
+            for f, ty in EP_FIELDS.items():
+                if f not in e or not isinstance(e[f], ty) or isinstance(e[f], bool):
+                    problems.append(f"data: {e.get('key', '?')}: {f} missing or wrong type")
+            if isinstance(e.get("key"), str) and isinstance(e.get("n"), int) and isinstance(t.get("key"), str) \
+                    and e["key"] != ep_key(t["key"], e["n"]):
+                problems.append(f"data: {e['key']}: key does not match track {t['key']} and n {e['n']}")
+            if e.get("videoId") is not None and not ID_RE.match(str(e["videoId"])):
+                problems.append(f"data: {e.get('key')}: videoId {e['videoId']!r} is not an 11-character id")
+            eps.append(e)
+    return eps
+
+
+def check(directory):
+    d = Path(directory).expanduser().resolve()
+    index = d / "index.html"
+    if not index.is_file():
+        return [f"{index} is missing"]
+    page = index.read_text(encoding="utf-8")
+    problems = []
+    m = DATA_RE.search(page)
+    if not m:
+        problems.append('no <script id="course-data" type="application/json"> in index.html')
+        eps = []
+    else:
+        if "<" in m.group(1):
+            problems.append('data: a raw "<" inside the data script (must be written as \\u003c)')
+        try:
+            eps = check_shape(json.loads(m.group(1)), problems)
+        except json.JSONDecodeError as e:
+            problems.append(f"data: not valid JSON ({e})")
+            eps = []
+    for e in eps:
+        for f in ("poster", "transcript", "captions"):
+            rel = e.get(f)
+            if not isinstance(rel, str):
+                continue
+            if not REL_RE.match(rel):
+                problems.append(f"{e.get('key')}: {f} {rel!r} is not a posters/ or text/ file name")
+            elif not (d / rel).is_file() or (d / rel).stat().st_size == 0:
+                problems.append(f"{e.get('key')}: {f} {rel} does not exist or is empty")
+            elif rel.startswith("text/"):
+                try:
+                    (d / rel).read_bytes().decode("utf-8-sig")
+                except UnicodeDecodeError:
+                    problems.append(f"{rel} is not UTF-8")
+    rec = d / "posters" / POSTER_RECORD
+    if rec.exists():
+        try:
+            if not isinstance(json.loads(rec.read_text(encoding="utf-8")), dict):
+                raise ValueError("not an object")
+        except ValueError as e:
+            problems.append(f"posters/{POSTER_RECORD} is not a JSON object ({e})")
+    if re.search(r"(?i)http://", page):
+        problems.append("the page contains http://")
+    for url in sorted(set(URL_RE.findall(page))):
+        u = urlsplit(url)
+        host = (u.hostname or "").lower()
+        if u.scheme.lower() != "https":
+            continue
+        if host == EMBED_HOST or (host == WATCH_HOST and u.path.startswith("/watch")):
+            continue
+        problems.append(f"the page refers to another host: {url}")
+    for rx, what in REQUEST_PATTERNS:
+        hit = rx.search(page)
+        if hit:
+            problems.append(f"the page has {what}: {hit.group(0)[:60]!r}")
+    for tag in re.findall(r"(?i)<link\b[^>]*>", page):
+        if not (re.search(r'rel="icon"', tag) and re.search(r'href="data:', tag)):
+            problems.append(f"a <link> other than the inline icon: {tag[:80]}")
+    if '<meta name="robots" content="noindex,nofollow">' not in page:
+        problems.append("robots noindex,nofollow meta is missing")
+    csp = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]*)">', page)
+    if not csp:
+        problems.append("Content-Security-Policy meta is missing")
+    else:
+        policy = html.unescape(csp.group(1))
+        styles, scripts = inline_blocks(page)
+        for kind, blocks in (("style", styles), ("script", scripts)):
+            for b in blocks:
+                if sha(b) not in policy:
+                    problems.append(f"an inline {kind} is not in the CSP (rebuild the page after a template edit)")
+        if f"frame-src https://{EMBED_HOST}" not in policy:
+            problems.append(f"the CSP does not limit frames to {EMBED_HOST}")
+    return problems
+
+
+# ---------------------------------------------------------------- serve
+
+def make_server(directory, port=8765, password=None, host="127.0.0.1"):
+    root = str(Path(directory).expanduser().resolve())
+    base = http.server.SimpleHTTPRequestHandler
+
+    class Handler(base):
+        extensions_map = {**base.extensions_map, ".html": "text/html; charset=utf-8",
+                          ".txt": "text/plain; charset=utf-8", ".srt": "text/plain; charset=utf-8"}
+
+        def __init__(self, *a, **kw):
+            super().__init__(*a, directory=root, **kw)
+
+        def authorized(self):
+            h = self.headers.get("Authorization", "")
+            if not h.startswith("Basic "):
+                return False
+            try:
+                _, _, given = base64.b64decode(h[6:], validate=True).decode("utf-8").partition(":")
+            except ValueError:
+                return False
+            return hmac.compare_digest(given.encode(), password.encode())
+
+        def send_head(self):
+            if password is not None and not self.authorized():
+                self.send_response(401)
+                self.send_header("WWW-Authenticate", 'Basic realm="course preview", charset="UTF-8"')
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return None
+            return super().send_head()
+
+        def list_directory(self, path):
+            self.send_error(404)
+            return None
+
+        def end_headers(self):
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            super().end_headers()
+
+    return http.server.ThreadingHTTPServer((host, port), Handler)
+
+
+# ---------------------------------------------------------------- cli
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="site.py", description=__doc__.split("\n\n")[0],
+                                 formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    b = sub.add_parser("build", help="build the static folder")
+    b.add_argument("manifest")
+    b.add_argument("--out", required=True)
+    b.add_argument("--state")
+    b.add_argument("--strict", action="store_true", help="fail while any episode has no video id")
+    b.add_argument("--no-posters", action="store_true", help="take no new posters (existing ones are kept)")
+    c = sub.add_parser("check", help="check a built folder")
+    c.add_argument("dir")
+    s = sub.add_parser("serve", help="local preview on 127.0.0.1")
+    s.add_argument("dir")
+    s.add_argument("--port", type=int, default=8765)
+    s.add_argument("--password")
+    a = ap.parse_args(argv)
+    if a.cmd == "build":
+        try:
+            build(a.manifest, a.out, a.state, a.strict, not a.no_posters)
+        except BuildError as e:
+            print("error: " + str(e).replace("\n", "\nerror: "), file=sys.stderr)
+            return 1
+        return 0
+    if a.cmd == "check":
+        problems = check(a.dir)
+        if problems:
+            print(f"check failed: {a.dir}", file=sys.stderr)
+            for p in problems:
+                print("  - " + p, file=sys.stderr)
+            return 1
+        print(f"check passed: {a.dir}")
+        return 0
+    d = Path(a.dir).expanduser().resolve()
+    if not (d / "index.html").is_file():
+        print(f"error: {d} has no index.html", file=sys.stderr)
+        return 1
+    try:
+        srv = make_server(d, a.port, a.password)
+    except OSError as e:
+        print(f"error: cannot listen on 127.0.0.1:{a.port} ({e.strerror}); pick another with --port", file=sys.stderr)
+        return 1
+    print(f"serving {d} at http://127.0.0.1:{srv.server_address[1]}/"
+          + (" (Basic sign-in: any user name, the given password)" if a.password is not None else "")
+          + "; Ctrl-C stops", flush=True)
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        srv.server_close()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

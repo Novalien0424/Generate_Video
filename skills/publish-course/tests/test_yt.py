@@ -1,0 +1,552 @@
+"""Offline tests for yt.py against a mock YouTube on 127.0.0.1 (no network, temp HOME).
+
+Run: python3 tests/test_yt.py
+"""
+
+from __future__ import annotations
+
+import contextlib
+import errno
+import hashlib
+import io
+import json
+import os
+import random
+import signal
+import stat
+import subprocess
+import sys
+import tempfile
+import unicodedata
+import unittest
+import urllib.parse
+import urllib.request
+from datetime import datetime
+from pathlib import Path
+from unittest import mock as umock
+from zoneinfo import ZoneInfo
+
+HERE = Path(__file__).resolve().parent
+YT = HERE.parent / "scripts" / "yt.py"
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(YT.parent))
+import mock_youtube as mk  # noqa: E402
+import yt  # noqa: E402
+
+CHUNK = 256 * 1024
+
+
+def sha(path_or_bytes) -> str:
+    data = path_or_bytes if isinstance(path_or_bytes, (bytes, bytearray)) else Path(path_or_bytes).read_bytes()
+    return hashlib.sha256(data).hexdigest()
+
+
+def today() -> str:
+    return datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()
+
+
+class Base(unittest.TestCase):
+    extra_secrets: tuple[str, ...] = ()
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory(prefix="yt-test-")
+        self.addCleanup(tmp.cleanup)
+        self.tmp = Path(tmp.name)
+        self.home = self.tmp / "home"
+        self.home.mkdir()
+        self.media = self.tmp / "media"
+        self.media.mkdir()
+        self.mock = mk.MockYouTube().start()
+        self.addCleanup(self.mock.stop)
+
+    # -- helpers
+
+    def env(self) -> dict:
+        env = {k: v for k, v in os.environ.items() if not k.startswith("PYTHON")}
+        env["HOME"] = str(self.home)
+        return env
+
+    def argv(self, *extra) -> list[str]:
+        base = self.mock.base
+        return [sys.executable, "-u", str(YT), "--api-base", f"{base}/youtube/v3",
+                "--upload-base", f"{base}/upload/youtube/v3", "--token-uri", f"{base}/token",
+                "--chunk-kb", str(CHUNK // 1024), "--retry-wait", "0.01", *extra]
+
+    def no_secrets(self, text: str) -> None:
+        for value in mk.SECRETS + self.extra_secrets:
+            self.assertNotIn(value, text)
+        self.assertNotIn("Bearer ya29", text)
+
+    def run_yt(self, *extra, code: int | None = 0) -> subprocess.CompletedProcess:
+        proc = subprocess.run(self.argv(*extra), capture_output=True, text=True, env=self.env(),
+                              timeout=120)
+        out = proc.stdout + proc.stderr
+        self.no_secrets(out)
+        self.assertNotIn("Traceback", out)
+        if code is not None:
+            self.assertEqual(proc.returncode, code, out)
+        return proc
+
+    def write_token(self, expires_in: float = 3600, refresh: str = mk.REFRESH_TOKEN) -> Path:
+        folder = self.home / ".config" / "publish-course"
+        folder.mkdir(parents=True, exist_ok=True)
+        path = folder / "token.json"
+        path.write_text(json.dumps({
+            "access_token": mk.ACCESS_TOKEN, "refresh_token": refresh,
+            "expiry": __import__("time").time() + expires_in, "client_id": "mock-client.apps",
+            "client_secret": mk.CLIENT_SECRET}))
+        os.chmod(path, 0o600)
+        return path
+
+    def make_file(self, name: str, size: int, seed: int) -> Path:
+        path = self.media / name
+        path.write_bytes(random.Random(seed).randbytes(size))
+        return path
+
+    def make_srt(self, name: str, text: str) -> Path:
+        path = self.media / name
+        path.write_text(f"1\n00:00:00,000 --> 00:00:02,000\n{text}\n", encoding="utf-8")
+        return path
+
+    def track(self, key: str, lang: str, episodes: list[dict], **over) -> dict:
+        data = {"key": key, "label": key, "lang": lang,
+                "course_title": "雲端產品是怎麼跑起來的" if key == "zh" else "How cloud products run",
+                "episode_label": "第{n}集" if key == "zh" else "Episode {n}",
+                "yt_title": "{course}｜{label} {title}",
+                "description": "{course} {label}: {title} (n={n})",
+                "playlist_title": f"Course ({key})", "caption_name": "中文" if key == "zh" else "English",
+                "poster_at": 3.0, "episodes": episodes}
+        data.update(over)
+        return data
+
+    def manifest(self, tracks: list[dict], **over) -> Path:
+        data = {"slug": "test-course", "privacy": "unlisted", "category": "27", "tracks": tracks,
+                "page_builder_key": "ignored"}
+        data.update(over)
+        path = self.tmp / "course.json"
+        path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+        return path
+
+    def state(self, manifest: Path) -> dict:
+        return json.loads(manifest.with_name("course.state.json").read_text(encoding="utf-8"))
+
+    def one_track(self, n: int = 2, size: int = 600_000, captions: bool = True) -> Path:
+        eps = []
+        for i in range(1, n + 1):
+            ep = {"n": i, "title": f"Lesson {i}",
+                  "video": str(self.make_file(f"zh{i}.mp4", size + i, seed=i))}
+            if captions:
+                ep["captions"] = str(self.make_srt(f"zh{i}.srt", f"字幕 {i}"))
+            eps.append(ep)
+        return self.manifest([self.track("zh", "zh-TW", eps)])
+
+
+class TestSync(Base):
+    def test_two_tracks_upload_once_then_nothing(self):
+        files = {
+            "zh-01": self.make_file("zh1.mp4", 600_000, 1), "zh-02": self.make_file("zh2.mp4", 530_001, 2),
+            "en-01": self.make_file("en1.mp4", 700_000, 3), "en-02": self.make_file("en2.mp4", CHUNK, 4)}
+        srts = {k: self.make_srt(f"{k}.srt", f"line {k}") for k in ("zh-01", "zh-02", "en-01")}
+        zh = self.track("zh", "zh-TW", [
+            {"n": 2, "title": "第二課", "video": str(files["zh-02"]), "captions": str(srts["zh-02"])},
+            {"n": 1, "title": "一個雲端產品，實際由什麼組成？", "video": str(files["zh-01"]),
+             "captions": str(srts["zh-01"]), "transcript": str(srts["zh-01"])}])
+        en = self.track("en", "en", [
+            {"n": 1, "title": "What is in a cloud product?", "video": str(files["en-01"]),
+             "captions": str(srts["en-01"])},
+            {"n": 2, "title": "Requests", "video": str(files["en-02"])}])
+        manifest = self.manifest([zh, en])
+        token = self.write_token(expires_in=60)     # under 5 minutes left: must refresh first
+        self.mock.fail_chunk_once = 2               # one 503 in the middle of the first upload
+
+        plan = self.run_yt("plan", str(manifest))
+        self.assertEqual(self.mock.log, [], "plan must not call the API")
+        self.assertIn("4 upload(s)", plan.stdout)
+        self.assertIn("Fits in today's quota", plan.stdout)
+
+        dry = self.run_yt("sync", str(manifest))
+        self.assertIn("Dry run", dry.stdout)
+        self.assertEqual(self.mock.log, [])
+
+        first = self.run_yt("--verbose", "sync", str(manifest), "--yes")
+        self.assertGreaterEqual(self.mock.refresh_count, 1)
+        self.assertIn("-> 308", first.stderr)       # --verbose shows request lines and status
+        self.assertIn(("PUT", "chunk", 503), self.mock.log)
+        self.assertIn(("PUT", "status", 308), self.mock.log)
+        self.assertEqual(len(self.mock.sessions), 4)
+        st = self.state(manifest)
+        self.assertEqual(st["channel"], {"id": "UCmockchannel", "title": "Mock Channel"})
+        for key, path in files.items():
+            rec = st["episodes"][key]
+            video = self.mock.videos[rec["videoId"]]
+            self.assertEqual(video["_sha256"], sha(path), key)
+            self.assertEqual(rec["sha256"], sha(path))
+            self.assertEqual(rec["bytes"], path.stat().st_size)
+            self.assertEqual(rec["privacy"], "unlisted")
+            self.assertNotIn("uploadUrl", rec)
+            self.assertEqual(rec["previous"], [])
+            self.assertIn("playlistItemId", rec)
+            self.assertEqual("captionId" in rec, key in srts, key)
+            session = video["_session"]
+            self.assertEqual(session["params"]["part"], "snippet,status")
+            self.assertEqual(session["params"]["notifySubscribers"], "false")
+            self.assertEqual(session["mime"], "video/mp4")
+            meta = session["meta"]
+            self.assertEqual(meta["status"], {"privacyStatus": "unlisted",
+                                              "selfDeclaredMadeForKids": False, "embeddable": True})
+            lang = "zh-TW" if key.startswith("zh") else "en"
+            self.assertEqual(meta["snippet"]["defaultLanguage"], lang)
+            self.assertEqual(meta["snippet"]["defaultAudioLanguage"], lang)
+            self.assertEqual(meta["snippet"]["categoryId"], "27")
+        zh1 = self.mock.videos[st["episodes"]["zh-01"]["videoId"]]
+        self.assertEqual(zh1["snippet"]["title"], "雲端產品是怎麼跑起來的｜第1集 一個雲端產品，實際由什麼組成？")
+        self.assertEqual(zh1["snippet"]["description"],
+                         "雲端產品是怎麼跑起來的 第1集: 一個雲端產品，實際由什麼組成？ (n=1)")
+        # upload order follows the manifest; playlists follow episode order
+        self.assertLess(st["episodes"]["zh-02"]["videoId"], st["episodes"]["en-01"]["videoId"])
+        for tkey in ("zh", "en"):
+            pl = self.mock.playlists[st["playlists"][tkey]]
+            self.assertEqual(pl["status"], {"privacyStatus": "unlisted"})
+            self.assertEqual([v for _, v in pl["items"]],
+                             [st["episodes"][f"{tkey}-0{i}"]["videoId"] for i in (1, 2)])
+        captions = {c["snippet"]["videoId"]: c for c in self.mock.captions.values()}
+        self.assertEqual(len(captions), 3)
+        for key, srt in srts.items():
+            cap = captions[st["episodes"][key]["videoId"]]
+            self.assertEqual(cap["data"], srt.read_bytes())
+            self.assertEqual(cap["uploadType"], "multipart")
+            self.assertEqual(cap["snippet"]["isDraft"], False)
+            self.assertEqual(cap["snippet"]["language"], "zh-TW" if key.startswith("zh") else "en")
+            self.assertEqual(cap["snippet"]["name"], "中文" if key.startswith("zh") else "English")
+        # token and folder permissions, ledger
+        self.assertEqual(stat.S_IMODE(token.stat().st_mode), 0o600)
+        self.assertEqual(stat.S_IMODE(token.parent.stat().st_mode), 0o700)
+        ledger = json.loads((token.parent / "quota.json").read_text())[today()]
+        self.assertEqual(ledger["uploads"], 4)
+        self.assertEqual(ledger["units"], 1 + 4 + 2 * 50 + 4 * 50 + 3 * 400)
+        self.assertEqual(ledger["calls"]["captions.insert"], {"count": 3, "units": 1200})
+        self.assertIn('"captions.insert": {"count": 3, "units": 1200}',
+                      (token.parent / "quota.json").read_text())
+
+        calls = len(self.mock.log)
+        second = self.run_yt("--verbose", "sync", str(manifest), "--yes")
+        self.assertEqual(len(self.mock.log), calls, "second sync must not call the API")
+        self.assertEqual(len(self.mock.sessions), 4)
+        self.assertIn("0 uploaded", second.stdout)
+        replan = self.run_yt("plan", str(manifest))
+        self.assertIn("Nothing to do", replan.stdout)
+        self.assertEqual(replan.stdout.count("already up"), 4)
+
+    def test_interrupted_upload_resumes_from_the_right_byte(self):
+        manifest = self.one_track(n=1, size=700_000, captions=False)
+        video = Path(json.loads(manifest.read_text())["tracks"][0]["episodes"][0]["video"])
+        self.write_token()
+        self.mock.hang_chunk = 2
+        proc = subprocess.Popen(self.argv("sync", str(manifest), "--yes"), env=self.env(),
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        try:
+            self.assertTrue(self.mock.hanging.wait(30), "the second chunk never arrived")
+            proc.send_signal(signal.SIGKILL)
+            out, err = proc.communicate(timeout=30)
+        finally:
+            self.mock.release.set()
+            if proc.poll() is None:
+                proc.kill()
+        self.no_secrets(out + err)
+        rec = self.state(manifest)["episodes"]["zh-01"]
+        self.assertIn("uploadUrl", rec)
+        self.assertNotIn("videoId", rec)
+        (session,) = self.mock.sessions.values()
+        self.assertEqual(len(session["data"]), CHUNK)
+
+        self.run_yt("sync", str(manifest), "--yes")
+        self.assertEqual(len(self.mock.sessions), 1, "the saved session must be resumed")
+        self.assertEqual(bytes(session["data"]), video.read_bytes())
+        self.assertEqual(sha(session["data"]), sha(video))
+        rec = self.state(manifest)["episodes"]["zh-01"]
+        self.assertEqual(rec["videoId"], session["video"])
+        self.assertNotIn("uploadUrl", rec)
+        resumed = self.mock.log[self.mock.log.index(("PUT", "status", 308)):]
+        self.assertEqual([k for _, k, _ in resumed[:3]], ["status", "chunk", "chunk"])
+
+    def test_canary_stops_when_youtube_answers_private(self):
+        manifest = self.one_track(n=2)
+        self.write_token()
+        self.mock.forced_privacy = "private"
+        proc = self.run_yt("sync", str(manifest), "--yes", code=3)
+        st = self.state(manifest)
+        vid = st["episodes"]["zh-01"]["videoId"]
+        self.assertIn(vid, proc.stderr)
+        self.assertIn("restricting this project's uploads", proc.stderr)
+        self.assertEqual(len(self.mock.sessions), 1, "nothing else may be uploaded")
+        self.assertEqual(st["episodes"]["zh-01"]["privacy"], "private")
+        self.assertNotIn("zh-02", st["episodes"])
+        self.assertFalse(self.mock.playlists)
+        self.assertFalse(self.mock.captions)
+
+    def test_quota_stops_at_low_limits_and_on_api_quota_error(self):
+        manifest = self.one_track(n=2)
+        self.write_token()
+        plan = self.run_yt("--uploads-per-day", "1", "plan", str(manifest))
+        self.assertIn("Today's uploads run out before zh-02", plan.stdout)
+        proc = self.run_yt("--uploads-per-day", "1", "sync", str(manifest), "--yes", code=4)
+        self.assertIn("resume after midnight Pacific", proc.stderr)
+        self.assertEqual(len(self.mock.sessions), 1)
+        st = self.state(manifest)
+        self.assertIn("videoId", st["episodes"]["zh-01"])
+        self.assertNotIn("zh-02", st["episodes"])
+        # uploads have their own bucket: playlist and caption work still ran for zh-01
+        self.assertIn("playlistItemId", st["episodes"]["zh-01"])
+        self.assertIn("captionId", st["episodes"]["zh-01"])
+        self.assertIn("uploads stopped for today at zh-02", proc.stdout)
+
+        plan = self.run_yt("--units-per-day", "600", "plan", str(manifest))
+        self.assertIn("runs out at: caption zh-02", plan.stdout)
+        proc = self.run_yt("--units-per-day", "600", "sync", str(manifest), "--yes", code=4)
+        self.assertIn("resume after midnight Pacific", proc.stderr)
+        st = self.state(manifest)
+        self.assertIn("captionId", st["episodes"]["zh-01"])
+        self.assertNotIn("captionId", st["episodes"]["zh-02"])
+        self.assertEqual(len(self.mock.captions), 1)
+        ledger = json.loads((self.home / ".config/publish-course/quota.json").read_text())[today()]
+        self.assertLessEqual(ledger["units"], 600)
+
+        self.mock.quota_kinds = {"captions.insert"}
+        proc = self.run_yt("sync", str(manifest), "--yes", code=4)
+        self.assertIn("quotaExceeded", proc.stderr)
+        ledger = json.loads((self.home / ".config/publish-course/quota.json").read_text())[today()]
+        self.assertEqual(ledger["unitsExhausted"], "quotaExceeded")
+        self.mock.quota_kinds = set()
+        before = len(self.mock.log)
+        self.run_yt("sync", str(manifest), "--yes", code=4)   # the ledger remembers the refusal
+        self.assertEqual(len(self.mock.log), before)
+
+    def test_changed_file_becomes_a_new_video_and_old_is_kept(self):
+        manifest = self.one_track(n=1)
+        video = Path(json.loads(manifest.read_text())["tracks"][0]["episodes"][0]["video"])
+        self.write_token()
+        self.run_yt("sync", str(manifest), "--yes")
+        old = self.state(manifest)["episodes"]["zh-01"]
+
+        os.utime(video, (1_700_000_000, 1_700_000_000))    # touched, same bytes: still up
+        plan = self.run_yt("plan", str(manifest))
+        self.assertIn("already up", plan.stdout)
+        self.run_yt("sync", str(manifest), "--yes")
+        self.assertEqual(len(self.mock.sessions), 1)
+        self.assertEqual(self.state(manifest)["episodes"]["zh-01"]["mtime"], 1_700_000_000)
+
+        with open(video, "ab") as fh:
+            fh.write(b"new render")
+        plan = self.run_yt("plan", str(manifest))
+        self.assertIn("file changed", plan.stdout)
+        proc = self.run_yt("sync", str(manifest), "--yes")
+        self.assertIn(old["videoId"], proc.stdout)
+        rec = self.state(manifest)["episodes"]["zh-01"]
+        self.assertNotEqual(rec["videoId"], old["videoId"])
+        self.assertEqual(rec["sha256"], sha(video))
+        self.assertEqual(self.mock.videos[rec["videoId"]]["_sha256"], sha(video))
+        (prev,) = rec["previous"]
+        self.assertEqual(prev["videoId"], old["videoId"])
+        self.assertEqual(prev["sha256"], old["sha256"])
+        self.assertEqual(prev["captionId"], old["captionId"])
+        self.assertIn(old["videoId"], self.mock.videos)             # never deleted or changed
+        self.assertEqual(self.mock.videos[old["videoId"]]["status"]["privacyStatus"], "unlisted")
+        self.assertNotIn("DELETE", {m for m, _, _ in self.mock.log})
+        self.assertIn("captionId", rec)
+        self.assertNotEqual(rec["captionId"], old["captionId"])
+        self.assertIn("still in the playlist", proc.stdout)
+
+    def test_captions_refused_while_processing_are_retried_later(self):
+        manifest = self.one_track(n=2)
+        self.write_token()
+        self.mock.caption_refuse = {"MockVid0004"}   # ids: upl1, MockVid0002, upl3, MockVid0004
+        proc = self.run_yt("sync", str(manifest), "--yes", code=0)
+        st = self.state(manifest)
+        self.assertEqual(st["episodes"]["zh-02"]["videoId"], "MockVid0004")
+        self.assertIn("Retry later", proc.stderr)
+        self.assertNotIn("captionId", st["episodes"]["zh-02"])
+        self.assertIn("captionError", st["episodes"]["zh-02"])
+        self.run_yt("sync", str(manifest), "--yes", code=0)
+        st = self.state(manifest)
+        self.assertIn("captionId", st["episodes"]["zh-02"])
+        self.assertNotIn("captionError", st["episodes"]["zh-02"])
+        self.assertEqual(len(self.mock.sessions), 2)
+
+
+class TestOtherCommands(Base):
+    def test_adopt_matches_file_names_after_nfc(self):
+        nfc = "雲端課程 第1集 Yúnduān.mp4"
+        nfd = unicodedata.normalize("NFD", nfc)
+        self.assertNotEqual(nfc, nfd)
+        first = self.make_file(nfc, 300_000, 7)
+        other_nfc = "第2集 Lǚxíng.mp4"
+        second = self.make_file(unicodedata.normalize("NFD", other_nfc), 310_000, 8)
+        manifest = self.manifest([self.track("zh", "zh-TW", [
+            {"n": 1, "title": "一", "video": str(first)},
+            {"n": 2, "title": "二", "video": str(second)},
+            {"n": 3, "title": "三", "video": str(self.make_file("none.mp4", 1000, 9))}])])
+        self.write_token()
+        self.mock.page_size = 1
+        hand1 = self.mock.add_video(nfd, size=first.stat().st_size)          # YouTube has NFD
+        hand2 = self.mock.add_video(other_nfc, size=second.stat().st_size)   # manifest has NFD
+        self.mock.add_video("unrelated.mp4")
+        proc = self.run_yt("adopt", str(manifest))
+        self.assertIn(hand1, proc.stdout)
+        self.assertIn(hand2, proc.stdout)
+        self.assertIn("no upload named none.mp4", proc.stdout)
+        self.assertFalse(manifest.with_name("course.state.json").exists())
+        self.run_yt("adopt", str(manifest), "--yes")
+        st = self.state(manifest)
+        self.assertEqual(st["episodes"]["zh-01"]["videoId"], hand1)
+        self.assertEqual(st["episodes"]["zh-02"]["videoId"], hand2)
+        self.assertTrue(st["episodes"]["zh-01"]["adopted"])
+        self.assertEqual(st["episodes"]["zh-01"]["sha256"], sha(first))
+        self.assertNotIn("zh-03", st["episodes"])
+        self.run_yt("sync", str(manifest), "--yes", "--only", "zh-01,zh-02", "--no-playlists")
+        self.assertEqual(len(self.mock.sessions), 0)
+
+    def test_status_reports_privacy_and_problems(self):
+        manifest = self.one_track(n=2, captions=False)
+        self.write_token()
+        self.run_yt("sync", str(manifest), "--yes", "--no-playlists")
+        proc = self.run_yt("status", str(manifest))
+        vid = self.state(manifest)["episodes"]["zh-01"]["videoId"]
+        self.assertIn(f"https://www.youtube.com/watch?v={vid}", proc.stdout)
+        self.assertIn("1:05", proc.stdout)
+        self.assertIn("processing succeeded", proc.stdout)
+        self.mock.videos[vid]["status"]["privacyStatus"] = "private"
+        proc = self.run_yt("status", str(manifest), code=1)
+        self.assertIn("privacy is private", proc.stdout)
+
+    def test_invalid_grant_asks_to_sign_in_again(self):
+        self.extra_secrets = ("1//REVOKED-REFRESH-TOKEN",)
+        self.write_token(expires_in=-10, refresh="1//REVOKED-REFRESH-TOKEN")
+        proc = self.run_yt("--verbose", "whoami", code=5)
+        self.assertIn("run `yt.py auth` again", proc.stderr.lower())
+        self.assertIn("invalid_grant", proc.stderr)
+
+    def test_not_signed_in_and_no_channel(self):
+        proc = self.run_yt("whoami", code=5)
+        self.assertIn("yt.py auth", proc.stderr)
+        self.write_token()
+        proc = self.run_yt("whoami", code=0)
+        self.assertIn("longUploadsStatus: allowed", proc.stdout)
+        self.mock.has_channel = False
+        proc = self.run_yt("whoami", code=1)
+        self.assertIn("no YouTube channel", proc.stdout)
+
+    def test_auth_loopback_with_pkce(self):
+        client = self.home / ".config" / "publish-course" / "client.json"
+        client.parent.mkdir(parents=True)
+        client.write_text(json.dumps({"installed": {
+            "client_id": "mock-client.apps.googleusercontent.com", "client_secret": mk.CLIENT_SECRET,
+            "redirect_uris": ["http://localhost"]}}))
+        proc = subprocess.Popen(self.argv("--verbose", "auth", "--no-browser"), env=self.env(),
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        lines = []
+        try:
+            while True:
+                line = proc.stdout.readline()
+                self.assertTrue(line, "auth ended before printing the URL")
+                lines.append(line)
+                if line.startswith("https://accounts.google.com/"):
+                    break
+            q = {k: v[0] for k, v in urllib.parse.parse_qs(urllib.parse.urlsplit(line.strip()).query).items()}
+            self.assertEqual(q["scope"], "https://www.googleapis.com/auth/youtube.force-ssl")
+            self.assertEqual(q["code_challenge_method"], "S256")
+            self.assertEqual(q["access_type"], "offline")
+            self.assertEqual(q["prompt"], "consent")
+            self.assertEqual(q["response_type"], "code")
+            self.assertRegex(q["redirect_uri"], r"^http://127\.0\.0\.1:\d+$")
+            self.mock.expected_challenge = q["code_challenge"]
+            self.mock.expected_redirect = q["redirect_uri"]
+            back = f"{q['redirect_uri']}/?" + urllib.parse.urlencode({"code": mk.AUTH_CODE, "state": q["state"],
+                                                                      "scope": q["scope"]})
+            with urllib.request.urlopen(back, timeout=10) as resp:
+                self.assertIn("Signed in", resp.read().decode())
+            out, err = proc.communicate(timeout=30)
+        finally:
+            if proc.poll() is None:
+                proc.kill()
+        out = "".join(lines) + out
+        self.no_secrets(out + err)
+        self.assertEqual(proc.returncode, 0, out + err)
+        self.assertIn("Mock Channel", out)
+        self.assertIn("UCmockchannel", out)
+        token = self.home / ".config" / "publish-course" / "token.json"
+        self.assertEqual(stat.S_IMODE(token.stat().st_mode), 0o600)
+        self.assertEqual(stat.S_IMODE(token.parent.stat().st_mode), 0o700)
+        self.assertEqual(json.loads(token.read_text())["refresh_token"], mk.REFRESH_TOKEN)
+
+
+class TestManifestChecks(Base):
+    def test_validation_errors_and_public_guard(self):
+        video = str(self.make_file("a.mp4", 1000, 1))
+        bad = self.track("zh", "zh-TW", [{"n": 1, "title": "x" * 120, "video": video},
+                                         {"n": 2, "title": "a <b>", "video": video}],
+                         description="{course} {oops}")
+        manifest = self.manifest([bad], privacy="public")
+        proc = self.run_yt("plan", str(manifest), code=2)
+        self.assertIn("refused without --allow-public", proc.stderr)
+        self.assertIn("zh-01: YouTube title is", proc.stderr)
+        self.assertIn("may not contain < or >", proc.stderr)
+        self.assertIn("{oops}", proc.stderr)
+        proc = self.run_yt("plan", str(manifest), "--allow-public", code=2)
+        self.assertNotIn("--allow-public", proc.stderr)
+        self.run_yt("sync", str(manifest), "--yes", code=2)
+        self.assertEqual(self.mock.log, [])
+
+    def test_missing_and_unreadable_files(self):
+        manifest = self.one_track(n=2, captions=False)
+        data = json.loads(manifest.read_text())
+        data["tracks"][0]["episodes"][1]["video"] = str(self.media / "gone.mp4")
+        manifest.write_text(json.dumps(data))
+        proc = self.run_yt("plan", str(manifest), code=1)
+        self.assertIn("file missing", proc.stdout)
+        first = self.media / "zh1.mp4"
+        os.chmod(first, 0)
+        self.addCleanup(os.chmod, first, 0o644)
+        proc = self.run_yt("plan", str(manifest), code=2)
+        self.assertIn("cannot read", proc.stdout)
+        self.write_token()
+        proc = self.run_yt("sync", str(manifest), "--yes", code=2)
+        self.assertIn(f"cannot read {first}", proc.stderr)
+        os.chmod(manifest, 0)
+        self.addCleanup(os.chmod, manifest, 0o644)
+        proc = self.run_yt("plan", str(manifest), code=2)
+        self.assertIn(f"cannot read {manifest}", proc.stderr)
+
+    def test_drive_deadlock_hint(self):
+        manifest = self.one_track(n=1, captions=False)
+        real_stat = yt.file_stat
+
+        def fake_stat(path):
+            if str(path).endswith(".mp4"):
+                raise OSError(errno.EDEADLK, "Resource deadlock avoided", str(path))
+            return real_stat(path)
+
+        self.write_token()
+        out, err = io.StringIO(), io.StringIO()
+        with umock.patch.dict(os.environ, {"HOME": str(self.home)}), \
+                umock.patch.object(yt, "file_stat", fake_stat), \
+                contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = yt.main(["plan", str(manifest)])
+            sync_code = yt.main(self.argv("sync", str(manifest), "--yes")[3:])
+        self.assertEqual(code, 2)
+        self.assertEqual(sync_code, 2)
+        self.assertEqual(self.mock.log, [], "no API call before the files are readable")
+        self.assertIn("cannot read", out.getvalue())
+        self.assertIn("drive_run.py", out.getvalue())
+        self.assertIn("Resource deadlock avoided", err.getvalue())
+        self.assertIn("drive_run.py or point the manifest at a local copy", err.getvalue())
+        self.assertNotIn("Traceback", out.getvalue() + err.getvalue())
+
+    def test_help_has_examples(self):
+        proc = self.run_yt("-h")
+        self.assertIn("yt.py sync course.json --yes", proc.stdout)
+        for command in ("auth", "whoami", "plan", "sync", "status", "adopt"):
+            self.assertIn("example:", self.run_yt(command, "-h").stdout)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

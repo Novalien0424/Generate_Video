@@ -1,0 +1,106 @@
+---
+name: publish-course
+description: Use when finished videos (a course, a series, a few films) should go online for other people - uploading them to the user's YouTube channel as unlisted videos, building a catalogue page that plays them, putting that page behind a basic password on the user's HostHatch server (avon-hosthatch, the apps host), adding or replacing an episode later, or checking that the page and its password gate still work.
+---
+
+# publish-course: unlisted YouTube videos behind a password-gated page
+
+Tools: `skills/publish-course/scripts/` in this repository (stdlib Python, system `ssh`, `rsync`,
+`ffmpeg`). Run each with `-h`. All three are safe to run again: nothing is uploaded or copied twice.
+
+| Tool | Does | Touches |
+|---|---|---|
+| `yt.py` | `auth`, `whoami`, `plan`, `sync`, `status`, `adopt`: uploads the films as unlisted videos, adds caption tracks and one playlist per language, records the ids | the user's YouTube channel; `<manifest>.state.json` |
+| `site.py` | `build`, `check`, `serve`: one static folder (`index.html`, posters, transcripts) from the manifest and the recorded ids | a local output folder |
+| `deploy.py` | `config`, `survey`, `gate`, `push`, `releases`, `verify`: installs the password gate in the proxy, copies the folder as a dated release, switches the site to it and proves the gate | the apps folder and one marked block of the proxy configuration on the server |
+
+The films are on YouTube as unlisted links (anyone holding a link can watch); the page is the only
+place the links are listed, and the web server asks for one shared password before serving it. The
+password keeps the page from being found, it does not protect the films: say so if the user ever
+treats it as protection.
+
+## What has to exist first (the user does these once)
+1. **Google**: a YouTube channel, a Cloud project with the YouTube Data API v3, a Desktop OAuth
+   client saved as `~/.config/publish-course/client.json`, then `yt.py auth`
+   ([google-setup.md](references/google-setup.md)). The sign-in lasts 7 days in Testing mode.
+2. **Server login**: `ssh novalien0424@avon-hosthatch` from this Mac, an account with `sudo` and no
+   password prompt. The tailnet policy lets Macs tagged `tag:deployer` in; `root` is not permitted and
+   not needed. "tailnet policy does not permit you to SSH…" means the tag or the rule is missing: the
+   user fixes it in the Tailscale admin console. Do not try other accounts or another way in.
+3. **Settings**: `~/.config/publish-course/deploy.json`, mode 600 (format in `deploy.py -h`): host,
+   user, the apps folder, the proxy's container and file, and per site the public address, the
+   sign-in name and the password.
+4. **The password**: the user gives one, or generate one (`python3 -c "import secrets;
+   print(secrets.token_urlsafe(9))"`) and tell the user once, in the reply only. It lives in
+   `deploy.json` and as a hash on the server; never in a repository, a log, a page or a command line
+   that is echoed back.
+
+## Rules
+- Uploading publishes. Upload only the films the user named for this job, only as `unlisted` (the
+  tools refuse `public` without `--allow-public`, which needs the user's word), and never delete or
+  edit a video that is already on the channel: a replaced film becomes a new video and the old id is
+  reported for the user to remove.
+- Titles, descriptions, the page and the server folder carry no name, e-mail or other personal detail
+  of the user, and nothing the films themselves do not show.
+- On the server, write only the site's own release folders and its one marked block in the proxy
+  configuration, through `deploy.py`. The proxy serves every site on the server: show the user the
+  block first and apply it after their yes. Never print the proxy configuration (it holds other
+  sites' secrets), never delete a release or anything else there without the user's word.
+- Files on the Google Drive mount fail with "Resource deadlock avoided" in an SSH session. Point the
+  manifest at local copies (for this repository's films, `renders/<unit>-final.mp4`), or run the tool
+  through `skills/opus-video-pipeline/scripts/drive_run.py`.
+- Judge the page by looking at it (`site.py serve`, screenshots at desktop and phone widths) before
+  the first push and after a template change.
+
+## The run
+1. **Manifest** (`<project>/publish/<slug>.json`, format in `yt.py -h`): tracks (one per language),
+   each with the course title, YouTube title and description patterns, and its episodes: number,
+   title, the film, captions (`.srt`) and transcript (`.txt`). Use the current version of every film
+   and say which file that is. `poster_at` is the second to take the poster from; a title card makes
+   the best poster.
+2. `yt.py plan M`: files, title lengths, and what the run costs against today's quota.
+3. `yt.py sync M --yes --limit 1`, then `yt.py status M`: the first video must still be `unlisted`
+   (the run stops itself if YouTube locked it private; then follow "by hand" in google-setup.md).
+   Open its link once and look. Then `yt.py sync M --yes` for the rest. It stops by itself at the
+   day's quota ("resume after midnight Pacific") and continues on the next run.
+4. `yt.py status M` until every video is processed and unlisted; captions that were refused while a
+   video was processing go in on the next `sync`.
+5. `site.py build M --out <project>/publish/site --strict`, `site.py check`, look at it with
+   `site.py serve --password test`.
+6. The gate, once per site: `deploy.py gate <slug>` prints the block for the proxy; show it to the
+   user, and after their yes `deploy.py gate <slug> --apply` (backup, validate, reload, restore on
+   failure). What the server looks like and why the block is shaped that way: [server.md](references/server.md).
+7. `deploy.py push <slug> <project>/publish/site` (a dry run), read the list, then `--yes`: a new
+   dated release, and the site's symlink switches to it. `push` refuses while the gate is missing.
+   Then `deploy.py verify <slug> --state <manifest>.state.json`: 401 without the password, 200 with
+   it, posters, transcripts and the release folder's own address gated too, every recorded id on the page.
+8. Record in the project's log: the address, the sign-in name (not the password), the playlist links,
+   the date, and what remains for the user (listening, removing old versions).
+
+## Later
+- **A new episode or language**: add it to the manifest, then steps 2 to 7. Only the new films upload.
+- **A film was re-rendered**: `sync` sees the changed file, uploads it as a new video and prints the
+  old id; rebuild, push, verify. Tell the user the old video is still on the channel.
+- **The sign-in expired** (7 days): `yt.py auth` again.
+- **A new password**: change it in `deploy.json`, `deploy.py gate <slug> --apply`, then `verify`.
+- **Going back a release**: server.md.
+
+## Quota (per Cloud project per day, resets at midnight Pacific; read 2026-12-06)
+100 uploads at 1 unit in their own bucket; 10,000 units for the rest: a caption track 400, a playlist
+50, a playlist entry 50, a list call 1. Twenty-four films with captions and two playlists come to
+10,900 units, so the captions finish on the second day.
+
+## Last verified (2026-12-06)
+- `python3 skills/publish-course/tests/test_yt.py` (15 tests against a local mock of the API: resume
+  after a broken upload, the unlisted check, quota stops, a replaced film, adopting hand uploads, no
+  token in any output) and `tests/test_site.py` (11 tests) pass.
+- `deploy.py` on the server: `survey`, `gate --apply` (the block went in, validate and reload passed,
+  three other sites still answered 200), `push --yes` (first release of `cloud-course`, 74 files,
+  2.1 MB), `releases`, and `verify` on the public address: every gate check passed (401 without the
+  password on the page, a poster, a transcript and the release folder's own address; 200 with it;
+  http sent to https; 0.8 s for the signed-in page). A second release and going back a release were
+  only run against a local folder.
+- Real uploads: none yet. Not known until the first one: that a video stays unlisted, the error a
+  caption gets while its video is still processing, and whether Studio uploads report a file name
+  to `adopt`. The first run is the test: do step 3 exactly as written.
+- This Mac's `rsync` is openrsync (no `--chmod=D…,F…`); `deploy.py` sets modes on the server instead.

@@ -42,7 +42,7 @@ tools requiring newer torch (audio-separator) use separate environments.
 ## Load only what the task needs
 
 **Claude Code:** use maintained skills in `skills/` (`opus-video-pipeline`, `elevenlabs-v4`, `suno`,
-`video-doctor`, `render-to-real`, `mac-fleet`) and its existing installed engine/polish skills. Keep Claude's
+`video-doctor`, `render-to-real`, `mac-fleet`, `publish-course`) and its existing installed engine/polish skills. Keep Claude's
 model settings, hooks, cost guard and launcher; Codex-specific exemptions do not apply.
 The main session writes the script, voice direction and animation map and judges the result;
 `video-implementer` sub-agents (`.claude/agents/`) build the frames; every render runs in one
