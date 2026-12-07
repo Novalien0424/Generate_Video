@@ -33,7 +33,7 @@ ledger says where, so a take can be cut back frame-exactly. Model limits shape t
    model's absolute limit and flagged `over_res_limit` (send it at a lower resolution or on another route).
 3. **Length legality**: roll from real handles first (after, then before), reserve `guide.min_tail_frames` after
    the last cut frame (Seedance: 10, because its edit output can come back up to 0.4 s short), then hold-pad up to `input.min_s`
-   and the profile's frame grid (`frame_grid: {mult, add}`, e.g. 17k+5 for H3-native, 4n+1 for Wan, 8k+1 for LTX).
+   and the profile's frame grid (`frame_grid: {mult, add}`, e.g. 4n+1 for Wan, 8k+1 for LTX).
    A single shot longer than `input.max_s` stops the plan: split it in Blender, not in the edit.
 4. **Guide fps = project fps** (24). A model that needs another rate gets a separate profile and the conform
    step resamples, never the plan.
@@ -42,15 +42,13 @@ ledger says where, so a take can be cut back frame-exactly. Model limits shape t
 
 - Seedance: a 1.5 s shot can't be an edit source on its own (>= 4 s); merging same-scene shots keeps every
   padded second real picture. Seedance also claims identity holds across internal cuts of one take.
-- H3: it renders each shot separately and bills each at a 5 s minimum, so merging saves only the $0.50 fee per
-  request and adds no consistency when you supply your own references. It keeps the bookkeeping small.
 - LTX and Wan (here): one shot per request.
 - QA verifies every planned cut lands on its frame and that no extra cut appears.
 
 ## Cutting back
 
 `conform.py conform`: the take is resampled to the project fps and size. Aspect within 3 %: stretch and
-center-crop are both measured against the guide's edges and the better one is kept (H3 768P is 1344x768).
+center-crop are both measured against the guide's edges and the better one is kept.
 Timing-locked models must match the guide's frame count (tolerance 2, at the tail); more drift stops the stage.
 Models that don't lock length (Seedance) are aligned by content: one global frame offset by edge matching, then
 every shot's core frames must exist in the take and the first and last shots must agree on the offset

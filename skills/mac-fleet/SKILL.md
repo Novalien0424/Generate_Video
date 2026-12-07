@@ -13,7 +13,7 @@ Tool: `skills/mac-fleet/scripts/fleet.py` in this repository, not an installed c
 ## The fleet (tailnet tailf9113c.ts.net)
 | name | machine | Tailscale IP | notes |
 |---|---|---|---|
-| (this Mac) | macmini-m6-anhe, Apple M6, 32 GB, 12-core GPU | 100.90.64.101 | Blender, Drive sync, the project (H3 install to retire) |
+| (this Mac) | macmini-m6-anhe, Apple M6, 32 GB, 12-core GPU | 100.90.64.101 | Blender, Drive sync, the project |
 | `m4` | Louis's Mac mini, Apple M4, 16 GB, 10-core GPU, macOS 26.5.1, ~66 GB free | 100.112.33.79 | tag:macmini; prep/finishing node |
 | `m6b` | macmini-m6-33, Apple M6, 32 GB, 12-core GPU, macOS 27.0.1, ~290 GB free | 100.64.215.110 | tag:macmini; Blender / code-video renders (H3 install to retire) |
 
@@ -40,11 +40,12 @@ chip/RAM, so fix the names if M4/M6 are swapped.
 ## Roles by RAM (one heavy job per Mac at a time)
 - 24 GB and up (M6): Blender renders/passes, code-video renders (HyperFrames/Remotion/Manim), mflux pictures.
 - 16 GB (M4): code-video renders, Blender passes, Real-ESRGAN upscale, ffmpeg encodes, reports.
-Local video *generation* (H3 in ComfyUI, LTX) was retired on 2026-10-15: it did not pass the quality round.
+Local video *generation* (ComfyUI, LTX) was retired on 2026-10-15: it did not pass the quality round.
 Paid fal/Higgsfield runs need the user's explicit instruction and are not fleet jobs.
 
-## Retiring the old H3 installs
-`fleet.py check` flags `H3 LEFTOVER` on any host that still has `~/ComfyUI-H3`. Remove it with
+## Removing an old local-generation install
+`fleet.py check` flags `H3 LEFTOVER` on any host that still has `~/ComfyUI-H3`; nothing uses that folder any
+more (this Mac's copy was deleted 2026-12-07). Remove it with
 `fleet.py retire-h3 HOST` (or `retire-h3 local` on this Mac). It deletes the folder plus the weight files its
 model symlinks point to (~42 GB, possibly inside the Hugging Face cache), and refuses while a ComfyUI server
 answers on :8188.

@@ -8,9 +8,10 @@ tools requiring newer torch (audio-separator) use separate environments.
 ## Working agreements
 
 - Visuals are rendered by code by default (HyperFrames, Remotion, Manim, p5, Three.js, Blender).
-  Video-generation APIs (fal, Higgsfield, Seedance, hosted H3, Veo, Kling, Runway, HeyGen video)
+  Video-generation APIs (fal, Higgsfield, Seedance, Veo, Kling, Runway, HeyGen video)
   run only on the user's explicit instruction naming the service, with a quoted batch and USD cap.
-  No local video generation (H3/ComfyUI, LTX).
+  No local video generation (ComfyUI, LTX). MiniMax H3 is not used at all, local or hosted
+  (user, 2026-12-07: the quality is bad).
 - Audio: code/local tools for the first demo. Paid audio is allowed for the final mix after the
   user has explicitly OK'd the local demo (agent review does not count). Credits inside a
   plan the user named (e.g. Suno downloads): state the use and proceed. Metered APIs (ElevenLabs,
@@ -58,7 +59,7 @@ paid batches). Upstream engine references are pinned in
 `.venv-mv/bin/python skills/codex-harness/setup.py install`.
 `.agents/`, `.codex/`, `skills/codex-harness/` and `skills/vendor/` are Codex-only; do not sync
 them into Claude's installation. The workflow agreements and production scripts are shared.
-Local video generation (H3/ComfyUI, LTX) was retired on 2026-10-15 after failing the quality round.
+Local video generation (ComfyUI, LTX) was retired on 2026-10-15 after failing the quality round.
 Preserve the requested or existing engine: Blender, Manim, Remotion, FFmpeg and custom code
 are valid routes. Use the installed `hyperframes` router when HyperFrames is selected or the
 engine is undecided; reading it does not require migrating another engine.

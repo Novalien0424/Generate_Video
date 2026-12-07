@@ -18,6 +18,8 @@ sys.path.insert(0, str(HERE.parent))
 KEY = "test-key-123:abcdef"
 LOG = []          # (method, path, auth header) for every request the mock saw
 STATE = {"post_delay": 0, "posts": 0}
+PROFILE = "wan-2.7-edit"                       # a real per-second profile, copied and calibrated in setUpClass
+ENDPOINT = "acme/restyle-max/3d-to-video"      # the endpoint the mock server answers for
 
 
 class Mock(BaseHTTPRequestHandler):
@@ -36,11 +38,11 @@ class Mock(BaseHTTPRequestHandler):
         LOG.append(("GET", self.path, self.headers.get("Authorization")))
         p = self.path
         if p.startswith("/api.fal.ai/v1/models/pricing"):
-            return self._send(200, {"prices": [{"endpoint_id": "minimax/h3-max/3d-to-video", "unit_price": 0.08,
+            return self._send(200, {"prices": [{"endpoint_id": "acme/restyle-max/3d-to-video", "unit_price": 0.08,
                                                 "unit": "second", "currency": "USD"}]})
-        if p.startswith("/queue.fal.run/minimax/h3-max/requests/req-00000001/status"):
+        if p.startswith("/queue.fal.run/acme/restyle-max/requests/req-00000001/status"):
             return self._send(200, {"status": "COMPLETED"})
-        if p == "/queue.fal.run/minimax/h3-max/requests/req-00000001":
+        if p == "/queue.fal.run/acme/restyle-max/requests/req-00000001":
             return self._send(200, {"video": {"url": "https://v3.fal.media/files/out.mp4",
                                               "content_type": "video/mp4"}})
         if p.startswith("/api.fal.ai/v1/models/requests/by-endpoint"):
@@ -67,16 +69,16 @@ class Mock(BaseHTTPRequestHandler):
             name = body["file_name"]
             return self._send(200, {"upload_url": f"https://storage.example/put/{name}",
                                     "file_url": f"https://v3.fal.media/files/up_{name}"})
-        if self.path == "/queue.fal.run/minimax/h3-max/3d-to-video":
+        if self.path == "/queue.fal.run/acme/restyle-max/3d-to-video":
             STATE["posts"] += 1
             if STATE.get("post_status"):
                 return self._send(STATE["post_status"], b"<html>bad gateway</html>", "text/html")
             if STATE["post_delay"]:
                 time.sleep(STATE["post_delay"])
             return self._send(200, {"request_id": "req-00000001",
-                                    "cancel_url": "https://queue.fal.run/minimax/h3-max/requests/req-00000001/cancel",
-                                    "status_url": "https://queue.fal.run/minimax/h3-max/requests/req-00000001/status",
-                                    "response_url": "https://queue.fal.run/minimax/h3-max/requests/req-00000001"})
+                                    "cancel_url": "https://queue.fal.run/acme/restyle-max/requests/req-00000001/cancel",
+                                    "status_url": "https://queue.fal.run/acme/restyle-max/requests/req-00000001/status",
+                                    "response_url": "https://queue.fal.run/acme/restyle-max/requests/req-00000001"})
         return self._send(404, {"detail": "no"})
 
     def do_PUT(self):
@@ -95,10 +97,11 @@ class FalJobsTest(unittest.TestCase):
         threading.Thread(target=cls.srv.serve_forever, daemon=True).start()
         os.environ["R2R_FAL_TEST_HOST"] = f"127.0.0.1:{cls.srv.server_address[1]}"
         os.environ["FAL_KEY"] = KEY
-        cls.models = tempfile.mkdtemp(prefix="r2r_fj_models_")          # calibrated copy of the H3 profile
-        h3 = json.loads((HERE.parent.parent / "models" / "h3-max-3d2v.json").read_text())
-        h3["pricing"]["live_check"] = {"unit_price": 0.05, "unit": "second"}
-        Path(cls.models, "h3-max-3d2v.json").write_text(json.dumps(h3))
+        cls.models = tempfile.mkdtemp(prefix="r2r_fj_models_")          # calibrated copy of a per-second profile,
+        prof = json.loads((HERE.parent.parent / "models" / (PROFILE + ".json")).read_text())   # on the mock's endpoint
+        prof["endpoint"] = ENDPOINT
+        prof["pricing"]["live_check"] = {"unit_price": 0.05, "unit": "second"}
+        Path(cls.models, PROFILE + ".json").write_text(json.dumps(prof))
         cls._prev_models = os.environ.get("R2R_MODELS_DIR")
         os.environ["R2R_MODELS_DIR"] = cls.models
         import importlib
@@ -124,18 +127,18 @@ class FalJobsTest(unittest.TestCase):
         self.guide = self.tmp / "guide.mp4"
         self.guide.write_bytes(b"fake guide bytes")
 
-    CTX = {"model": "h3-max-3d2v", "resolution": "480P", "frames": 120, "n_refs": 0, "images": 1, "shots": ["X"]}
-    LIVE = {"data": {"prices": [{"endpoint_id": "minimax/h3-max/3d-to-video", "unit_price": 0.05, "unit": "second"}]}}
+    CTX = {"model": PROFILE, "resolution": "720p", "frames": 120, "n_refs": 0, "images": 1, "shots": ["X"]}
+    LIVE = {"data": {"prices": [{"endpoint_id": "acme/restyle-max/3d-to-video", "unit_price": 0.05, "unit": "second"}]}}
 
     def _estimate(self):
         import pricing
         from r2r_common import load_profile
-        return round(pricing.segment_usd({"frames": 120, "images": 1}, load_profile("h3-max-3d2v"), "480P", n_images=0), 4)
+        return round(pricing.segment_usd({"frames": 120, "images": 1}, load_profile(PROFILE), "720p", n_images=0), 4)
 
     def _job(self, name="G01"):
         fj = self.fj
         job = self.tmp / "jobs" / name
-        fj.draft(job, {"endpoint": "minimax/h3-max/3d-to-video",
+        fj.draft(job, {"endpoint": "acme/restyle-max/3d-to-video",
                        "input": {"video_url": {"$file": str(self.guide)}, "prompt": "Photoreal.",
                                  "resolution": "480P"}})
         (job / "context.json").write_text(json.dumps(self.CTX))
@@ -277,7 +280,7 @@ class FalJobsTest(unittest.TestCase):
     def test_prepare_rejects_untrusted_quotes(self):
         fj = self.fj
         job = self.tmp / "jobs" / "Q1"
-        fj.draft(job, {"endpoint": "minimax/h3-max/3d-to-video",
+        fj.draft(job, {"endpoint": "acme/restyle-max/3d-to-video",
                        "input": {"video_url": {"$file": str(self.guide)}, "resolution": "480P"}})
         (job / "context.json").write_text(json.dumps(self.CTX))
         fj.do_upload(job, KEY)
@@ -325,18 +328,18 @@ class FalJobsTest(unittest.TestCase):
 
     def test_models_override_needs_test_mode(self):
         from r2r_common import load_profile
-        real_path = HERE.parent.parent / "models" / "h3-max-3d2v.json"
-        override_path = Path(self.models) / "h3-max-3d2v.json"
+        real_path = HERE.parent.parent / "models" / (PROFILE + ".json")
+        override_path = Path(self.models) / (PROFILE + ".json")
         host = os.environ.pop("R2R_FAL_TEST_HOST")
         try:
             # A real profile may already be calibrated. Check the selected source,
             # not the incidental presence of calibration data in its pricing.
-            profile = load_profile("h3-max-3d2v")
+            profile = load_profile(PROFILE)
             self.assertEqual(Path(profile["_path"]).resolve(), real_path.resolve())
             self.assertEqual(profile["pricing"], json.loads(real_path.read_text())["pricing"])
         finally:
             os.environ["R2R_FAL_TEST_HOST"] = host
-        self.assertEqual(Path(load_profile("h3-max-3d2v")["_path"]).resolve(), override_path.resolve())
+        self.assertEqual(Path(load_profile(PROFILE)["_path"]).resolve(), override_path.resolve())
 
     def test_env_file_reading(self):
         fj = self.fj

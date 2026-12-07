@@ -10,7 +10,7 @@ plates/<SHOT>_fNNNN.png face-free plates; keyed by render frame, so they survive
   prompts/<plan>/<seg>.override.txt  optional hand edit; replaces the rendered text and is linted too
 
 Reference policy comes from the model profile (refs.identity_policy):
-  photoreal_required  H3, LTX, Wan: approved photoreal identity refs + a look plate of the SAME set;
+  photoreal_required  LTX, Wan: approved photoreal identity refs + a look plate of the SAME set;
                       Blender/CG character renders are refused (they pull the CG look in)
   no_photoreal_faces  Seedance via fal: photoreal faces in references are refused upstream, so identity comes
                       from stylized (CG) crops, realism from face-free plates and the prompt; photoreal
@@ -148,44 +148,6 @@ SING = {"full": "she sings at full voice; her mouth opens and closes exactly as 
 
 # ---------------------------------------------------------------- renderers
 
-def render_h3(project, seg, refs, rows, profile):
-    """H3 3d-to-video scene intent: what the proxies are, who is who, light and look; positives only.
-    The video carries camera, positions and timing, so beats shrink until the text fits the model's limit
-    (soft limit first, hard limit at worst). The short style line stays verbatim in every H3 prompt."""
-    st, loc = project.bible["style"], project.bible["locations"][seg["location"]]
-    tag = lambda n: f"Image {n}"
-    plate = next((r for r in refs if r["role"] == "look_plate"), None)
-    soft = profile.get("prompt", {}).get("soft_max_chars") or 10 ** 6
-    hard = profile.get("prompt", {}).get("max_chars") or 10 ** 6
-    variants = []
-    for beat_len, keep_proxies, keep_inv in ((150, True, True), (110, True, True), (80, True, False),
-                                             (60, False, False), (40, False, False)):
-        parts = [f"Live-action footage of {loc}." + (f" {tag(plate['n'])} is the exact look of this scene." if plate else "")]
-        who = _who_lines(project, refs, seg, tag)
-        if not keep_inv:
-            inv = project.bible["characters"].get("hsiaoyun", {}).get("invariants", "")
-            who = [w.replace("; " + inv, "") for w in who]
-        parts += who
-        for r in rows:
-            line = f"{r['t0']:.1f}-{r['t1']:.1f} s: {_first_sentence(r['beat'], beat_len)}"
-            if r["sing"] in SING:
-                line += f" {SING[r['sing']].capitalize()}."
-            if keep_proxies and r["proxies"]:
-                line += " " + r["proxies"]
-            parts.append(line)
-        parts.append("Look: " + st.get("block_short", st["block"]))
-        parts.append("One continuous take." if not seg["cuts"] else f"{seg['cuts'] + 1} shots, cut exactly where the video cuts.")
-        variants.append((beat_len, " ".join(parts)))
-    # prefer the soft target while beats stay readable (>= 80 chars); else the fullest text under the hard cap
-    for beat_len, text in variants:
-        if len(text) <= soft and beat_len >= 80:
-            return text
-    for beat_len, text in variants:
-        if len(text) <= hard:
-            return text
-    return variants[-1][1][:hard]
-
-
 def render_seedance(project, seg, refs, rows, profile):
     """Seedance 2.5 editing: address @Video1 directly with an edit keyword; one role per reference; say what
     must not transfer from the stylized references; screen-direction rule; constraints as positives."""
@@ -238,7 +200,7 @@ def render_plain(project, seg, refs, rows, profile):
             + (f"Image 1 shows the exact look. " if plate else "") + st["block"])
 
 
-RENDERERS = {"h3_scene_intent": render_h3, "seedance_edit": render_seedance, "ltx_3dreal": render_ltx,
+RENDERERS = {"seedance_edit": render_seedance, "ltx_3dreal": render_ltx,
              "plain_edit": render_plain}
 
 

@@ -2,7 +2,7 @@
 
   refs     one job per character look: Blender face + figure renders -> photoreal headshot and full body
   anchors  one job per segment: its first shot's middle render frame -> the same frame as a real photograph
-           (look plate for H3/Wan); --frame first restyles the segment's first guide frame (LTX first-frame
+           (look plate for Wan); --frame first restyles the segment's first guide frame (LTX first-frame
            anchor). Saved as anchors/<SHOT>_fNNNN.png (render frame), so every plan reuses them.
   plates   one job per approved anchor: the same set with every person removed (face-free plate: the only
            photoreal scene reference Seedance accepts on fal), saved as plates/<SHOT>_fNNNN.png

@@ -106,8 +106,7 @@ class E2E(unittest.TestCase):
         cfg = make_project(tmp)
         rs = cfg.parent
         bible = json.loads((rs / "bible.json").read_text())
-        bible["style"] = {"target": "real", "keep": "keep", "avoid": [], "signage": "", "block": "35 mm film.",
-                          "block_short": "35 mm."}
+        bible["style"] = {"target": "real", "keep": "keep", "avoid": [], "signage": "", "block": "35 mm film."}
         bible["locations"] = {"flat": "a flat", "street": "a street"}
         bible["looks"] = {"young": {"description": "her, young", "source_refs": []},
                           "older": {"description": "her, older", "source_refs": []}}

@@ -13,7 +13,7 @@ selected or undecided. Do not run the Claude cost guard, launcher or setup scrip
 
 Cost policy ([cost-policy.md](../../../skills/opus-video-pipeline/references/cost-policy.md)): visuals are
 code-rendered; paid video generation (fal, Higgsfield…) only on the user's explicit instruction;
-no local video generation (H3/ComfyUI, LTX); never media-use `resolve --type video`. Audio is local for demos; a paid final
+no local video generation (ComfyUI, LTX) and no MiniMax H3 on any route; never media-use `resolve --type video`. Audio is local for demos; a paid final
 voice/music only after the user OKs the demo, called explicitly (quote metered APIs).
 
 Quality stages shared with the Claude skill: original songs per

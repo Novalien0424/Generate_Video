@@ -12,32 +12,6 @@ import math
 from r2r_common import Stop
 
 
-def shot_seconds(seg, fps):
-    """Seconds per shot as the model sees them: the outer shots carry the roll and hold frames."""
-    led = seg.get("ledger")
-    if not led:
-        return [seg["frames"] / fps]
-    out = []
-    for i, e in enumerate(led):
-        f = e["guide_b"] - e["guide_a"]
-        if i == 0:
-            f += seg.get("pre_roll", 0)
-        if i == len(led) - 1:
-            f += seg.get("post_roll", 0) + seg.get("hold_pad", 0)
-        out.append(f / fps)
-    return out
-
-
-def h3_latents(sec):
-    """Latent frames for an H3 reference video at 24 fps, fitted to fal's published table
-    (2 s -> 12, 5 s -> 32, 10 s -> 67, 15 s -> 102); 2-5 s interpolated (unverified)."""
-    if sec <= 2:
-        return 12
-    if sec < 5:
-        return 12 + (sec - 2) * 20 / 3
-    return 7 * sec - 3
-
-
 def segment_usd(seg, profile, resolution, n_images=None, n_videos=1):
     p = profile["pricing"]
     kind = p["kind"]
@@ -51,18 +25,6 @@ def segment_usd(seg, profile, resolution, n_images=None, n_videos=1):
     if kind == "per_output_second":
         rate = p["usd_per_s"].get(resolution, p["usd_per_s"].get("*"))
         return rate * max(sec, p.get("min_billed_s", 0))
-    if kind == "h3_per_shot":
-        t = p["tokens"]
-        total = p.get("fee_per_request", 0)
-        auto = p.get("auto_refs", {})
-        if imgs == 0 and auto:                     # no references -> H3 generates some, billed per image + tokens
-            imgs = auto["count"]
-            total += auto["usd_each"] * auto["count"]
-        for s in shot_seconds(seg, fps):
-            total += p["usd_per_s"][resolution] * max(p["min_billed_s_per_shot"], math.ceil(s - 1e-9))
-            tok = h3_latents(s) * t["per_latent"][resolution] * (1 if n_videos else 0) + imgs * t["image_each"]
-            total += max(0, tok - t["free_per_shot"]) / 1000 * t["usd_per_1k"]
-        return total
     if kind == "seedance_tokens":
         w, h = profile["output_size"][resolution]
         out_s = sec                      # bill the full length; a shortfall only makes it cheaper

@@ -1,7 +1,7 @@
 # A 2D anime look from generated video
 
-Tags as in `magi-2.md` (**D**, **R**, **M**). Most anime evidence is on other models (Seedance,
-MiniMax H3); each line says so. The look is decided by pictures more than by words: on MAGI-2 "the
+Tags as in `magi-2.md` (**D**, **R**, **M**). Most anime evidence is on other models (mainly
+Seedance); each line says so. The look is decided by pictures more than by words: on MAGI-2 "the
 style lives in the reference sheets" (R), and in Frames mode the first frame decides it.
 
 ## Sheets and keyframes
@@ -42,7 +42,7 @@ MAGI-2's admitted fault is over-smooth 2D motion in medium and wide shots (D). N
 published. In order of evidence:
 
 1. **Finish on twos in post.** Generate at the native 25 fps, then hold frames so there are 12.5
-   drawings a second, and conform to the delivery rate afterwards. Shown on MiniMax H3; generating
+   drawings a second, and conform to the delivery rate afterwards. Shown on another video model; generating
    natively at 12 fps broke mouth shapes (R). ffmpeg: `fps=12.5` then `fps=30` duplicates frames
    unevenly (2-3-2-3); check a fast shot, and keep camera-only moves (pans over a still world) at
    full rate when the stepping looks like a fault.

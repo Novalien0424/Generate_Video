@@ -64,7 +64,7 @@ def conform(project, plan_path, seg_id, take, label, tolerance=2, retime=False, 
     """Normalise a take (fps, size), place it on the guide's frame grid, and cut it back into shots.
 
     fit: auto | stretch | crop. auto measures both against the guide when the aspect differs by <= 3 %
-         (H3 768P returns 1344x768 for a 16:9 guide) and keeps the better one; larger differences need --crop.
+         and keeps the better one; larger differences need --crop.
     align: None = decide from the model profile (models that don't lock length get content alignment);
            True/False to force. Alignment finds one global frame offset by edge matching, then requires every
            shot's core frames to exist in the take and the first and last shots to agree on the offset

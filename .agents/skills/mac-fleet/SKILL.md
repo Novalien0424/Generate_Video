@@ -16,7 +16,7 @@ Use `job start` (detached under `caffeinate -i`) or `upscale`, and monitor throu
 name. Stop only the recorded job using `job stop`, never broad `pkill -f`. Pull and verify results
 before cleanup, then run `clean HOST --scratch` when no pending work needs those inputs.
 
-Local video generation (H3 in ComfyUI, LTX) was retired on 2026-10-15. When `check` reports
+Local video generation (ComfyUI, LTX) was retired on 2026-10-15 and nothing uses it. When `check` reports
 `H3 LEFTOVER`, `retire-h3 HOST` (or `retire-h3 local`) removes `~/ComfyUI-H3` and the weights its
 model symlinks point to; it refuses while a ComfyUI server is running. Run this destructive
 operation only when the user explicitly authorizes removal of that installation and its weights.

@@ -25,7 +25,6 @@ def build_input(profile, pack, guide_file, resolution, seconds, frames, seed=Non
     first = next(({"$file": r["file"]} for r in pack["refs"] if r["role"] == "first_frame"), None)
     values = {"$guide": {"$file": guide_file}, "$guide_list": [{"$file": guide_file}], "$ref_images": refs,
               "$ref_image_first": refs[0] if refs else None, "$anchor_first": first, "$frames": frames,
-              "$auto_refs": None if refs else profile["pricing"].get("auto_refs", {}).get("count"),
               "$prompt": pack["text"], "$resolution": resolution, "$seed": seed,
               "$duration_int_str": str(max(math.ceil(seconds - 1e-9), profile["input"].get("min_out_s", 0))),
               "$duration_int": max(math.ceil(seconds - 1e-9), profile["input"].get("min_out_s", 0))}
