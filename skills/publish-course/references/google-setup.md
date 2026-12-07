@@ -4,6 +4,9 @@
 here costs money. About five minutes, once per Google account. Menu names were read in December 2026;
 Google renames them often, so go by what each step produces.
 
+The same steps with direct links, checks and a hand-over from another Mac, for an agent that drives
+a browser: [google-setup-agent.md](google-setup-agent.md).
+
 1. **A YouTube channel exists** on the account that will own the videos (youtube.com, profile picture,
    "Create a channel"). Without one, `yt.py whoami` says the account has no channel.
 2. **A Google Cloud project**: console.cloud.google.com, project picker, "New project". Any name; no
