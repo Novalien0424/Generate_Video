@@ -45,8 +45,11 @@ tools requiring newer torch (audio-separator) use separate environments.
 **Claude Code:** use maintained skills in `skills/` (`opus-video-pipeline`, `elevenlabs-v4`, `suno`,
 `video-doctor`, `render-to-real`, `mac-fleet`, `publish-course`) and its existing installed engine/polish skills. Keep Claude's
 model settings, hooks, cost guard and launcher; Codex-specific exemptions do not apply.
-The main session writes the script, voice direction and animation map and judges the result;
-`video-implementer` sub-agents (`.claude/agents/`) build the frames; every render runs in one
+Models, by alias so each is the newest release: Fable writes, reviews and audits; Opus animates;
+Sonnet or Haiku take mechanical work (user, 2026-12-07).
+The main session (Fable) writes the script, voice direction and animation map and judges the result;
+reviewers are fresh sub-agents with `model: "fable"`;
+`video-implementer` sub-agents (`.claude/agents/`, Opus) build the frames; every render runs in one
 background shell job started by the main session, and `tester` runs checks whose output must be
 read (`skills/opus-video-pipeline/references/delegation.md`).
 

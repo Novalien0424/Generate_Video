@@ -16,10 +16,11 @@ written in, not added in post: a hook worth staying for, and planned beats of su
 (delegation.md §2).
 
 **Roles (user rule, [references/delegation.md](references/delegation.md)).** The main session
-writes and directs: script, facts, voice direction, treatment, the storyboard with its animation
-map, review verdicts, every spend decision. `video-implementer` sub-agents build the frames, one
-per part, and leave words, timing and look as given; every render runs in a background shell job,
-and `tester` runs the checks whose output must be read. The main session makes a few-line fix
+(Fable) writes and directs: script, facts, voice direction, treatment, the storyboard with its
+animation map, review verdicts, every spend decision. `video-implementer` sub-agents (Opus) build
+the frames, one per part, and leave words, timing and look as given; reviewers and auditors are
+fresh Fable sub-agents; every render runs in a background shell job, and `tester` (Sonnet) runs
+the checks whose output must be read. Mechanical work goes to Sonnet or Haiku. The main session makes a few-line fix
 itself and sends new scene code to a builder (when each pays: top of delegation.md).
 
 Two modes share one toolchain:
@@ -145,7 +146,7 @@ lyric choreography). Approve a new MV story once.
 (the audio of record is read from final.compose.json). Exit 1 = fix and re-run.
 
 Then run the independent review ([references/review.md](references/review.md)): automated gates,
-a stills-only review pack, and one fresh reviewer sub-agent per round. Pass = all axes ≥ 8 with no
+a stills-only review pack, and one fresh reviewer sub-agent (`model: "fable"`) per round. Pass = all axes ≥ 8 with no
 P0. Final ≤ 3 rounds; log each round in the project's `PROGRESS.md`. For explainers, also re-read FACTS.md
 against what is on screen.
 

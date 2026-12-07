@@ -1,4 +1,4 @@
-# Roles and handoff — the main session directs, an Opus sub-agent builds (user rule)
+# Roles and handoff — Fable directs and reviews, Opus builds, lighter models do the rest (user rule)
 
 Contents: roles and when to delegate · §1 order of work · §2 the animation map · §3 the
 implementer brief · §4 accepting work. Elsewhere: the worked map example in
@@ -6,7 +6,19 @@ implementer brief · §4 accepting work. Elsewhere: the worked map example in
 `delegation-costs.md` · §7 revising a delivered film and §8 a second-language version in
 `delegation-after-delivery.md`.
 
-The main Claude Code session (the user's top model) owns the words and the direction: brief,
+**Models (user, 2026-12-07).** Fable writes, reviews and audits; Opus animates; work with nothing
+to judge goes to a lighter model. Name models by alias (`fable`, `opus`, `sonnet`, `haiku`), which
+always resolves to the newest release, never by a versioned id.
+
+- **Fable**: the main session (`model: fable` in `~/.claude/settings.json`) and every reviewer or
+  auditor (film review, text review, facts audit), spawned with `model: "fable"`. If the session
+  is on another model (`/model`, fast mode), say so before writing a script or giving a verdict.
+- **Opus**: `video-implementer`, the frame code.
+- **Sonnet or Haiku**: `tester`, and any sub-agent whose task is mechanical (searching files,
+  reading logs, converting formats, copying deliverables), spawned with `model: "sonnet"` or
+  `"haiku"`. Their output is evidence, never a verdict on words or picture.
+
+The main session owns the words and the direction: brief,
 script, facts, voice direction, treatment, the storyboard with its animation map, review verdicts
 and delivery. Frame code is written by `video-implementer` sub-agents.
 This split exists because a build agent that also decides what to show drifts from the script,
@@ -30,12 +42,13 @@ needs reporting go to `tester`.
 | STORYBOARD.md + animation map (§2) | main session |
 | Chapter / scene builds, their `check` and snapshot sheets | `video-implementer`, one per chapter |
 | Every render, the freeze scan, join → sound → compose → verify | the project's scripts, chained in one background shell job started by the main session; no agent waits on them |
-| Checks whose output has to be read (voice QA, reproductions, review packs) | `tester` (reports facts only) |
-| Review | a fresh sub-agent with no model override (it inherits the main model) scores the stills; the main session reads the stills itself and decides |
+| Checks whose output has to be read (voice QA, reproductions, review packs) | `tester` (Sonnet; reports facts only) |
+| Mechanical work with nothing to judge (file searches, log reading, format conversion, copying deliverables) | a script, or a sub-agent with `model: "sonnet"` or `"haiku"` |
+| Review and audit | a fresh sub-agent with `model: "fable"` scores the stills (or audits the text or facts); the main session reads the stills itself and decides |
 | Deliver, tidy | main session |
 
 Spawn `video-implementer`. Its model and effort live only in `.claude/agents/video-implementer.md`
-(aliases, never a versioned model id); a sub-agent on another model takes its effort from that
+(`model: opus`, `effort: high`); `tester`'s live in `~/.claude/agents/tester.md`. A sub-agent on another model takes its effort from that
 file, not from the session. Effort is high by the user's choice: six builders at xhigh ran into
 the weekly usage limit, and high cut their output by 17 % with the same turns and input, so effort
 is not the main cost (§5, `delegation-costs.md`). Compare one scene at two levels before changing it.

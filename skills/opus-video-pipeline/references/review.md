@@ -50,8 +50,8 @@ Budget.
 
 ## 3. Reviewer — one fresh sub-agent per round
 
-A new sub-agent each round, with no history and no model override (it runs on the main session's
-model; a cheaper model's pass is evidence, not a verdict). It reads only the pack, never the code
+A new sub-agent each round, with no history, spawned with `model: "fable"` (the reviewer is Fable
+even when the session is not; another model's pass is evidence, not a verdict). It reads only the pack, never the code
 or earlier reviews, and may pull up to 40 more frames from the final file where the pack leaves a
 doubt. The main session reads the same stills and makes the call. The reviewer scores 0–10 on
 these axes, with timestamps for every issue:
