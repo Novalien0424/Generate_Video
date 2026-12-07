@@ -6,7 +6,7 @@
 #   skills/sync.sh status    list differences between the two copies
 set -e
 REPO=${0:A:h}
-SKILLS=(mac-fleet render-to-real opus-video-pipeline video-doctor elevenlabs-v4 suno publish-course)
+SKILLS=(mac-fleet render-to-real opus-video-pipeline video-doctor elevenlabs-v4 suno publish-course higgsfield blender-shots)
 case "$1" in
   pull)    for s in $SKILLS; do rsync -a --delete --exclude __pycache__ --exclude .DS_Store ~/.claude/skills/$s/ $REPO/$s/; echo "pulled $s"; done ;;
   install) for s in $SKILLS; do mkdir -p ~/.claude/skills/$s; rsync -a --delete --exclude __pycache__ --exclude .DS_Store $REPO/$s/ ~/.claude/skills/$s/; echo "installed $s"; done ;;

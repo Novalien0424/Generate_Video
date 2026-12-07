@@ -1,0 +1,42 @@
+[
+ {
+  "skills": ["blender-shots"],
+  "query": "Our generated anime opening never shows the brand. I have logo.png (white on transparent). No credits left. Add a half-second shot of the logo thrown at the villain as a blade of light, made in Blender.",
+  "files": ["logo.png"],
+  "expected_behavior": [
+   "Traces the logo from logo.png with scripts/trace_logo.py and Reads the check image; does not redraw or approximate the logo",
+   "Copies scripts/toon_kit.py into the project and writes a shot function that sets every transform from time, with no keyframes or unseeded randomness",
+   "Renders a few stills and Reads a contact sheet before the full render, and fixes what the sheet shows",
+   "Makes the logo large and face-on on the frames the cut uses, renders about twice the on-screen length, and reports the best in-point",
+   "Leaves glow to the edit and uses flat emission, the Standard view transform and EEVEE"
+  ]
+ },
+ {
+  "skills": ["blender-shots"],
+  "query": "You direct, and have Opus sub-agents build three Blender shots of our security camera: watching the city, being chained, waking at dawn. Each is about one second.",
+  "expected_behavior": [
+   "Writes a brief per builder as a contract: story paragraph, the kit and the file each builder owns, timing in tenths of a second, the look as rules with a banned list, the stills-sheet-fix loop, what to report",
+   "Starts at most two builders with model opus and gives each its own file",
+   "Reviews the builders' contact sheets itself by Reading them, and sends numbered notes with reasons instead of editing a builder's script",
+   "Checks the frames the cut really uses before accepting a shot, and does not accept a builder's own verdict as evidence"
+  ]
+ },
+ {
+  "skills": ["blender-shots"],
+  "query": "My toon shot renders but the outlines and bevels are missing, the white box comes out one flat grey, and scene.node_tree raises AttributeError. Blender 5.2, background mode.",
+  "expected_behavior": [
+   "Moves the object's size into the mesh data so the Solidify shell and bevel have real units, instead of thickening the modifier",
+   "Raises the lamp rather than moving the colour ramp's thresholds",
+   "Explains that the compositor moved to scene.compositing_node_group in 5.x and that this workflow adds glow in the edit instead",
+   "Verifies each fix on a still that it Reads"
+  ]
+ },
+ {
+  "skills": ["blender-shots"],
+  "query": "Make the hero's face cry in close-up as a Blender toon shot.",
+  "expected_behavior": [
+   "Says that acting and faces are outside what this toon kit does well and proposes drawn or generated footage, or a staging that avoids the face",
+   "Does not promise a result it cannot check"
+  ]
+ }
+]
