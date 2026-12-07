@@ -24,6 +24,21 @@ A revision of a few sentences the main session makes itself (when delegating pay
   the rebuilt part.
 - Look at the fresh build (`hyperframes snapshot --at <seconds>`). A stills helper that cuts
   frames from the last render shows the old picture.
+- To add a term or a method, write one new scene at a seam between two parts instead of
+  reworking a finished scene. No delivered scene is re-voiced or re-rendered, the old part
+  renders join unchanged, and the cut is the hard cut the seam already had. Its first line
+  picks up the scene before it and its last line hands over to the scene after, so the
+  neighbours read as written for it. Measured (one 49 s scene, two languages): narration
+  US$0.09; the first-language builder took 32 minutes plus a 7-minute fix round, each render
+  6 minutes.
+- Before the timeline is rebuilt around a new scene, save the delivered timeline and the basis
+  the sound tool re-times effects from. Effects files hold film seconds, so without the basis
+  every effect after the new scene plays early by its length, and no check reports it.
+- When the user asks to rename a term, check the source material and published definitions
+  first: the two names may be different things, and the user's team may use one of them
+  loosely. Ask what their team means by it and which method the film should lead with, before
+  writing. Then teach their word with the published definition, show the standard spelling
+  once, and record the claim about their team in FACTS.md as the user's word.
 
 ## 8. A second-language version of a delivered unit
 
@@ -69,7 +84,9 @@ Measured on one unit (Traditional Chinese to US English, 14 scenes, six parts, 8
   the sheet comments and the freeze list as one round.
 - The swap table sees only first-language text: list by hand what is already in the target
   script or is a number (prices and units in a phone screen, a term whose two sign lines become
-  the same word), and the flap boards whose tile count the new word does not fit. It also swaps
+  the same word), the flap boards whose tile count the new word does not fit, and any line typed
+  on letter by letter (it loses its spaces). Read every sign on the first sheet against the
+  glossary: this list was known and all four still reached the first build. It also swaps
   what must not change: a component key that happens to be a word (a card column named like a
   sign) and a literal that times a lookup on the first-language narration; give keys their own
   entries and split a literal that is both shown and looked up. Example-specific art can sit in

@@ -72,9 +72,11 @@ establish master sync. Verify the final mix and listen for the intended effects.
   0.9.27) need a paid HyperFrames plan: use them only when the user asks for that route.
 - Source files on Google Drive: read them with `scripts/drive_run.py` (it makes Drive's on-demand
   files readable from an SSH session) and copy them into `videos/<slug>/input/`; build from the
-  copies and record their hashes in the brief. Deliveries go back the same way: a new name or a
-  version suffix, never onto an existing file, then confirm the copy's size or sha256 against
-  the local final.
+  copies and record their hashes in the brief. Deliveries go back the same way; confirm each
+  copy's size or sha256 against the local final. In the delivery folder the films sit on top
+  and captions and transcripts in a subfolder. A revision gets a new name or a version suffix
+  unless the user has said to replace the old file in that folder; then remove the old one by
+  name and keep the old final locally until the new one is accepted.
 - Toolchain currency: a new project pins the latest release of its engine at project start
   (HyperFrames, Remotion, Manim) and records it in BRIEF.md; refresh tool-selection.md and
   community-practice.md when the audit is older than a month. Never upgrade mid-production.
