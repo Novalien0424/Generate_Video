@@ -17,6 +17,8 @@ Files (all in `$P/song/`):
 | `sung_lyrics.txt` | what Suno is given: same lines, with pronunciation-safe substitutions (below). Line-for-line with `lyrics.txt` |
 | `STYLE.md` | Suno style prompt, model, BPM, take log (take id, what changed, verdict) |
 
+Contents: 1. Write · 2. Suno prompt · 3. Demo audio before Suno · 4. Gate before visuals.
+
 ## 1. Write (main session) → critique (fresh sub-agent) → approve (user)
 
 1. **Concept first.** One idea a listener can repeat. The hook phrase is the title, or contains it.

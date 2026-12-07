@@ -49,7 +49,7 @@ Paid fal/Higgsfield runs need the user's explicit instruction and are not fleet 
 model symlinks point to (~42 GB, possibly inside the Hugging Face cache), and refuses while a ComfyUI server
 answers on :8188.
 
-## MANDATORY: only necessary files, clean up after every job (user rule, 2026-10-07)
+## Only necessary files; clean up after every job (user rule, 2026-10-07)
 - Remote footprint = `~/fleet` (bin/, jobs/ and work/ scratch). Nothing else on a remote is ours; never touch
   it (the remote Macs hold the user's other projects).
 - After every job: pull the results to this Mac, verify them, then `fleet.py clean HOST --scratch` (removes

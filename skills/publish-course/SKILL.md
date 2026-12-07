@@ -22,7 +22,8 @@ treats it as protection.
 ## What has to exist first (the user does these once)
 1. **Google**: a YouTube channel, a Cloud project with the YouTube Data API v3, a Desktop OAuth
    client saved as `~/.config/publish-course/client.json`, then `yt.py auth`
-   ([google-setup.md](references/google-setup.md)). The sign-in lasts 7 days in Testing mode.
+   ([google-setup.md](references/google-setup.md); when an agent with a browser does the clicks,
+   [google-setup-agent.md](references/google-setup-agent.md)). The sign-in lasts 7 days in Testing mode.
 2. **Server login**: `ssh novalien0424@avon-hosthatch` from this Mac, an account with `sudo` and no
    password prompt. The tailnet policy lets Macs tagged `tag:deployer` in; `root` is not permitted and
    not needed. "tailnet policy does not permit you to SSH…" means the tag or the rule is missing: the
@@ -56,7 +57,10 @@ treats it as protection.
 1. **Manifest** (`<project>/publish/<slug>.json`, format in `yt.py -h`): tracks (one per language),
    each with the course title, YouTube title and description patterns, and its episodes: number,
    title, the film, captions (`.srt`) and transcript (`.txt`). Use the current version of every film
-   and say which file that is. `poster_at` is the second to take the poster from; a title card makes
+   and say which file that is. The captions and transcript must be the ones made with that film: a
+   manifest that points at working files picks up another session's revision (2026-12-07: a film of
+   11-21 went up with captions rewritten that morning), so compare their dates before `sync`.
+   `poster_at` is the second to take the poster from; a title card makes
    the best poster.
 2. `yt.py plan M`: files, title lengths, and what the run costs against today's quota.
 3. `yt.py sync M --yes --limit 1`, then `yt.py status M`: the first video must still be `unlisted`
@@ -84,11 +88,20 @@ treats it as protection.
 - **The sign-in expired** (7 days): `yt.py auth` again.
 - **A new password**: change it in `deploy.json`, `deploy.py gate <slug> --apply`, then `verify`.
 - **Going back a release**: server.md.
+- **An episode is being redone**: leave it out of `sync` with `--only`. If its old film is already
+  up, build with `--state` pointing at a copy of the state file without that episode: the page shows
+  it as coming soon.
 
 ## Quota (per Cloud project per day, resets at midnight Pacific; read 2026-12-06)
 100 uploads at 1 unit in their own bucket; 10,000 units for the rest: a caption track 400, a playlist
 50, a playlist entry 50, a list call 1. Twenty-four films with captions and two playlists come to
 10,900 units, so the captions finish on the second day.
+
+A new channel also has its own daily upload limit, which the API quota does not show: the eleventh
+upload of the day was refused with `uploadLimitExceeded` (2026-12-07), and phone verification at
+youtube.com/verify did not lift it the same day. `sync` notes the refusal in `quota.json`
+(`uploadsExhausted`) and refuses locally until midnight Pacific, so plan a 24-film course over
+three days, or build and push the page with what is up (without `--strict`) and again after each run.
 
 ## Last verified (2026-12-06)
 - `python3 skills/publish-course/tests/test_yt.py` (15 tests against a local mock of the API: resume
@@ -100,7 +113,8 @@ treats it as protection.
   password on the page, a poster, a transcript and the release folder's own address; 200 with it;
   http sent to https; 0.8 s for the signed-in page). A second release and going back a release were
   only run against a local folder.
-- Real uploads: none yet. Not known until the first one: that a video stays unlisted, the error a
-  caption gets while its video is still processing, and whether Studio uploads report a file name
-  to `adopt`. The first run is the test: do step 3 exactly as written.
+- Real uploads (2026-12-07, a channel created that day): the first video stayed unlisted (public
+  watch page: `isUnlisted` true); ten films of 90 to 280 MB took about 15 s each; caption tracks went
+  in while the videos were still processing. Still not known: whether Studio uploads report a file
+  name to `adopt`.
 - This Mac's `rsync` is openrsync (no `--chmod=D…,F…`); `deploy.py` sets modes on the server instead.

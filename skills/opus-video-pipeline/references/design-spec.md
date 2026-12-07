@@ -13,6 +13,8 @@ purpose and say why. Methods are adapted from mexicat/pdoom-video (MIT), JohnHei
 (Apache-2.0) and W3C clreq. No code is copied. Nothing comes from unlicensed repos (e.g.
 JohnHeibel/PDoomVideo).
 
+Contents: 1. TREATMENT.md (the template) · 2. Look tests · 3. Craft rules · 4. Render spec.
+
 ## 1. TREATMENT.md (one per film, before the storyboard)
 
 Write `$P/TREATMENT.md` (for HyperFrames, also link it as the engine's `frame.md`/design spec).

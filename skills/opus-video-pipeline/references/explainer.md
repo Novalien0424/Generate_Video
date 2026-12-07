@@ -3,6 +3,8 @@
 Pipeline: SCRIPT.md + FACTS.md (approved) → narrate.py → scenes.json → visuals per scene (each
 exactly `span_sec` long) → raw.mp4 → compose.py --voice [--music bed] → verify.py.
 
+Contents: SCRIPT.md format · De-AI pass · Voice · Visual engine by content · Music bed.
+
 ## SCRIPT.md format (narrate.py reads it)
 
 ```markdown

@@ -5,6 +5,9 @@ once on the look test (design-spec.md §2) and on the full draft render. Method 
 (talsiach/take-one, MIT) and cinetic (Leonxlnx/cinetic, MIT). This file ports their methods; no code
 from them is copied.
 
+Contents: 1. Automated gates · 2. Review pack · 3. Reviewer — one fresh sub-agent per round · 4.
+Budget.
+
 ## 1. Automated gates (scripts, run first — these are the verifier)
 
 - **HyperFrames:** `hyperframes@<pin> check . --at-transitions --frame-check --caption-zone --strict`.

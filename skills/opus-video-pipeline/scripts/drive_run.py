@@ -30,7 +30,9 @@ def enable_on_demand():
 
 
 def drive_root():
-    roots = sorted(glob.glob(os.path.expanduser("~/Library/CloudStorage/GoogleDrive-*/My Drive")))
+    # The folder carries the macOS language's name: "我的雲端硬碟" on a Traditional Chinese system.
+    base = os.path.expanduser("~/Library/CloudStorage/GoogleDrive-*/")
+    roots = sorted(r for name in ("My Drive", "我的雲端硬碟") for r in glob.glob(base + name))
     if not roots:
         raise SystemExit("Google Drive for desktop mount not found (is the app running and signed in?)")
     return roots[0]

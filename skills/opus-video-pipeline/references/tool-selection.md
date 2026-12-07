@@ -1,5 +1,8 @@
 # Tool selection — research snapshot (2026-10-02, deltas 2026-10-15, 2026-10-23 and 2026-11-13)
 
+Contents: Delta 2026-11-13 · Delta 2026-10-23 · Delta 2026-10-15 · Chosen · Considered and not used
+· Educational-video skills seen · Music generation landscape · Verified in the build sandbox vs not.
+
 ## Delta 2026-11-13
 
 | Area | Change | Action |

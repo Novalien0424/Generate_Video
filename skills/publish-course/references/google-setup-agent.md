@@ -11,6 +11,9 @@ in Claude Code on the Mac mini.
 
 Written 2026-12-07. Google renames console menus often: go by the result each step asks for.
 
+Contents: Rules for the agent · Steps (1. The channel, 2. The Cloud project, 3. Enable the API, 4.
+The consent screen, 5. The client, 6. Put the file in place, 7. Sign in, 8. Check, 9. Bring the two files to the Mac mini) · If something goes wrong.
+
 ## Rules for the agent
 - Work only in the Google account `novahome2733@gmail.com`. If the browser is in another account,
   switch (account picker, top right) before each step.
@@ -59,7 +62,10 @@ Written 2026-12-07. Google renames console menus often: go by the result each st
 3. In the "OAuth client created" dialog press **Download JSON** now: Google does not show the
    secret again later. (If the dialog was closed without downloading, delete this client and create
    a new one.)
-4. Done when `~/Downloads/client_secret_….json` exists.
+4. Done when `~/Downloads/client_secret_….json` exists. A download made through the research browser
+   (the Macmini Research Browser connector) is saved instead as
+   `~/Library/Logs/mac-research-browser/out/client-secret-….json` (hyphens, mode 644): take it from
+   there in step 6. Check with `ls` that the file exists before saying the step is done.
 
 ### 6. Put the file in place (Terminal on the Mac you are working on)
 ```sh
@@ -82,15 +88,23 @@ python3 skills/publish-course/scripts/yt.py auth
 3. The permission "Manage your YouTube account" must be ticked/allowed. The user presses **Allow**.
 4. The tab says the sign-in is complete and the Terminal prints the channel.
 
+The command waits five minutes for the browser and prints nothing meanwhile: start it in the
+background or with a command timeout of at least 330 seconds (an agent's shell tool otherwise stops
+it first), or have the user run the line in Terminal.
+
 If the default browser is not the one signed in to this account, run the command with
-`--no-browser` and open the printed link in the right browser on this same Mac.
+`--no-browser` and open the printed link in the right browser on this same Mac. On a Mac where the
+user's own Chrome is closed and only automation browsers run, the plain command opens the link in one
+of those and nothing appears on screen (2026-12-07): use `--no-browser`, open the link in the browser
+that holds the account's session, bring that window to the front, and the user presses Allow there.
 
 ### 8. Check
 ```sh
 python3 skills/publish-course/scripts/yt.py whoami
 ```
 Done when it prints `Channel: <the name from step 1>`. The `longUploadsStatus` line needs nothing:
-every film is under 15 minutes. 
+every film is under 15 minutes.
+
 ### 9. Bring the two files to the Mac mini
 Skip this step when you are already working on the Mac mini.
 ```sh

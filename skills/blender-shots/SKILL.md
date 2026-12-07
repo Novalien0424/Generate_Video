@@ -21,6 +21,14 @@ A grey-box blockout that only steers a video model is a different job: the `higg
 | a symbol as light: thrown, slicing, locking on | titles, lyrics, screen overlays, glow (the edit adds them) |
 | a camera move through a painted backdrop | long takes: a toon prop holds for about three seconds |
 
+Measured on one film (2026-12-04, the user's ranking of a four-way people test): people who act stay
+generated footage; drawn cut-out cards and light effects came out better and about thirty times faster
+in the MV studio's three.js engine than in Blender (`mv-studio`, `references/people.md`). For that film's
+next cut the product, chains and logo light were rebuilt in the engine as well (`mv-studio`,
+`references/toon-inserts.md`): inside the MV studio start there, and use Blender when the user asks for it
+or the work is outside that repo. **A real product is researched before it is modelled**: the maker's
+photos and datasheet dimensions first, then a likeness sheet beside the real photo for the user.
+
 ## Workflow
 
 ```
