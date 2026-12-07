@@ -40,6 +40,34 @@ A revision of a few sentences the main session makes itself (when delegating pay
   writing. Then teach their word with the published definition, show the standard spelling
   once, and record the claim about their team in FACTS.md as the user's word.
 
+A revision that runs through a whole unit (one figure corrected, terms added in six scenes, two
+languages; measured: 12 part builders, 2 reviewers, 6 fix builders, narration US$1.18):
+
+- A changed figure breaks every comparison built on it. Halving a bitrate left "one camera
+  passes the menu's traffic" and "this costs more than the whole bill row" false. Before
+  writing, list each sentence and drawing that compares against the figure, in this unit and in
+  the units that quote it, and rewrite the comparison (two cameras, two shops) with its picture.
+- Write the requirement once, as a table of old and new on-screen values per language plus the
+  picture each new sentence needs, and give every builder that file. Sizes that encode a figure
+  (stack heights, cell counts, a row of shops) are in it by name.
+- A new beat takes the next free number in its scene; renumbering breaks every build that
+  addresses beats by number.
+- A term spoken differently from how it is written ("P to P" for `P2P`): the narration carries
+  the spoken form, a substitution table restores the written form in captions and transcript,
+  and storyboard cues use the spoken form, since they are substrings of the narration.
+- Review the assembled film before it is delivered. Both films passed every check and each had
+  a P1 (art under the reserved tag for 7 s; a new gloss complete for 1.3 s).
+- Review the first language first, then hand its findings to the second-language reviewer as a
+  checklist and its fix code to the second-language builder as the model ("read beat b37 in
+  the first build and carry it over"). The reserved tag is wider in the second language:
+  builders measure its real box.
+- A builder's 15-frame motion pairs can pass a span that the delivery render's freeze scan
+  flags (a new line that ends early, an end hold after a punch-in). Scan every re-render.
+- Each builder's logs go in its own part's scratch folder; two builders sharing one folder
+  overwrote each other's check logs. Three loops waiting for the end line of that shared log
+  then polled for five hours after the builders had reported: give every wait loop a time
+  limit as well as its condition.
+
 ## 8. A second-language version of a delivered unit
 
 Measured on one unit (Traditional Chinese to US English, 14 scenes, six parts, 8.5 min).
