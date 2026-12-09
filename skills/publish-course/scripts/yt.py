@@ -1285,7 +1285,9 @@ class Sync:
                 if rec["videoId"] in present:
                     rec["playlistItemId"] = present[rec["videoId"]]
                 else:
-                    body = {"snippet": {"playlistId": playlist, "resourceId": {
+                    # at the episode's place, not the end: a replaced or late episode keeps its order
+                    pos = sum(1 for x in eps[:eps.index(e)] if self.state.get(x.key).get("playlistItemId"))
+                    body = {"snippet": {"playlistId": playlist, "position": pos, "resourceId": {
                         "kind": "youtube#video", "videoId": rec["videoId"]}}}
                     rec["playlistItemId"] = self.yt.post("playlistItems.insert", "playlistItems",
                                                          {"part": "snippet"}, body)["id"]

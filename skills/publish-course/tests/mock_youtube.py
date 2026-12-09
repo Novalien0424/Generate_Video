@@ -221,7 +221,7 @@ class MockYouTube:
                         return self.reply(404, error_body(404, "videoNotFound", "x"),
                                           kind="playlistItems.insert")
                     iid = mock.next_id("PLI")
-                    pl["items"].append((iid, vid))
+                    pl["items"].insert(meta.get("position", len(pl["items"])), (iid, vid))
                     return self.reply(200, {"id": iid, "snippet": meta},
                                       kind="playlistItems.insert")
                 self.body()

@@ -356,6 +356,23 @@ class TestSync(Base):
         self.assertNotEqual(rec["captionId"], old["captionId"])
         self.assertIn("still in the playlist", proc.stdout)
 
+    def test_a_returning_episode_goes_back_to_its_place_in_the_playlist(self):
+        manifest = self.one_track(n=3)
+        self.write_token()
+        self.run_yt("sync", str(manifest), "--yes")
+        st = self.state(manifest)
+        pl = self.mock.playlists[st["playlists"]["zh"]]
+        # the old episode 2 was removed from the playlist and the channel by hand, its record moved aside
+        old = st["episodes"]["zh-02"]["videoId"]
+        pl["items"] = [(i, v) for i, v in pl["items"] if v != old]
+        st["episodes"]["zh-02"] = {"previous": [{"videoId": old}]}
+        manifest.with_name("course.state.json").write_text(json.dumps(st), encoding="utf-8")
+        self.run_yt("sync", str(manifest), "--yes")
+        st = self.state(manifest)
+        self.assertNotEqual(st["episodes"]["zh-02"]["videoId"], old)
+        self.assertEqual([v for _, v in pl["items"]],
+                         [st["episodes"][f"zh-0{i}"]["videoId"] for i in (1, 2, 3)])
+
     def test_captions_refused_while_processing_are_retried_later(self):
         manifest = self.one_track(n=2)
         self.write_token()
