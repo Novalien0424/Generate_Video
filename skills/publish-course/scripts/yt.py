@@ -2,7 +2,8 @@
 """Publish a finished video course to your own YouTube channel (YouTube Data API v3).
 
 Uploads each episode in a course manifest as an unlisted (or private) video with the resumable
-upload protocol, adds one playlist per track and the caption tracks, and records the video ids in
+upload protocol, adds one playlist per track and the caption tracks (the track's own language and
+any extra "subtitles" languages), and records the video ids in
 <manifest>.state.json for the page builder. The state is written after every API step, so an
 interrupted run resumes where it stopped and a second sync uploads nothing that is already up.
 Stdlib only. Run `yt.py -h` for an example per command.
@@ -37,7 +38,7 @@ import traceback
 import unicodedata
 import urllib.parse
 import webbrowser
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
@@ -66,13 +67,14 @@ RATE_REASONS = {"rateLimitExceeded", "userRateLimitExceeded", "RATE_LIMIT_EXCEED
 QUOTA_REASONS = {"quotaExceeded", "dailyLimitExceeded", "uploadLimitExceeded"}
 CAPTION_HARD = {"contentRequired", "invalidMetadata", "nameTooLong", "uploadTooLarge"}
 CAPTION_MAX = 20 * 1024 * 1024  # captions.insert: files over 20 MiB fail
+LANG_RE = re.compile(r"[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*")   # a BCP-47 tag such as en or zh-TW
 EXIT_OK, EXIT_PROBLEM, EXIT_USAGE, EXIT_CANARY, EXIT_QUOTA, EXIT_AUTH = 0, 1, 2, 3, 4, 5
 DRIVE_HINT = ("run through skills/opus-video-pipeline/scripts/drive_run.py "
               "or point the manifest at a local copy")
 NO_CHANNEL = ("This Google account has no YouTube channel. Create one at "
               "https://www.youtube.com/create_channel, then run `yt.py whoami`.")
 RECORD_KEYS = ("videoId", "bytes", "sha256", "mtime", "uploadedAt", "privacy", "captionId",
-               "playlistItemId", "adopted")
+               "playlistItemId", "adopted", "subtitles")
 SESSION_KEYS = ("uploadUrl", "uploadBytes", "uploadSha256", "uploadMtime", "uploadStartedAt")
 
 # ---------------------------------------------------------------- output and errors
@@ -719,6 +721,15 @@ def quota_note(kind: str, reason: str) -> str:
 # ---------------------------------------------------------------- manifest and state
 
 @dataclass
+class Subtitle:
+    """One extra caption language of an episode (track "subtitles" + episode "subtitles")."""
+    lang: str
+    name: str
+    captions: Path | None
+    transcript: Path | None
+
+
+@dataclass
 class Episode:
     key: str
     track: dict
@@ -729,6 +740,7 @@ class Episode:
     video: Path
     captions: Path | None
     transcript: Path | None
+    subs: list[Subtitle] = field(default_factory=list)
 
     @property
     def lang(self) -> str:
@@ -781,6 +793,8 @@ class Course:
         self.tracks.append(t)
         self.by_track[key] = []
         caption_name = t.get("caption_name")
+        sub_names = self._subtitles(key, t)
+        sub_named: set[str] = set()
         for ei, e in enumerate(episodes):
             spot = f"{where}.episodes[{ei}]"
             if not isinstance(e, dict) or not isinstance(e.get("n"), int) or e["n"] < 1:
@@ -799,6 +813,13 @@ class Course:
             ep = Episode(ekey, t, e["n"], e["title"], yt_title, description,
                          self._path(e["video"]), self._path(e.get("captions")),
                          self._path(e.get("transcript")))
+            if "subtitles" in e:
+                ep.subs = self._episode_subtitles(ekey, key, e["subtitles"], sub_names)
+            for sub in ep.subs:
+                if sub.captions is not None and not sub.name and sub.lang not in sub_named:
+                    sub_named.add(sub.lang)
+                    self.errors.append(f"{key}: subtitles {sub.lang}: \"caption_name\" is needed "
+                                       "for caption tracks")
             if ep.captions is not None:
                 if not isinstance(caption_name, str) or not caption_name.strip():
                     self.errors.append(f"{key}: \"caption_name\" is needed for caption tracks")
@@ -808,6 +829,60 @@ class Course:
             self.by_track[key].append(ep)
         self.by_track[key].sort(key=lambda x: x.n)
         self.episodes += self.by_track[key]
+
+    def _subtitles(self, key: str, t: dict) -> dict[str, str]:
+        """Track "subtitles" as {lang: caption_name or ""}; problems go to self.errors."""
+        raw = t.get("subtitles")
+        if raw is None:
+            return {}
+        if not isinstance(raw, list):
+            self.errors.append(f"{key}: \"subtitles\" must be a list of objects")
+            return {}
+        names: dict[str, str] = {}
+        for si, sub in enumerate(raw):
+            where = f"{key}: subtitles[{si}]"
+            lang = sub.get("lang") if isinstance(sub, dict) else None
+            if not isinstance(lang, str) or not LANG_RE.fullmatch(lang):
+                self.errors.append(f"{where}: \"lang\" must be a language code such as \"en\"")
+                continue
+            if lang.lower() == t["lang"].lower():
+                self.errors.append(f"{where}: lang {lang} is the track's own language; its "
+                                   "captions belong in the episode's \"captions\"")
+                continue
+            if lang in names:
+                self.errors.append(f"{where}: lang {lang} appears twice")
+                continue
+            name = sub.get("caption_name")
+            if name is not None and (not isinstance(name, str) or not name.strip()):
+                self.errors.append(f"{where}: \"caption_name\" must be a non-empty string")
+                name = "?"
+            elif isinstance(name, str) and len(name.encode("utf-8")) > 150:
+                self.errors.append(f"{where}: caption_name is over 150 UTF-8 bytes")
+            names[lang] = name or ""
+        return names
+
+    def _episode_subtitles(self, ekey: str, key: str, raw, names: dict[str, str]) -> list[Subtitle]:
+        if not isinstance(raw, dict):
+            self.errors.append(f"{ekey}: \"subtitles\" must be an object keyed by language")
+            return []
+        subs = []
+        for lang, entry in raw.items():
+            if lang not in names:
+                self.errors.append(f"{ekey}: subtitles {lang!r} is not in track {key}'s "
+                                   f"\"subtitles\" (it has: {', '.join(names) or 'none'})")
+                continue
+            if not isinstance(entry, dict):
+                self.errors.append(f"{ekey}: subtitles {lang} must be an object")
+                continue
+            paths = {}
+            for kind in ("captions", "transcript"):
+                value = entry.get(kind)
+                if value is not None and not isinstance(value, str):
+                    self.errors.append(f"{ekey}: subtitles {lang} {kind} must be a path")
+                    value = None
+                paths[kind] = self._path(value)
+            subs.append(Subtitle(lang, names[lang], paths["captions"], paths["transcript"]))
+        return subs
 
     def _path(self, value) -> Path | None:
         if not value:
@@ -839,19 +914,22 @@ class Course:
     def check_files(self) -> None:
         """Warnings for side files; video files are judged per episode by assess()."""
         for e in self.episodes:
-            for kind, path in (("captions", e.captions), ("transcript", e.transcript)):
+            files = [(e.key, "captions", e.captions), (e.key, "transcript", e.transcript)]
+            files += [(f"{e.key} {s.lang}", kind, path) for s in e.subs
+                      for kind, path in (("captions", s.captions), ("transcript", s.transcript))]
+            for where, kind, path in files:
                 if path is None:
                     continue
                 try:
                     size, _ = file_stat(path)
                 except FileNotFoundError:
-                    self.warnings.append(f"{e.key}: {kind} file missing: {path}")
+                    self.warnings.append(f"{where}: {kind} file missing: {path}")
                     continue
                 except OSError as exc:
-                    self.warnings.append(f"{e.key}: {unreadable(path, exc)}")
+                    self.warnings.append(f"{where}: {unreadable(path, exc)}")
                     continue
                 if kind == "captions" and size > CAPTION_MAX:
-                    self.errors.append(f"{e.key}: captions file is over 20 MiB: {path}")
+                    self.errors.append(f"{where}: captions file is over 20 MiB: {path}")
 
     def select(self, only: str | None) -> list[Episode]:
         if not only:
@@ -1008,7 +1086,7 @@ def cmd_plan(args) -> int:
                       "changed": f"new video; {rec.get('videoId')} stays as it is"}[action]
             say(row(e.key, ROW_LABEL[action], size, detail))
     keys = {e.key for e in selected}
-    n_lists = n_items = n_captions = 0
+    n_lists = n_items = n_captions = n_extra = 0
     if not args.no_playlists:
         for t in course.tracks:
             todo = []
@@ -1035,9 +1113,18 @@ def cmd_plan(args) -> int:
                     and (e.key in fresh or not rec.get("captionId"))):
                 n_captions += 1
                 steps.append((f"caption {e.key}", 0, COST["captions.insert"]))
+        for e in selected:                  # sync adds these after every main caption track
+            rec = state.get(e.key)
+            for sub in e.subs:
+                if (sub.captions and has_video[e.key] and readable(sub.captions)
+                        and (e.key in fresh or not sub_record(rec, sub.lang).get("captionId"))):
+                    n_extra += 1
+                    steps.append((f"caption {e.key} {sub.lang}", 0, COST["captions.insert"]))
     need_up, need_units = sum(s[1] for s in steps), sum(s[2] for s in steps)
+    extra = (f" (+{n_extra} in other languages, {n_extra * COST['captions.insert']:,} units)"
+             if n_extra else "")
     say(f"Work: {len(fresh)} upload(s) ({human(upload_bytes)}), {n_lists} playlist(s) to create, "
-        f"{n_items} playlist item(s), {n_captions} caption track(s).")
+        f"{n_items} playlist item(s), {n_captions} caption track(s){extra}.")
     say(f"Quota: this run needs {need_up} upload(s) and about {need_units:,} units; today "
         f"(Pacific {pacific_day()}) {day['uploads']}/{ledger.max_uploads} uploads and "
         f"{day['units']:,}/{ledger.max_units:,} units are used.")
@@ -1065,11 +1152,22 @@ def cmd_plan(args) -> int:
 
 
 def caption_readable(e: Episode) -> bool:
+    return readable(e.captions)
+
+
+def readable(path: Path) -> bool:
     try:
-        file_stat(e.captions)
+        file_stat(path)
         return True
     except OSError:
         return False
+
+
+def sub_record(rec: dict, lang: str) -> dict:
+    """The state of one extra caption language: rec["subtitles"][lang], {} when absent."""
+    subs = rec.get("subtitles")
+    entry = subs.get(lang) if isinstance(subs, dict) else None
+    return entry if isinstance(entry, dict) else {}
 
 
 def pending(e: Episode, rec: dict, args) -> str:
@@ -1079,6 +1177,12 @@ def pending(e: Episode, rec: dict, args) -> str:
     if not args.no_captions and e.captions and not rec.get("captionId"):
         parts.append("caption to add" + (f" (last try: {rec['captionError']})"
                                          if rec.get("captionError") else ""))
+    if not args.no_captions:
+        for sub in e.subs:
+            got = sub_record(rec, sub.lang)
+            if sub.captions and not got.get("captionId"):
+                parts.append(f"{sub.lang} caption to add" + (f" (last try: {got['captionError']})"
+                                                             if got.get("captionError") else ""))
     return f"  ({'; '.join(parts)})" if parts else ""
 
 
@@ -1300,36 +1404,59 @@ class Sync:
             rec = self.state.get(e.key)
             if not e.captions or not rec.get("videoId") or rec.get("captionId"):
                 continue
-            try:
-                data = e.captions.read_bytes()
-            except FileNotFoundError:
-                self.failed.append(f"{e.key}: captions file missing: {e.captions}")
-                continue
-            except OSError as exc:
-                raise read_stop(e.captions, exc) from None
-            rec = self.state.rec(e.key)
-            name = e.track["caption_name"]
-            try:
-                caption = self.yt.insert_caption(rec["videoId"], e.lang, name, data)
-            except ApiError as err:
-                if err.status == 409 or err.reason == "captionExists":
-                    found = self.find_caption(rec["videoId"], e.lang, name)
-                    if found:
-                        rec["captionId"] = found
-                        rec.pop("captionError", None)
-                        self.save()
-                        continue
-                rec["captionError"] = f"HTTP {err.status} {err.reason}".strip()
-                self.save()
-                line = f"{e.key}: {err}"
-                (self.failed if err.reason in CAPTION_HARD else self.retry_later).append(line)
-                warn(line)
-                continue
-            rec["captionId"] = caption["id"]
-            rec.pop("captionError", None)
+            self.add_caption(e, e.lang, e.track["caption_name"], e.captions, None)
+        # extra caption languages ("subtitles"), after every main track
+        for e in self.selected:
+            for sub in e.subs:
+                rec = self.state.get(e.key)
+                if not sub.captions or not rec.get("videoId") \
+                        or sub_record(rec, sub.lang).get("captionId"):
+                    continue
+                self.add_caption(e, sub.lang, sub.name, sub.captions, sub.lang)
+
+    def add_caption(self, e: Episode, lang: str, name: str, path: Path, sub: str | None) -> None:
+        """One captions.insert; the result goes to the episode's record (sub None) or to
+        rec["subtitles"][sub]. A 409 means it is already there: look it up instead."""
+        who = e.key if sub is None else f"{e.key} {sub}"
+        try:
+            data = path.read_bytes()
+        except FileNotFoundError:
+            self.failed.append(f"{who}: captions file missing: {path}")
+            return
+        except OSError as exc:
+            raise read_stop(path, exc) from None
+        rec = self.state.rec(e.key)
+
+        def record(**values) -> None:
+            slot = rec
+            if sub is not None:             # created only when there is something to keep
+                if not isinstance(rec.get("subtitles"), dict):
+                    rec["subtitles"] = {}
+                if not isinstance(rec["subtitles"].get(sub), dict):
+                    rec["subtitles"][sub] = {}
+                slot = rec["subtitles"][sub]
+            if "captionId" in values:
+                slot.pop("captionError", None)
+            slot.update(values)
             self.save()
-            self.captions_added += 1
-            say(f"{e.key}: caption track added ({caption['id']})")
+
+        try:
+            caption = self.yt.insert_caption(rec["videoId"], lang, name, data)
+        except ApiError as err:
+            if err.status == 409 or err.reason == "captionExists":
+                found = self.find_caption(rec["videoId"], lang, name)
+                if found:
+                    record(captionId=found)
+                    return
+            record(captionError=f"HTTP {err.status} {err.reason}".strip())
+            line = f"{who}: {err}"
+            (self.failed if err.reason in CAPTION_HARD else self.retry_later).append(line)
+            warn(line)
+            return
+        record(captionId=caption["id"])
+        self.captions_added += 1
+        say(f"{e.key}: caption track added ({caption['id']})" if sub is None
+            else f"{e.key}: {sub} caption track added ({caption['id']})")
 
     def find_caption(self, video_id: str, lang: str, name: str) -> str | None:
         page = self.yt.get("captions.list", "captions", {"part": "snippet", "videoId": video_id})
@@ -1413,8 +1540,24 @@ def cmd_status(args) -> int:
         duration = fmt_duration(item.get("contentDetails", {}).get("duration"))
         say(f"  {e.key:<8} {vid}  https://www.youtube.com/watch?v={vid}  {privacy:<8} "
             f"upload {upload}, processing {processing}  {duration}"
+            + subs_note(e, state.get(e.key))
             + (f"  <- {'; '.join(problems)}" if problems else ""))
     return EXIT_PROBLEM if bad else EXIT_OK
+
+
+def subs_note(e: Episode, rec: dict) -> str:
+    """'  captions en added, ja to add (last try: ...)' for an episode with extra languages."""
+    parts = []
+    for sub in e.subs:
+        got = sub_record(rec, sub.lang)
+        if got.get("captionId"):
+            parts.append(f"{sub.lang} added")
+        elif sub.captions:
+            parts.append(f"{sub.lang} to add" + (f" (last try: {got['captionError']})"
+                                                 if got.get("captionError") else ""))
+        else:
+            parts.append(f"{sub.lang} no captions file")
+    return f"  captions {', '.join(parts)}" if parts else ""
 
 
 def cmd_adopt(args) -> int:
@@ -1616,6 +1759,15 @@ manifest (JSON; keys not listed here are ignored):
   privacy: unlisted or private (public needs --allow-public). captions and transcript are
   optional. Episode keys are <track key>-<n, two digits> (zh-01). The video ids go to
   <manifest without .json>.state.json, written after every API step.
+
+  more caption languages on the same film (optional; one film, several caption tracks):
+    track:   "subtitles": [{"lang": "en", "label": "English", "caption_name": "English",
+                            "course_title": "...", "tagline": "...", "episode_label": "Episode {n}"}]
+    episode: "subtitles": {"en": {"title": "...", "captions": "/abs/ep01.en.srt",
+                                  "transcript": "/abs/ep01.en.txt"}}
+  sync adds each such captions file as a track in that language after the main caption tracks
+  (400 units each) and records it as "subtitles": {"en": {"captionId": "..."}} in the episode's
+  state. Any episode may lack a language. Titles and labels are for the page (site.py).
 
 exit codes: 0 done; 1 something to look at; 2 bad manifest, arguments or unreadable file;
 3 canary stop (YouTube restricted the upload's privacy); 4 daily quota reached, resume after

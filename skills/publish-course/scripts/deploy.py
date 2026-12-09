@@ -382,8 +382,11 @@ def cmd_verify(args):
         eps = [e for t in data.get("tracks", []) for e in t.get("episodes", [])]
         ids = [e.get("videoId") for e in eps if e.get("videoId")]
         want(f"every episode has a video id ({len(ids)} of {len(eps)})", bool(eps) and len(ids) == len(eps))
-        for kind in ("poster", "transcript"):
-            rel = next((e.get(kind) for e in eps if e.get(kind)), None)
+        # a subtitle language's transcript (text/<key>.<lang>.txt), when the page has one
+        sub = next((s.get("transcript") for e in eps for s in (e.get("subtitles") or {}).values()
+                    if isinstance(s, dict) and s.get("transcript")), None)
+        for kind in ("poster", "transcript") + (("subtitle transcript",) if sub else ()):
+            rel = sub if kind == "subtitle transcript" else next((e.get(kind) for e in eps if e.get(kind)), None)
             if rel:
                 c1, _, _ = fetch(url + rel)
                 c2, _, _ = fetch(url + rel, (user, pw))

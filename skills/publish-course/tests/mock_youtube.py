@@ -3,7 +3,8 @@
 Implements only what yt.py uses: the token endpoint (authorization_code with PKCE check,
 refresh_token), the resumable upload protocol (session start with Location, chunk PUTs answered
 308 with Range, the `bytes */total` status query, final 201), videos.list, captions.insert
-(multipart) and captions.list, playlists.insert, playlistItems.insert/list and channels.list.
+(multipart; several tracks per video, 409 captionExists for a second track with the same
+language and name) and captions.list, playlists.insert, playlistItems.insert/list and channels.list.
 Knobs on the MockYouTube object inject failures for the tests.
 """
 
@@ -54,7 +55,8 @@ class MockYouTube:
         self.hang_chunk: int | None = None        # nth chunk PUT hangs until release
         self.hanging = threading.Event()
         self.release = threading.Event()
-        self.caption_refuse: set[str] = set()     # video ids whose captions get 403 once each
+        # "videoId" (any language) or "videoId:lang": that caption insert gets 403 once
+        self.caption_refuse: set[str] = set()
         self.quota_kinds: set[str] = set()        # kinds answered 403 quotaExceeded
         self.server = ThreadingHTTPServer(("127.0.0.1", 0), self._handler())
         self.server.daemon_threads = True
@@ -279,9 +281,19 @@ class MockYouTube:
                 if snip["videoId"] not in mock.videos:
                     return self.reply(404, error_body(404, "videoNotFound", "x"),
                                       kind="captions.insert")
-                if snip["videoId"] in mock.caption_refuse:
-                    mock.caption_refuse.discard(snip["videoId"])
+                for key in (snip["videoId"], f"{snip['videoId']}:{snip['language']}"):
+                    if key in mock.caption_refuse:
+                        break
+                else:
+                    key = None
+                if key:
+                    mock.caption_refuse.discard(key)
                     return self.reply(403, error_body(403, "forbidden", "video is processing"),
+                                      kind="captions.insert")
+                if any(c["snippet"]["videoId"] == snip["videoId"]
+                       and c["snippet"]["language"] == snip["language"]
+                       and c["snippet"]["name"] == snip["name"] for c in mock.captions.values()):
+                    return self.reply(409, error_body(409, "captionExists", "track exists"),
                                       kind="captions.insert")
                 cid = mock.next_id("CAP")
                 mock.captions[cid] = {"snippet": snip, "data": media, "part": q.get("part"),

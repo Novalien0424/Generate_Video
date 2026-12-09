@@ -32,6 +32,10 @@ h1{margin:0;font-size:clamp(28px,3.4vw,44px);line-height:1.15;font-weight:700;le
 .switch button{min-width:64px;min-height:44px;padding:0 16px;border:0;border-radius:7px;background:transparent;font-size:15px;font-weight:600;cursor:pointer;transition:background-color .12s ease,color .12s ease}
 .switch button:hover{background:var(--hair)}
 .switch button[aria-pressed="true"]{background:var(--ink);color:#fff}
+%%SUBS%%
+.switches{flex:0 1 auto;max-width:100%;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:10px}
+.sw-name{display:inline-flex;align-items:center;padding:0 8px 0 10px;color:var(--muted);font-size:14px;font-weight:700;white-space:nowrap}
+%%END%%
 
 .layout{display:grid;gap:28px}
 .stage,.list-col{min-width:0}
@@ -93,6 +97,10 @@ button.card:active{transform:none;box-shadow:none}
 
 @media (max-width:559.98px){
   .switch{order:-1;margin-left:auto}
+%%SUBS%%
+  .switches{order:-1;margin-left:auto}
+  .switches .switch{order:0;margin-left:0}
+%%END%%
   .top{gap:16px}
 }
 @media (min-width:560px) and (max-width:999.98px){
@@ -122,7 +130,14 @@ button.card:active{transform:none;box-shadow:none}
       <p class="tagline" id="tagline" hidden></p>
       <p class="meta" id="meta"></p>
     </div>
+%%SUBS%%
+    <div class="switches">
+      <div class="switch" id="switch" role="group" aria-labelledby="sw-name"><span class="sw-name" id="sw-name" data-s="lang"></span></div>
+      <div class="switch" id="cc" role="group" aria-labelledby="cc-name" hidden><span class="sw-name" id="cc-name" data-s="cc"></span></div>
+    </div>
+%%ELSE%%
     <div class="switch" id="switch" role="group" aria-label="語言 Language"></div>
+%%END%%
   </header>
   <main class="layout">
     <section class="stage" aria-labelledby="now-title">
@@ -175,6 +190,12 @@ button.card:active{transform:none;box-shadow:none}
       sep: ': ', comma: ', ', newTab: ' (opens in a new tab)'
     }
   };
+%%SUBS%%
+  UI.zh.lang = '語言';
+  UI.zh.cc = '字幕';
+  UI.en.lang = 'Language';
+  UI.en.cc = 'Subtitles';
+%%END%%
   const ICON = {
     play: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.6v12.8a1 1 0 0 0 1.53.85l10.2-6.4a1 1 0 0 0 0-1.7L9.53 4.75A1 1 0 0 0 8 5.6z"/></svg>',
     tick: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.8 8.4l2.7 2.7 5.7-6"/></svg>'
@@ -183,7 +204,11 @@ button.card:active{transform:none;box-shadow:none}
   const nav = { prev: null, next: null };
   const wide = window.matchMedia('(min-width: 1000px)');
   const isZh = (lang) => /^zh(?:[-_]|$)/i.test(String(lang || ''));
+%%SUBS%%
+  const S = () => UI[(state.track && state.track.ui) || (isZh(state.track && state.track.lang) ? 'zh' : 'en')];
+%%ELSE%%
   const S = () => UI[isZh(state.track && state.track.lang) ? 'zh' : 'en'];
+%%END%%
   const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (m, k) => (o[k] != null ? String(o[k]) : m));
   const pad2 = (n) => String(n).padStart(2, '0');
   const ready = (ep) => !!(ep && ep.videoId);
@@ -259,6 +284,9 @@ button.card:active{transform:none;box-shadow:none}
   }
 
   function setTrack(t) {
+%%SUBS%%
+    t = view(t);
+%%END%%
     state.track = t;
     const s = S();
     document.documentElement.lang = t.lang || 'en';
@@ -269,7 +297,12 @@ button.card:active{transform:none;box-shadow:none}
     const total = t.episodes.reduce((a, e) => a + (e.seconds || 0), 0), count = t.episodes.length;
     $('meta').textContent = fill(count === 1 && s.meta1 ? s.meta1 : s.meta, { count, min: Math.round(total / 60) });
     for (const n of document.querySelectorAll('[data-s]')) n.textContent = s[n.dataset.s];
+%%SUBS%%
+    for (const b of $('switch').querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.key === t.key));
+    renderCc();
+%%ELSE%%
     for (const b of $('switch').children) b.setAttribute('aria-pressed', String(b.dataset.key === t.key));
+%%END%%
     renderList();
   }
 
@@ -350,6 +383,12 @@ button.card:active{transform:none;box-shadow:none}
     const f = document.createElement('iframe');
     f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(ep.videoId)
       + '?autoplay=1&rel=0&playsinline=1&hl=' + lang + '&cc_lang_pref=' + lang;
+%%SUBS%%
+    if (t.cc) {
+      f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(ep.videoId)
+        + '?autoplay=1&rel=0&playsinline=1&cc_load_policy=1&cc_lang_pref=' + lang + '&hl=' + lang;
+    }
+%%END%%
     f.title = ep.title;
     f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
     f.setAttribute('allowfullscreen', '');
@@ -382,6 +421,9 @@ button.card:active{transform:none;box-shadow:none}
   }
 
   function select(ep, opt) {
+%%SUBS%%
+    if (ep && state.track) ep = state.track.episodes.find((e) => e.key === ep.key) || ep;
+%%END%%
     state.ep = ep || null;
     renderPlayer(!!opt.autoplay);
     renderNow();
@@ -400,6 +442,9 @@ button.card:active{transform:none;box-shadow:none}
     if (target && !fromNav) target.focus({ preventScroll: true });
   }
   function chooseTrack(t) {
+%%SUBS%%
+    if (state.track && t.key === state.track.key) return;
+%%END%%
     if (t === state.track) return;
     store.set('lang', t.key);
     const n = state.ep && state.ep.n;
@@ -408,6 +453,92 @@ button.card:active{transform:none;box-shadow:none}
     keepInList(true);
   }
 
+%%SUBS%%
+  /* caption languages: one film, its track's own captions or a subtitle language. The chosen
+     language shows the track through a view: titles, labels, UI words and files of that language. */
+  const CC = {}, VIEWS = {};
+  const subsOf = (t) => (Array.isArray(t.subtitles) ? t.subtitles.filter((s) => s && s.lang) : []);
+  const baseOf = (t) => TRACKS.find((x) => x.key === t.key) || t;
+  function uiFor(lang) {
+    const b = isZh(lang) ? 'zh' : String(lang || '').toLowerCase().split(/[-_]/)[0];
+    return UI[b] ? b : null;
+  }
+  function view(t) {
+    const base = baseOf(t), code = CC[base.key] || '';
+    const sub = code ? subsOf(base).find((s) => s.lang === code) : null;
+    if (!sub) return base;
+    const k = base.key + ':' + code;
+    if (!VIEWS[k]) {
+      VIEWS[k] = Object.assign({}, base, {
+        lang: sub.lang, cc: sub.lang, ui: uiFor(sub.lang) || uiFor(base.lang) || 'en',
+        course_title: sub.course_title || base.course_title, tagline: sub.tagline || base.tagline,
+        episode_label: sub.episode_label || base.episode_label,
+        episodes: base.episodes.map((ep) => {
+          const x = (ep.subtitles && ep.subtitles[code]) || {};
+          return Object.assign({}, ep, { title: x.title || ep.title, transcript: x.transcript || null, captions: x.captions || null });
+        })
+      });
+    }
+    return VIEWS[k];
+  }
+  function subFor(t, code) {
+    if (!code) return null;
+    const c = String(code).toLowerCase().replace(/_/g, '-'), b = c.split('-')[0];
+    const L = (x) => String(x || '').toLowerCase(), subs = subsOf(t);
+    const s = subs.find((x) => L(x.lang) === c)
+      || subs.find((x) => (b === 'zh' ? isZh(x.lang) : L(x.lang).split('-')[0] === b));
+    return s ? s.lang : null;
+  }
+  function firstCc(t) {
+    let q = null;
+    try { q = new URLSearchParams(window.location.search).get('lang'); } catch (e) { q = null; }
+    if (q) {
+      const qt = trackFor(q), c = qt ? null : subFor(t, q);
+      if (qt === t) return '';
+      if (c) return c;
+    }
+    const saved = store.get('cc:' + t.key);
+    if (saved === '' || subsOf(t).some((s) => s.lang === saved)) return saved;
+    const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+    for (const l of langs) {
+      if (trackFor(l)) return '';  /* a track in this language: the language switch serves it */
+      const c = subFor(t, l);
+      if (c) return c;
+    }
+    return '';
+  }
+  function renderCc() {
+    const box = $('cc'), t = state.track, base = baseOf(t), subs = subsOf(base);
+    box.hidden = !subs.length;
+    if (box.dataset.track !== base.key) {
+      box.dataset.track = base.key;
+      for (const b of box.querySelectorAll('button')) b.remove();
+      const opts = [{ code: '', label: base.label, lang: base.lang }]
+        .concat(subs.map((s) => ({ code: s.lang, label: s.label || s.lang, lang: s.lang })));
+      for (const o of opts) {
+        const b = el('button', null, o.label);
+        b.type = 'button';
+        b.lang = o.lang || '';
+        b.dataset.cc = o.code;
+        b.addEventListener('click', () => chooseCc(o.code));
+        box.append(b);
+      }
+    }
+    for (const b of box.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.cc === (t.cc || '')));
+  }
+  function chooseCc(code) {
+    const t = state.track;
+    if ((t.cc || '') === code) return;
+    CC[t.key] = code;
+    store.set('cc:' + t.key, code);
+    store.set('lang', t.key);  /* captions are chosen for this film: keep its track too */
+    const playing = !!$('player').querySelector('iframe');
+    setTrack(t);
+    select(state.ep, { autoplay: playing });
+    keepInList(false);
+  }
+
+%%END%%
   if (!TRACKS.length) return;
   const sw = $('switch');
   for (const t of TRACKS) {
@@ -420,6 +551,9 @@ button.card:active{transform:none;box-shadow:none}
     sw.append(b);
   }
   sw.hidden = TRACKS.length < 2;
+%%SUBS%%
+  for (const t of TRACKS) if (subsOf(t).length) CC[t.key] = firstCc(t);
+%%END%%
   $('prev').addEventListener('click', () => go(nav.prev, true));
   $('next').addEventListener('click', () => go(nav.next, true));
   window.addEventListener('hashchange', () => {

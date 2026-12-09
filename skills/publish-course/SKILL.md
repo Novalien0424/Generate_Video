@@ -81,8 +81,27 @@ treats it as protection.
 8. Record in the project's log: the address, the sign-in name (not the password), the playlist links,
    the date, and what remains for the user (listening, removing old versions).
 
+## One film, several caption languages
+When every language watches the same film (one voice, captions in each language), keep one track
+and give it `"subtitles"` instead of a second track: one upload per episode, one playlist, and a
+caption track per language on the same video. Make a second track only when the film itself differs
+(another voice, other on-screen text). Format in `yt.py -h` and `site.py -h`: the track lists each
+language (`lang`, `label` for the page, `caption_name` for YouTube, optional course title, tagline
+and episode label), each episode gives `"subtitles": {"en": {"title", "captions", "transcript"}}`
+and may lack a language.
+- `sync` adds these caption tracks after the main ones (400 units each, counted by `plan`), records
+  them under the episode's `"subtitles"` in the state, retries a refused one on the next run and
+  clears them with `captionId` when a film is replaced. An older state file just gains them.
+- The page shows a 字幕 / Subtitles switch (the track's `label` first). A subtitle language takes
+  the titles, labels, transcript and page words of that language (the main ones where an entry is
+  missing; a missing transcript hides the button) and opens the player with those captions on. With
+  several tracks as well, the track switch is labelled 語言 / Language beside it.
+- A manifest without `"subtitles"` builds the same page as before, byte for byte (the template's
+  `%%SUBS%%` sections are dropped). After a template edit, run `test_site.py`.
+
 ## Later
 - **A new episode or language**: add it to the manifest, then steps 2 to 7. Only the new films upload.
+  A new caption language for films already up goes in as `"subtitles"`: no film uploads again.
 - **A film was re-rendered**: `sync` sees the changed file, uploads it as a new video and prints the
   old id; rebuild, push, verify. Tell the user the old video is still on the channel.
 - **The sign-in expired** (7 days): `yt.py auth` again.
@@ -104,9 +123,23 @@ youtube.com/verify did not lift it the same day. `sync` notes the refusal in `qu
 three days, or build and push the page with what is up (without `--strict`) and again after each run.
 
 ## Last verified (2026-12-06)
-- `python3 skills/publish-course/tests/test_yt.py` (15 tests against a local mock of the API: resume
+- `python3 skills/publish-course/tests/test_yt.py` (23 tests against a local mock of the API: resume
   after a broken upload, the unlisted check, quota stops, a replaced film, adopting hand uploads, no
-  token in any output) and `tests/test_site.py` (11 tests) pass.
+  token in any output, extra caption languages) and `tests/test_site.py` (16 tests) pass
+  (2026-12-10, after subtitles were added).
+- Subtitles on a real course (2026-12-10, eight films, Mandarin voice, 中文 + English captions): `sync` added the
+  second caption track to videos uploaded by the older tool; `verify` passed with the subtitle transcript check;
+  playing an episode through a locally served page showed English captions in the English setting and Chinese in
+  the main one. An embed address opened on its own answers "Error 153" (YouTube wants the embedding page), so test
+  the player through the page.
+- Seen in that run: the first `playlistItems.insert` right after `playlists.insert` answered 409 `alreadyExists`
+  although the playlist was empty; the next `sync` added the item. Run `sync` again before looking further.
+- `site.py serve` on a port another program holds shows that program's page: read the page title (or let the
+  system pick a free port) before judging screenshots.
+- Captions for a film that carries its own subtitle tracks: extract them from the delivered file
+  (`ffmpeg -i film.mp4 -map 0:s:0 zh.srt -map 0:s:1 en.srt`); they are then the film's by construction.
+- A film that opens cold has its title card later: set `poster_at` to that moment and look at all posters on one
+  sheet before the build.
 - `deploy.py` on the server: `survey`, `gate --apply` (the block went in, validate and reload passed,
   three other sites still answered 200), `push --yes` (first release of `cloud-course`, 74 files,
   2.1 MB), `releases`, and `verify` on the public address: every gate check passed (401 without the

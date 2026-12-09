@@ -390,6 +390,200 @@ class TestSync(Base):
         self.assertEqual(len(self.mock.sessions), 2)
 
 
+class TestSubtitles(Base):
+    """One film per episode with caption tracks in more than one language."""
+
+    def dual(self, n: int = 2, en: tuple[int, ...] | None = None) -> Path:
+        """A zh-TW track whose episodes (all, or those in `en`) also carry English captions."""
+        eps = []
+        for i in range(1, n + 1):
+            ep = {"n": i, "title": f"第{i}課",
+                  "video": str(self.make_file(f"zh{i}.mp4", 600_000 + i, seed=i)),
+                  "captions": str(self.make_srt(f"zh{i}.srt", f"字幕 {i}"))}
+            if en is None or i in en:
+                ep["subtitles"] = {"en": {"title": f"Lesson {i}",
+                                          "captions": str(self.make_srt(f"zh{i}.en.srt", f"line {i}")),
+                                          "transcript": str(self.make_srt(f"zh{i}.en.txt", f"line {i}"))}}
+            eps.append(ep)
+        return self.manifest([self.track("zh", "zh-TW", eps, subtitles=[
+            {"lang": "en", "label": "English", "caption_name": "English",
+             "course_title": "How AI thinks", "tagline": "t", "episode_label": "Episode {n}"}])])
+
+    def tracks_by_video(self) -> dict[str, list[tuple[str, str]]]:
+        found: dict[str, list[tuple[str, str]]] = {}
+        for cap in self.mock.captions.values():
+            snip = cap["snippet"]
+            found.setdefault(snip["videoId"], []).append((snip["language"], snip["name"]))
+        return found
+
+    def test_extra_captions_inserted_once_and_recorded(self):
+        manifest = self.dual(n=2)
+        self.write_token()
+        plan = self.run_yt("plan", str(manifest))
+        self.assertIn("2 caption track(s) (+2 in other languages, 800 units)", plan.stdout)
+        self.assertIn("Fits in today's quota", plan.stdout)
+
+        # --only: one episode's films and both of its caption tracks
+        self.run_yt("sync", str(manifest), "--yes", "--only", "zh-01", "--no-playlists")
+        st = self.state(manifest)
+        self.assertNotIn("zh-02", st["episodes"])
+        self.assertEqual(st["episodes"]["zh-01"]["subtitles"]["en"]["captionId"][:3], "CAP")
+        self.assertEqual(len(self.mock.captions), 2)
+
+        proc = self.run_yt("sync", str(manifest), "--yes")
+        self.assertIn("zh-02: en caption track added", proc.stdout)
+        st = self.state(manifest)
+        for key in ("zh-01", "zh-02"):
+            rec = st["episodes"][key]
+            self.assertEqual(sorted(self.tracks_by_video()[rec["videoId"]]),
+                             [("en", "English"), ("zh-TW", "中文")])
+            cid = rec["subtitles"]["en"]["captionId"]
+            self.assertEqual(self.mock.captions[cid]["snippet"]["language"], "en")
+            self.assertEqual(self.mock.captions[cid]["data"],
+                             (self.media / f"zh{key[-1]}.en.srt").read_bytes())
+            self.assertEqual(rec["subtitles"], {"en": {"captionId": cid}})
+            self.assertNotIn(cid, (rec["captionId"],))
+        # the main track goes in first, the extra language after it
+        langs = [c["snippet"]["language"] for c in self.mock.captions.values()]
+        self.assertEqual(langs, ["zh-TW", "en", "zh-TW", "en"])
+        ledger = json.loads((self.home / ".config/publish-course/quota.json").read_text())[today()]
+        self.assertEqual(ledger["calls"]["captions.insert"], {"count": 4, "units": 1600})
+
+        calls = len(self.mock.log)
+        self.run_yt("sync", str(manifest), "--yes")
+        self.assertEqual(len(self.mock.log), calls, "a second sync must not call the API")
+        replan = self.run_yt("plan", str(manifest))
+        self.assertIn("Nothing to do", replan.stdout)
+        self.assertNotIn("other languages", replan.stdout)
+        status = self.run_yt("status", str(manifest))
+        self.assertEqual(status.stdout.count("captions en added"), 2)
+
+    def test_refused_extra_caption_is_retried_and_a_409_is_looked_up(self):
+        manifest = self.dual(n=2)
+        self.write_token()
+        self.mock.caption_refuse = {"MockVid0004:en"}       # zh-02 is MockVid0004
+        proc = self.run_yt("sync", str(manifest), "--yes", code=0)
+        self.assertIn("Retry later", proc.stderr)
+        self.assertIn("zh-02 en: captions.insert failed: HTTP 403", proc.stderr)
+        rec = self.state(manifest)["episodes"]["zh-02"]
+        self.assertIn("captionId", rec)                      # the main track went in
+        self.assertEqual(rec["subtitles"], {"en": {"captionError": "HTTP 403 forbidden"}})
+        plan = self.run_yt("plan", str(manifest))
+        self.assertIn("en caption to add (last try: HTTP 403 forbidden)", plan.stdout)
+        self.assertIn("(+1 in other languages, 400 units)", plan.stdout)
+        status = self.run_yt("status", str(manifest))
+        self.assertIn("captions en to add (last try: HTTP 403 forbidden)", status.stdout)
+
+        self.run_yt("sync", str(manifest), "--yes", code=0)
+        rec = self.state(manifest)["episodes"]["zh-02"]
+        self.assertEqual(list(rec["subtitles"]["en"]), ["captionId"])
+        self.assertEqual(len(self.mock.captions), 4)
+        self.assertEqual(len(self.mock.sessions), 2)
+
+        # the record of a track that is on YouTube was lost: the insert answers 409, the id is found
+        st = self.state(manifest)
+        cid = st["episodes"]["zh-01"]["subtitles"]["en"]["captionId"]
+        del st["episodes"]["zh-01"]["subtitles"]
+        manifest.with_name("course.state.json").write_text(json.dumps(st), encoding="utf-8")
+        self.run_yt("sync", str(manifest), "--yes", code=0)
+        self.assertIn(("POST", "captions.insert", 409), self.mock.log)
+        self.assertEqual(self.state(manifest)["episodes"]["zh-01"]["subtitles"]["en"]["captionId"], cid)
+        self.assertEqual(len(self.mock.captions), 4)
+
+    def test_extra_captions_stop_at_the_quota(self):
+        manifest = self.dual(n=2)
+        self.write_token()
+        # 1 channel + 2 videos.list + 50 playlist + 100 items + 2 x 400 main + 400 en = 1,353
+        plan = self.run_yt("--units-per-day", "1400", "plan", str(manifest))
+        self.assertIn("runs out at: caption zh-02 en", plan.stdout)
+        proc = self.run_yt("--units-per-day", "1400", "sync", str(manifest), "--yes", code=4)
+        self.assertIn("resume after midnight Pacific", proc.stderr)
+        st = self.state(manifest)
+        self.assertIn("captionId", st["episodes"]["zh-02"])
+        self.assertIn("captionId", st["episodes"]["zh-01"]["subtitles"]["en"])
+        self.assertNotIn("subtitles", st["episodes"]["zh-02"])
+
+    def test_an_old_state_file_gains_the_extra_tracks(self):
+        manifest = self.one_track(n=2)
+        self.write_token()
+        self.run_yt("sync", str(manifest), "--yes")
+        st = self.state(manifest)
+        self.assertFalse(any("subtitles" in rec for rec in st["episodes"].values()))
+        data = json.loads(manifest.read_text())
+        track = data["tracks"][0]
+        track["subtitles"] = [{"lang": "en", "label": "English", "caption_name": "English"}]
+        track["episodes"][0]["subtitles"] = {"en": {"captions": str(self.make_srt("zh1.en.srt", "x"))}}
+        manifest.write_text(json.dumps(data, ensure_ascii=False))
+        plan = self.run_yt("plan", str(manifest))
+        self.assertIn("0 upload(s)", plan.stdout)
+        self.assertIn("(+1 in other languages, 400 units)", plan.stdout)
+        self.run_yt("sync", str(manifest), "--yes")
+        st = self.state(manifest)
+        self.assertEqual(len(self.mock.sessions), 2)
+        self.assertIn("captionId", st["episodes"]["zh-01"]["subtitles"]["en"])
+        self.assertNotIn("subtitles", st["episodes"]["zh-02"])     # this episode has no English
+        self.assertEqual(sorted(self.tracks_by_video()[st["episodes"]["zh-01"]["videoId"]]),
+                         [("en", "English"), ("zh-TW", "中文")])
+
+    def test_a_replaced_film_clears_and_re_adds_them(self):
+        manifest = self.dual(n=1)
+        self.write_token()
+        self.run_yt("sync", str(manifest), "--yes")
+        old = self.state(manifest)["episodes"]["zh-01"]
+        with open(self.media / "zh1.mp4", "ab") as fh:
+            fh.write(b"new render")
+        self.run_yt("sync", str(manifest), "--yes", "--no-captions")
+        rec = self.state(manifest)["episodes"]["zh-01"]
+        self.assertNotEqual(rec["videoId"], old["videoId"])
+        self.assertNotIn("subtitles", rec)
+        self.assertNotIn("captionId", rec)
+        self.assertEqual(rec["previous"][0]["subtitles"], old["subtitles"])
+        self.run_yt("sync", str(manifest), "--yes")
+        rec = self.state(manifest)["episodes"]["zh-01"]
+        self.assertNotEqual(rec["subtitles"]["en"]["captionId"], old["subtitles"]["en"]["captionId"])
+        self.assertEqual(sorted(self.tracks_by_video()[rec["videoId"]]), [("en", "English"), ("zh-TW", "中文")])
+        self.assertEqual(sorted(self.tracks_by_video()[old["videoId"]]), [("en", "English"), ("zh-TW", "中文")])
+        self.assertNotIn("DELETE", {m for m, _, _ in self.mock.log})
+
+    def test_without_subtitles_nothing_changes(self):
+        manifest = self.one_track(n=2)
+        self.write_token()
+        plan = self.run_yt("plan", str(manifest))
+        self.assertIn("2 caption track(s).", plan.stdout)
+        self.assertNotIn("other languages", plan.stdout)
+        self.run_yt("sync", str(manifest), "--yes")
+        st = self.state(manifest)
+        for rec in st["episodes"].values():
+            self.assertEqual(sorted(rec), ["bytes", "captionId", "mtime", "playlistItemId", "previous",
+                                           "privacy", "sha256", "uploadedAt", "videoId"])
+        status = self.run_yt("status", str(manifest))
+        self.assertNotIn("captions", status.stdout)
+
+    def test_subtitle_validation_errors(self):
+        video = str(self.make_file("a.mp4", 1000, 1))
+        big = self.media / "big.en.srt"
+        with open(big, "wb") as fh:
+            fh.truncate(20 * 1024 * 1024 + 1)
+        small = str(self.make_srt("s.srt", "x"))
+        track = self.track("zh", "zh-TW", [
+            {"n": 1, "title": "一", "video": video, "subtitles": {"en": {"captions": small}}},
+            {"n": 2, "title": "二", "video": video, "subtitles": {"ja": {"captions": small},
+                                                               "ko": {"captions": str(big)}}}],
+            subtitles=[{"lang": "en", "label": "English"},
+                       {"lang": "zh-TW", "label": "中文", "caption_name": "中文"},
+                       {"lang": "ko", "label": "한국어", "caption_name": "한국어"},
+                       {"lang": "en", "label": "again", "caption_name": "x"}])
+        manifest = self.manifest([track])
+        proc = self.run_yt("plan", str(manifest), code=2)
+        self.assertIn("error: zh: subtitles en: \"caption_name\" is needed for caption tracks", proc.stderr)
+        self.assertIn("zh-02: subtitles 'ja' is not in track zh's \"subtitles\" (it has: en, ko)", proc.stderr)
+        self.assertIn("zh-02 ko: captions file is over 20 MiB", proc.stderr)
+        self.assertIn("subtitles[1]: lang zh-TW is the track's own language", proc.stderr)
+        self.assertIn("subtitles[3]: lang en appears twice", proc.stderr)
+        self.run_yt("sync", str(manifest), "--yes", code=2)
+        self.assertEqual(self.mock.log, [])
+
+
 class TestOtherCommands(Base):
     def test_adopt_matches_file_names_after_nfc(self):
         nfc = "雲端課程 第1集 Yúnduān.mp4"
