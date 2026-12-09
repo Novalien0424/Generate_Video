@@ -1,4 +1,4 @@
-"""verify.py flash detection; synthetic clips only."""
+"""verify.py flash detection and contact-sheet sampling; synthetic clips only."""
 import importlib.util
 from pathlib import Path
 import subprocess
@@ -11,6 +11,25 @@ sys.path.insert(0, str(HERE))
 spec = importlib.util.spec_from_file_location("verify", HERE / "verify.py")
 verify = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(verify)
+
+
+class ThinTests(unittest.TestCase):
+    def test_under_the_cap_is_unchanged(self):
+        self.assertEqual(verify.thin([1, 2, 3], 24), [1, 2, 3])
+
+    def test_over_the_cap_keeps_both_ends(self):
+        got = verify.thin(list(range(500)), 200)
+        self.assertEqual(len(got), 200)
+        self.assertEqual((got[0], got[-1]), (0, 499))
+        self.assertLessEqual(max(b - a for a, b in zip(got, got[1:])), 3)
+
+    def test_moments_reach_the_end_of_a_long_film(self):
+        import argparse
+        args = argparse.Namespace(timeline=None, audiomap=None, lyrics=None, max_frames=24)
+        pts = verify.moments(args, 600.0)
+        self.assertEqual(len(pts), 24)
+        self.assertGreater(pts[-1][0], 599.0)
+        self.assertEqual(args.moments_total, 61)
 
 
 class FlashTests(unittest.TestCase):

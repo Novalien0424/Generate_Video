@@ -163,6 +163,14 @@ not retype them. Keep the read list to what the part needs: every file is read b
 The implementer does not render, call TTS, fetch music or judge its own look: renders run in the
 main session's chain, audio belongs to the main session, and the look is judged by fresh eyes.
 
+A frame two builders share has one owner. When one part's last frame is the next part's first,
+the shared file names which builder owns it; the other copies the owner's code for that frame
+(positions come from the same functions, not from the description) once the owner has built.
+Before accepting either part, render both and count the pixels that differ between the two frames
+(`magick compare -metric AE -fuzz 8% a_last.jpg b_first.jpg null:`). Two builders given one
+written spec differed by 4,600 pixels: one ended an arrow 25 px higher than the spec said, and
+each placed the labels by its own formula. With the owner's geometry copied the count was 36.
+
 ## 4. Accepting work
 
 - Read the snapshot sheets (they are images) before accepting a part: reads in order, type
@@ -188,5 +196,28 @@ main session's chain, audio belongs to the main session, and the look is judged 
   the builder's draft, which can pass where the delivery render fails. Scan each part before
   writing its first fix list so its still stretches go in that list: most first builds have one
   (2.5–4.3 s) even after the builder's own check passes.
+- Review from the render, not from the stills in the hand-back: those can predate the builder's
+  last edit, and a still taken at a part's first frame can show the part before it. Render the part
+  in the main session's chain, then pull the settled frame of each cue from the file, four to a
+  sheet (`-vf "select='eq(n\,F1)+eq(n\,F2)+…',scale=1280:-1,tile=2x2" -fps_mode passthrough`).
+- A frame that looks broken may be mid-move. Before a fix goes out, pull six or eight frames over
+  the half second around it: a panel read as missing its tag and a layout read as cut off were both
+  exits in progress.
+- A position, a colour, a timing or a stacking order is the main session's own edit: change the
+  generated source, rebuild, run the check, pull the frame again (minutes, and no builder context
+  is re-read). Send back what needs a beat redesigned. In one eight-minute lesson four of six parts
+  needed only such edits after review and two went in as built.
+- Judge each mark on the ground it lands on. A colour rule written for paper (teal ticks for right
+  answers) put ticks on a teal desk, where they vanished; the rule needs a second value for dark
+  grounds, and the review looks at every tick, underline and ring against what is under it.
+- Tie two things with the same mark before drawing a line between them. A connector routed round
+  two full-width pages had to leave the frame margin and read as a box round the text it passed; a
+  ring on each of the two numbers, drawn together, said the same thing.
+- In picture-heavy scenes a label sits beside its picture, never over it; text on a rail sits
+  below the bar, not across it; during a spoken list each row shows what it asks, not only its
+  number.
+- Renders run one behind another. A part that renders in about a minute alone took seven with
+  builds, checks and stills running beside it; chain each render behind the one before
+  (`while pgrep -f "<render command>" >/dev/null; do sleep 5; done; <next render>`).
 - PROGRESS.md (AGENTS.md) also tracks per-part state (built / checked / rendered / reviewed).
   Clock times come from `date`, not memory.

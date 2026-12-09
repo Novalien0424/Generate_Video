@@ -21,12 +21,14 @@ Paid: `tts` · `sfx` · `music` · `forced-align`, each needing `--max-usd` and 
 An API key, a free allowance or a skill request is never permission to spend. Run a paid command only
 after the user explicitly authorizes ElevenLabs for this job; quote the batch first (`plan` prints
 characters and USD) unless the user already authorized the work, and record their own words in
-`--authorized-by`. No automatic retries: an interrupted request stays "submitted" in the ledger and blocks
-that segment. Look for it with `history --voice-id V` (match the text and time; `--request-id` when the
-error gave one; `--download ID.recovered.mp3` keeps what was generated), then close it with
-`resolve --out-dir takes --id ID --billed | --not-billed --note "<what history showed>"` and take the
-segment again with `tts --only ID`. Never print the key; it is read from `$ELEVENLABS_API_KEY`, an
-owner-only `.env`, or the Keychain item `ELEVENLABS_API_KEY`.
+`--authorized-by`. A quote gives both numbers: the list-rate estimate `plan` prints, which is what
+`--max-usd` caps and so the figure the user must agree to, and the expected billing (about a fifth of it
+for Traditional Chinese). No automatic retries: an interrupted request stays "submitted" in the ledger and
+blocks that segment. Look for it with `history --voice-id V` (match the text and time; `--request-id` when
+the error gave one; `--download ID.recovered.mp3` keeps what was generated), then close it with `resolve
+--out-dir takes --id ID --billed | --not-billed --note "<what history showed>"` and take the segment again
+with `tts --only ID`. Never print the key; it is read from `$ELEVENLABS_API_KEY`, an owner-only `.env`, or
+the Keychain item `ELEVENLABS_API_KEY`.
 
 Music: Starter–Pro terms are individual use only; Scale covers entities under 10 employees, Business
 under 50; film/TV excluded. For a company video, compose music in code or get the user's licence call

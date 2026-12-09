@@ -106,7 +106,18 @@ def moments(args, duration: float) -> list[tuple[float, str]]:
     for t, lab in sorted(pts):
         if 0 <= t < duration and t - last >= 1.0:
             out.append((round(t, 2), lab)); last = t
-    return out[: args.max_frames]
+    args.moments_total = len(out)
+    return thin(out, args.max_frames)
+
+
+def thin(items: list, cap: int) -> list:
+    """At most `cap` items spread evenly over the whole list, first and last kept. Cutting the list at the cap
+    left the end of a long film off the sheet (an 8-minute lesson with 200 tiles stopped 30 s early)."""
+    if cap <= 0 or len(items) <= cap:
+        return items
+    if cap == 1:
+        return items[:1]
+    return [items[i] for i in sorted({round(k * (len(items) - 1) / (cap - 1)) for k in range(cap)})]
 
 
 def main() -> None:
@@ -208,7 +219,9 @@ def main() -> None:
     (qa / "report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False))
     for r in results:
         print(f"[verify] {r['status']:<4} {r['check']:<20} {r['detail']}")
-    print(f"[verify] contact sheet: {qa / 'contact_sheet.jpg'} ({len(index)} frames, index in report.json)")
+    total = getattr(args, "moments_total", len(pts))
+    note = f"{len(index)} frames" if total <= len(pts) else f"{len(index)} of {total} moments, spread over the whole film; raise --max-frames to see all"
+    print(f"[verify] contact sheet: {qa / 'contact_sheet.jpg'} ({note}, index in report.json)")
     sys.exit(1 if any(r["status"] == "FAIL" for r in results) else 0)
 
 
