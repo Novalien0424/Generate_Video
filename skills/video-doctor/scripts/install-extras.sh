@@ -5,7 +5,7 @@
 #   bash skills/video-doctor/scripts/install-extras.sh [--no-models] [--no-acestep] [--switch-clt]
 #
 #   (default)     TeX for Manim (sudo) · ffmpeg-full (libass) · OCR/audio/media CLIs · fonts ·
-#                 local AI tools (Parakeet ASR, FLUX image gen, upscaler, scene/silence cutters) ·
+#                 local AI tools (Parakeet ASR, upscaler, scene/silence cutters) ·
 #                 model pre-downloads (~25 GB) · settings · verification
 #   --no-models   skip model pre-downloads (they then happen on first use, mid-session)
 #   --no-acestep  skip ACE-Step 1.5 (local song demos; own uv env + ~11.5 GB of weights)
@@ -180,12 +180,8 @@ if VIRTUAL_ENV="$HOME/.venvs/parakeet" uv pip install -q parakeet-mlx >>"$WORK/p
   link_bin "$HOME/.venvs/parakeet/bin/parakeet-mlx"; ok "parakeet-mlx (~/.venvs/parakeet)"
 else warn "parakeet-mlx failed — see $WORK/parakeet-mlx.log"; fi
 
-# mflux: local FLUX image generation. 0.9.6 is the version media-use pins for the tier this
-# 32 GB Mac selects (FLUX.1 schnell int4 with --low-ram); media-use finds mflux-generate on PATH.
-{ [[ -x "$HOME/.venvs/mflux/bin/python" ]] || uv venv -q --python 3.12 "$HOME/.venvs/mflux"; } >"$WORK/mflux.log" 2>&1
-if VIRTUAL_ENV="$HOME/.venvs/mflux" uv pip install -q "mflux==0.9.6" >>"$WORK/mflux.log" 2>&1; then
-  for b in "$HOME"/.venvs/mflux/bin/mflux-*; do link_bin "$b"; done; ok "mflux 0.9.6 (~/.venvs/mflux)"
-else warn "mflux failed — see $WORK/mflux.log"; fi
+# No local image model: stills come from OpenAI through the openai-image skill (user, 2026-12-09:
+# "drop the local model"). mflux / FLUX / Z-Image are no longer installed or prefetched.
 
 # ACE-Step 1.5: local song demos (songwriting.md §3). Own uv env (Python 3.12, MLX on Apple Silicon); MIT code + weights.
 ACE_DIR="$LOCAL_SHARE/ACE-Step-1.5"
@@ -264,7 +260,6 @@ EOF
       >"$WORK/acestep-models.log" 2>&1 && ok "ACE-Step weights (2B turbo + LM 0.6B/1.7B)" || warn "ACE-Step weights failed — see $WORK/acestep-models.log"
   fi
   hf_prefetch "Parakeet TDT 0.6B v3, MLX (parakeet-mlx)" mlx-community/parakeet-tdt-0.6b-v3
-  hf_prefetch "FLUX.1 schnell int4 (mflux, ~8.7 GB)" dhairyashil/FLUX.1-schnell-mflux-4bit
 
   # audio-separator's default model; original on GitHub (TRvlvr/model_repo, 639,331,213 bytes).
   # Mirror verified 2026-10-02: same size, identical bytes at 0–2 MB and 300–302 MB.
@@ -309,7 +304,7 @@ step "8/8 verification"
 ffmpeg -hide_banner -filters 2>/dev/null | grep -c " subtitles " >/dev/null && ok "ffmpeg on PATH has libass" || warn "ffmpeg on PATH lacks libass"
 tesseract --list-langs 2>/dev/null | grep -c '^chi_tra$' >/dev/null && ok "tesseract chi_tra" || warn "tesseract chi_tra missing"
 command -v dvisvgm >/dev/null && ok "dvisvgm" || warn "dvisvgm missing"
-TOOLS="espeak-ng whisper-cli sox mediainfo magick fd gifski scenedetect auto-editor hf audio-separator parakeet-mlx mflux-generate realesrgan-ncnn-vulkan"
+TOOLS="espeak-ng whisper-cli sox mediainfo magick fd gifski scenedetect auto-editor hf audio-separator parakeet-mlx realesrgan-ncnn-vulkan"
 for c in $TOOLS; do
   command -v "$c" >/dev/null && ok "$c on PATH" || warn "$c not on PATH"
 done

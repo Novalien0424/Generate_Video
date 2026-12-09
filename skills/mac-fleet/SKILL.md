@@ -38,7 +38,7 @@ chip/RAM, so fix the names if M4/M6 are swapped.
    for large pushes; fix the network first.
 
 ## Roles by RAM (one heavy job per Mac at a time)
-- 24 GB and up (M6): Blender renders/passes, code-video renders (HyperFrames/Remotion/Manim), mflux pictures.
+- 24 GB and up (M6): Blender renders/passes, code-video renders (HyperFrames/Remotion/Manim).
 - 16 GB (M4): code-video renders, Blender passes, Real-ESRGAN upscale, ffmpeg encodes, reports.
 Local video *generation* (ComfyUI, LTX) was retired on 2026-10-15: it did not pass the quality round.
 Paid fal/Higgsfield runs need the user's explicit instruction and are not fleet jobs.

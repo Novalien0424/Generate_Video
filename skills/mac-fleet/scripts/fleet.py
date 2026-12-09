@@ -114,8 +114,8 @@ echo "fleet_jobs=$(ls ~/fleet/jobs/*.pid 2>/dev/null | wc -l | tr -d ' ')"
 
 def role(ram):
     if ram >= 24:
-        return "Blender renders/passes, code-video renders (HyperFrames/Remotion/Manim), mflux pictures, upscale, encodes"
-    return "code-video renders, Blender passes, upscale, ffmpeg encodes, reports - no mflux"
+        return "Blender renders/passes, code-video renders (HyperFrames/Remotion/Manim), upscale, encodes"
+    return "code-video renders, Blender passes, upscale, ffmpeg encodes, reports"
 
 
 def cmd_check(names):

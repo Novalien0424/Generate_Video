@@ -27,7 +27,7 @@ copies, not the older ones installed under `~/.claude/skills`.
 | Skill missing | same setup command; it reinstalls HyperFrames and Remotion skills into `~/.claude/skills` |
 | hyperframes doctor issues | `HYPERFRAMES_PYTHON=$VIDEO_HOME/.venv-mv/bin/python npx hyperframes doctor` and follow its hints; choose local/offline options only. `whisper-cpp` missing → `brew install whisper-cpp`. `Docker running` ✗ only matters for Docker renders; Docker here is OrbStack: `open -a OrbStack` |
 | cost guard FAIL | an Anthropic API key or routing variable is set; relaunch Claude Code with `bash $VIDEO_HOME/skills/opus-video-pipeline/scripts/safe-claude.sh` (add `--with-audio-keys` only for a final-audio session) |
-| LaTeX packages / libass / whisper-cpp / OCR / local AI tools (parakeet-mlx, mflux, upscaler) missing | the user runs `brew install --cask basictex` (if `/Library/TeX/texbin/tlmgr` is absent), then `bash $VIDEO_HOME/skills/video-doctor/scripts/install-extras.sh` (needs their password; `--help` for options). Neither prompts reliably inside a `!` command: have them use a separate Terminal |
+| LaTeX packages / libass / whisper-cpp / OCR / local AI tools (parakeet-mlx, upscaler) missing | the user runs `brew install --cask basictex` (if `/Library/TeX/texbin/tlmgr` is absent), then `bash $VIDEO_HOME/skills/video-doctor/scripts/install-extras.sh` (needs their password; `--help` for options). Neither prompts reliably inside a `!` command: have them use a separate Terminal |
 | Meijia Enhanced voice | manual: System Settings → Accessibility → Spoken Content → Manage Voices |
 
 Installs that need sudo or a password are the user's to run: suggest the command with a `!` prefix.
