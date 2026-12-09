@@ -26,6 +26,16 @@ Budget.
   `ffmpeg -i <part.mp4> -vf "freezedetect=n=-50dB:d=2.5" -map 0:v -f null -`
   Each span it lists is either a hold declared in the storyboard or goes back to the builder.
   Small-area motion (rain alone) is listed as still.
+  Run a second, looser scan as well, at the verifier's own setting
+  (`freezedetect=n=0.003:d=3`): it lists the stretches where only a small thing moves. Those are
+  where a key line sits small and unread for 3 s or more (a caveat that became a film's sign ran
+  7 s like this); stage the line large on its words, then let it settle. A ring timer at a
+  component's stock size registers at neither setting.
+  On the joined film read the whole list, not the first five spans the verifier prints: match each
+  span to the cue it sits in and pull one frame from inside it, several across any span over 5 s.
+  A mark that covers under about 1 % of the frame (a tick, one character in a box) does not end a
+  span at this setting: a 5.6 s span held two of them, each on its word. A span is a fault only
+  when nothing the voice names arrives in it.
 - **Rebuilt part (a revision):** compare it with its previous render over the scenes that were
   not meant to change, and read every frame under 40 dB:
   `ffmpeg -i <old.mp4> -i <new.mp4> -lavfi "psnr=stats_file=psnr.log" -f null -`
@@ -36,7 +46,10 @@ Budget.
 
 `renders/qa/pack/`:
 
-- **Stills:** `contact_sheet.jpg` + `frames/` from `verify.py`, ≤ 24 stills at ≤ 960 px.
+- **Stills:** `contact_sheet.jpg` + `frames/` from `verify.py`, ≤ 24 stills at ≤ 960 px. With more
+  moments than `--max-frames`, the sheet is spread evenly over the whole film and the last line of
+  the output says how many moments there were (a sheet cut at the cap left the last 30 s of an
+  eight-minute lesson unseen).
 - **Strips:** for up to 6 key moments (hook words, slams, the busiest cut), one 12-frame strip each:
   ```
   ffmpeg -ss <t-0.2> -i final.mp4 -frames:v 12 -vf "scale=320:-2,tile=6x2" strip_<t>.jpg
@@ -91,6 +104,14 @@ issues when cheap. For explainers, ask the reviewer what wrong reading each pict
   with its time and ask CONFIRMED / PARTLY / NOT FIXED.
 - **Check bilingual signs at full size** when a builder draws its own: no gate sees a
   hand-clipped second line that cuts the descenders (`Relay` read `Relav`).
+- **Time on screen is what a second fresh reviewer finds.** With the first round's faults gone,
+  the remaining P1s were all evidence shown too briefly (a two-column comparison up 1.5 s, an
+  answer swapped in 0.5 s with no label, a figure blanked during a lift). Before the first
+  round, list each piece of evidence with its seconds on screen and hold it 3 s or dock it
+  beside what follows.
+- **A figure belongs to one sentence.** When the sentence on screen changes, every figure
+  measured for the old one goes hollow in the same frame; two rounds each found a board still
+  showing the previous sentence's numbers.
 - **A reviewer cannot listen.** Voice is checked by measurement (`elevenlabs-v4` `voice_qa.py`);
   the delivery report says so and lists the lines a human ear should check.
 

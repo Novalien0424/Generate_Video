@@ -64,6 +64,15 @@ Fade picture in/out (audio fades belong in Suno or the master):
 ```bash
 ffmpeg -i final.mp4 -vf "fade=t=in:st=0:d=0.5,fade=t=out:st=$(echo "$DUR-0.8" | bc):d=0.8" -c:a copy out.mp4
 ```
+A second caption language: compose with the main track, then remux the other SRT in without
+re-encoding, and check the frame count is unchanged:
+
+```bash
+ffmpeg -i final.mp4 -i captions.en.srt -map 0:v -map 0:a -map 0:s:0 -map 1:0 -c:v copy -c:a copy \
+  -c:s mov_text -metadata:s:s:0 language=zho -metadata:s:s:1 language=eng \
+  -disposition:s:0 default -disposition:s:1 0 -movflags +faststart final.2subs.mp4
+```
+
 Styled ASS kept as a soft track (MKV only — MP4 cannot carry ASS styling):
 ```bash
 ffmpeg -i final.mp4 -i work/lyrics.ass -map 0 -map 1 -c copy -c:s ass final.mkv

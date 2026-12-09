@@ -47,6 +47,29 @@ Teaching rules that reviews of delivered lessons enforced:
   drift apart (one sends the new version straight to customers, the next says it was tested first).
 - **Local vocabulary.** Check technical terms against the audience's usage; for zh-TW avoid
   mainland terms (`secret` is 機密, not 密鑰).
+- **Every word the lesson leans on is owned somewhere.** For a series, write a concept ladder
+  before the first script: each idea, the episode that owns it, its one-line version for episodes
+  that only use it. Then read each script as a viewer who has seen no other episode and list every
+  word used before it is explained; the commonest miss is the subject's own noun (a course about
+  AI models that never said what a model is). A term owned by a later episode gets one sentence
+  here and a tab naming that episode. A product that depends on a later idea (a model that reads
+  pictures, in a lesson about text) gets the same: one general picture labelled as the general
+  method, not the product's internals.
+- **Two kinds of number never share a caption.** Under 「每一塊都換成數字」 the real ids were wiped
+  and counting ticks 1–6 stood in their place: the viewer reads the ticks as the ids. Let the
+  objects of one sentence be the count of the next, or clear the caption with them.
+- **Estimate length from a delivered unit's rate**, not from a rule of thumb: spoken characters ÷
+  film seconds of the same voice and pacing (4.1 per second for the AI course, pads included).
+  A quoted 7:55 came out 8:15.
+- **A subject that moves: tag each rule by how fast it ages.** For lessons on practice that changes
+  with every release (AI tooling, coding agents), sort every rule before scripting: how the thing
+  works (narrate it), a setting that was right for one generation (say what it was measured on and
+  how to measure again; never narrate it as a law), a dated figure (a tag on screen and a line in
+  FACTS.md). Audit the outline against the vendor's current guides and against what practitioners
+  wrote this quarter, in both directions: rules the new generation made obsolete, and this month's
+  fashion stated as a law. An AI-course outline built from sources up to mid-2026 had 19 of 42
+  rules dated six months later, and its first correction over-corrected twice ("sessions are never
+  reset", "delete a third of the prompt"): have the revision reviewed against the primary guides.
 - **Hold a new name.** A scene that ends on a new term gets a pad of at least 1.2 s after it.
 - **Direct the voice per scene:** one baseline and one or two turns the picture can answer
   (`elevenlabs-v4` emotion map).
@@ -63,6 +86,11 @@ labels, and the delivered transcript. VISUAL directions are instructions to the 
 | Both languages | each skill on its own lines |
 
 1. Write the draft and FACTS.md first.
+   When the film shows a model's own pieces or figures (tokens, probabilities, sampled answers),
+   run every on-screen sentence through that model's tokenizer and record the pieces in FACTS.md
+   before the storyboard: a storyboard drawn from memory grouped 21 pieces as 15, and five scene
+   groups had to be rebuilt. Label a word that is only part-measured the way the charts do
+   (measured piece in ink, the rest grey), and say what a count counts (`7 個字（含句號）`).
 2. Run the skill. speak-human-tw returns a numbered list (original / why / suggested fix) and
    writes nothing until the user picks; humanizer runs in embedded mode and returns the final text.
 3. Check the rewrite against FACTS.md: no number, term, unit or claim added, dropped or softened.
@@ -105,3 +133,12 @@ Mixing engines is fine: render each scene with whatever suits it, make every cli
 Demo: an instrumental made by code (Tone.js) or a local model (audio.md). Final: an **instrumental**
 from Suno or ElevenLabs Music (calm, no vocals, roughly the video length; it is looped if shorter). compose.py places it at −20 dB, side-chain ducks it under the voice and fades it out:
 `compose.py --video $P/renders/raw.mp4 --voice $P/work/narration.wav --music $P/input/bed.wav --out $P/renders/final.mp4 --subs $P/work/captions.srt --subs-mode soft`
+
+A series is better served by a bed that follows the lesson than by one level. Two small inputs,
+written while the picture is built, drive it: a bed map per episode (a list of `{cue, state, why}`
+changes; five states were enough: out, sparse, normal, drive, resolve) written with the
+storyboard, and an effects file per part written by its builder (frame, kind, what it is for).
+One script mixes both, thins runs of the same kind of effect and trims effects under speech.
+Treat these and each caption language's text as inputs to delivery: the assembly step checks
+that every one exists before it joins the parts, so a film cannot go out with last episode's
+bed or without its second caption track.
