@@ -15,6 +15,8 @@ Use `skills/sync.sh install` to put the reviewed repo versions on a new Mac.
 | `publish-course` | put finished videos online: unlisted YouTube uploads with captions and playlists (`yt.py`), a static catalogue page (`site.py`), and a password-gated dated release on the HostHatch apps host (`deploy.py`); sign-ins live in `~/.config/publish-course/`, never in the repo |
 | `higgsfield` | Higgsfield through its MCP server: models and prices, MAGI-2 prompts, character sheets, Blender previs, anime look, pictures for a song, credit budget and log |
 | `blender-shots` | finished toon shots from Blender Python scripts (logo and product exact, no credits): toon kit, logo tracer, contact sheets, the director-and-builders method, Blender 5.x pitfalls |
+| `vortex-portal` | the real VORTEX portal through the research browser on this Mac: sign-in stays with the user, what may be read or tried, filing dated captures (`capture.py`), from capture to a claim in FACTS.md |
+| `openai-image` | still images from OpenAI's image models (gpt-image-2.6-sunburst / -flare): prompting that works, a base picture plus edits for a consistent series, cost per picture, a spend ledger (`oai_image.py` gen, edit, batch, ledger); the local FLUX / Z-Image route was dropped 2026-12-09 |
 
 Third-party packs come from their own sources. Codex engine references are restored into the
 ignored `skills/vendor/` cache from reviewed commits and content hashes.
