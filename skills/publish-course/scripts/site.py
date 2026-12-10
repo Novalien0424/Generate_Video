@@ -16,8 +16,8 @@ needs ffmpeg and ffprobe on PATH.
       path or source file name (the build refuses to write one that does).
   site.py check DIR
       The data parses and has the agreed shape, every poster and text file it names exists, the page
-      asks no host but www.youtube-nocookie.com (the player, after a click) and links only to
-      www.youtube.com/watch, no http://, no local path, CSP hashes match. Exit 1 with the list.
+      asks no host but www.youtube.com (the player at /embed/, after a click, and links to /watch),
+      no http://, no local path, CSP hashes match. Exit 1 with the list.
   site.py serve DIR [--port 8765] [--password X]
       Local preview on 127.0.0.1; with --password, HTTP Basic sign-in (any user name) like the server.
 
@@ -62,7 +62,9 @@ POSTER_WIDTH = 1280
 POSTER_QUALITY = 3  # ffmpeg -q:v; flat-colour 1280x720 frames measured 70-97 KB
 POSTER_RECORD = "posters.json"
 DEFAULT_POSTER_AT = 3.0
-EMBED_HOST = "www.youtube-nocookie.com"
+# Not www.youtube-nocookie.com: that domain never sees the viewer's YouTube sign-in, so a signed-in
+# viewer still gets YouTube's "Sign in to confirm you're not a bot" check (2026-12-10).
+EMBED_HOST = "www.youtube.com"
 WATCH_HOST = "www.youtube.com"
 ID_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")
 TRACK_KEY_RE = re.compile(r"^[A-Za-z0-9_]+$")
@@ -693,7 +695,9 @@ def check(directory):
         host = (u.hostname or "").lower()
         if u.scheme.lower() != "https":
             continue
-        if host == EMBED_HOST or (host == WATCH_HOST and u.path.startswith("/watch")):
+        # the bare origin is the CSP's frame-src; the page itself loads only /embed/ and links /watch
+        if ((host == EMBED_HOST and (u.path in ("", "/") or u.path.startswith("/embed/")))
+                or (host == WATCH_HOST and u.path.startswith("/watch"))):
             continue
         problems.append(f"the page refers to another host: {url}")
     for rx, what in REQUEST_PATTERNS:

@@ -65,6 +65,7 @@ h1{margin:0;font-size:clamp(28px,3.4vw,44px);line-height:1.15;font-weight:700;le
 .btn[aria-disabled="true"]{border-color:var(--hair);color:var(--muted);cursor:default;transform:none;box-shadow:none}
 .ico{width:18px;height:18px;flex:none}
 .ico path{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hint{margin:14px 0 0;max-width:72ch;color:var(--muted);font-size:14px;line-height:1.5;line-break:strict;text-wrap:pretty}
 
 .list-head{margin:0 0 12px;font-size:15px;font-weight:700;color:var(--muted)}
 .episodes{display:grid;gap:12px;margin:0;padding:0;list-style:none}
@@ -155,6 +156,7 @@ button.card:active{transform:none;box-shadow:none}
             <a class="btn" id="youtube" target="_blank" rel="noopener noreferrer" hidden><span data-s="youtube"></span><span class="sr-only" data-s="newTab"></span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M11.5 3.5h5v5M16.5 3.5l-7 7M14.5 11.5v4a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h4"/></svg></a>
           </div>
         </div>
+        <p class="hint" id="hint" data-s="hint" hidden></p>
       </div>
     </section>
     <nav class="list-col" aria-labelledby="list-head">
@@ -180,14 +182,16 @@ button.card:active{transform:none;box-shadow:none}
       prev: '上一集', next: '下一集', transcript: '逐字稿', youtube: '在 YouTube 開啟',
       soon: '即將上線', play: '播放{label}：{title}', started: '已開始', list: '全部集數',
       empty: '這個語言還沒有影片。', foot: '影片以不公開連結放在 YouTube。',
-      sep: '：', comma: '，', newTab: '（在新分頁開啟）'
+      sep: '：', comma: '，', newTab: '（在新分頁開啟）',
+      hint: '如果播放器要你登入、確認不是機器人，請按「在 YouTube 開啟」，改到 YouTube 上看。'
     },
     en: {
       meta: '{count} episodes · {min} min', meta1: '1 episode · {min} min', length: '{min} min', dur: '{m} min {s} s',
       prev: 'Previous', next: 'Next', transcript: 'Transcript', youtube: 'Open on YouTube',
       soon: 'Coming soon', play: 'Play {label}: {title}', started: 'Started', list: 'All episodes',
       empty: 'No episodes in this language yet.', foot: 'Videos are hosted on YouTube as unlisted links.',
-      sep: ': ', comma: ', ', newTab: ' (opens in a new tab)'
+      sep: ': ', comma: ', ', newTab: ' (opens in a new tab)',
+      hint: 'If the player asks you to sign in to confirm you\'re not a bot, choose Open on YouTube to watch it there.'
     }
   };
 %%SUBS%%
@@ -361,6 +365,7 @@ button.card:active{transform:none;box-shadow:none}
     const p = $('player'), t = state.track, ep = state.ep, s = S();
     p.textContent = '';
     p.className = 'player';
+    $('hint').hidden = true;
     if (!ep) { p.append(el('p', 'empty', s.empty)); return; }
     if (ready(ep) && autoplay) { play(false); return; }
     if (ep.poster) p.append(poster(t, ep));
@@ -381,11 +386,11 @@ button.card:active{transform:none;box-shadow:none}
     if (!ready(ep)) return;
     const p = $('player'), lang = encodeURIComponent(t.lang || '');
     const f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(ep.videoId)
+    f.src = 'https://www.youtube.com/embed/' + encodeURIComponent(ep.videoId)
       + '?autoplay=1&rel=0&playsinline=1&hl=' + lang + '&cc_lang_pref=' + lang;
 %%SUBS%%
     if (t.cc) {
-      f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(ep.videoId)
+      f.src = 'https://www.youtube.com/embed/' + encodeURIComponent(ep.videoId)
         + '?autoplay=1&rel=0&playsinline=1&cc_load_policy=1&cc_lang_pref=' + lang + '&hl=' + lang;
     }
 %%END%%
@@ -396,6 +401,7 @@ button.card:active{transform:none;box-shadow:none}
     p.textContent = '';
     p.className = 'player is-playing';
     p.append(f);
+    $('hint').hidden = false;
     if (focusIt) f.focus();
     state.played = true;
     if (!isStarted(ep)) { store.set('started:' + ep.key, '1'); refreshCard(ep); }

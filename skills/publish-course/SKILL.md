@@ -52,6 +52,11 @@ treats it as protection.
   through `skills/opus-video-pipeline/scripts/drive_run.py`.
 - Judge the page by looking at it (`site.py serve`, screenshots at desktop and phone widths) before
   the first push and after a template change.
+- Change a page through the template and a rebuild from its manifest, on the Mac that holds the
+  manifest. A live page patched in place is undone by the next build (2026-12-10: the player
+  address had to be patched into a second site's live copy because its manifest was on another
+  Mac; the template was brought level the same day). After a template change, rebuild every
+  site in `deploy.json` and compare each with its live page before saying the change is everywhere.
 
 ## The run
 1. **Manifest** (`<project>/publish/<slug>.json`, format in `yt.py -h`): tracks (one per language),
@@ -107,6 +112,16 @@ and may lack a language.
 - **The sign-in expired** (7 days): `yt.py auth` again.
 - **A new password**: change it in `deploy.json`, `deploy.py gate <slug> --apply`, then `verify`.
 - **Going back a release**: server.md.
+- **Viewers get "Sign in to confirm you're not a bot" in the player**: YouTube decides that per
+  viewer (an office network where many people share one address, a VPN, a browser or extension that
+  blocks cross-site cookies), not per video. Check `yt.py status` and play the films signed out from
+  here before touching anything (2026-12-10: all 24 played; the reports came from viewers' networks).
+  The page loads the player from www.youtube.com, so a viewer signed in to Google in Chrome or Edge
+  passes, and after play it tells everyone else to use "Open on YouTube". youtube-nocookie.com
+  hides the viewer's sign-in and made the prompt more common. Only playing the films from our own
+  server removes it; apps.novalien.com is behind Cloudflare, whose terms do not allow serving video
+  through its CDN without a paid video product or an Enterprise plan, so that needs a DNS-only
+  subdomain (the user's change) or a paid host.
 - **An episode is being redone**: leave it out of `sync` with `--only`. If its old film is already
   up, build with `--state` pointing at a copy of the state file without that episode: the page shows
   it as coming soon.

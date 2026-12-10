@@ -166,6 +166,15 @@ class SiteTest(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("check passed", r.stdout)
         page = self.page(out)
+        # the player comes from www.youtube.com, where a signed-in viewer passes YouTube's bot check
+        self.assertIn("'https://www.youtube.com/embed/'", page)
+        self.assertIn("frame-src https://www.youtube.com;", page)
+        self.assertNotIn("nocookie", page)
+        (out / "index.html").write_text(page.replace(
+            "</body>", '<a href="https://www.youtube.com/@someone">c</a></body>'), encoding="utf-8")
+        r = run("check", out)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("another host: https://www.youtube.com/@someone", r.stderr)
         (out / "posters" / "en-01.jpg").unlink()
         (out / "index.html").write_text(page.replace(
             "</body>", '<img src="https://evil.example/p.png"><a href="http://x.example/">x</a></body>'), encoding="utf-8")
@@ -321,6 +330,9 @@ class SiteTest(unittest.TestCase):
         page = self.page(out)
         self.assertIn('id="cc"', page)
         self.assertIn("cc_load_policy=1&cc_lang_pref=", page)
+        # both player addresses (plain and captions on) are www.youtube.com: see EMBED_HOST in site.py
+        self.assertEqual(page.count("'https://www.youtube.com/embed/'"), 2)
+        self.assertNotIn("nocookie", page)
         self.assertNotIn("%%", page)
         for needle in ["secret", str(self.src), "/private/", "/Users/"]:
             self.assertNotIn(needle, page, needle)
