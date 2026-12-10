@@ -34,6 +34,27 @@ A revision of a few sentences the main session makes itself (when delegating pay
 - Before the timeline is rebuilt around a new scene, save the delivered timeline and the basis
   the sound tool re-times effects from. Effects files hold film seconds, so without the basis
   every effect after the new scene plays early by its length, and no check reports it.
+- When clean-up has removed the part renders, do not re-render the parts the revision leaves
+  alone: cut them back out of the delivered film by stream copy (`-ss <part start> -c copy
+  -frames:v <part frames>`). A film joined by stream copy has a keyframe on every part's first
+  frame. Compare the frame hashes of each cut with the same span of the film, render only the
+  changed part, and the join is a stream copy again. Measured on two films (four parts each
+  recovered, one rendered): the untouched scenes are the delivered pixels, and a film was back
+  together in 15 minutes.
+- A new take moves the cues of the scene's unchanged beats by a few frames. Compare those
+  beats with the delivered film at the same distance from their cue, not at the same frame
+  number (measured: RMSE 0.14 at equal frames, 0.02 at equal cue offsets, same code).
+- The engine check samples a capped number of transition instants, so a changed scene shifts
+  which instants it looks at in the scenes beside it. An error that appears in a scene nobody
+  touched is judged against the delivered film at that instant: the same frame there means a
+  transient the film already had. Record it and leave the scene alone.
+- A corner tag that says "measured" covers measured things only. When the revision adds a
+  drawing or the owner's statement inside a measured scene, the tag leaves for those beats and
+  comes back with the measurements. Builders keep it on unless the brief says so.
+- A correction from the film's owner about their own product goes into FACTS.md as their word,
+  quoted and dated, with what the project's own captures and tests do and do not show. On
+  screen it is said in words and drawn as an illustration without figures; it is not given a
+  source plate that names a document nobody read.
 - When the user asks to rename a term, check the source material and published definitions
   first: the two names may be different things, and the user's team may use one of them
   loosely. Ask what their team means by it and which method the film should lead with, before
