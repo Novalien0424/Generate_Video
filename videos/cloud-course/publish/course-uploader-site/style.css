@@ -1,0 +1,4 @@
+:root{color-scheme:light dark}
+body{font:17px/1.6 -apple-system,"Segoe UI","Noto Sans TC",sans-serif;max-width:40rem;margin:3rem auto;padding:0 1.25rem}
+h1{font-size:1.6rem;margin-bottom:.2rem}h2{font-size:1.1rem;margin-top:1.8rem}
+p.lead{color:#666;margin-top:0}footer{margin-top:3rem;font-size:.85rem;color:#777}
