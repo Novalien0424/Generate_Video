@@ -276,6 +276,123 @@ class SiteTest(unittest.TestCase):
         self.assertIn("drive_run.py", str(err))
         self.assertNotIn("\n", str(err))
 
+    # ---------------------------------------------------------------- subtitles (one film, more caption languages)
+
+    def subs_manifest(self):
+        s = self.src
+        (s / "en_sub_secret.srt").write_text("1\n00:00:00,000 --> 00:00:01,000\nHello\n", encoding="utf-8")
+        (s / "en_transcript_secret.txt").write_text("English transcript.\n", encoding="utf-8")
+        m = self.full_manifest()
+        zh = m["tracks"][0]
+        zh["subtitles"] = [{"lang": "en", "label": "English", "caption_name": "English",
+                            "course_title": "How clouds run"}]
+        zh["episodes"][0]["subtitles"] = {"en": {"title": "One alert", "captions": str(s / "en_sub_secret.srt"),
+                                                 "transcript": str(s / "en_transcript_secret.txt")}}
+        zh["episodes"][1]["subtitles"] = {"en": {"title": "Second"}}
+        return m
+
+    def build_subs(self, out):
+        man = self.root / "subs.json"
+        self.write_manifest(self.subs_manifest(), man)
+        r = run("build", man, "--out", out, "--state", self.state)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return r
+
+    def test_subtitles_data_shape_and_text_files(self):
+        out = self.out("site-s1")
+        r = self.build_subs(out)
+        self.assertIn("  subtitles en (English): 2 of 2 episodes", r.stdout)
+        data = self.data(out)
+        zh, en = data["tracks"]
+        self.assertEqual(zh["subtitles"], [{"lang": "en", "label": "English", "course_title": "How clouds run",
+                                            "tagline": None, "episode_label": "Episode {n}"}])
+        self.assertEqual(zh["episodes"][0]["subtitles"], {"en": {
+            "title": "One alert", "transcript": "text/zh-01.en.txt", "captions": "text/zh-01.en.srt"}})
+        self.assertEqual(zh["episodes"][1]["subtitles"], {"en": {"title": "Second", "transcript": None, "captions": None}})
+        self.assertNotIn("subtitles", en)                       # a track without subtitles keeps its old shape
+        self.assertTrue(all("subtitles" not in e for e in en["episodes"]))
+        self.assertEqual((zh["episodes"][0]["transcript"], zh["episodes"][0]["title"]), ("text/zh-01.txt", TRICKY))
+        txt = (out / "text" / "zh-01.en.txt").read_bytes()
+        self.assertEqual(txt, b"\xef\xbb\xbf" + "English transcript.\n".encode())
+        srt = (out / "text" / "zh-01.en.srt").read_bytes()
+        self.assertTrue(srt.startswith(b"1\n"))
+        self.assertEqual(sorted(p.name for p in (out / "text").iterdir()),
+                         ["en-01.txt", "zh-01.en.srt", "zh-01.en.txt", "zh-01.srt", "zh-01.txt"])
+        page = self.page(out)
+        self.assertIn('id="cc"', page)
+        self.assertIn("cc_load_policy=1&cc_lang_pref=", page)
+        self.assertNotIn("%%", page)
+        for needle in ["secret", str(self.src), "/private/", "/Users/"]:
+            self.assertNotIn(needle, page, needle)
+        r = run("check", out)
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_subtitle_files_cleaned_and_page_back_to_plain(self):
+        out = self.out("site-s2")
+        self.build_subs(out)
+        self.assertTrue((out / "text" / "zh-01.en.txt").exists())
+        self.build_ok(out)                                      # the manifest without subtitles
+        self.assertFalse((out / "text" / "zh-01.en.txt").exists())
+        self.assertFalse((out / "text" / "zh-01.en.srt").exists())
+        page = self.page(out)
+        self.assertNotIn('id="cc"', page)
+        self.assertNotIn("cc_load_policy", page)
+        self.assertNotIn('"subtitles"', page)
+        self.assertEqual(run("check", out).returncode, 0)
+
+    def test_without_subtitles_the_template_sections_go(self):
+        template = psite.TEMPLATE.read_text(encoding="utf-8")
+        plain, subs = psite.sections(template, False), psite.sections(template, True)
+        for marker in ("%%SUBS%%", "%%ELSE%%", "%%END%%"):
+            self.assertNotIn(marker, plain)
+            self.assertNotIn(marker, subs)
+        self.assertNotIn("cc_load_policy", plain)
+        self.assertNotIn("renderCc", plain)
+        self.assertIn('<div class="switch" id="switch" role="group" aria-label="語言 Language"></div>', plain)
+        self.assertIn("for (const b of $('switch').children)", plain)
+        self.assertNotIn("for (const b of $('switch').children)", subs)
+        out = self.out("site-s3")
+        self.build_ok(out)
+        self.assertEqual(self.page(out), psite.render(self.data(out), template))
+
+    def test_check_fails_when_a_subtitle_file_is_missing_or_the_shape_is_wrong(self):
+        out = self.out("site-s4")
+        self.build_subs(out)
+        (out / "text" / "zh-01.en.txt").unlink()
+        r = run("check", out)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("zh-01 en: transcript text/zh-01.en.txt does not exist or is empty", r.stderr)
+        page = self.page(out)
+        data = json.loads(DATA_TAG.search(page).group(1))
+        data["tracks"][0]["episodes"][1]["subtitles"] = {"fr": {"title": None, "transcript": None, "captions": None}}
+        del data["tracks"][0]["subtitles"][0]["label"]
+        data["tracks"][0]["episodes"][0]["subtitles"]["en"]["captions"] = "../secret.srt"
+        bad = DATA_TAG.sub(lambda m: m.group(0).replace(m.group(1), psite.payload(data)), page)
+        (out / "index.html").write_text(bad, encoding="utf-8")
+        r = run("check", out)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("zh-02: subtitles 'fr' is not one of the track's subtitles", r.stderr)
+        self.assertIn("track zh: subtitles en: label missing or wrong type", r.stderr)
+        self.assertIn("zh-01 en: captions '../secret.srt' is not a posters/ or text/ file name", r.stderr)
+
+    def test_subtitle_manifest_errors(self):
+        m = self.subs_manifest()
+        zh = m["tracks"][0]
+        zh["subtitles"] += [{"lang": "zh-TW", "label": "again"}, {"lang": "ja"}]
+        zh["episodes"][1]["subtitles"]["ko"] = {"title": "x"}
+        zh["episodes"][0]["subtitles"]["en"]["transcript"] = str(self.src / "gone.txt")
+        m["tracks"][1]["episodes"][0]["subtitles"] = {"en": {"title": "no track subtitles"}}
+        man = self.root / "bad-subs.json"
+        self.write_manifest(m, man)
+        r = run("build", man, "--out", self.out("site-s5"))
+        self.assertEqual(r.returncode, 1)
+        for text in ("track zh: subtitles[1]: lang zh-TW is the track's own language",
+                     "track zh: subtitles[2] (ja): label is required",
+                     "zh-02: subtitles 'ko' is not in track zh's subtitles (en, ja)",
+                     "zh-01 en: transcript not found:",
+                     "en-01: subtitles 'en' is not in track en's subtitles (none)"):
+            self.assertIn(text, r.stderr)
+
     # ---------------------------------------------------------------- serve
 
     def test_serve_password_gate(self):

@@ -7,7 +7,8 @@ needs ffmpeg and ffprobe on PATH.
       (1280 px wide, JPEG q 3, from `poster_at` seconds: episode, else track, else 3.0; one file for the
       player and the list), DIR/posters/posters.json (what each poster was taken from: film size and
       mtime, poster_at, width; a poster is remade when any of these changes), DIR/text/<key>.txt (transcript, UTF-8 with a BOM so a server that sends no charset still
-      shows it right) and DIR/text/<key>.srt (captions, UTF-8). Episode key = <track key>-<n, 2 digits>.
+      shows it right) and DIR/text/<key>.srt (captions, UTF-8), and for each subtitle language
+      DIR/text/<key>.<lang>.txt (BOM) and DIR/text/<key>.<lang>.srt. Episode key = <track key>-<n, 2 digits>.
       Video ids come from the uploader's state file, <manifest without .json>.state.json beside the
       manifest: {"episodes": {"zh-01": {"videoId": "..."}}}. An episode without an id is shown as
       coming soon; --strict refuses to build while any is missing. Files in posters/ and text/ that no
@@ -21,12 +22,24 @@ needs ffmpeg and ffprobe on PATH.
       Local preview on 127.0.0.1; with --password, HTTP Basic sign-in (any user name) like the server.
 
 Manifest: {"slug", "tracks": [{"key", "label", "lang", "course_title", "tagline"?, "episode_label"
-("第{n}集"), "poster_at"?, "episodes": [{"n", "title", "video", "captions"?, "transcript"?,
-"poster_at"?}]}]}; relative paths are read from the manifest's folder; unknown keys are ignored.
+("第{n}集"), "poster_at"?, "subtitles"?, "episodes": [{"n", "title", "video", "captions"?,
+"transcript"?, "poster_at"?, "subtitles"?}]}]}; relative paths are read from the manifest's folder;
+unknown keys are ignored.
+Subtitles (optional; one film with captions in more languages): a track's "subtitles" is
+[{"lang", "label", "course_title"?, "tagline"?, "episode_label"?}] (caption_name is yt.py's), an
+episode's is {lang: {"title"?, "captions"?, "transcript"?}}; an episode may lack a language. The
+page then shows a caption-language switch (the track's label first, then each subtitle label); a
+subtitle language takes its titles and labels from these entries (the track's when one is missing;
+episode_label defaults to "Episode {n}", or "第{n}集" for zh), the page's own words follow it when
+the template has them (zh, en), links go to that language's files, and the player opens with that
+language's captions on (cc_load_policy=1&cc_lang_pref=<lang>&hl=<lang>).
 Page data (the deploy tool reads it): <script id="course-data" type="application/json"> holding
-{"slug", "tracks": [{"key", "label", "lang", "course_title", "tagline", "episode_label", "episodes":
-[{"key", "n", "title", "seconds", "videoId", "poster", "transcript", "captions"}]}]}, paths relative
-to index.html, "<" written as \\u003c.
+{"slug", "tracks": [{"key", "label", "lang", "course_title", "tagline", "episode_label",
+"subtitles"?: [{"lang", "label", "course_title", "tagline", "episode_label"}], "episodes":
+[{"key", "n", "title", "seconds", "videoId", "poster", "transcript", "captions",
+"subtitles"?: {lang: {"title", "transcript", "captions"}}}]}]}, paths relative to index.html, a
+missing title, tagline or file as null, "<" written as \\u003c. Without subtitles neither key is
+written and the page is the same as before subtitles existed.
 """
 import argparse
 import base64
@@ -53,6 +66,7 @@ EMBED_HOST = "www.youtube-nocookie.com"
 WATCH_HOST = "www.youtube.com"
 ID_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")
 TRACK_KEY_RE = re.compile(r"^[A-Za-z0-9_]+$")
+LANG_RE = re.compile(r"[A-Za-z]{2,3}(?:-[A-Za-z0-9]{1,8})*")  # en, zh-TW: also part of a file name
 DATA_RE = re.compile(r'<script id="course-data" type="application/json">(.*?)</script>', re.S)
 DRIVE_HINT = ("run through skills/opus-video-pipeline/scripts/drive_run.py "
               "or point the manifest at a local copy")
@@ -181,6 +195,8 @@ def read_inputs(manifest, state_file):
             label = "第{n}集" if lang.lower().startswith("zh") else "Episode {n}"
         tagline = t.get("tagline") if isinstance(t.get("tagline"), str) and t["tagline"].strip() else None
         t_at = as_seconds(t.get("poster_at"), f"track {tk}", problems)
+        subs = read_subtitles(t, tk, lang.strip(), problems) if "subtitles" in t else None
+        sub_langs = [s["lang"] for s in subs or []]
         eps = t.get("episodes", [])
         if not isinstance(eps, list):
             problems.append(f"track {tk}: episodes must be a list")
@@ -211,13 +227,87 @@ def read_inputs(manifest, state_file):
                 "poster_at": at if at is not None else (t_at if t_at is not None else DEFAULT_POSTER_AT),
                 "videoId": ids.get(key),
             })
-        tracks.append({"key": tk, "label": (t.get("label") or "").strip(), "lang": lang.strip(),
-                       "course_title": (t.get("course_title") or "").strip(), "tagline": tagline,
-                       "episode_label": label, "episodes": out_eps})
+            if subs is not None or "subtitles" in e:
+                out_eps[-1]["subtitles"] = read_episode_subtitles(e, key, tk, sub_langs, src, problems)
+        track = {"key": tk, "label": (t.get("label") or "").strip(), "lang": lang.strip(),
+                 "course_title": (t.get("course_title") or "").strip(), "tagline": tagline,
+                 "episode_label": label, "episodes": out_eps}
+        if subs is not None:
+            track["subtitles"] = subs
+        tracks.append(track)
     extra = sorted(set(ids) - seen)
     if extra:
         notes.append("state has ids for episodes not in the manifest: " + ", ".join(extra))
     return {"slug": slug, "tracks": tracks}, problems, notes
+
+
+def default_episode_label(lang):
+    return "第{n}集" if lang.lower().startswith("zh") else "Episode {n}"
+
+
+def read_subtitles(t, tk, track_lang, problems):
+    """Track "subtitles": [{"lang", "label", "course_title"?, "tagline"?, "episode_label"?}];
+    caption_name is the uploader's and is not shown. A missing title or tagline is null (the page
+    falls back to the track's); a missing episode_label is the language's default."""
+    raw = t.get("subtitles")
+    if not isinstance(raw, list):
+        problems.append(f"track {tk}: subtitles must be a list of objects")
+        return []
+    out, seen = [], set()
+    for i, s in enumerate(raw):
+        where = f"track {tk}: subtitles[{i}]"
+        if not isinstance(s, dict):
+            problems.append(f"{where}: not an object")
+            continue
+        lang = s.get("lang")
+        if not isinstance(lang, str) or not LANG_RE.fullmatch(lang):
+            problems.append(f"{where}: lang must be a language code such as \"en\" (got {lang!r})")
+            continue
+        if lang.lower() == track_lang.lower():
+            problems.append(f"{where}: lang {lang} is the track's own language")
+            continue
+        if lang in seen:
+            problems.append(f"{where}: lang {lang} used twice")
+            continue
+        seen.add(lang)
+        if not isinstance(s.get("label"), str) or not s["label"].strip():
+            problems.append(f"{where} ({lang}): label is required (the caption switch shows it)")
+        texts = {}
+        for f in ("course_title", "tagline", "episode_label"):
+            v = s.get(f)
+            if v is not None and not isinstance(v, str):
+                problems.append(f"{where} ({lang}): {f} must be text")
+                v = None
+            texts[f] = v.strip() if isinstance(v, str) and v.strip() else None
+        out.append({"lang": lang, "label": (s.get("label") or "").strip() if isinstance(s.get("label"), str) else "",
+                    "course_title": texts["course_title"], "tagline": texts["tagline"],
+                    "episode_label": texts["episode_label"] or default_episode_label(lang)})
+    return out
+
+
+def read_episode_subtitles(e, key, tk, langs, src, problems):
+    """Episode "subtitles": {lang: {"title"?, "captions"?, "transcript"?}} for the track's languages;
+    a language the episode lacks is left out."""
+    raw = e.get("subtitles", {})
+    if not isinstance(raw, dict):
+        problems.append(f"{key}: subtitles must be an object keyed by language")
+        return {}
+    out = {}
+    for lang, s in raw.items():
+        if lang not in langs:
+            problems.append(f"{key}: subtitles {lang!r} is not in track {tk}'s subtitles "
+                            f"({', '.join(langs) or 'none'})")
+            continue
+        if not isinstance(s, dict):
+            problems.append(f"{key}: subtitles {lang} must be an object")
+            continue
+        title = s.get("title")
+        if title is not None and not isinstance(title, str):
+            problems.append(f"{key}: subtitles {lang} title must be text")
+        out[lang] = {"title": title.strip() if isinstance(title, str) and title.strip() else None,
+                     "captions": src(s, "captions", f"{key} {lang}"),
+                     "transcript": src(s, "transcript", f"{key} {lang}")}
+    return {lang: out[lang] for lang in langs if lang in out}
 
 
 def probe_seconds(video):
@@ -308,7 +398,18 @@ def csp_for(styles, scripts):
     ])
 
 
+SECTION_RE = re.compile(r"^[ \t]*%%SUBS%%\n(.*?)(?:^[ \t]*%%ELSE%%\n(.*?))?^[ \t]*%%END%%\n", re.M | re.S)
+
+
+def sections(template, subs):
+    """Lines between %%SUBS%% and %%END%% (each on its own line) stay only when a track has
+    subtitles; lines between %%ELSE%% and %%END%% only when none has. A manifest without subtitles
+    therefore gets the page it got before the caption switch existed, byte for byte."""
+    return SECTION_RE.sub(lambda mo: mo.group(1) if subs else (mo.group(2) or ""), template)
+
+
 def render(data, template):
+    template = sections(template, any(t.get("subtitles") for t in data["tracks"]))
     styles, scripts = inline_blocks(template)
     if any("%%" in b for b in styles + scripts):
         raise BuildError("template: no %%placeholder%% may sit inside <style> or <script>")
@@ -388,9 +489,24 @@ def build(manifest, out, state=None, strict=False, posters=True, log=print):
                           "seconds": round(seconds, 1) if seconds is not None else None,
                           "videoId": e["videoId"], "poster": rel["poster"],
                           "transcript": rel["transcript"], "captions": rel["captions"]})
-        data["tracks"].append({"key": t["key"], "label": t["label"], "lang": t["lang"],
-                               "course_title": t["course_title"], "tagline": t["tagline"],
-                               "episode_label": t["episode_label"], "episodes": t_eps})
+            if "subtitles" in e:
+                subs = {}
+                for lang, s in e["subtitles"].items():
+                    subs[lang] = {"title": s["title"], "transcript": None, "captions": None}
+                    for field, ext, bom in (("transcript", "txt", True), ("captions", "srt", False)):
+                        if s[field]:
+                            name = f"{key}.{lang}.{ext}"
+                            sources.append(s[field])
+                            write_text(s[field], out / "text" / name, bom)
+                            keep["text"].add(name)
+                            subs[lang][field] = f"text/{name}"
+                t_eps[-1]["subtitles"] = subs
+        track = {"key": t["key"], "label": t["label"], "lang": t["lang"],
+                 "course_title": t["course_title"], "tagline": t["tagline"],
+                 "episode_label": t["episode_label"], "episodes": t_eps}
+        if "subtitles" in t:
+            track["subtitles"] = t["subtitles"]
+        data["tracks"].append(track)
     page = render(data, template)
     leaked = leaks(page, sources)
     if leaked:
@@ -416,6 +532,9 @@ def build(manifest, out, state=None, strict=False, posters=True, log=print):
         missing = [e["key"] for e in t["episodes"] if not e["videoId"]]
         log(f"{t['key']} ({t['label']}): {n} episode{'s' if n != 1 else ''}, {mins} min, "
             f"{len(missing)} without a video id" + (f" ({', '.join(missing)})" if missing else ""))
+        for s in t.get("subtitles", []):
+            have = sum(1 for e in t["episodes"] if s["lang"] in e.get("subtitles", {}))
+            log(f"  subtitles {s['lang']} ({s['label']}): {have} of {n} episode{'s' if n != 1 else ''}")
     if removed:
         log(f"removed {len(removed)} stale file{'s' if len(removed) != 1 else ''}: " + ", ".join(removed))
     files = [p for p in out.rglob("*") if p.is_file()]
@@ -426,7 +545,7 @@ def build(manifest, out, state=None, strict=False, posters=True, log=print):
 # ---------------------------------------------------------------- check
 
 URL_RE = re.compile(r"""(?i)\bhttps?://[^\s"'<>`\\);,]*""")
-REL_RE = re.compile(r"^(posters|text)/[A-Za-z0-9_-]+\.(jpg|txt|srt)$")
+REL_RE = re.compile(r"^(posters|text)/[A-Za-z0-9_-]+(\.[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*)?\.(jpg|txt|srt)$")
 REQUEST_PATTERNS = [
     (re.compile(r"""(?i)\b(?:src|href|srcset|poster|action|formaction|data|background|ping)\s*=\s*["']?\s*//"""),
      "a protocol-relative address (//host)"),
@@ -447,6 +566,51 @@ TRACK_FIELDS = {"key": str, "label": str, "lang": str, "course_title": str, "tag
 EP_FIELDS = {"key": str, "n": int, "title": str, "seconds": (int, float, type(None)),
              "videoId": (str, type(None)), "poster": (str, type(None)), "transcript": (str, type(None)),
              "captions": (str, type(None))}
+# optional: a track's "subtitles" list and its episodes' "subtitles" objects
+SUB_FIELDS = {"lang": str, "label": str, "course_title": (str, type(None)), "tagline": (str, type(None)),
+              "episode_label": str}
+EP_SUB_FIELDS = {"title": (str, type(None)), "transcript": (str, type(None)), "captions": (str, type(None))}
+
+
+def check_subtitles(t, problems):
+    """Shape of a track's optional subtitles and of its episodes'; returns the episodes' entries."""
+    name = t.get("key", "?")
+    langs = []
+    if "subtitles" in t:
+        if not isinstance(t["subtitles"], list):
+            problems.append(f"data: track {name}: subtitles is not a list")
+        else:
+            for s in t["subtitles"]:
+                if not isinstance(s, dict):
+                    problems.append(f"data: track {name}: a subtitles entry is not an object")
+                    continue
+                for f, ty in SUB_FIELDS.items():
+                    if f not in s or not isinstance(s[f], ty):
+                        problems.append(f"data: track {name}: subtitles {s.get('lang', '?')}: {f} missing or wrong type")
+                lang = s.get("lang")
+                if isinstance(lang, str):
+                    if not LANG_RE.fullmatch(lang) or lang in langs or lang == t.get("lang"):
+                        problems.append(f"data: track {name}: subtitles lang {lang!r} is not a new language code")
+                    langs.append(lang)
+    entries = []
+    for e in t.get("episodes") or []:
+        if not isinstance(e, dict) or "subtitles" not in e:
+            continue
+        key = e.get("key", "?")
+        if not isinstance(e["subtitles"], dict):
+            problems.append(f"data: {key}: subtitles is not an object")
+            continue
+        for lang, s in e["subtitles"].items():
+            if lang not in langs:
+                problems.append(f"data: {key}: subtitles {lang!r} is not one of the track's subtitles")
+            if not isinstance(s, dict):
+                problems.append(f"data: {key}: subtitles {lang} is not an object")
+                continue
+            for f, ty in EP_SUB_FIELDS.items():
+                if f not in s or not isinstance(s[f], ty):
+                    problems.append(f"data: {key}: subtitles {lang}: {f} missing or wrong type")
+            entries.append((f"{key} {lang}", s))
+    return entries
 
 
 def check_shape(data, problems):
@@ -476,6 +640,9 @@ def check_shape(data, problems):
             if e.get("videoId") is not None and not ID_RE.match(str(e["videoId"])):
                 problems.append(f"data: {e.get('key')}: videoId {e['videoId']!r} is not an 11-character id")
             eps.append(e)
+        # subtitle files are checked like an episode's own: {"key": "zh-01 en", "transcript", "captions"}
+        eps += [{"key": where, "transcript": s.get("transcript"), "captions": s.get("captions")}
+                for where, s in check_subtitles(t, problems)]
     return eps
 
 
