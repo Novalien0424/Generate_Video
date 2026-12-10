@@ -23,7 +23,9 @@ treats it as protection.
 1. **Google**: a YouTube channel, a Cloud project with the YouTube Data API v3, a Desktop OAuth
    client saved as `~/.config/publish-course/client.json`, then `yt.py auth`
    ([google-setup.md](references/google-setup.md); when an agent with a browser does the clicks,
-   [google-setup-agent.md](references/google-setup-agent.md)). The sign-in lasts 7 days in Testing mode.
+   [google-setup-agent.md](references/google-setup-agent.md)). The sign-in lasts 7 days while the
+   project is in Testing and has no time limit once it is In production (google-setup.md, "A sign-in
+   that lasts").
 2. **Server login**: `ssh novalien0424@avon-hosthatch` from this Mac, an account with `sudo` and no
    password prompt. The tailnet policy lets Macs tagged `tag:deployer` in; `root` is not permitted and
    not needed. "tailnet policy does not permit you to SSH…" means the tag or the rule is missing: the
@@ -116,7 +118,8 @@ and may lack a language.
   titles; `--yes` takes each out of the playlist, deletes it and moves its record from `previous`
   to `removed` in the state file. Do it after the page with the new videos is live and verified.
   100 units a video. The page is not touched: no rebuild or push.
-- **The sign-in expired** (7 days): `yt.py auth` again.
+- **The sign-in expired**: `yt.py auth` again. If that happens every 7 days the project is still in
+  Testing: google-setup.md, "A sign-in that lasts".
 - **A new password**: change it in `deploy.json`, `deploy.py gate <slug> --apply`, then `verify`.
 - **Going back a release**: server.md.
 - **Viewers get "Sign in to confirm you're not a bot" in the player**: YouTube decides that per

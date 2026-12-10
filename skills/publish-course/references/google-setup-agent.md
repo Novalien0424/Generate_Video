@@ -21,7 +21,8 @@ The consent screen, 5. The client, 6. Put the file in place, 7. Sign in, 8. Chec
   accepting Google Cloud's Terms of Service, and pressing "Allow" on the final consent page (step 7).
 - Never open, print, paste or screenshot the contents of the downloaded client file. Move it, do not
   read it.
-- Do not add a billing account, do not press "Publish app", do not create an API key or a service
+- Do not add a billing account, do not press "Publish app" (unless the user has asked
+  for a sign-in that lasts: google-setup.md, "A sign-in that lasts"), do not create an API key or a service
   account, do not change or delete any existing project, channel or video.
 - If a page differs from this text and the way forward is unclear, stop and say what the page shows.
 
@@ -126,4 +127,4 @@ then tells Claude Code on the Mac mini to start the uploads; it runs `whoami` th
 | "No answer from the browser in time" in the Terminal | the consent page was left waiting | step 7 again |
 | `whoami` says the account has no channel | step 1 was done in another account | step 1 in the right account, then step 7 again |
 | `yt.py` says the API is not enabled / `accessNotConfigured` | step 3 was done in another project | step 3 with `course-uploader` selected |
-| `yt.py` says to sign in again, days later | Testing-mode sign-ins last 7 days | step 7 again |
+| `yt.py` says to sign in again, days later | Testing-mode sign-ins last 7 days | step 7 again; to end it, google-setup.md "A sign-in that lasts" |

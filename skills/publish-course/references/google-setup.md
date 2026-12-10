@@ -25,7 +25,8 @@ a browser: [google-setup-agent.md](google-setup-agent.md).
    user's own), allow. The tool prints the channel it is now signed in to.
 
 ## What Testing mode means
-- The sign-in lasts 7 days. After that `yt.py` says to run `auth` again; nothing is lost.
+- The sign-in lasts 7 days. After that `yt.py` says to run `auth` again; nothing is lost. To end
+  that, see "A sign-in that lasts" below.
 - Quota per project per day (resets at midnight Pacific): 100 uploads, and 10,000 units for everything
   else. Captions cost 400 units each, a playlist entry 50, so a 24-film course needs two days for the
   captions. `yt.py plan` prints the arithmetic and `sync` stops by itself and can be run again.
@@ -34,6 +35,33 @@ a browser: [google-setup-agent.md](google-setup-agent.md).
   first upload of every run and stops if the video did not stay unlisted. If that happens: upload the
   files by hand in YouTube Studio (Settings, "Upload defaults", visibility Unlisted; then drag up to 15
   files at a time), and run `yt.py adopt` to match them to the episodes by file name.
+
+## A sign-in that lasts (publishing status "In production")
+A project in Testing gives sign-ins that end after 7 days. In production they have no time limit
+(they still end after six months without use, or when access is removed). No Google review is needed
+for the owner's own use: the app stays unverified, the "Google hasn't verified this app" page still
+shows at sign-in, and the cap of 100 users over the project's life does not matter for one user.
+Done on 2026-12-11 for the course channel's project; the page offers "Back to testing" afterwards.
+
+1. **A public home page and privacy policy.** "Publish app" on the Audience page stays greyed out,
+   with only "finish setup on the Branding page" as the reason, until Branding has an app home page,
+   a privacy-policy link and the authorised domain of those links. The form marks none of the three
+   as required. Two static pages are enough: what the tool is and who uses it (its owner only), and
+   what it reads, stores and shares (the token stays on the owner's computer; nothing is collected).
+   No name or e-mail of the user on them. They were put on the apps host as a plain public folder
+   (hosthatch-deploy skill, no gate).
+2. **Branding** (`console.cloud.google.com/auth/branding`): fill the home page and the privacy-policy
+   link, "Add domain" with the registrable domain (`example.com`, not the host name), Save.
+3. **Audience** (`console.cloud.google.com/auth/audience`): "Publish app", read the dialog, Confirm.
+   The status reads "In production".
+4. **Sign in again**: `yt.py auth`. A token issued in Testing keeps its 7-day end, so the old sign-in
+   is not enough. Copy the new `token.json` to any other Mac that uploads, and run `yt.py whoami` on each.
+5. **Check**: ask Google's token endpoint to refresh the token and look at the answer's field names.
+   A Testing token's answer carries `refresh_token_expires_in` (seconds left); a production token's
+   does not. Print the field names only, never the values of the tokens.
+
+These changes are the account owner's to allow. An agent presses "Publish app" only when the user
+has said so for that account.
 
 ## Removing access
 myaccount.google.com, "Security", "Third-party apps & services": remove the app. Delete
