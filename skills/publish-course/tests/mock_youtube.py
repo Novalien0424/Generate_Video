@@ -190,6 +190,35 @@ class MockYouTube:
                     return self.reply(200, {"items": items}, kind="captions.list")
                 self.reply(404, error_body(404, "notFound", path))
 
+            # -------------------------------------------------- DELETE
+
+            def do_DELETE(self):
+                path, q = self.route(), self.query()
+                if not self.authorised():
+                    return
+                if path == "/youtube/v3/playlistItems":
+                    if self.quota("playlistItems.delete"):
+                        return
+                    for pl in mock.playlists.values():
+                        hit = [entry for entry in pl["items"] if entry[0] == q.get("id")]
+                        if hit:
+                            pl["items"].remove(hit[0])
+                            return self.reply(204, kind="playlistItems.delete")
+                    return self.reply(404, error_body(404, "playlistItemNotFound", "x"),
+                                      kind="playlistItems.delete")
+                if path == "/youtube/v3/videos":
+                    if self.quota("videos.delete"):
+                        return
+                    vid = q.get("id")
+                    if vid not in mock.videos:
+                        return self.reply(404, error_body(404, "videoNotFound", "x"),
+                                          kind="videos.delete")
+                    del mock.videos[vid]        # its playlist entries stay, as on YouTube
+                    if vid in mock.order:
+                        mock.order.remove(vid)
+                    return self.reply(204, kind="videos.delete")
+                self.reply(404, error_body(404, "notFound", path))
+
             # -------------------------------------------------- POST
 
             def do_POST(self):

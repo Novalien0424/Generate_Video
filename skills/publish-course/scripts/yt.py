@@ -16,6 +16,8 @@ Checked against developers.google.com on 2026-12-06: videos.insert uses its own 
 calls a day; all other calls share 10,000 units (captions.insert 400, playlists.insert 50,
 playlistItems.insert 50, list calls 1); quotas reset at midnight Pacific; resumable chunks are
 multiples of 256 KiB, intermediate chunks answer 308 with `Range: bytes=0-N`, the last 201.
+Checked 2026-12-10: videos.delete and playlistItems.delete cost 50 units each and answer 204;
+only `retire` calls them, and only for videos this tool recorded as replaced.
 """
 
 from __future__ import annotations
@@ -54,7 +56,7 @@ PACIFIC = ZoneInfo("America/Los_Angeles")
 # bucket (UPLOADS_PER_DAY); every other kind is drawn from UNITS_PER_DAY.
 COST = {"videos.insert": 1, "videos.list": 1, "captions.insert": 400, "captions.list": 50,
         "playlists.insert": 50, "playlistItems.insert": 50, "playlistItems.list": 1,
-        "channels.list": 1}
+        "channels.list": 1, "videos.delete": 50, "playlistItems.delete": 50}
 UPLOADS_PER_DAY = 100
 UNITS_PER_DAY = 10_000
 CHUNK_KB = 8 * 1024             # 8 MiB, a multiple of the protocol's 256 KiB
@@ -577,6 +579,16 @@ class YouTube:
 
     def post(self, kind: str, path: str, params: dict, body: dict) -> dict:
         return self.call(kind, "POST", f"{self.api_base}/{path}", params, body)[2]
+
+    def delete(self, kind: str, path: str, item_id: str, gone: str) -> bool:
+        """False when YouTube answers that it is already gone (404 with reason `gone`)."""
+        try:
+            self.call(kind, "DELETE", f"{self.api_base}/{path}", {"id": item_id})
+        except ApiError as err:
+            if err.status == 404 and err.reason == gone:
+                return False
+            raise
+        return True
 
     def paged(self, kind: str, path: str, params: dict):
         token = None
@@ -1323,7 +1335,7 @@ class Sync:
                 "(listed under \"previous\" in the state file)")
             if previous[-1].get("playlistItemId"):
                 self.notes.append(f"{e.key}: the old video {old} is still in the playlist; "
-                                  "remove it in YouTube Studio if you want")
+                                  "`yt.py retire` removes it once the owner says so")
         else:
             say(f"{e.key}: uploaded as {vid}")
         listed = self.yt.videos([vid], "status,snippet").get(vid)
@@ -1560,6 +1572,81 @@ def subs_note(e: Episode, rec: dict) -> str:
     return f"  captions {', '.join(parts)}" if parts else ""
 
 
+REMOVED_KEYS = ("videoId", "bytes", "sha256", "uploadedAt", "replacedAt")
+
+
+def cmd_retire(args) -> int:
+    """Delete the videos recorded under "previous": the ones a newer upload replaced."""
+    course = load_course(args, allow_public=True)
+    state = State(course.state_path)
+    current = {rec.get("videoId"): key for key, rec in state.data["episodes"].items()}
+    jobs = [(e, entry) for e in course.select(args.only)
+            for entry in state.get(e.key).get("previous", []) if entry.get("videoId")]
+    if not jobs:
+        say("No replaced video is recorded: nothing to remove.")
+        return EXIT_OK
+    yt = YouTube(args, Ledger(args.uploads_per_day, args.units_per_day))
+    found = yt.videos([entry["videoId"] for _, entry in jobs], "snippet,status")
+    refused = set()
+    for e, entry in jobs:
+        vid = entry["videoId"]
+        item = found.get(vid)
+        if vid in current:
+            refused.add(vid)
+            what = f"is the current video of {current[vid]}: it stays  <- check the state file"
+        elif item:
+            what = (f"{item.get('status', {}).get('privacyStatus', '?'):<8} "
+                    f"\"{item.get('snippet', {}).get('title', '')}\"")
+        else:
+            what = "no longer on YouTube"
+        say(f"  {e.key:<8} {vid}  replaced {entry.get('replacedAt', '?')} by "
+            f"{state.get(e.key).get('videoId')}  {what}")
+    if not args.yes:
+        say(f"Dry run: nothing was removed. --yes deletes these {len(jobs) - len(refused)} "
+            "video(s) from the channel and the playlist; a deleted video cannot be brought back.")
+        return EXIT_PROBLEM if refused else EXIT_OK
+
+    in_playlist: dict[str, dict[str, list[str]]] = {}       # track key -> video id -> item ids
+    for e, entry in jobs:
+        key = e.track["key"]
+        playlist = state.data["playlists"].get(key)
+        if key in in_playlist or not playlist:
+            in_playlist.setdefault(key, {})
+            continue
+        items = in_playlist[key] = {}
+        try:
+            for it in yt.paged("playlistItems.list", "playlistItems",
+                               {"part": "snippet", "playlistId": playlist}):
+                items.setdefault(it["snippet"]["resourceId"].get("videoId"), []).append(it["id"])
+        except ApiError as err:
+            if err.reason != "playlistNotFound":
+                raise
+    for e, entry in jobs:
+        vid = entry["videoId"]
+        if vid in refused:
+            continue
+        rec = state.rec(e.key)
+        # every entry of this video, not only the recorded one: a deleted video stays listed
+        entries = list(in_playlist[e.track["key"]].get(vid, []))
+        if entry.get("playlistItemId") and entry["playlistItemId"] not in entries:
+            entries.append(entry["playlistItemId"])
+        for item_id in entries:
+            yt.delete("playlistItems.delete", "playlistItems", item_id, "playlistItemNotFound")
+        if entries:
+            entry.pop("playlistItemId", None)
+            state.save()
+        deleted = yt.delete("videos.delete", "videos", vid, "videoNotFound")
+        rec["previous"] = [p for p in rec["previous"] if p is not entry]
+        if not rec["previous"]:
+            del rec["previous"]
+        rec.setdefault("removed", []).append(
+            {**{k: entry[k] for k in REMOVED_KEYS if k in entry}, "removedAt": now_iso()})
+        state.save()
+        say(f"{e.key}: {vid} " + ("deleted" if deleted else "was already gone")
+            + ("; taken out of the playlist" if entries else ""))
+    return EXIT_PROBLEM if refused else EXIT_OK
+
+
 def cmd_adopt(args) -> int:
     course = load_course(args, allow_public=True)
     state, hashes = State(course.state_path), Hashes()
@@ -1748,6 +1835,8 @@ examples:
   yt.py sync course.json --yes       upload missing videos, then playlists, then captions
   yt.py status course.json           privacy and processing of every uploaded episode
   yt.py adopt course.json --yes      record videos uploaded by hand in YouTube Studio
+  yt.py retire course.json           list the old videos that a newer upload replaced
+  yt.py retire course.json --yes     delete them from the channel and the playlist (cannot be undone)
 
 manifest (JSON; keys not listed here are ignored):
   {"slug": "cloud-course", "privacy": "unlisted", "category": "27",
@@ -1838,6 +1927,13 @@ def build_parser() -> argparse.ArgumentParser:
             "yt.py adopt videos/cloud-course/publish.json --yes")
     p.add_argument("manifest", help="course manifest JSON")
     p.add_argument("--yes", action="store_true", help="write the matches to the state file")
+    p = add("retire", cmd_retire, "delete the old videos that a newer upload replaced "
+                                  "(only on the owner's word)",
+            "yt.py retire videos/cloud-course/publish.json --only zh-01 --yes")
+    p.add_argument("manifest", help="course manifest JSON")
+    p.add_argument("--only", help="comma-separated episode keys, e.g. zh-01,zh-02")
+    p.add_argument("--yes", action="store_true",
+                   help="delete them (without: list only; a deleted video cannot be brought back)")
     return parser
 
 

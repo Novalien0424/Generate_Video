@@ -10,7 +10,7 @@ Tools: `skills/publish-course/scripts/` in this repository (stdlib Python, syste
 
 | Tool | Does | Touches |
 |---|---|---|
-| `yt.py` | `auth`, `whoami`, `plan`, `sync`, `status`, `adopt`: uploads the films as unlisted videos, adds caption tracks and one playlist per language, records the ids | the user's YouTube channel; `<manifest>.state.json` |
+| `yt.py` | `auth`, `whoami`, `plan`, `sync`, `status`, `adopt`, `retire`: uploads the films as unlisted videos, adds caption tracks and one playlist per language, records the ids | the user's YouTube channel; `<manifest>.state.json` |
 | `site.py` | `build`, `check`, `serve`: one static folder (`index.html`, posters, transcripts) from the manifest and the recorded ids | a local output folder |
 | `deploy.py` | `config`, `survey`, `gate`, `push`, `releases`, `verify`: installs the password gate in the proxy, copies the folder as a dated release, switches the site to it and proves the gate | the apps folder and one marked block of the proxy configuration on the server |
 
@@ -40,7 +40,9 @@ treats it as protection.
 - Uploading publishes. Upload only the films the user named for this job, only as `unlisted` (the
   tools refuse `public` without `--allow-public`, which needs the user's word), and never delete or
   edit a video that is already on the channel: a replaced film becomes a new video and the old id is
-  reported for the user to remove.
+  reported to the user. Only after the user says to remove the old versions, `yt.py retire` deletes
+  them; it can delete nothing but the videos the state file lists as replaced, and a deleted video
+  cannot be brought back.
 - Titles, descriptions, the page and the server folder carry no name, e-mail or other personal detail
   of the user, and nothing the films themselves do not show.
 - On the server, write only the site's own release folders and its one marked block in the proxy
@@ -108,7 +110,12 @@ and may lack a language.
 - **A new episode or language**: add it to the manifest, then steps 2 to 7. Only the new films upload.
   A new caption language for films already up goes in as `"subtitles"`: no film uploads again.
 - **A film was re-rendered**: `sync` sees the changed file, uploads it as a new video and prints the
-  old id; rebuild, push, verify. Tell the user the old video is still on the channel.
+  old id; rebuild, push, verify. Tell the user the old video is still on the channel and in the
+  playlist, where the episode now shows twice.
+- **Removing the old versions** (the user's word, per job): `yt.py retire M` lists them with their
+  titles; `--yes` takes each out of the playlist, deletes it and moves its record from `previous`
+  to `removed` in the state file. Do it after the page with the new videos is live and verified.
+  100 units a video. The page is not touched: no rebuild or push.
 - **The sign-in expired** (7 days): `yt.py auth` again.
 - **A new password**: change it in `deploy.json`, `deploy.py gate <slug> --apply`, then `verify`.
 - **Going back a release**: server.md.
@@ -138,10 +145,13 @@ youtube.com/verify did not lift it the same day. `sync` notes the refusal in `qu
 three days, or build and push the page with what is up (without `--strict`) and again after each run.
 
 ## Last verified (2026-12-06)
-- `python3 skills/publish-course/tests/test_yt.py` (23 tests against a local mock of the API: resume
+- `python3 skills/publish-course/tests/test_yt.py` (26 tests against a local mock of the API: resume
   after a broken upload, the unlisted check, quota stops, a replaced film, adopting hand uploads, no
-  token in any output, extra caption languages) and `tests/test_site.py` (16 tests) pass
-  (2026-12-10, after subtitles were added).
+  token in any output, extra caption languages, `retire`) and `tests/test_site.py` (16 tests) pass
+  (2026-12-10, after `retire` was added).
+- `retire` on a real course (2026-12-10): two replaced films were deleted and taken out of the
+  playlist (8 entries left, in episode order); the eight current videos stayed unlisted and
+  processed; a second run found nothing to remove.
 - Subtitles on a real course (2026-12-10, eight films, Mandarin voice, 中文 + English captions): `sync` added the
   second caption track to videos uploaded by the older tool; `verify` passed with the subtitle transcript check;
   playing an episode through a locally served page showed English captions in the English setting and Chinese in

@@ -584,6 +584,104 @@ class TestSubtitles(Base):
         self.assertEqual(self.mock.log, [])
 
 
+class TestRetire(Base):
+    """`retire` deletes only what the state file lists as replaced, and only with --yes."""
+
+    def replaced(self, n: int = 2) -> tuple[Path, dict]:
+        manifest = self.one_track(n=n)
+        video = Path(json.loads(manifest.read_text())["tracks"][0]["episodes"][0]["video"])
+        self.write_token()
+        self.run_yt("sync", str(manifest), "--yes")
+        old = self.state(manifest)["episodes"]["zh-01"]
+        with open(video, "ab") as fh:
+            fh.write(b"new render")
+        self.run_yt("sync", str(manifest), "--yes")
+        return manifest, old
+
+    def deletes(self) -> list[str]:
+        return [kind for method, kind, _ in self.mock.log if method == "DELETE"]
+
+    def playlist_videos(self) -> list[str]:
+        (playlist,) = self.mock.playlists.values()
+        return [vid for _, vid in playlist["items"]]
+
+    def test_lists_first_then_removes_only_the_replaced_video(self):
+        manifest, old = self.replaced()
+        now = self.state(manifest)["episodes"]
+        keep = [now["zh-01"]["videoId"], now["zh-02"]["videoId"]]
+        self.assertEqual(self.playlist_videos(), [keep[0], old["videoId"], keep[1]])
+
+        proc = self.run_yt("retire", str(manifest))
+        self.assertIn(old["videoId"], proc.stdout)
+        self.assertIn("Dry run: nothing was removed", proc.stdout)
+        self.assertIn("cannot be brought back", proc.stdout)
+        self.assertEqual(self.deletes(), [])
+        self.assertIn(old["videoId"], self.mock.videos)
+        self.assertEqual(self.state(manifest)["episodes"], now)
+
+        proc = self.run_yt("retire", str(manifest), "--yes")
+        self.assertIn(f"zh-01: {old['videoId']} deleted; taken out of the playlist", proc.stdout)
+        self.assertEqual(self.deletes(), ["playlistItems.delete", "videos.delete"])
+        self.assertEqual(sorted(self.mock.videos), sorted(keep))
+        self.assertEqual(self.playlist_videos(), keep)
+        rec = self.state(manifest)["episodes"]["zh-01"]
+        self.assertNotIn("previous", rec)
+        (gone,) = rec["removed"]
+        self.assertEqual((gone["videoId"], gone["sha256"]), (old["videoId"], old["sha256"]))
+        self.assertIn("removedAt", gone)
+        self.assertNotIn("captionId", gone)
+        self.assertEqual(rec["videoId"], keep[0])
+        self.assertEqual(self.state(manifest)["episodes"]["zh-02"], now["zh-02"])
+
+        proc = self.run_yt("retire", str(manifest), "--yes")
+        self.assertIn("nothing to remove", proc.stdout)
+        self.assertEqual(len(self.deletes()), 2)
+        self.run_yt("sync", str(manifest), "--yes")          # the page's videos are untouched
+        self.assertEqual(len(self.mock.sessions), 3)
+        self.assertEqual(self.state(manifest)["episodes"]["zh-01"]["removed"], [gone])
+
+    def test_resumes_after_the_quota_and_accepts_a_video_deleted_by_hand(self):
+        manifest, old = self.replaced()
+        self.mock.quota_kinds = {"videos.delete"}
+        proc = self.run_yt("retire", str(manifest), "--yes", code=4)
+        self.assertIn("resume after midnight Pacific", proc.stderr)
+        self.assertIn(old["videoId"], self.mock.videos)
+        self.assertNotIn(old["videoId"], self.playlist_videos())
+        (prev,) = self.state(manifest)["episodes"]["zh-01"]["previous"]
+        self.assertNotIn("playlistItemId", prev)
+
+        quota = self.home / ".config" / "publish-course" / "quota.json"
+        day = json.loads(quota.read_text())
+        day[today()].pop("unitsExhausted")
+        quota.write_text(json.dumps(day))
+        self.mock.quota_kinds = set()
+        del self.mock.videos[old["videoId"]]                 # the owner removed it in Studio
+        proc = self.run_yt("retire", str(manifest), "--yes")
+        self.assertIn(f"{old['videoId']} was already gone", proc.stdout)
+        rec = self.state(manifest)["episodes"]["zh-01"]
+        self.assertNotIn("previous", rec)
+        self.assertEqual(rec["removed"][0]["videoId"], old["videoId"])
+
+    def test_never_touches_a_current_video_and_follows_only(self):
+        manifest, old = self.replaced(n=3)
+        path = manifest.with_name("course.state.json")
+        data = self.state(manifest)
+        live = data["episodes"]["zh-03"]["videoId"]
+        data["episodes"]["zh-02"]["previous"] = [{"videoId": live, "replacedAt": "2026-12-10T00:00:00Z"}]
+        path.write_text(json.dumps(data))
+
+        proc = self.run_yt("retire", str(manifest), "--only", "zh-02", "--yes", code=1)
+        self.assertIn("is the current video of zh-03: it stays", proc.stdout)
+        self.assertEqual(self.deletes(), [])
+        self.assertIn(live, self.mock.videos)
+
+        self.run_yt("retire", str(manifest), "--only", "zh-01", "--yes")
+        self.assertNotIn(old["videoId"], self.mock.videos)
+        self.assertIn(live, self.mock.videos)
+        self.assertIn(live, self.playlist_videos())
+        self.assertEqual(len(self.state(manifest)["episodes"]["zh-02"]["previous"]), 1)
+
+
 class TestOtherCommands(Base):
     def test_adopt_matches_file_names_after_nfc(self):
         nfc = "雲端課程 第1集 Yúnduān.mp4"
