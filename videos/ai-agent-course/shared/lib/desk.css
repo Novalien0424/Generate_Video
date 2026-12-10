@@ -1,0 +1,122 @@
+/* 值班桌 (the duty desk from above): palette, skeleton and the paper/hardware styles of shared/lib/desk-*.js.
+   TREATMENT.md is binding; this file only implements it. Fonts are declared by hfkit (index.html and every scene
+   file) as "NotoTC" 700/900, "NotoTCM" 500 (opt-in Medium) and "JBM" 700, from assets/fonts/ (subset per project by
+   hfgroup.py sync). */
+:root {
+  --mat: #1f4e4a; --paper: #fff6e0; --ink: #161616; --shadow: #143532; --amber: #ffb000;
+  --teal: #9fd3c7; --grey: #b8c2bc; --red: #e4002b; --tint: #cfe6d8; --tealdk: #5f978b; --mute: #6f7b76;
+  --screen: #dff0ea; --metal: #c9e4dc;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+.dk-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--mat);
+  font-family: "NotoTC", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+.dk-world { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+.dk-hud { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 50; }
+.dk-abs { position: absolute; left: 0; top: 0; }
+.dk-abs > svg, svg.dk-svg { display: block; overflow: visible; }
+.dk-beat { position: absolute; left: 0; top: 0; width: 1px; height: 1px; pointer-events: none; }
+
+/* the desk mat: a still printed grid at about 5 % contrast; it moves only with the camera */
+.dk-mat { position: absolute; left: -2000px; top: -1500px; width: 6000px; height: 4200px; background-color: var(--mat);
+  background-image:
+    linear-gradient(to right, rgba(159, 211, 199, 0.075) 2px, transparent 2px),
+    linear-gradient(to bottom, rgba(159, 211, 199, 0.075) 2px, transparent 2px),
+    linear-gradient(to right, rgba(159, 211, 199, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(159, 211, 199, 0.03) 1px, transparent 1px);
+  background-size: 150px 150px, 150px 150px, 30px 30px, 30px 30px; background-position: 0 0; }
+
+/* text faces */
+.dk-black { font-family: "NotoTC", sans-serif; font-weight: 900; }
+.dk-bold { font-family: "NotoTC", sans-serif; font-weight: 700; }
+/* opt-in Medium (500): its own family name, so nothing that asks for NotoTC at another weight falls onto it */
+.dk-medium { font-family: "NotoTCM", "NotoTC", sans-serif; font-weight: 500; }
+.dk-mono { font-family: "JBM", "NotoTC", monospace; font-weight: 700; }
+.dk-txt { position: absolute; white-space: nowrap; line-height: 1; }
+
+/* a paper slip (a piece / token); size, padding and font size are set inline by Desk.slipBox */
+.dk-slip { position: absolute; left: 0; top: 0; background: var(--paper); border: 3px solid var(--ink); border-radius: 6px;
+  box-shadow: 6px 7px 0 var(--shadow); display: flex; align-items: center; justify-content: center; white-space: nowrap;
+  line-height: 1; color: var(--ink); font-family: "NotoTC", sans-serif; font-weight: 900; }
+.dk-slip .dk-perf { position: absolute; left: 10%; right: 10%; height: 0; border-top: 3px dashed var(--teal); }
+.dk-slip.grey { background: var(--grey); }
+.dk-slip.amber { background: var(--amber); }
+.dk-slip.hollow { background: transparent; border-style: dashed; box-shadow: none; color: var(--paper); border-color: var(--paper); }
+.dk-slip.hollow .dk-perf { display: none; }
+.dk-slip.hollow.on-paper { color: var(--ink); border-color: var(--ink); }
+.dk-slip .ctx { color: var(--mute); }
+.dk-slip .em { position: relative; }
+.dk-slip .em::after { content: ""; position: absolute; left: 4%; right: 4%; bottom: -0.16em; height: 0.08em; background: var(--ink); }
+.dk-slip.mono { font-family: "JBM", "NotoTC", monospace; font-weight: 700; }
+
+/* the slip rail: a metal bar screwed to the mat; slips hang under its lip */
+.dk-rail { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.dk-railbar { position: absolute; left: 0; top: 0; background: var(--teal); border: 3px solid var(--ink); border-radius: 10px;
+  box-shadow: 6px 8px 0 var(--shadow); transform-origin: 0 50%; }
+.dk-railbar::before { content: ""; position: absolute; left: 24px; right: 24px; top: 52%; height: 5px; background: var(--tealdk); border-radius: 3px; }
+.dk-railbar::after { content: ""; position: absolute; left: 24px; right: 24px; top: 18%; height: 4px; background: #d6efe8; border-radius: 2px; }
+.dk-screw { position: absolute; border-radius: 50%; background: var(--paper); border: 3px solid var(--ink); }
+.dk-screw::after { content: ""; position: absolute; left: 15%; right: 15%; top: 42%; height: 16%; background: var(--ink); transform: rotate(35deg); }
+.dk-slot { position: absolute; left: 0; top: 0; border: 4px dashed var(--paper); border-radius: 6px; background: rgba(20, 53, 50, 0.35); }
+.dk-cursor { position: absolute; background: var(--amber); border-radius: 2px; }
+
+/* the clipboard (candidate board) */
+.dk-board { position: absolute; left: 0; top: 0; background: var(--teal); border: 3px solid var(--ink); border-radius: 18px;
+  box-shadow: 10px 12px 0 var(--shadow); }
+.dk-sheet { position: absolute; background: var(--paper); border: 3px solid var(--ink); border-radius: 6px; }
+.dk-clip { position: absolute; background: var(--ink); border-radius: 12px; }
+.dk-clip::before { content: ""; position: absolute; left: 22%; right: 22%; top: 22%; height: 26%; border-radius: 8px; background: #3c5f5a; }
+.dk-track { position: absolute; border: 3px solid var(--ink); background: #fffdf6; }
+.dk-fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ink); transform-origin: 0 50%; }
+.dk-fill.amber { background: var(--amber); }
+.dk-fill.grey { background: var(--grey); }
+.dk-guide { position: absolute; width: 0; border-left: 3px dashed rgba(95, 151, 139, 0.55); }
+.dk-signplate { position: absolute; background: var(--metal); border: 3px solid var(--ink); border-radius: 8px;
+  box-shadow: 4px 5px 0 var(--shadow); white-space: nowrap; }
+
+/* paper: sheets, cards, strips */
+.dk-paper { position: absolute; left: 0; top: 0; background: var(--paper); border: 3px solid var(--ink); border-radius: 8px;
+  box-shadow: 8px 10px 0 var(--shadow); }
+.dk-paper.hollow { background: transparent; border: 4px dashed var(--paper); box-shadow: none; }
+.dk-paper.hollow.on-paper { border-color: var(--ink); }
+.dk-tape { position: absolute; left: 0; top: 0; background: var(--paper); display: flex; align-items: center; justify-content: center;
+  white-space: nowrap; line-height: 1; box-shadow: 4px 5px 0 var(--shadow);
+  clip-path: polygon(0 0, 100% 0, 97.5% 20%, 100% 40%, 97.5% 60%, 100% 80%, 97.5% 100%, 0 100%, 2.5% 80%, 0 60%, 2.5% 40%, 0 20%); }
+.dk-chip { position: absolute; left: 0; top: 0; background: var(--paper); border: 3px solid var(--ink); border-radius: 999px;
+  display: flex; align-items: center; justify-content: center; white-space: nowrap; line-height: 1; box-shadow: 4px 5px 0 var(--shadow); }
+.dk-chip.ink { background: var(--ink); color: var(--paper); }
+.dk-chip.hollow { background: transparent; border-style: dashed; box-shadow: none; }
+
+/* stamp impressions: ink on the surface, slightly rough (an SVG displacement defined per scene) */
+.dk-stamp { position: absolute; left: 0; top: 0; display: flex; align-items: center; justify-content: center; white-space: nowrap;
+  line-height: 1; border-style: solid; border-radius: 12px; font-family: "NotoTC", sans-serif; font-weight: 900; }
+.dk-stamp { background: var(--paper); box-shadow: 6px 7px 0 var(--shadow); }  /* a stamped label: red on mat alone reads 2.3:1 */
+.dk-stamp.red { color: var(--red); border-color: var(--red); }
+.dk-stamp.teal { color: #2f8f7c; border-color: #2f8f7c; }
+
+/* tablet and its screen */
+.dk-tablet { position: absolute; left: 0; top: 0; background: var(--ink); border-radius: 44px; box-shadow: 16px 18px 0 var(--shadow); }
+.dk-screen { position: absolute; background: var(--screen); border-radius: 14px; overflow: hidden; }
+.dk-bubble { position: absolute; left: 0; top: 0; background: var(--paper); border: 3px solid var(--ink); border-radius: 26px 26px 6px 26px;
+  box-shadow: 4px 5px 0 rgba(20, 53, 50, 0.45); }
+.dk-bubble.hollow { background: transparent; border: 4px dashed var(--paper); box-shadow: none; color: var(--paper); }
+.dk-bubble.hollow.on-paper { border-color: var(--ink); color: var(--ink); }
+.dk-bubble.left { border-radius: 26px 26px 26px 6px; }
+
+/* metal hardware */
+.dk-metal { position: absolute; left: 0; top: 0; background: var(--metal); border: 3px solid var(--ink); border-radius: 14px;
+  box-shadow: 10px 12px 0 var(--shadow); }
+.dk-metal.dark { background: #2c6660; }
+.dk-plate { position: absolute; left: 0; top: 0; background: var(--metal); border: 3px solid var(--ink); border-radius: 10px;
+  box-shadow: 6px 7px 0 var(--shadow); white-space: nowrap; }
+
+/* the number tile: the one look a number has in the course (ink tile, paper mono digits, a thin paper rule inside) */
+.dk-num { position: absolute; left: 0; top: 0; background: var(--ink); color: var(--paper); border: 3px solid var(--ink);
+  border-radius: 8px; box-shadow: 5px 6px 0 var(--shadow); display: flex; align-items: center; justify-content: center;
+  white-space: nowrap; line-height: 1; }
+.dk-num::after { content: ""; position: absolute; left: 4px; right: 4px; top: 4px; bottom: 4px; border: 2px solid rgba(255, 246, 224, 0.45);
+  border-radius: 5px; pointer-events: none; }
+
+/* step tags: a row of small tags joined by arrows (outline = not current, ink = the current step) */
+.dk-step { position: absolute; left: 0; top: 0; border: 3px dashed var(--paper); color: var(--paper); border-radius: 999px;
+  display: flex; align-items: center; justify-content: center; white-space: nowrap; line-height: 1; }
+.dk-step.ink { background: var(--ink); border: 3px solid var(--ink); box-shadow: 4px 5px 0 var(--shadow); }
