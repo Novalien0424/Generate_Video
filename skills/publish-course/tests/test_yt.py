@@ -390,6 +390,22 @@ class TestSync(Base):
         self.assertEqual(len(self.mock.sessions), 2)
 
 
+class TestEpisodeDescription(Base):
+    def test_an_episode_description_replaces_the_tracks(self):
+        chapters = "{title}\n\n0:00 Start\n1:27 Next\n3:06 Last"
+        eps = [{"n": 1, "title": "Lesson 1", "video": str(self.make_file("d1.mp4", 600_001, seed=1)),
+                "description": chapters},
+               {"n": 2, "title": "Lesson 2", "video": str(self.make_file("d2.mp4", 600_002, seed=2))}]
+        manifest = self.manifest([self.track("zh", "zh-TW", eps)])
+        self.write_token()
+        self.run_yt("sync", str(manifest), "--yes")
+        st = self.state(manifest)
+        first = self.mock.videos[st["episodes"]["zh-01"]["videoId"]]["snippet"]["description"]
+        second = self.mock.videos[st["episodes"]["zh-02"]["videoId"]]["snippet"]["description"]
+        self.assertEqual(first, "Lesson 1\n\n0:00 Start\n1:27 Next\n3:06 Last")
+        self.assertEqual(second, "雲端產品是怎麼跑起來的 第2集: Lesson 2 (n=2)")
+
+
 class TestSubtitles(Base):
     """One film per episode with caption tracks in more than one language."""
 

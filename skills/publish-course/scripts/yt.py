@@ -820,7 +820,9 @@ class Course:
                                f"{ekey} episode_label")
             fields = {"course": t["course_title"], "label": label, "title": e["title"], "n": e["n"]}
             yt_title = self._fill(t["yt_title"], fields, f"{ekey} yt_title")
-            description = self._fill(t.get("description") or "", fields, f"{ekey} description")
+            # an episode's own "description" replaces the track's (a chapter list belongs to one film)
+            pattern = e.get("description") if isinstance(e.get("description"), str) else t.get("description")
+            description = self._fill(pattern or "", fields, f"{ekey} description")
             self._check_text(ekey, yt_title, description)
             ep = Episode(ekey, t, e["n"], e["title"], yt_title, description,
                          self._path(e["video"]), self._path(e.get("captions")),
@@ -1845,6 +1847,9 @@ manifest (JSON; keys not listed here are ignored):
      "playlist_title": "...", "caption_name": "中文",
      "episodes": [{"n": 1, "title": "...", "video": "/abs/ep01.mp4",
                    "captions": "/abs/ep01.srt", "transcript": "/abs/ep01.txt"}]}]}
+  An episode may carry its own "description" (same {fields}); it replaces the track's for that
+  video. Lines such as "0:00 Opening" in it become YouTube chapters (first at 0:00, three or
+  more, each 10 s or longer): opus-video-pipeline's chapter_timeline.py list writes them.
   privacy: unlisted or private (public needs --allow-public). captions and transcript are
   optional. Episode keys are <track key>-<n, two digits> (zh-01). The video ids go to
   <manifest without .json>.state.json, written after every API step.
