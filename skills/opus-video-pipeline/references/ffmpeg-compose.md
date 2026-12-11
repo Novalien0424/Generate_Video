@@ -45,6 +45,30 @@ edge case.
 CJK burn-in needs a CJK font visible to libass: install Noto Sans CJK TC (or pass `--fonts-dir`
 with the .otf/.ttf). `align_lyrics.py --font` sets the ASS font name; `--karaoke` adds word fill.
 
+## Chapters a viewer can see (`chapter_timeline.py`)
+
+For a film over about three minutes with named parts, or when the user asks for chapters "like YouTube".
+One `chapters.json` (`{"chapters": [{"title", "start"}]}`, starts on the final film's clock) feeds all three:
+
+| Step | Command | Who sees it |
+|---|---|---|
+| Bar in the picture | `chapter_timeline.py burn --video raw.mp4 --chapters … --out raw.tl.mp4`, then compose from `raw.tl.mp4` | every player, also Google Drive's preview |
+| Markers in the file | `chapter_timeline.py mark --video final.mp4 --chapters …` after compose (stream copy) | QuickTime's chapter menu, IINA / mpv / VLC seek bar; Drive and browsers ignore them |
+| YouTube list | `chapter_timeline.py list --chapters … --duration <s> --out chapters.txt` | YouTube, pasted into the description |
+
+- Judge the look first with `still --at <s>` on a few frames. The bar takes the bottom 92 px of a 1080-line
+  picture: scan the film for content in that band (pushed-in screens reach it) and look at each such
+  stretch with the bar on before burning.
+- Style (colours, font, size) comes from the film's treatment through the `style` key; titles that do
+  not fit their segment are refused, so keep them to two or three words.
+- A player's own captions are drawn in the same band. Say so on delivery.
+- `mark` puts a soft caption track on a 1/1000 clock. ffmpeg gives the QuickTime chapter track the least
+  common multiple of all track clocks; with captions at 1/1000000 a chapter over 44 s overflowed and
+  QuickTime found no chapters (2026-12-11). Proof that QuickTime reads them: AVFoundation's
+  `loadChapterMetadataGroups`, not ffprobe (which reads the other chapter list in the file).
+- The overlay goes in as straight alpha. ffmpeg's `overlay=alpha=premultiplied` on limited-range video
+  came out about 20 levels dark (measured 2026-12-11); check one pixel of the fill colour after a change.
+
 ## Delivery targets
 
 | Platform | Loudness | Notes |

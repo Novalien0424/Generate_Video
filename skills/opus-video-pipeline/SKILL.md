@@ -150,6 +150,10 @@ a stills-only review pack, and one fresh reviewer sub-agent (`model: "fable"`) p
 P0. Final ≤ 3 rounds; log each round in the project's `PROGRESS.md`. For explainers, also re-read FACTS.md
 against what is on screen.
 
+Chapters on the timeline (a long film with named parts, or on request): `chapter_timeline.py` draws
+a chapter bar in the picture, embeds chapter markers and writes the YouTube timestamp list
+(ffmpeg-compose.md, "Chapters a viewer can see").
+
 Deliver: path, duration, resolution, fps, loudness, review scores, and any WARN or residual issue
 with its reason. After a run with sub-agents, `scripts/usage_report.py` shows where the tokens
 went (delegation-costs.md §5); act on what it flags before the next film.
@@ -213,7 +217,7 @@ every intermediate file, artifact and video goes.
 | references/engine-hyperframes.md | MV mode with HyperFrames (default), beat_bias.py |
 | references/engine-remotion.md | Remotion in either mode, video-timeline.ts |
 | references/suno-handoff.md | MV mode inputs from Suno |
-| references/ffmpeg-compose.md | compose flags, loudness targets, subtitles/fonts, recipes |
+| references/ffmpeg-compose.md | compose flags, loudness targets, subtitles/fonts, chapter bar and markers, recipes |
 | references/tool-selection.md | why these tools, what was tested, alternatives |
 | references/portrait-vertical.md | making a 9:16 phone version of an explainer: safe zones, sticker/build tooling, check gotchas, medical-ad humour checks |
 | references/project-contract.md | always in Generate_Video: approvals, handoffs, providers, pins |
