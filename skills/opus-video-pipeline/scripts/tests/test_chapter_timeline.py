@@ -53,26 +53,41 @@ class Frame(unittest.TestCase):
         if not Path(ct.STYLE["font"]).expanduser().exists():
             self.skipTest("label font not installed")
 
-    def test_fill_grows_and_the_lit_label_moves(self):
+    def px(self, bar, f):
+        import numpy as np
+        return np.frombuffer(bar.frame(f), np.uint8).reshape(bar.H, 1920, 4)
+
+    def test_the_line_fills_and_names_show_only_as_a_chapter_begins(self):
         import numpy as np
         bar = ct.Bar(CH, dict(ct.STYLE), 1920, 1080, 30, round(DUR * 30))
-        self.assertEqual((bar.H, bar.y), (92, 988))
-
-        def px(f):
-            return np.frombuffer(bar.frame(f), np.uint8).reshape(bar.H, 1920, 4)
-        early, late = px(30), px(round(200 * 30))
+        self.assertEqual((bar.H, bar.y, bar.th), (78, 1002, 4))
+        third = round(CH[2]["start"] * 30)
+        self.assertEqual(bar.names(0), 1.0)                          # the film opens with the names up
+        self.assertEqual(bar.names(third + 40), 1.0)
+        self.assertEqual(bar.names(third + 300), 0.0)                # 10 s into the chapter: the line alone
+        self.assertTrue(0 < bar.names(third + 3) < 1)                # fading in, not popping
+        early, begun, later = self.px(bar, 30), self.px(bar, third + 40), self.px(bar, third + 300)
         row = bar.ty + bar.th // 2
         fill = np.array([0x19, 0xc2, 0xff])
         is_fill = lambda a: (np.abs(a[row, :, :3].astype(int) - fill).sum(-1) < 12)
         self.assertLess(is_fill(early).sum(), 30)
-        self.assertGreater(is_fill(late).sum(), 1000)
+        self.assertGreater(is_fill(later).sum(), 1000)
         self.assertEqual(early[0, 0, 3], 0)                          # clear at the top of the band
-        self.assertEqual(early[-1, 0, 3], 255)                       # solid under the labels
-        # the lit label: bright text over chapter 1 early, over chapter 3 late
-        lab = slice(int(ct.LABEL_Y), int(ct.TRACK_Y) - 4)
-        bright = lambda a, s: (a[lab, int(s[0]):int(s[1]), :3].min(-1) > 215).sum()
-        self.assertGreater(bright(early, bar.seg[0]), bright(early, bar.seg[2]))
-        self.assertGreater(bright(late, bar.seg[2]), bright(late, bar.seg[0]))
+        self.assertEqual(early[-1, 0, 3], 255)                       # solid under the names
+        self.assertLess(later[-1, 0, 3], 140)                        # only a soft shade behind the bare line
+        self.assertEqual(later[bar.ty - 20, 100, 3], 0)              # and nothing where the names were
+        lab = slice(bar.ty - 40, bar.ty - 6)
+        bright = lambda a, s: ((a[lab, int(s[0]):int(s[1]), :3].min(-1) > 215) & (a[lab, int(s[0]):int(s[1]), 3] > 200)).sum()
+        self.assertGreater(bright(early, bar.seg[0]), bright(early, bar.seg[2]))    # chapter 1 lit at the start
+        self.assertGreater(bright(begun, bar.seg[2]), bright(begun, bar.seg[0]))    # chapter 3 lit as it begins
+
+    def test_names_always_or_never(self):
+        always = ct.Bar(CH, {**ct.STYLE, "labels": "always"}, 1920, 1080, 30, round(DUR * 30))
+        never = ct.Bar(CH, {**ct.STYLE, "labels": "none"}, 1920, 1080, 30, round(DUR * 30))
+        self.assertEqual((always.names(5000), never.names(0)), (1.0, 0.0))
+        self.assertEqual(len(never.frame(0)), never.H * 1920 * 4)
+        with self.assertRaises(SystemExit):
+            ct.Bar(CH, {**ct.STYLE, "labels": "sometimes"}, 1920, 1080, 30, 100)
 
     def test_a_title_that_cannot_fit_is_refused(self):
         ch = [dict(c) for c in CH]
