@@ -36,6 +36,31 @@ Budget.
   A mark that covers under about 1 % of the frame (a tick, one character in a box) does not end a
   span at this setting: a 5.6 s span held two of them, each on its word. A span is a fault only
   when nothing the voice names arrives in it.
+- **Scene cuts:** compare the first two frames of every scene on the joined film (the frames at `start_f`
+  and `start_f + 1`, greyscale at 480 px; flag a pair where more than about 0.6 % of the pixels move by
+  over 24 levels). A layer that takes its state "from frame f" one frame late shows its default for one
+  frame at each cut: a browser window flashed a different page at four cuts of an eight-minute film,
+  and the verifier's flash check named one of them. Fix it where the state is set, not scene by scene.
+- **A state the voice names is held long enough to see, and the whole picture agrees with it.** "Off,
+  or back on" left Off on screen for 0.5 s while a line still ran through the closed door; a card
+  whose icons were dimmed only mid-sentence showed the wrong reading before and after. Hold a named
+  state at least 1.2 s (start it on the words before, if the sentence is short), keep a correction
+  on for the card's whole life, and take the card off before the voice starts the next subject.
+- **A drawn line that never stops part-way is rounding.** GSAP writes a 0..1 `strokeDashoffset`
+  (path with `pathLength: 1`) as whole numbers, so the line is all or nothing: a "retract to the
+  door" did nothing and draws snapped on. Use `pathLength: 1000` and offsets in thousandths, and
+  look at one frame mid-draw.
+- **A label that says where to click needs the manual's own sentence.** A reviewer rightly refuses
+  a control the facts sheet does not list; re-read the source, quote it in FACTS.md, and ring the
+  column or menu the sentence names, never a row that the rule excludes.
+- **Before the first round, shrink frame 0 to 360 px wide and read it.** Three rounds in a row marked
+  the hook down for the same reason: the opening picture was composed, but nothing a phone could
+  read said what the film was about until 13 s. The film's name belongs in frame 0 at label size.
+- **Everything the voice names in an interface is shown at 28 px or more for a second, before the
+  click that leaves it.** List the named controls from the script (icons, tabs, buttons) and check
+  each on a still: three rounds each found another one shown only as a ring on an 11 px item.
+- **A main-session edit is a build like any other:** run the part's check again after it. A label added
+  to fill a quiet stretch sat under a token that crosses that band two seconds later; only the check saw it.
 - **Rebuilt part (a revision):** compare it with its previous render over the scenes that were
   not meant to change, and read every frame under 40 dB:
   `ffmpeg -i <old.mp4> -i <new.mp4> -lavfi "psnr=stats_file=psnr.log" -f null -`

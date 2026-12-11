@@ -109,6 +109,7 @@ If a skill is missing, say so and run `video-doctor`; do not skip the pass silen
 |---|---|
 | Fastest, offline (Mac) | `narrate.py --script SCRIPT.md --work $P/work --engine say` (Meijia zh-TW / Samantha en) |
 | Best free zh-TW quality | `--engine edge-tts` (HsiaoChen / HsiaoYu / YunJhe; online, unofficial: demo voice) |
+| Best free English | `--engine edge-tts --voice en-US-AndrewMultilingualNeural` (used for an eight-minute product film, 2026-12-11) |
 | Local neural model | `--engine cmd --cmd-template '<your tts cli> --text-file {text_file} --out {out}'`: BreezyVoice (Taiwan accent), VoxCPM2, or mlx-audio on Apple Silicon; check the tool's `--help` first. On a 16 GB Mac prefer small models and one scene at a time. |
 | Paid final voice | Only after the user OKs the demo, then blind A/B and a quoted batch: [audio.md](audio.md) (ElevenLabs template, Azure). Settle it before the build: a new voice changes every span. |
 

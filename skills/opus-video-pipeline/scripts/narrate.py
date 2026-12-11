@@ -158,7 +158,7 @@ def split_sentences(text: str) -> list[str]:
     out = []
     for p in merged:
         if weight(p) > 28:
-            chunks = re.split(r"(?<=[，,、；;])\s*", p)
+            chunks = re.split(r"(?<=[，,、；;])", p)   # zero-width: the space after an ASCII comma stays with the next chunk
             buf = ""
             for c in chunks:
                 if buf and weight(buf + c) > 24:
