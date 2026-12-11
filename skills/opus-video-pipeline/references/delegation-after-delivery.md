@@ -156,6 +156,11 @@ Measured on one unit (Traditional Chinese to US English, 14 scenes, six parts, 8
     user account, so 70 renders ran in single file and set the wall-clock. Queue a render only
     for a part that is final, and drop the as-generated draft when the build notes already list
     the stretched holds.
+  - Queue renders as one shell loop over the parts, or have the next job wait on a file the
+    previous one writes (`until [ its.log -nt marker ]`). A job that waits with
+    `while pgrep -f 'render'` matches its own command line and never starts; three such jobs
+    waited on each other (2026-12-11). Read a part's log only after checking its time against
+    the build's: an old log from the first render reads like a new result.
   - A `//` comment added in the middle of a multi-statement line swallows the statements after it.
     Six animations vanished that way, from the port and from builders' notes, with every check
     green. Brief comments onto their own line and scan each part for code after `//` before its
