@@ -179,3 +179,11 @@ three days, or build and push the page with what is up (without `--strict`) and 
   in while the videos were still processing. Still not known: whether Studio uploads report a file
   name to `adopt`.
 - This Mac's `rsync` is openrsync (no `--chmod=D…,F…`); `deploy.py` sets modes on the server instead.
+- A third site (2026-12-11, `vortex-courses`): the first `gate --apply` answered "did not pass `caddy
+  validate`; nothing changed" and the same command a minute later installed the block. A failed check
+  changes nothing, so read the message, run it once more, then look at the other sites' answers.
+- Copying a built site to the Mac that holds `deploy.json`: give rsync the full remote path
+  (`host:/Users/<name>/fleet/<slug>-publish/site/`) and list the folder afterwards; a relative remote
+  path reported success and left nothing there.
+- YouTube chapters: put the `0:00 Title` lines in the episode's own `"description"`; the public watch
+  page then lists them (`chapterRenderer` entries in its source) a few minutes after processing.

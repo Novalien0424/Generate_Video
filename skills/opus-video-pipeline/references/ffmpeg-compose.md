@@ -56,9 +56,12 @@ One `chapters.json` (`{"chapters": [{"title", "start"}]}`, starts on the final f
 | Markers in the file | `chapter_timeline.py mark --video final.mp4 --chapters …` after compose (stream copy) | QuickTime's chapter menu, IINA / mpv / VLC seek bar; Drive and browsers ignore them |
 | YouTube list | `chapter_timeline.py list --chapters … --duration <s> --out chapters.txt` | YouTube, pasted into the description |
 
-- Judge the look first with `still --at <s>` on a few frames. The bar takes the bottom 92 px of a 1080-line
-  picture: scan the film for content in that band (pushed-in screens reach it) and look at each such
-  stretch with the bar on before burning.
+- The bar is a 4 px line at the bottom edge; the chapter names show above it for four seconds when a
+  chapter begins, then fade. The first version kept six names and a playhead up for the whole film in a
+  92 px band, and the user found it "too big and a bit distracting" (2026-12-11): keep the default, and
+  use `"labels": "always"` only when asked.
+- Judge the look first with `still --at <s>` on a few frames: one inside a chapter, one just after a
+  chapter start, one over a pushed-in screen (bright page text under the names is the hard case).
 - Style (colours, font, size) comes from the film's treatment through the `style` key; titles that do
   not fit their segment are refused, so keep them to two or three words.
 - A player's own captions are drawn in the same band. Say so on delivery.

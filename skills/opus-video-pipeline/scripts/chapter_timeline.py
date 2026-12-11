@@ -17,9 +17,11 @@ Which of the three a player shows:
 chapters.json: {"chapters": [{"title": "Meet the portal", "start": 0.0}, ...], "style": {...optional...}}
 Starts are seconds on the final film's clock; the first must be 0. Style keys and defaults: see STYLE.
 
-The bar covers the bottom 92 px of a 1080-line picture (scaled for other sizes): a soft dark backing, one
-label per chapter (the current one lit) and a 6 px track that fills as the film plays. Keep film text and
-anything a viewer must read out of that band. A player's own captions sit in the same band: say so on delivery.
+The bar is a thin line at the bottom edge: a 4 px track in one segment per chapter that fills as the film
+plays. The chapter names show above it for a few seconds when a chapter begins (the current one lit), then
+fade, so nothing but the line stays on the picture. "labels": "always" keeps the names up, "none" never
+shows them. With names up the bar takes the bottom 78 px of a 1080-line picture, otherwise about 24 px:
+keep film text out of that band. A player's own captions sit in the same band: say so on delivery.
 """
 import argparse, json, math, subprocess, sys, tempfile
 from pathlib import Path
@@ -27,20 +29,27 @@ from pathlib import Path
 STYLE = {
     "bg": "#081019",          # backing colour (the film's ground)
     "track": "#2b4257",       # unplayed track
-    "fill": "#19c2ff",        # played track, playhead and the current chapter's number
+    "fill": "#19c2ff",        # played track and the current chapter's number
     "text": "#eef5fa",        # current chapter's title
     "text_dim": "#8fa6b8",    # other chapters
     "font": "~/Library/Fonts/Inter-SemiBold.otf",
-    "font_size": 26,          # px at 1080 lines; shrunk (not below min_font_size) until every label fits
-    "min_font_size": 20,
+    "font_size": 22,          # px at 1080 lines; shrunk (not below min_font_size) until every label fits
+    "min_font_size": 18,
+    "labels": "intro",        # "intro": names for label_seconds at each chapter start; "always"; "none"
+    "label_seconds": 4.0,
+    "label_fade": 10,         # frames to fade the names in (out takes half as long again)
+    "track_h": 4,             # px; the line itself
+    "bottom": 6,              # px under the line
     "margin": 48,             # px left and right of the track
     "gap": 6,                 # px between chapter segments
     "number": True,           # "2  End User" rather than "End User"
-    "backing": 1.0,           # opacity of the backing under the labels (below 1, bright page text ghosts through)
-    "crossfade": 8,           # frames for the lit label to move to the next chapter
+    "backing": 1.0,           # opacity of the backing under the names (below 1, bright page text ghosts through)
+    "idle_backing": 0.5,      # opacity of the soft shade behind the bare line
+    "playhead": False,        # a dot at the play position (more movement on screen)
+    "crossfade": 8,           # "always" only: frames for the lit name to move to the next chapter
     "crf": 17, "preset": "slow",
 }
-BAND, FADE, LABEL_Y, TRACK_Y, TRACK_H = 92, 36, 40, 76, 6     # px at 1080 lines, from the band's top
+FADE, LABEL_GAP, IDLE_RISE = 28, 8, 14      # px at 1080 lines: clear-to-backing ramp, names to line, shade above the line
 
 
 def load(path):
@@ -105,33 +114,17 @@ class Bar:
         import numpy as np
         from PIL import Image, ImageDraw, ImageFont
         self.np, self.ch, self.st, self.fps, self.frames = np, ch, style, fps, frames
+        if style["labels"] not in ("intro", "always", "none"):
+            raise SystemExit(f'chapter bar: "labels" is {style["labels"]!r}; use intro, always or none')
         k = height / 1080
         self.k, self.W = k, width
-        self.H = int(round(BAND * k / 2)) * 2
-        self.y = (height - self.H) // 2 * 2
+        W = width
         self.duration = frames / fps
         self.seg = segments(ch, self.duration, width, style["margin"] * k, style["gap"] * k)
         self.starts = [c["start"] for c in ch]
         rgb = lambda h: np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)], dtype=np.float32) / 255
         self.c = {n: rgb(style[n]) for n in ("bg", "track", "fill", "text", "text_dim")}
-        H, W = self.H, width
-        # backing: clear at the top of the band, then the ground colour
-        rows = np.arange(H, dtype=np.float32)
-        a = np.clip(rows / (FADE * k), 0, 1)
-        a = (a * a * (3 - 2 * a)) * style["backing"]
-        self.backing = np.zeros((H, W, 4), np.float32)
-        self.backing[..., :3] = self.c["bg"] * a[:, None, None]
-        self.backing[..., 3] = a[:, None]
-        # track mask: one rounded bar per chapter (drawn 4x and reduced, for clean ends)
-        S, th = 4, max(2, int(round(TRACK_H * k)))
-        self.ty = int(round(TRACK_Y * k))
-        self.th = th
-        m = Image.new("L", (W * S, th * S), 0)
-        d = ImageDraw.Draw(m)
-        for x0, x1 in self.seg:
-            d.rounded_rectangle([x0 * S, 0, x1 * S - 1, th * S - 1], radius=th * S / 2, fill=255)
-        self.mask = np.asarray(m.resize((W, th), Image.LANCZOS), np.float32) / 255
-        # labels: the largest size at which every label clears the next chapter
+        # names: the largest size at which every one clears the next chapter
         font_path = str(Path(style["font"]).expanduser())
         labels = [(f"{i + 1}", c["title"]) if style["number"] else ("", c["title"]) for i, c in enumerate(ch)]
         size = style["font_size"] * k
@@ -140,15 +133,34 @@ class Bar:
             sp = font.getlength("  ") if style["number"] else 0
             widths = [font.getlength(n) + sp + font.getlength(t) for n, t in labels]
             room = [x1 - x0 - 10 * k for x0, x1 in self.seg]
-            if all(w <= r for w, r in zip(widths, room)):
+            if style["labels"] == "none" or all(w <= r for w, r in zip(widths, room)):
                 break
             size -= 1
             if size < style["min_font_size"] * k:
                 tight = [t for (n, t), w, r in zip(labels, widths, room) if w > r]
                 raise SystemExit(f"chapter bar: no room for {tight} even at {style['min_font_size']} px; shorten the title(s)")
         self.font_px = int(round(size))
+        # the band, from its top: ramp, names, gap, line, bottom
+        th = max(2, int(round(style["track_h"] * k)))
+        row = int(round(style["font_size"] * k * 1.4))
+        H = int(round(FADE * k)) + row + int(round(LABEL_GAP * k)) + th + int(round(style["bottom"] * k))
+        H += H % 2
+        self.H, self.th = H, th
+        self.y = height - H                                   # even when the picture's height is
+        self.ty = H - int(round(style["bottom"] * k)) - th
+        rows = np.arange(H, dtype=np.float32)
+        ramp = lambda a: a * a * (3 - 2 * a)
+        self.full_a = ramp(np.clip(rows / (FADE * k), 0, 1)) * style["backing"]            # names showing
+        self.idle_a = ramp(np.clip((rows - (self.ty - IDLE_RISE * k)) / (IDLE_RISE * k), 0, 1)) * style["idle_backing"]
+        # track mask: one rounded bar per chapter (drawn 4x and reduced, for clean ends)
+        S = 4
+        m = Image.new("L", (W * S, th * S), 0)
+        d = ImageDraw.Draw(m)
+        for x0, x1 in self.seg:
+            d.rounded_rectangle([x0 * S, 0, x1 * S - 1, th * S - 1], radius=th * S / 2, fill=255)
+        self.mask = np.asarray(m.resize((W, th), Image.LANCZOS), np.float32) / 255
         asc, _ = font.getmetrics()
-        base = int(round(LABEL_Y * k)) + int(round(style["font_size"] * k * 0.78))    # one baseline whatever the size
+        base = self.ty - int(round(LABEL_GAP * k)) - int(round(style["font_size"] * k * 0.32))   # one baseline whatever the size
 
         def text_layer(i_active):
             cov = [Image.new("L", (W, H), 0) for _ in range(3)]       # dim, lit title, lit number
@@ -165,41 +177,65 @@ class Bar:
                 out = self.over(np.concatenate([col * a[..., None], a[..., None]], -1), out)
             return out
 
-        self.static = [self.over(text_layer(i), self.backing) for i in range(len(ch))]
+        self.text = [] if style["labels"] == "none" else [text_layer(i) for i in range(len(ch))]
         self.xs = np.arange(W, dtype=np.float32)
 
     def over(self, top, under):
         return top + under * (1 - top[..., 3:4])
 
+    def chapter(self, f):
+        t = f / self.fps
+        return max(j for j, s in enumerate(self.starts) if s <= t + 1e-6)
+
+    def names(self, f):
+        """How far the names are up at frame f, 0..1."""
+        mode = self.st["labels"]
+        if mode != "intro":
+            return 1.0 if mode == "always" else 0.0
+        i = self.chapter(f)
+        since = f - round(self.starts[i] * self.fps)
+        fin, hold = self.st["label_fade"], round(self.st["label_seconds"] * self.fps)
+        fout = round(fin * 1.5)
+        if since < fin:
+            u = 1.0 if i == 0 else (since + 1) / (fin + 1)     # the film opens with them up: nothing pops in
+        elif since < fin + hold:
+            u = 1.0
+        else:
+            u = max(0.0, 1 - (since - fin - hold + 1) / (fout + 1))
+        return u * u * (3 - 2 * u)
+
     def frame(self, f):
         np = self.np
-        t = f / self.fps
-        i = max(j for j, s in enumerate(self.starts) if s <= t + 1e-6)
-        img = self.static[i]
-        cf = self.st["crossfade"]
-        since = f - round(self.starts[i] * self.fps)
-        if i and since < cf:                                   # the lit label moves on over a few frames
-            u = (since + 1) / (cf + 1)
-            u = u * u * (3 - 2 * u)
-            img = self.static[i - 1] * (1 - u) + self.static[i] * u
-        img = img.copy()
+        i, u = self.chapter(f), self.names(f)
+        a = self.idle_a * (1 - u) + self.full_a * u
+        img = np.empty((self.H, self.W, 4), np.float32)
+        img[..., :3] = self.c["bg"] * a[:, None, None]
+        img[..., 3] = a[:, None]
+        if u > 0:
+            text = self.text[i]
+            cf, since = self.st["crossfade"], f - round(self.starts[i] * self.fps)
+            if self.st["labels"] == "always" and i and since < cf:      # the lit name moves on over a few frames
+                v = (since + 1) / (cf + 1)
+                v = v * v * (3 - 2 * v)
+                text = self.text[i - 1] * (1 - v) + text * v
+            img = self.over(text * u, img)
         m = self.st["margin"] * self.k
         xp = m + (f + 1) / self.frames * (self.W - 2 * m)      # full at the last frame
         played = np.clip(xp - self.xs, 0, 1)[None, :]
         col = self.c["track"][None, None, :] * (1 - played[..., None]) + self.c["fill"][None, None, :] * played[..., None]
-        a = self.mask[..., None]
+        ma = self.mask[..., None]
         rows = slice(self.ty, self.ty + self.th)
-        img[rows] = self.over(np.concatenate([col * a, a], -1), img[rows])
-        # playhead: a dot on the track, ringed in the ground colour so it reads over either side
-        r = 7 * self.k
-        cy = self.ty + self.th / 2 - 0.5
-        x0, x1 = max(0, int(xp - r - 4)), min(self.W, int(xp + r + 5))
-        y0, y1 = max(0, int(cy - r - 4)), min(self.H, int(cy + r + 5))
-        yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32)
-        dist = np.hypot(xx - xp + 0.5, yy - cy)
-        for rad, c in ((r + 2.5 * self.k, self.c["bg"]), (r, self.c["fill"])):
-            al = np.clip(rad + 0.5 - dist, 0, 1)[..., None]
-            img[y0:y1, x0:x1] = self.over(np.concatenate([c * al, al], -1), img[y0:y1, x0:x1])
+        img[rows] = self.over(np.concatenate([col * ma, ma], -1), img[rows])
+        if self.st["playhead"]:      # a dot on the track, ringed in the ground colour so it reads over either side
+            r = (self.th / 2 + 3 * self.k)
+            cy = self.ty + self.th / 2 - 0.5
+            x0, x1 = max(0, int(xp - r - 4)), min(self.W, int(xp + r + 5))
+            y0, y1 = max(0, int(cy - r - 4)), min(self.H, int(cy + r + 5))
+            yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32)
+            dist = np.hypot(xx - xp + 0.5, yy - cy)
+            for rad, c in ((r + 2 * self.k, self.c["bg"]), (r, self.c["fill"])):
+                al = np.clip(rad + 0.5 - dist, 0, 1)[..., None]
+                img[y0:y1, x0:x1] = self.over(np.concatenate([c * al, al], -1), img[y0:y1, x0:x1])
         # out as straight alpha: ffmpeg's premultiplied overlay darkens limited-range video (measured: the
         # ground came out near black and the fill 20 levels low)
         a = img[..., 3:4]
@@ -225,7 +261,8 @@ def burn(a):
     ch, style = load(a.chapters)
     info = probe(a.video)
     bar = Bar(ch, style, info["w"], info["h"], info["fps"], info["frames"])
-    print(f"chapter bar: {len(ch)} chapters, labels at {bar.font_px} px, band y={bar.y}..{info['h']}, {info['frames']} frames")
+    print(f"chapter bar: {len(ch)} chapters, names {style['labels']} at {bar.font_px} px, line at y={bar.y + bar.ty}, "
+          f"band from y={bar.y}, {info['frames']} frames")
     p = subprocess.Popen(overlay_cmd(a.video, bar, info, a.out, style), stdin=subprocess.PIPE)
     try:
         for f in range(info["frames"]):
