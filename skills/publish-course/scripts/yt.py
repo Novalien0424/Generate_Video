@@ -1668,12 +1668,19 @@ def cmd_adopt(args) -> int:
         if name and vid not in known:
             by_name.setdefault(nfc(name), []).append(item)
     say(f"{len(details)} upload(s) on {channel['snippet']['title']}; matching by file name:")
+    # two episodes whose films share a name (ep01.mp4 in each season's folder) cannot be told apart
+    names: dict[str, int] = {}
+    for e in course.episodes:
+        names[nfc(e.video.name)] = names.get(nfc(e.video.name), 0) + 1
     matches = []
     for e in course.episodes:
         if state.get(e.key).get("videoId"):
             continue
         found = by_name.get(nfc(e.video.name), [])
-        if not found:
+        if found and names[nfc(e.video.name)] > 1:
+            say(f"  {e.key:<8} {names[nfc(e.video.name)]} episodes have a film named {e.video.name}: "
+                "not adopted")
+        elif not found:
             say(f"  {e.key:<8} no upload named {e.video.name}")
         elif len(found) > 1:
             say(f"  {e.key:<8} {len(found)} uploads are named {e.video.name} "
@@ -1862,6 +1869,15 @@ manifest (JSON; keys not listed here are ignored):
   sync adds each such captions file as a track in that language after the main caption tracks
   (400 units each) and records it as "subtitles": {"en": {"captionId": "..."}} in the episode's
   state. Any episode may lack a language. Titles and labels are for the page (site.py).
+
+  tracks that are seasons, not languages (optional): tracks may share a "lang". Each track is
+  still its own set of videos, its own playlist (state "playlists": {"s1": ..., "s2": ...}) and
+  its own episode keys (s1-01, s2-01); nothing is keyed by language. The page's words for this,
+  "track_switch" (manifest) and "caption_label" (track), are read by site.py only:
+    {"slug": "...", "track_switch": {"zh": "季別", "en": "Season"},
+     "tracks": [{"key": "s1", "label": "第一季", "caption_label": "中文", "lang": "zh-TW", ...},
+                {"key": "s2", "label": "第二季", "caption_label": "中文", "lang": "zh-TW", ...}]}
+  adopt does not match a film whose file name another episode's film shares.
 
 exit codes: 0 done; 1 something to look at; 2 bad manifest, arguments or unreadable file;
 3 canary stop (YouTube restricted the upload's privacy); 4 daily quota reached, resume after

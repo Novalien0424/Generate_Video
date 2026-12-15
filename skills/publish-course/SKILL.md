@@ -10,7 +10,7 @@ Tools: `skills/publish-course/scripts/` in this repository (stdlib Python, syste
 
 | Tool | Does | Touches |
 |---|---|---|
-| `yt.py` | `auth`, `whoami`, `plan`, `sync`, `status`, `adopt`, `retire`: uploads the films as unlisted videos, adds caption tracks and one playlist per language, records the ids | the user's YouTube channel; `<manifest>.state.json` |
+| `yt.py` | `auth`, `whoami`, `plan`, `sync`, `status`, `adopt`, `retire`: uploads the films as unlisted videos, adds caption tracks and one playlist per track, records the ids | the user's YouTube channel; `<manifest>.state.json` |
 | `site.py` | `build`, `check`, `serve`: one static folder (`index.html`, posters, transcripts) from the manifest and the recorded ids | a local output folder |
 | `deploy.py` | `config`, `survey`, `gate`, `push`, `releases`, `verify`: installs the password gate in the proxy, copies the folder as a dated release, switches the site to it and proves the gate | the apps folder and one marked block of the proxy configuration on the server |
 
@@ -63,7 +63,8 @@ treats it as protection.
   site in `deploy.json` and compare each with its live page before saying the change is everywhere.
 
 ## The run
-1. **Manifest** (`<project>/publish/<slug>.json`, format in `yt.py -h`): tracks (one per language),
+1. **Manifest** (`<project>/publish/<slug>.json`, format in `yt.py -h`): tracks (one per language,
+   or one per season: "Seasons" below),
    each with the course title, YouTube title and description patterns, and its episodes: number,
    title, the film, captions (`.srt`) and transcript (`.txt`). Use the current version of every film
    and say which file that is. The captions and transcript must be the ones made with that film: a
@@ -108,8 +109,44 @@ and may lack a language.
 - A manifest without `"subtitles"` builds the same page as before, byte for byte (the template's
   `%%SUBS%%` sections are dropped). After a template edit, run `test_site.py`.
 
+## Seasons: tracks that are not languages
+A second season in the same language is a second track: its own `key` (`s2`), `course_title`,
+`episode_label`, `playlist_title` and episodes, the same `lang` and the same `"subtitles"`. Each
+track is its own videos, playlist and episode keys (`s2-01`); nothing in `yt.py`, `site.py check`
+or `deploy.py verify` is keyed by language. Two keys make the page say seasons, not languages:
+- `"track_switch": {"zh": "季別", "en": "Season"}` (manifest): the track switch's name, default
+  語言 / Language (one language is enough; the other falls back to it). With it the words that
+  call a track a language turn neutral (這個語言還沒有影片 becomes 這裡還沒有影片).
+- `"caption_label": "中文"` (track): the track's own language in the 字幕 / Subtitles switch,
+  default the track's `label` (which would read 第一季 / English).
+
+```json
+{"slug": "ai-course", "track_switch": {"zh": "季別", "en": "Season"},
+ "tracks": [
+  {"key": "s1", "label": "第一季", "caption_label": "中文", "lang": "zh-TW",
+   "course_title": "…", "episode_label": "第{n}集", "yt_title": "{course}｜{label} {title}",
+   "playlist_title": "… 第一季", "caption_name": "中文",
+   "subtitles": [{"lang": "en", "label": "English", "caption_name": "English", "course_title": "…"}],
+   "episodes": [{"n": 1, "title": "…", "video": "…", "captions": "…", "transcript": "…",
+                 "subtitles": {"en": {"title": "…", "captions": "…", "transcript": "…"}}}]},
+  {"key": "s2", "label": "第二季", "caption_label": "中文", "lang": "zh-TW", "…": "the same fields"}]}
+```
+- On the page, `?lang=zh-TW` and the browser's language open the first track of that language; a
+  saved choice of another track of that language, `?lang=s2` or an episode link (`#s2-03`) wins.
+  Changing season opens it at its first unwatched episode, not the same number (that is for
+  languages); captions are chosen per track.
+- Adding season 2 to a live course: keep the first track's key as it is (a course that started as
+  `zh` keeps `zh`). The state file is keyed by episode key, so renaming `zh` to `s1` would upload
+  every film of season 1 again. Only the new films upload; `sync` makes the new playlist.
+- `site.py build` notes tracks that share a language while the switch is still called 語言.
+  A manifest without either key builds the page it built before they existed, byte for byte
+  (`tests/golden/`, checked by `test_site.py`; the template's `%%IF:NAMED%%` sections go).
+- `yt.py adopt` leaves a film whose file name another episode's film shares (`ep01.mp4` in each
+  season's folder): those cannot be told apart by name.
+
 ## Later
-- **A new episode or language**: add it to the manifest, then steps 2 to 7. Only the new films upload.
+- **A new episode, language or season**: add it to the manifest, then steps 2 to 7. Only the new
+  films upload. A season: "Seasons" above.
   A new caption language for films already up goes in as `"subtitles"`: no film uploads again.
 - **A film was re-rendered**: `sync` sees the changed file, uploads it as a new video and prints the
   old id; rebuild, push, verify. Tell the user the old video is still on the channel and in the
@@ -148,6 +185,12 @@ youtube.com/verify did not lift it the same day. `sync` notes the refusal in `qu
 three days, or build and push the page with what is up (without `--strict`) and again after each run.
 
 ## Last verified (2026-12-06)
+- Seasons (2026-12-15, offline only): `tests/test_site.py` (23 tests: the golden pages, the page
+  script of a two-season course run in node against a stand-in DOM by `tests/page_harness.js`),
+  `tests/test_yt.py` (two seasons of one language against the mock API: four videos, two
+  playlists, both caption languages on each video; adopt with shared file names) and
+  `tests/test_deploy.py` (`verify` against a locally served gated page) pass. Not yet run on a real
+  course or channel.
 - `python3 skills/publish-course/tests/test_yt.py` (26 tests against a local mock of the API: resume
   after a broken upload, the unlisted check, quota stops, a replaced film, adopting hand uploads, no
   token in any output, extra caption languages, `retire`) and `tests/test_site.py` (16 tests) pass

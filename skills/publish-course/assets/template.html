@@ -200,6 +200,19 @@ button.card:active{transform:none;box-shadow:none}
   UI.en.lang = 'Language';
   UI.en.cc = 'Subtitles';
 %%END%%
+%%IF:NAMED%%
+  /* tracks that are not languages (seasons, say): the course names the track switch, and the
+     words that would call a track a language turn neutral. Tracks may share a language. */
+  const NAMES = (DATA.track_switch && typeof DATA.track_switch === 'object') ? DATA.track_switch : {};
+  if (NAMES.zh || NAMES.en) {
+    UI.zh.lang = NAMES.zh || NAMES.en;
+    UI.en.lang = NAMES.en || NAMES.zh;
+    UI.zh.empty = '這裡還沒有影片。';
+    UI.en.empty = 'No episodes here yet.';
+  }
+  const byKey = (q) => q != null && TRACKS.some((t) => String(t.key).toLowerCase() === String(q).toLowerCase().replace(/_/g, '-'));
+  const ownLang = (t) => String(((t && TRACKS.find((x) => x.key === t.key)) || t || {}).lang || '').toLowerCase();
+%%END:NAMED%%
   const ICON = {
     play: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.6v12.8a1 1 0 0 0 1.53.85l10.2-6.4a1 1 0 0 0 0-1.7L9.53 4.75A1 1 0 0 0 8 5.6z"/></svg>',
     tick: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.8 8.4l2.7 2.7 5.7-6"/></svg>'
@@ -269,6 +282,11 @@ button.card:active{transform:none;box-shadow:none}
     let q = null;
     try { q = new URLSearchParams(window.location.search).get('lang'); } catch (e) { q = null; }
     const fromQuery = trackFor(q);
+%%IF:NAMED%%
+    /* ?lang= naming a language that several tracks share keeps the saved track of that language */
+    const kept = TRACKS.find((t) => t.key === store.get('lang'));
+    if (fromQuery && kept && !byKey(q) && ownLang(kept) === ownLang(fromQuery)) return kept;
+%%END:NAMED%%
     if (fromQuery) return fromQuery;
     const saved = TRACKS.find((t) => t.key === store.get('lang'));
     if (saved) return saved;
@@ -453,7 +471,13 @@ button.card:active{transform:none;box-shadow:none}
 %%END%%
     if (t === state.track) return;
     store.set('lang', t.key);
+%%IF:NAMED%%
+    /* the same number in another language is the same film; in a track of the same language
+       (another season) it is not, so that track opens at its first unwatched episode */
+    const n = state.ep && state.track && ownLang(state.track) !== ownLang(t) ? state.ep.n : null;
+%%ELSE:NAMED%%
     const n = state.ep && state.ep.n;
+%%END:NAMED%%
     setTrack(t);
     select(t.episodes.find((e) => e.n === n && ready(e)) || firstUnstarted(t), { hash: true });
     keepInList(true);
@@ -501,6 +525,9 @@ button.card:active{transform:none;box-shadow:none}
     if (q) {
       const qt = trackFor(q), c = qt ? null : subFor(t, q);
       if (qt === t) return '';
+%%IF:NAMED%%
+      if (qt && !byKey(q) && ownLang(qt) === ownLang(t)) return '';  /* this track's own language */
+%%END:NAMED%%
       if (c) return c;
     }
     const saved = store.get('cc:' + t.key);
@@ -519,7 +546,11 @@ button.card:active{transform:none;box-shadow:none}
     if (box.dataset.track !== base.key) {
       box.dataset.track = base.key;
       for (const b of box.querySelectorAll('button')) b.remove();
+%%IF:NAMED%%
+      const opts = [{ code: '', label: base.caption_label || base.label, lang: base.lang }]
+%%ELSE:NAMED%%
       const opts = [{ code: '', label: base.label, lang: base.lang }]
+%%END:NAMED%%
         .concat(subs.map((s) => ({ code: s.lang, label: s.label || s.lang, lang: s.lang })));
       for (const o of opts) {
         const b = el('button', null, o.label);
@@ -557,6 +588,11 @@ button.card:active{transform:none;box-shadow:none}
     sw.append(b);
   }
   sw.hidden = TRACKS.length < 2;
+%%IF:NAMED%%
+  if (!$('sw-name') && (NAMES.zh || NAMES.en)) {
+    sw.setAttribute('aria-label', [...new Set([NAMES.zh, NAMES.en].filter(Boolean))].join(' '));
+  }
+%%END:NAMED%%
 %%SUBS%%
   for (const t of TRACKS) if (subsOf(t).length) CC[t.key] = firstCc(t);
 %%END%%
