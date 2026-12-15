@@ -405,6 +405,216 @@ class SiteTest(unittest.TestCase):
                      "en-01: subtitles 'en' is not in track en's subtitles (none)"):
             self.assertIn(text, r.stderr)
 
+    # ---------------------------------------------------------------- seasons (tracks that share a language)
+
+    def test_pages_without_the_new_keys_are_byte_identical(self):
+        """golden/*.html were built by the code before track_switch and caption_label existed
+        (commit fb8a709) from these same manifests; live pages are built this way."""
+        out = self.out("site-g1")
+        self.build_ok(out)
+        self.assertEqual(self.page(out), (HERE / "golden" / "plain.html").read_text(encoding="utf-8"))
+        out = self.out("site-g2")
+        self.build_subs(out)
+        self.assertEqual(self.page(out), (HERE / "golden" / "subtitles.html").read_text(encoding="utf-8"))
+        template = psite.TEMPLATE.read_text(encoding="utf-8")
+        for subs in (False, True):
+            plain = psite.sections(template, subs)
+            self.assertNotIn("%%", plain.replace("%%LANG%%", "").replace("%%TITLE%%", "")
+                             .replace("%%DATA%%", "").replace("%%CSP%%", ""))
+            self.assertNotIn("track_switch", plain)
+            self.assertNotIn("caption_label", plain)
+
+    def test_flag_sections_inside_subtitle_sections(self):
+        t = ("a\n%%SUBS%%\nb\n%%IF:NAMED%%\nc\n%%ELSE:NAMED%%\nd\n%%END:NAMED%%\ne\n%%ELSE%%\nf\n%%END%%\n"
+             "%%IF:NAMED%%\ng\n%%END:NAMED%%\nh\n")
+        self.assertEqual(psite.sections(t, False), "a\nf\nh\n")
+        self.assertEqual(psite.sections(t, True), "a\nb\nd\ne\nh\n")
+        self.assertEqual(psite.sections(t, True, ("NAMED",)), "a\nb\nc\ne\ng\nh\n")
+        self.assertEqual(psite.sections(t, False, ("NAMED",)), "a\nf\ng\nh\n")
+
+    def seasons_manifest(self, named=True, subtitles=True, empty_s2=False):
+        """One course, two seasons: both zh-TW voice with English subtitles."""
+        s = self.src
+        (s / "s_en_secret.srt").write_text("1\n00:00:00,000 --> 00:00:01,000\nHello\n", encoding="utf-8")
+        (s / "s_en_secret.txt").write_text("English.\n", encoding="utf-8")
+        (s / "s_zh_secret.txt").write_text("中文。\n", encoding="utf-8")
+
+        def season(key, label, title, n):
+            t = {"key": key, "label": label, "lang": "zh-TW", "course_title": title, "episode_label": "第{n}集",
+                 "caption_name": "中文", "episodes": []}
+            if subtitles:
+                t["subtitles"] = [{"lang": "en", "label": "English", "caption_name": "English",
+                                   "course_title": title.replace("課程", "Course")}]
+            for i in range(1, n + 1):
+                ep = {"n": i, "title": f"{label} 第{i}課", "video": str(self.films[0]),
+                      "transcript": str(s / "s_zh_secret.txt")}
+                if subtitles:
+                    ep["subtitles"] = {"en": {"title": f"{key} lesson {i}", "captions": str(s / "s_en_secret.srt"),
+                                              "transcript": str(s / "s_en_secret.txt")}}
+                t["episodes"].append(ep)
+            return t
+        s1, s2 = season("s1", "第一季", "課程 一", 2), season("s2", "第二季", "課程 二", 0 if empty_s2 else 2)
+        m = {"slug": "seasons", "tracks": [s1, s2]}
+        if named:
+            m["track_switch"] = {"zh": "季別", "en": "Season"}
+            s1["caption_label"] = "中文"          # s2 keeps the default (its label) on purpose
+        return m
+
+    def build_seasons(self, name, **kw):
+        out = self.out(name)
+        man = self.root / f"{name}.json"
+        self.write_manifest(self.seasons_manifest(**kw), man)
+        state = self.root / "seasons.state.json"
+        state.write_text(json.dumps({"episodes": {
+            "s1-01": {"videoId": "s1aaaaaaa01"}, "s1-02": {"videoId": "s1aaaaaaa02"},
+            "s2-01": {"videoId": "s2bbbbbbb01"}, "s2-02": {"videoId": "s2bbbbbbb02"}}}), encoding="utf-8")
+        r = run("build", man, "--out", out, "--state", state)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return out, r
+
+    def visit(self, out, **scenario):
+        r = subprocess.run(["node", str(HERE / "page_harness.js"), str(out / "index.html"),
+                            json.dumps(scenario, ensure_ascii=False)], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return json.loads(r.stdout)
+
+    def test_seasons_data_and_check(self):
+        out, r = self.build_seasons("site-n1")
+        self.assertNotIn("share a language", r.stdout)
+        data = self.data(out)
+        self.assertEqual(data["track_switch"], {"zh": "季別", "en": "Season"})
+        s1, s2 = data["tracks"]
+        self.assertEqual((s1["lang"], s2["lang"]), ("zh-TW", "zh-TW"))
+        self.assertEqual(s1["caption_label"], "中文")
+        self.assertNotIn("caption_label", s2)
+        self.assertEqual([e["key"] for e in s2["episodes"]], ["s2-01", "s2-02"])
+        self.assertEqual(s2["episodes"][1]["subtitles"]["en"]["transcript"], "text/s2-02.en.txt")
+        page = self.page(out)
+        self.assertNotIn("%%", page)
+        self.assertIn("UI.zh.empty = '這裡還沒有影片。'", page)
+        r = run("check", out)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        # without the new keys: the same tracks build, with a note that the switch says 語言
+        out, r = self.build_seasons("site-n2", named=False)
+        self.assertIn("note: tracks s1, s2 share a language, and the track switch is still named 語言 / Language",
+                      r.stdout)
+        self.assertNotIn("track_switch", self.page(out))
+        # check: a damaged track_switch or caption_label in the data
+        page = self.page(self.build_seasons("site-n3")[0])
+        data = json.loads(DATA_TAG.search(page).group(1))
+        data["track_switch"] = {"ja": "シーズン"}
+        data["tracks"][0]["caption_label"] = 3
+        bad = DATA_TAG.sub(lambda m: m.group(0).replace(m.group(1), psite.payload(data)), page)
+        (self.root / "site-n3" / "index.html").write_text(bad, encoding="utf-8")
+        r = run("check", self.root / "site-n3")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn('data: track_switch is not {"zh"?: str, "en"?: str}', r.stderr)
+        self.assertIn("data: track s1: caption_label is not text", r.stderr)
+
+    def test_season_manifest_errors(self):
+        for switch, text in (("Season", 'track_switch must be an object such as {"zh": "季別", "en": "Season"}'),
+                             ({"ja": "シーズン"}, "track_switch: 'ja' is not a page language (zh or en)"),
+                             ({"zh": " "}, "track_switch zh: must be text")):
+            m = self.seasons_manifest()
+            m["track_switch"] = switch
+            m["tracks"][1]["caption_label"] = ["中文"]
+            man = self.root / "bad-seasons.json"
+            self.write_manifest(m, man)
+            r = run("build", man, "--out", self.out("site-n4"))
+            self.assertEqual(r.returncode, 1)
+            self.assertIn(text, r.stderr)
+            self.assertIn("track s2: caption_label must be text (the caption switch shows it)", r.stderr)
+        m = self.seasons_manifest(subtitles=False)
+        man = self.root / "label-alone.json"
+        self.write_manifest(m, man)
+        r = run("build", man, "--out", self.out("site-n5"), "--no-posters")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("note: track s1: caption_label is shown only beside subtitles; it has none", r.stdout)
+
+    @unittest.skipUnless(shutil.which("node"), "node runs the page script")
+    def test_seasons_page_in_a_browser_stand_in(self):
+        out, _ = self.build_seasons("site-n6")
+        # first visit, a Chinese browser: season 1, the switches named for seasons and captions
+        v = self.visit(out, languages=["zh-TW", "en"])
+        self.assertEqual((v["track"], v["current"], v["switchName"]), ("s1", "s1-01", "季別"))
+        self.assertEqual(v["switchButtons"], ["第一季", "第二季"])
+        self.assertEqual(v["cc"], {"hidden": False, "name": "字幕", "labels": ["中文", "English"], "pressed": ""})
+        # an English browser: the first season of the course's one language, with English captions
+        v = self.visit(out, languages=["en-US"])
+        self.assertEqual((v["track"], v["cc"]["pressed"], v["switchName"], v["title"]), ("s1", "en", "Season", "Course 一"))
+        # ?lang= a language: the first track of it, unless a track of that language was chosen before
+        self.assertEqual(self.visit(out, search="?lang=zh-TW")["track"], "s1")
+        v = self.visit(out, search="?lang=zh-TW", storage={"lang": "s2", "cc:s2": "en"})
+        self.assertEqual((v["track"], v["cc"]["pressed"]), ("s2", ""))
+        self.assertEqual(self.visit(out, search="?lang=s2")["track"], "s2")
+        self.assertEqual(self.visit(out, search="?lang=s1", storage={"lang": "s2"})["track"], "s1")
+        v = self.visit(out, search="?lang=en", storage={"lang": "s2"})
+        self.assertEqual((v["track"], v["cc"]["pressed"]), ("s2", "en"))
+        # a saved choice; an episode link beats it, also on a hash change
+        self.assertEqual(self.visit(out, storage={"lang": "s2"})["track"], "s2")
+        v = self.visit(out, hash="#s2-02", storage={"lang": "s1"})
+        self.assertEqual((v["track"], v["current"]), ("s2", "s2-02"))
+        v = self.visit(out, actions=[{"hash": "s2-02"}])
+        self.assertEqual((v["track"], v["current"], v["nowTitle"]), ("s2", "s2-02", "第二季 第2課"))
+        # changing season opens the other season at its first unwatched episode, not the same number
+        v = self.visit(out, hash="#s1-02", actions=[{"track": "s2"}])
+        self.assertEqual((v["track"], v["current"], v["hash"], v["storage"]["lang"]), ("s2", "s2-01", "#s2-01", "s2"))
+        v = self.visit(out, hash="#s1-01", storage={"started:s2-01": "1"}, actions=[{"track": "s2"}])
+        self.assertEqual(v["current"], "s2-02")
+        # captions are chosen per season; the second season's own button is its label (the default)
+        v = self.visit(out, actions=[{"cc": "en"}, {"track": "s2"}])
+        self.assertEqual((v["track"], v["cc"]["labels"], v["cc"]["pressed"]), ("s2", ["第二季", "English"], ""))
+        self.assertEqual(v["storage"]["cc:s1"], "en")
+        v = self.visit(out, actions=[{"cc": "en"}, {"track": "s2"}, {"track": "s1"}, {"play": True}])
+        self.assertEqual((v["track"], v["cc"]["pressed"], v["title"]), ("s1", "en", "Course 一"))
+        self.assertIn("cc_load_policy=1&cc_lang_pref=en", v["iframe"])
+        v = self.visit(out, hash="#s2-01", actions=[{"cc": "en"}, {"play": True}])
+        self.assertEqual((v["current"], v["nowTitle"]), ("s2-01", "s2 lesson 1"))
+        self.assertIn("/embed/s2bbbbbbb01?", v["iframe"])
+        # the same seasons without the new keys: the page behaves as it always did
+        old, _ = self.build_seasons("site-n7", named=False)
+        v = self.visit(old)
+        self.assertEqual((v["switchName"], v["cc"]["labels"]), ("語言", ["第一季", "English"]))
+        self.assertEqual(self.visit(old, search="?lang=zh-TW", storage={"lang": "s2"})["track"], "s1")
+        self.assertEqual(self.visit(old, hash="#s1-02", actions=[{"track": "s2"}])["current"], "s2-02")
+
+    @unittest.skipUnless(shutil.which("node"), "node runs the page script")
+    def test_an_empty_season_without_subtitles(self):
+        out, r = self.build_seasons("site-n8", subtitles=False, empty_s2=True)
+        self.assertIn("s2 (第二季): 0 episodes", r.stdout)
+        self.assertNotIn('id="cc"', self.page(out))
+        v = self.visit(out, actions=[{"track": "s2"}])
+        self.assertEqual((v["track"], v["switchLabel"], v["cards"]), ("s2", "季別 Season", []))
+        self.assertEqual(v["empty"], "這裡還沒有影片。")
+        self.assertEqual(run("check", out).returncode, 0)
+        # only an English name: both languages use it
+        m = self.seasons_manifest(subtitles=False, empty_s2=True)
+        m["track_switch"] = {"en": "Season"}
+        del m["tracks"][0]["caption_label"]
+        man = self.root / "en-name.json"
+        self.write_manifest(m, man)
+        out = self.out("site-n9")
+        self.assertEqual(run("build", man, "--out", out, "--no-posters").returncode, 0)
+        v = self.visit(out, actions=[{"track": "s2"}])
+        self.assertEqual((v["switchLabel"], v["empty"]), ("Season", "這裡還沒有影片。"))
+        # without track_switch the words stay as they were
+        old, _ = self.build_seasons("site-n10", named=False, subtitles=False, empty_s2=True)
+        v = self.visit(old, actions=[{"track": "s2"}])
+        self.assertEqual((v["switchLabel"], v["empty"]), ("語言 Language", "這個語言還沒有影片。"))
+
+    @unittest.skipUnless(shutil.which("node"), "node runs the page script")
+    def test_language_pages_still_behave(self):
+        out = self.out("site-n11")
+        self.build_subs(out)
+        v = self.visit(out, languages=["en-US"])
+        self.assertEqual((v["track"], v["switchName"]), ("en", "Language"))
+        v = self.visit(out, languages=["en-US"], storage={"lang": "zh"})
+        # an English track exists, so English is the language switch's job, not the captions'
+        self.assertEqual((v["track"], v["cc"]["pressed"], v["switchName"]), ("zh", "", "語言"))
+        v = self.visit(out, search="?lang=zh-TW", storage={"lang": "en"})
+        self.assertEqual(v["track"], "zh")               # a language asked for by address wins
+        self.assertEqual(self.visit(out, hash="#en-01")["track"], "en")
+
     # ---------------------------------------------------------------- serve
 
     def test_serve_password_gate(self):

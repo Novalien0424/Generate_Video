@@ -10,6 +10,10 @@
   deploy.py releases SLUG            the releases on the server and which one is live
   deploy.py verify SLUG [--state F]  the public address refuses without the password and serves with it
 
+verify counts the episodes of every track on the page (a course with several tracks, languages or
+seasons of one language, also gets the count per track), checks the gate on a poster, a transcript
+and a subtitle transcript, and with --state compares the page's ids with all the recorded ones.
+
 Settings: ~/.config/publish-course/deploy.json, mode 600 (override with $PUBLISH_COURSE_CONFIG):
   {"host": "avon-hosthatch", "user": "novalien0424", "sudo": true,
    "apps_root": "/root/apps",
@@ -379,9 +383,13 @@ def cmd_verify(args):
             pass
     want("page carries its episode data", data is not None)
     if data:
-        eps = [e for t in data.get("tracks", []) for e in t.get("episodes", [])]
+        tracks = data.get("tracks", [])
+        eps = [e for t in tracks for e in t.get("episodes", [])]
         ids = [e.get("videoId") for e in eps if e.get("videoId")]
-        want(f"every episode has a video id ({len(ids)} of {len(eps)})", bool(eps) and len(ids) == len(eps))
+        # several tracks (languages or seasons, which may share a language): the count per track
+        per = "; ".join(f"{t.get('key')} {sum(1 for e in t.get('episodes', []) if e.get('videoId'))} of "
+                        f"{len(t.get('episodes', []))}" for t in tracks) if len(tracks) > 1 else ""
+        want(f"every episode has a video id ({len(ids)} of {len(eps)})", bool(eps) and len(ids) == len(eps), per)
         # a subtitle language's transcript (text/<key>.<lang>.txt), when the page has one
         sub = next((s.get("transcript") for e in eps for s in (e.get("subtitles") or {}).values()
                     if isinstance(s, dict) and s.get("transcript")), None)

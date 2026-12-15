@@ -600,6 +600,92 @@ class TestSubtitles(Base):
         self.assertEqual(self.mock.log, [])
 
 
+class TestSeasons(Base):
+    """One course, two seasons: two tracks with the same language (zh-TW voice, English subtitles)."""
+
+    def seasons(self, n: int = 2) -> Path:
+        tracks = []
+        for key, seed in (("s1", 10), ("s2", 20)):
+            folder = self.media / key
+            folder.mkdir()
+            eps = []
+            for i in range(1, n + 1):
+                video = folder / f"ep{i:02d}.mp4"        # the same file names in both seasons
+                video.write_bytes(random.Random(seed + i).randbytes(400_000 + seed + i))
+                eps.append({"n": i, "title": f"{key} 第{i}課", "video": str(video),
+                            "captions": str(self.make_srt(f"{key}-{i}.srt", f"字幕 {key} {i}")),
+                            "subtitles": {"en": {"title": f"{key} lesson {i}",
+                                                 "captions": str(self.make_srt(f"{key}-{i}.en.srt",
+                                                                               f"line {key} {i}"))}}})
+            tracks.append(self.track(key, "zh-TW", eps, label="第一季" if key == "s1" else "第二季",
+                                     caption_label="中文", caption_name="中文",
+                                     course_title=f"雲端課程 {key}", episode_label="第{n}集",
+                                     playlist_title=f"雲端課程 {key}",
+                                     subtitles=[{"lang": "en", "label": "English",
+                                                 "caption_name": "English"}]))
+        return self.manifest(tracks, track_switch={"zh": "季別", "en": "Season"})
+
+    def test_two_seasons_of_one_language(self):
+        manifest = self.seasons(n=2)
+        self.write_token()
+        plan = self.run_yt("plan", str(manifest))
+        self.assertEqual(self.mock.log, [])
+        self.assertIn("4 upload(s)", plan.stdout)
+        self.assertIn("2 playlist(s) to create, 4 playlist item(s), 4 caption track(s) "
+                      "(+4 in other languages, 1,600 units)", plan.stdout)
+
+        self.run_yt("sync", str(manifest), "--yes")
+        st = self.state(manifest)
+        self.assertEqual(sorted(st["episodes"]), ["s1-01", "s1-02", "s2-01", "s2-02"])
+        self.assertEqual(sorted(st["playlists"]), ["s1", "s2"])
+        self.assertNotEqual(st["playlists"]["s1"], st["playlists"]["s2"])
+        ids = {k: rec["videoId"] for k, rec in st["episodes"].items()}
+        self.assertEqual(len(set(ids.values())), 4)
+        for key in ("s1", "s2"):
+            pl = self.mock.playlists[st["playlists"][key]]
+            self.assertEqual(pl["snippet"]["title"], f"雲端課程 {key}")
+            self.assertEqual(pl["snippet"]["defaultLanguage"], "zh-TW")
+            self.assertEqual([v for _, v in pl["items"]], [ids[f"{key}-01"], ids[f"{key}-02"]])
+        by_video: dict[str, list] = {}
+        for cap in self.mock.captions.values():
+            snip = cap["snippet"]
+            by_video.setdefault(snip["videoId"], []).append((snip["language"], snip["name"], cap["data"]))
+        for key, vid in ids.items():
+            season, n = key.split("-")
+            self.assertEqual(sorted(by_video[vid]), [
+                ("en", "English", (self.media / f"{season}-{int(n)}.en.srt").read_bytes()),
+                ("zh-TW", "中文", (self.media / f"{season}-{int(n)}.srt").read_bytes())], key)
+            self.assertIn("captionId", st["episodes"][key])
+            self.assertIn("captionId", st["episodes"][key]["subtitles"]["en"])
+            video = self.mock.videos[vid]
+            self.assertEqual(video["_sha256"], sha(Path(self.media / season / f"ep{int(n):02d}.mp4")))
+        calls = len(self.mock.log)
+        self.run_yt("sync", str(manifest), "--yes")
+        self.assertEqual(len(self.mock.log), calls, "a second sync must not call the API")
+        self.assertIn("Nothing to do", self.run_yt("plan", str(manifest)).stdout)
+        status = self.run_yt("status", str(manifest))
+        for key, vid in ids.items():
+            self.assertIn(f"{key}", status.stdout)
+            self.assertIn(vid, status.stdout)
+        self.assertEqual(status.stdout.count("captions en added"), 4)
+
+    def test_adopt_leaves_films_whose_names_two_seasons_share(self):
+        manifest = self.seasons(n=1)
+        data = json.loads(manifest.read_text(encoding="utf-8"))
+        data["tracks"][1]["episodes"].append(
+            {"n": 2, "title": "s2 第2課", "video": str(self.make_file("unique.mp4", 1000, 5))})
+        manifest.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        self.write_token()
+        shared = self.mock.add_video("ep01.mp4")
+        unique = self.mock.add_video("unique.mp4", size=1000)
+        proc = self.run_yt("adopt", str(manifest), "--yes")
+        self.assertEqual(proc.stdout.count("2 episodes have a film named ep01.mp4: not adopted"), 2)
+        st = self.state(manifest)
+        self.assertEqual(sorted(st["episodes"]), ["s2-02"])
+        self.assertEqual(st["episodes"]["s2-02"]["videoId"], unique)
+        self.assertNotIn(shared, json.dumps(st))
+
+
 class TestRetire(Base):
     """`retire` deletes only what the state file lists as replaced, and only with --yes."""
 
