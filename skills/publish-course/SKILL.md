@@ -143,6 +143,22 @@ or `deploy.py verify` is keyed by language. Two keys make the page say seasons, 
   (`tests/golden/`, checked by `test_site.py`; the template's `%%IF:NAMED%%` sections go).
 - `yt.py adopt` leaves a film whose file name another episode's film shares (`ep01.mp4` in each
   season's folder): those cannot be told apart by name.
+- **A level name and a short line per track** (2026-12-17): a track's `"label"` may be a level
+  (`"基礎課程"`, `"進階課程"`) and its optional `"blurb"` a short line shown under it in the switch
+  (`"第一季・業務與 PM"`: about ten full-width characters, or it wraps on a 360 px phone). The
+  line is always visible; the track's `tagline` is the button's tooltip. A tooltip alone was
+  considered and dropped: a phone has no hover, so the line would never show there. For the
+  English page words, give `"track_label"` and `"blurb"` in the track's `"subtitles"` entry. The
+  track `label` is not used in YouTube titles (`{label}` there is the episode label), so renaming
+  it edits no video. A manifest without these keys builds the page it built before.
+
+## Phones
+The page is one template for every width: under 560 px one column with the switches on top and
+full-width buttons, 560 to 999 px a two-column episode list, from 1000 px the list beside the
+player. Hover effects sit in `@media (hover:hover)` (a tap would leave them stuck on), and a phone
+held sideways gets a player no taller than the screen. After a template edit look at 320, 390,
+844x390 and 1440 px (`site.py serve`, a browser tool that can resize), and compare 1440 px with the
+page before: a phone fix must not move anything there.
 
 ## Later
 - **A new episode, language or season**: add it to the manifest, then steps 2 to 7. Only the new
