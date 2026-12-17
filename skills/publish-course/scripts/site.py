@@ -49,7 +49,12 @@ a "lang": ?lang=<code> and the browser's language pick the first track of that l
 choice of another track of the same language or an episode link (#s2-03) still wins, and changing
 to a track of the same language starts it at its first unwatched episode instead of the same
 number. The page data then carries "track_switch" and "caption_label" as given; a manifest
-without either builds the same page, byte for byte, as before they existed.
+without either builds the same page as before they existed (apart from later template changes).
+A short line under each track's name (optional): a track's "blurb" ("第一季・給業務與 PM") is shown
+under its "label" in the track switch, always visible (a phone has no hover, so a tooltip alone
+would hide it there); the track's "tagline" is the button's tooltip. A subtitle language may give
+its own "track_label" and "blurb" in the track's "subtitles" entry; the buttons then read in the
+caption language. The page data carries these keys only when the manifest gives them.
 """
 import argparse
 import base64
@@ -211,6 +216,10 @@ def read_inputs(manifest, state_file):
         if cc_label is not None and (not isinstance(cc_label, str) or not cc_label.strip()):
             problems.append(f"track {tk}: caption_label must be text (the caption switch shows it)")
             cc_label = None
+        blurb = t.get("blurb")
+        if blurb is not None and (not isinstance(blurb, str) or not blurb.strip()):
+            problems.append(f"track {tk}: blurb must be text (the track switch shows it under the label)")
+            blurb = None
         t_at = as_seconds(t.get("poster_at"), f"track {tk}", problems)
         subs = read_subtitles(t, tk, lang.strip(), problems) if "subtitles" in t else None
         sub_langs = [s["lang"] for s in subs or []]
@@ -251,6 +260,8 @@ def read_inputs(manifest, state_file):
                  "episode_label": label, "episodes": out_eps}
         if subs is not None:
             track["subtitles"] = subs
+        if blurb is not None:
+            track["blurb"] = blurb.strip()
         if cc_label is not None:
             track["caption_label"] = cc_label.strip()
             if not subs:
@@ -273,6 +284,7 @@ def read_inputs(manifest, state_file):
 
 
 SWITCH_UI = ("zh", "en")   # the page's own words exist in these languages
+SWITCH_TEXTS = ("track_label", "blurb")   # a subtitle language's own words for its track's switch button
 
 
 def read_track_switch(m, problems):
@@ -333,6 +345,12 @@ def read_subtitles(t, tk, track_lang, problems):
         out.append({"lang": lang, "label": (s.get("label") or "").strip() if isinstance(s.get("label"), str) else "",
                     "course_title": texts["course_title"], "tagline": texts["tagline"],
                     "episode_label": texts["episode_label"] or default_episode_label(lang)})
+        for f in SWITCH_TEXTS:   # the track switch in this language; written only when given
+            if f in s:
+                if not isinstance(s[f], str) or not s[f].strip():
+                    problems.append(f"{where} ({lang}): {f} must be text (the track switch shows it)")
+                else:
+                    out[-1][f] = s[f].strip()
     return out
 
 
@@ -459,14 +477,18 @@ def sections(template, subs, flags=()):
     therefore gets the page it got before the caption switch existed, byte for byte.
     %%IF:NAME%% / %%ELSE:NAME%% / %%END:NAME%% do the same for a flag in `flags` and may sit
     inside a %%SUBS%% section (they are resolved first). NAMED: the manifest gives track_switch or
-    a track's caption_label; without them the page is the one built before those keys existed."""
+    a track's caption_label; without them the page is the one built before those keys existed.
+    BLURB: a track gives "blurb", or a subtitle language gives "track_label" or "blurb"; the track
+    switch's buttons then have two lines and a tooltip."""
     template = FLAG_RE.sub(lambda mo: mo.group(2) if mo.group(1) in flags else (mo.group(3) or ""), template)
     return SECTION_RE.sub(lambda mo: mo.group(1) if subs else (mo.group(2) or ""), template)
 
 
 def page_flags(data):
     named = "track_switch" in data or any("caption_label" in t for t in data["tracks"])
-    return ("NAMED",) if named else ()
+    blurb = any("blurb" in t or any(f in s for s in t.get("subtitles") or [] for f in SWITCH_TEXTS)
+                for t in data["tracks"])
+    return (("NAMED",) if named else ()) + (("BLURB",) if blurb else ())
 
 
 def render(data, template):
@@ -571,6 +593,8 @@ def build(manifest, out, state=None, strict=False, posters=True, log=print):
             track["subtitles"] = t["subtitles"]
         if "caption_label" in t:
             track["caption_label"] = t["caption_label"]
+        if "blurb" in t:
+            track["blurb"] = t["blurb"]
         data["tracks"].append(track)
     page = render(data, template)
     leaked = leaks(page, sources)
@@ -653,6 +677,9 @@ def check_subtitles(t, problems):
                 for f, ty in SUB_FIELDS.items():
                     if f not in s or not isinstance(s[f], ty):
                         problems.append(f"data: track {name}: subtitles {s.get('lang', '?')}: {f} missing or wrong type")
+                for f in SWITCH_TEXTS:
+                    if f in s and (not isinstance(s[f], str) or not s[f]):
+                        problems.append(f"data: track {name}: subtitles {s.get('lang', '?')}: {f} is not text")
                 lang = s.get("lang")
                 if isinstance(lang, str):
                     if not LANG_RE.fullmatch(lang) or lang in langs or lang == t.get("lang"):
@@ -700,6 +727,8 @@ def check_shape(data, problems):
                 problems.append(f"data: track {t.get('key', ti + 1)}: {f} missing or wrong type")
         if "caption_label" in t and (not isinstance(t["caption_label"], str) or not t["caption_label"]):
             problems.append(f"data: track {t.get('key', ti + 1)}: caption_label is not text")
+        if "blurb" in t and (not isinstance(t["blurb"], str) or not t["blurb"]):
+            problems.append(f"data: track {t.get('key', ti + 1)}: blurb is not text")
         for e in t.get("episodes") or []:
             if not isinstance(e, dict):
                 problems.append(f"data: track {t.get('key')}: an episode is not an object")

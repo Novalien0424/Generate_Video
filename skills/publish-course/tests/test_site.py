@@ -408,8 +408,11 @@ class SiteTest(unittest.TestCase):
     # ---------------------------------------------------------------- seasons (tracks that share a language)
 
     def test_pages_without_the_new_keys_are_byte_identical(self):
-        """golden/*.html were built by the code before track_switch and caption_label existed
-        (commit fb8a709) from these same manifests; live pages are built this way."""
+        """golden/*.html are the pages of these same manifests, which use none of the optional keys
+        (track_switch, caption_label, blurb): a new optional key must leave them as they are.
+        First built by the code before track_switch existed (commit fb8a709); rebuilt 2026-12-17
+        for a style-only template change (hover effects only for a pointer that hovers, full-width
+        buttons on a phone, the player fitted to a phone held sideways): body and script unchanged."""
         out = self.out("site-g1")
         self.build_ok(out)
         self.assertEqual(self.page(out), (HERE / "golden" / "plain.html").read_text(encoding="utf-8"))
@@ -577,6 +580,74 @@ class SiteTest(unittest.TestCase):
         self.assertEqual((v["switchName"], v["cc"]["labels"]), ("語言", ["第一季", "English"]))
         self.assertEqual(self.visit(old, search="?lang=zh-TW", storage={"lang": "s2"})["track"], "s1")
         self.assertEqual(self.visit(old, hash="#s1-02", actions=[{"track": "s2"}])["current"], "s2-02")
+
+    # ---------------------------------------------------------------- a short line under each track's name
+
+    def blurb_manifest(self):
+        m = self.seasons_manifest()
+        s1, s2 = m["tracks"]
+        s1.update(label="基礎課程", blurb=" 第一季・入門 ", tagline="第一季的一句話。")
+        s2.update(label="進階課程", blurb="第二季・工程師")
+        s1["subtitles"][0].update(track_label="Basics", blurb="Season 1 · start here", tagline="Season one in a line.")
+        return m
+
+    def build_blurbs(self, name, m=None):
+        out, man = self.out(name), self.root / f"{name}.json"
+        self.write_manifest(m or self.blurb_manifest(), man)
+        return out, run("build", man, "--out", out, "--no-posters")
+
+    def test_blurb_data_check_and_errors(self):
+        out, r = self.build_blurbs("site-b1")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        s1, s2 = self.data(out)["tracks"]
+        self.assertEqual((s1["blurb"], s2["blurb"]), ("第一季・入門", "第二季・工程師"))
+        self.assertEqual((s1["subtitles"][0]["track_label"], s1["subtitles"][0]["blurb"]), ("Basics", "Season 1 · start here"))
+        self.assertNotIn("track_label", s2["subtitles"][0])
+        page = self.page(out)
+        self.assertNotIn("%%", page)
+        self.assertIn("function labelSwitch()", page)
+        self.assertIn(".switch.has-sub", page)
+        self.assertEqual(run("check", out).returncode, 0)
+        # a course without these keys gets none of it
+        plain = self.page(self.build_seasons("site-b2")[0])
+        for word in ("labelSwitch", "has-sub", "sw-sub", "blurb"):
+            self.assertNotIn(word, plain)
+        # check: damaged values in the data
+        data = json.loads(DATA_TAG.search(page).group(1))
+        data["tracks"][0]["blurb"] = 7
+        data["tracks"][0]["subtitles"][0]["track_label"] = ""
+        (out / "index.html").write_text(DATA_TAG.sub(lambda mo: mo.group(0).replace(mo.group(1), psite.payload(data)), page),
+                                        encoding="utf-8")
+        r = run("check", out)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("data: track s1: blurb is not text", r.stderr)
+        self.assertIn("data: track s1: subtitles en: track_label is not text", r.stderr)
+        # manifest errors
+        m = self.blurb_manifest()
+        m["tracks"][0]["blurb"] = ["x"]
+        m["tracks"][1]["subtitles"][0]["track_label"] = " "
+        r = self.build_blurbs("site-b3", m)[1]
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("track s1: blurb must be text (the track switch shows it under the label)", r.stderr)
+        self.assertIn("track s2: subtitles[0] (en): track_label must be text (the track switch shows it)", r.stderr)
+
+    @unittest.skipUnless(shutil.which("node"), "node runs the page script")
+    def test_blurb_page_in_a_browser_stand_in(self):
+        out, r = self.build_blurbs("site-b4")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        v = self.visit(out, languages=["zh-TW"])
+        self.assertEqual(v["switchMain"], ["基礎課程", "進階課程"])
+        self.assertEqual(v["switchNotes"], ["第一季・入門", "第二季・工程師"])
+        self.assertEqual(v["switchTips"], ["第一季的一句話。", None])          # the tagline; season 2 has none
+        self.assertEqual((v["track"], v["switchName"]), ("s1", "季別"))
+        # English captions: a track that gives its switch words in English shows them, the other keeps its own
+        v = self.visit(out, actions=[{"cc": "en"}])
+        self.assertEqual(v["switchMain"], ["Basics", "進階課程"])
+        self.assertEqual(v["switchNotes"], ["Season 1 · start here", "第二季・工程師"])
+        self.assertEqual(v["switchTips"][0], "Season one in a line.")
+        # the buttons still change season, and captions stay per season
+        v = self.visit(out, actions=[{"cc": "en"}, {"track": "s2"}])
+        self.assertEqual((v["track"], v["current"], v["switchMain"]), ("s2", "s2-01", ["基礎課程", "進階課程"]))
 
     @unittest.skipUnless(shutil.which("node"), "node runs the page script")
     def test_an_empty_season_without_subtitles(self):

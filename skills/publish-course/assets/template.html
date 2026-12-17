@@ -30,8 +30,11 @@ h1{margin:0;font-size:clamp(28px,3.4vw,44px);line-height:1.15;font-weight:700;le
 .meta{margin:8px 0 0;color:var(--muted);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
 .switch{flex:none;display:inline-flex;gap:4px;padding:3px;background:var(--card);border:2px solid var(--ink);border-radius:var(--r)}
 .switch button{min-width:64px;min-height:44px;padding:0 16px;border:0;border-radius:7px;background:transparent;font-size:15px;font-weight:600;cursor:pointer;transition:background-color .12s ease,color .12s ease}
-.switch button:hover{background:var(--hair)}
 .switch button[aria-pressed="true"]{background:var(--ink);color:#fff}
+%%IF:BLURB%%
+.switch.has-sub button{display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;padding:6px 14px;text-align:left;line-height:1.25}
+.sw-sub{font-size:12px;font-weight:500;line-height:1.3;opacity:.8;white-space:nowrap}
+%%END:BLURB%%
 %%SUBS%%
 .switches{flex:0 1 auto;max-width:100%;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:10px}
 .sw-name{display:inline-flex;align-items:center;padding:0 8px 0 10px;color:var(--muted);font-size:14px;font-weight:700;white-space:nowrap}
@@ -49,7 +52,6 @@ h1{margin:0;font-size:clamp(28px,3.4vw,44px);line-height:1.15;font-weight:700;le
 .disc{display:grid;place-items:center;width:clamp(64px,9vw,96px);height:clamp(64px,9vw,96px);border-radius:50%;background:var(--signal);border:3px solid var(--ink);transition:transform .12s ease}
 .disc svg{width:44%;height:44%;margin-left:7%}
 .disc path{fill:var(--ink)}
-.play:hover .disc{transform:scale(1.06)}
 .play:active .disc{transform:scale(.96)}
 .soon-badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 18px;background:var(--card);border:3px solid var(--ink);border-radius:var(--r);font-weight:700;white-space:nowrap}
 .empty{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:24px;color:#fff;text-align:center}
@@ -60,7 +62,6 @@ h1{margin:0;font-size:clamp(28px,3.4vw,44px);line-height:1.15;font-weight:700;le
 .actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .group{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:var(--r);background:var(--card);color:var(--ink);font-size:15px;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:2px 2px 0 var(--ink)}
 .btn:active{transform:none;box-shadow:none}
 .btn[aria-disabled="true"]{border-color:var(--hair);color:var(--muted);cursor:default;transform:none;box-shadow:none}
 .ico{width:18px;height:18px;flex:none}
@@ -73,9 +74,8 @@ h1{margin:0;font-size:clamp(28px,3.4vw,44px);line-height:1.15;font-weight:700;le
 .none{padding:16px;color:var(--muted)}
 .card{display:grid;grid-template-columns:clamp(112px,36%,136px) minmax(0,1fr);gap:12px;align-items:start;width:100%;padding:8px;background:var(--card);border:var(--line) solid var(--ink);border-radius:var(--r);color:var(--ink);text-align:left;transition:transform .12s ease,box-shadow .12s ease}
 button.card{cursor:pointer}
-button.card:hover{transform:translate(-2px,-2px);box-shadow:2px 2px 0 var(--ink)}
 button.card:active{transform:none;box-shadow:none}
-.card[aria-current="true"],button.card[aria-current="true"]:hover{border-color:var(--signal);box-shadow:4px 4px 0 var(--ink);transform:none}
+.card[aria-current="true"]{border-color:var(--signal);box-shadow:4px 4px 0 var(--ink);transform:none}
 .thumb{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:6px;background:var(--hair)}
 .thumb img{width:100%;height:100%;object-fit:cover}
 .chip{position:absolute;right:5px;bottom:5px;padding:3px 6px;border-radius:6px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -96,6 +96,16 @@ button.card:active{transform:none;box-shadow:none}
 .foot p{margin:0}
 .noscript{padding:24px;font-weight:600}
 
+@media (hover:hover){
+  .switch button:hover{background:var(--hair)}
+  .switch button[aria-pressed="true"]:hover{background:var(--ink)}
+  .play:hover .disc{transform:scale(1.06)}
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:2px 2px 0 var(--ink)}
+  button.card:hover{transform:translate(-2px,-2px);box-shadow:2px 2px 0 var(--ink)}
+  .btn[aria-disabled="true"]:hover,button.card[aria-current="true"]:hover{transform:none}
+  .btn[aria-disabled="true"]:hover{box-shadow:none}
+  button.card[aria-current="true"]:hover{box-shadow:4px 4px 0 var(--ink)}
+}
 @media (max-width:559.98px){
   .switch{order:-1;margin-left:auto}
 %%SUBS%%
@@ -103,6 +113,19 @@ button.card:active{transform:none;box-shadow:none}
   .switches .switch{order:0;margin-left:0}
 %%END%%
   .top{gap:16px}
+  .actions .group{flex:1 1 100%}
+  .actions .btn{flex:1 1 auto}
+%%IF:BLURB%%
+  .switch.has-sub{display:flex;width:100%;margin-left:0}
+  .switch.has-sub button{flex:1 1 0;min-width:0;padding:6px 10px}
+  .sw-sub{white-space:normal;text-wrap:balance}
+%%SUBS%%
+  .switches{width:100%}
+%%END%%
+%%END:BLURB%%
+}
+@media (orientation:landscape) and (max-height:520px){
+  .player{width:min(100%,calc((100vh - 24px)*16/9));width:min(100%,calc((100svh - 24px)*16/9));margin-inline:auto}
 }
 @media (min-width:560px) and (max-width:999.98px){
   .episodes{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -325,9 +348,32 @@ button.card:active{transform:none;box-shadow:none}
 %%ELSE%%
     for (const b of $('switch').children) b.setAttribute('aria-pressed', String(b.dataset.key === t.key));
 %%END%%
+%%IF:BLURB%%
+    labelSwitch();
+%%END:BLURB%%
     renderList();
   }
 
+%%IF:BLURB%%
+  /* the track switch: each button is the track's name over a short line about it, in the caption
+     language when the track gives them in it; the track's tagline is the button's tooltip */
+  function labelSwitch() {
+    const code = (state.track && state.track.cc) || '';
+    for (const b of $('switch').querySelectorAll('button')) {
+      const t = TRACKS.find((x) => x.key === b.dataset.key);
+      if (!t) continue;
+      const sub = (code && Array.isArray(t.subtitles) && t.subtitles.find((x) => x && x.lang === code)) || null;
+      const note = (sub && sub.blurb) || t.blurb || '';
+      const tip = (sub && sub.tagline) || t.tagline || '';
+      b.querySelector('.sw-main').textContent = (sub && sub.track_label) || t.label;
+      b.querySelector('.sw-sub').textContent = note;
+      b.querySelector('.sw-sub').hidden = !note;
+      b.lang = (sub && (sub.track_label || sub.blurb) ? sub.lang : t.lang) || '';
+      if (tip) b.setAttribute('title', tip); else b.removeAttribute('title');
+    }
+  }
+
+%%END:BLURB%%
   function renderList() {
     const t = state.track, s = S(), ol = $('episodes');
     ol.textContent = '';
@@ -579,7 +625,12 @@ button.card:active{transform:none;box-shadow:none}
   if (!TRACKS.length) return;
   const sw = $('switch');
   for (const t of TRACKS) {
+%%IF:BLURB%%
+    const b = el('button');
+    b.append(el('span', 'sw-main', t.label), el('span', 'sw-sub', t.blurb || ''));
+%%ELSE:BLURB%%
     const b = el('button', null, t.label);
+%%END:BLURB%%
     b.type = 'button';
     b.lang = t.lang || '';
     b.dataset.key = t.key;
@@ -588,6 +639,9 @@ button.card:active{transform:none;box-shadow:none}
     sw.append(b);
   }
   sw.hidden = TRACKS.length < 2;
+%%IF:BLURB%%
+  sw.classList.add('has-sub');
+%%END:BLURB%%
 %%IF:NAMED%%
   if (!$('sw-name') && (NAMES.zh || NAMES.en)) {
     sw.setAttribute('aria-label', [...new Set([NAMES.zh, NAMES.en].filter(Boolean))].join(' '));
