@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Cut review · Website player</title>
+<style>
+:root{color-scheme:light;--paper:#f6f6f3;--ink:#1b2528;--muted:#586467;--edge:#d5dcd9;--green:#006457}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1160px;padding:32px 32px 42px;margin:auto}
+header,.row,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{justify-content:space-between}
+h1{display:flex;align-items:center;gap:12px;font-size:27px;letter-spacing:-.9px;line-height:1.2;margin:0}
+h1 svg{color:var(--green)}
+small,footer,#geometry{color:var(--muted);font-size:13px}
+button,input,select,.file{font:inherit;font-size:14px;border:1px solid var(--edge);border-radius:7px;min-height:38px;background:white;color:inherit;padding:7px 11px;max-width:100%}
+button,.file,select{cursor:pointer;font-weight:550}
+button:enabled:hover,.file:hover,select:hover{border-color:var(--green)}
+:focus-visible,.file:focus-within{outline:3px solid #3889ad;outline-offset:3px}
+button:disabled{cursor:default;opacity:.5}
+.file{position:relative;display:flex;align-items:center;gap:8px;min-width:0;max-width:100%}
+.file input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.file span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file b{font-weight:600;color:var(--green)}
+.files{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0 15px}
+.panel{background:white;border:1px solid var(--edge);border-radius:12px}
+.top,.bottom{padding:14px 16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.row{gap:8px}
+.tabs{background:#ecf0ed;border-radius:8px;padding:3px;display:flex;gap:3px}
+.tabs button{background:transparent;border-color:transparent;min-height:32px;padding:4px 15px}
+.tabs button[aria-pressed=true]{background:white;border-color:var(--edge);box-shadow:0 1px 2px #1b25280c}
+input[type=number]{width:74px;padding:5px 7px;font-variant-numeric:tabular-nums}
+#stage{background:#1c2124;overflow:auto;display:flex;min-height:395px;padding:35px 0}
+#slot{background:#101416;position:relative;flex:none;margin:auto;display:grid;place-items:center;outline:1px solid #f7f9f930}
+#video{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;display:block}
+#empty{z-index:1;color:#dce3e1;text-align:center;font-size:14px;padding:10px;max-width:240px}
+#empty svg{display:block;margin:0 auto 14px;color:#99c6bc}
+#message{color:#ffe9bd}
+#seek{appearance:auto;display:block;width:100%;min-height:18px;margin:0 0 9px;padding:0;accent-color:var(--green);cursor:pointer}
+#play{min-width:90px;background:var(--green);color:white;border-color:var(--green)}
+#play:enabled:hover{background:#004e44}
+#status{font:13px/1.4 ui-monospace,monospace;white-space:nowrap}
+.space{flex:1}
+footer{gap:8px;margin-top:15px}
+#geometry{margin-top:12px;font-variant-numeric:tabular-nums}
+#timing{font-size:13px;font-variant-numeric:tabular-nums;color:var(--green)}
+#timing.warn{color:#883810;font-weight:600}
+#question{min-width:0;max-width:100%}
+#question summary{cursor:pointer;color:var(--green);font-weight:600}
+#question p{margin:8px 0 0;max-width:75ch;color:var(--ink)}
+[hidden]{display:none!important}
+@media(max-width:700px){
+ main{padding:20px 10px}h1{font-size:24px}header{gap:6px}.files{margin:16px 0 12px;gap:7px}
+ .top,.bottom{padding:10px}#stage{min-height:325px;padding:21px 0}
+ .file{padding:6px 9px}.space{display:none}#status{order:1;width:100%}
+ .bottom .row{display:grid;grid-template-columns:1fr 1fr 1.35fr 1fr;gap:5px}
+ .bottom .row :is(button,select){min-width:0;padding:6px 4px;font-size:13px}
+ #status{grid-column:1/-1}#play{min-width:0}
+ .top .row{gap:5px}.top input[type=number]{width:57px}
+ .top select{font-size:13px;padding:6px}
+}
+@media(max-width:369px){
+ .bottom .row{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 11V4h8m8 0h8v7M3 19v7h8m8 0h8v-7" stroke="currentColor" fill="none" stroke-width="2.2"/><path d="M12 9l9 6-9 6z" fill="currentColor"/></svg>Cut review</h1>
+<small>Local playback only · No uploads</small>
+</header>
+<div class="files">
+<label class="file"><b>A</b><span id="nameA">Choose a cut…</span><input type="file" id="fileA" accept="video/*" aria-label="Choose cut A"></label>
+<label class="file"><b>B</b><span id="nameB">Add a comparison…</span><input type="file" id="fileB" accept="video/*" aria-label="Choose cut B"></label>
+</div>
+<section class="panel" aria-label="Website player">
+<div class="top">
+<div class="tabs" role="group" aria-label="View a cut from the start">
+<button id="cutA" aria-pressed="false" disabled>Cut A</button><button id="cutB" aria-pressed="false" disabled>Cut B</button>
+</div>
+<div class="row">
+<select id="preset" aria-label="Player size">
+<option value="342x257">Phone tile</option><option value="437x328">Desktop tile</option>
+<option value="640x360">Wide player</option><option value="custom">Custom</option>
+</select>
+<div class="row"><input type="number" min="64" max="3840" value="342" id="width" aria-label="Player width in CSS pixels"><small>×</small>
+<input type="number" min="64" max="3840" value="257" id="height" aria-label="Player height in CSS pixels"></div>
+<select id="fit" aria-label="Picture fit"><option value="cover">Cover</option><option value="contain">Contain</option></select>
+</div>
+</div>
+<div id="stage">
+<div id="slot">
+<video id="video" playsinline muted preload="auto" aria-label="Selected local video"></video>
+<div id="empty"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="none" stroke="currentColor"/><path d="M15 11l10 7-10 7z" fill="currentColor"/></svg>
+<span id="help">Choose a video to see it at the website’s display size.</span><span id="message" role="alert"></span></div>
+</div>
+</div>
+<div class="bottom">
+<input id="seek" type="range" aria-label="Playback position in seconds" min="0" max="1" value="0" step="0.001" disabled>
+<div class="row">
+<button id="play" disabled>Play</button><button id="reset" title="Pause on the first frame" disabled>Reset</button>
+<span id="status" role="timer" aria-live="off">0.00 / 0.00 s</span><div class="space"></div>
+<select id="repeat" aria-label="Number of plays"><option value="1">Once</option><option value="3">Three plays</option></select>
+<button id="mute" aria-pressed="true" aria-label="Mute video">Muted</button>
+</div>
+<div id="geometry"></div>
+<div id="timing" role="status"></div>
+</div>
+</section>
+<footer>
+<details id="question">
+<summary>Questions after viewing</summary>
+<p>Start with “What happened?” Let the viewer finish before asking follow-ups.</p>
+<p><strong>Opening alone</strong> · Who needed what? Why did it matter? What did you expect next?</p>
+<p><strong>Whole film</strong> · How did the product help? What can the person do now? What did you have to guess?</p>
+<p><strong>Pace</strong> · Where did it rush or drag? Which cut would you watch again, and why?</p>
+</details>
+<span>Use 100% browser zoom.</span>
+</footer>
+</main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const video = el('video'), slot = el('slot'), seek = el('seek');
+const cuts = {A: null, B: null};
+let active, plays = 1, last = 0, ready = false;
+let started = null, elapsed = 0, from = 0, droppedAtStart = 0;
+const duration = () => Number.isFinite(video.duration) ? video.duration : 0;
+function frame() {
+  const w = slot.clientWidth, h = slot.clientHeight, fit = el('fit').value;
+  video.style.objectFit = fit;
+  const info = [w + ' × ' + h + ' CSS px'];
+  if (ready) {
+    const a = video.videoWidth, b = video.videoHeight;
+    info.push('Source ' + a + ' × ' + b);
+    const s = Math.max(w / a, h / b), x = 50 * (1 - w / (s * a)), y = 50 * (1 - h / (s * b));
+    if (fit === 'contain' || Math.max(x,y) < 0.05) info.push('Full picture');
+    else info.push('Cropped ' + Math.max(x,y).toFixed(1) + '% ' + (x > y ? 'from each side' : 'at top and bottom'));
+  }
+  if (w > el('stage').clientWidth) info.push('Scroll horizontally to inspect the full slot');
+  el('geometry').textContent = info.join('   ·   ');
+}
+function resize() {
+  for (const key of ['width','height']) {
+    const input = el(key);
+    const next = Math.min(3840, Math.max(64, Math.round(input.valueAsNumber || parseInt(slot.style[key]) || 342)));
+    input.value = next;
+    slot.style[key] = next + 'px';
+  }
+  const preset = el('preset'), size = el('width').value + 'x' + el('height').value;
+  preset.value = Array.from(preset.options).some(o => o.value === size) ? size : 'custom';
+  frame();
+}
+el('preset').onchange = e => {
+  if (e.target.value === 'custom') { el('width').focus(); return; }
+  [el('width').value, el('height').value] = e.target.value.split('x');
+  resize();
+};
+el('width').onchange = el('height').onchange = resize;
+el('fit').onchange = frame;
+window.onresize = frame;
+function update() {
+  const t = ready ? video.currentTime : 0;
+  seek.value = t;
+  const count = el('repeat').value === '3' ? ' · ' + plays + '/3' : '';
+  el('status').textContent = t.toFixed(2) + ' / ' + (ready ? duration() : 0).toFixed(2) + ' s' + count;
+  el('play').textContent = video.ended ? 'Replay' : video.paused ? 'Play' : 'Pause';
+}
+const dropped = () => video.getVideoPlaybackQuality?.().droppedVideoFrames;
+function resetCount(t = 0) {
+  plays = 1;
+  last = 0;
+  from = t;
+  started = null;
+  elapsed = 0;
+  el('timing').textContent = '';
+  video.loop = el('repeat').value === '3';
+}
+function startAt(t) {
+  video.pause();
+  resetCount(t);
+  if (ready) video.currentTime = t;
+  update();
+}
+function setReady(ok, error = '') {
+  ready = ok;
+  seek.disabled = el('play').disabled = el('reset').disabled = !ok;
+  seek.max = ok ? duration() : 1;
+  el('empty').hidden = ok;
+  el('help').hidden = !!error;
+  el('message').textContent = error;
+  frame();
+  update();
+}
+function selectCut(id) {
+  active = id;
+  el('question').open = false;
+  for (const key of ['A','B']) {
+    el('cut' + key).setAttribute('aria-pressed', String(key === id));
+    el('cut' + key).disabled = !cuts[key];
+  }
+  video.pause();
+  resetCount();
+  setReady(false);
+  el('help').textContent = 'Loading the first frame…';
+  video.src = cuts[id];
+  video.load();
+}
+for (const id of ['A','B']) {
+  el('file' + id).onchange = e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const old = cuts[id];
+    cuts[id] = URL.createObjectURL(file);
+    el('name' + id).textContent = file.name;
+    selectCut(id);
+    if (old) URL.revokeObjectURL(old);
+    e.target.value = '';
+  };
+  el('cut' + id).onclick = () => selectCut(id);
+}
+video.onloadeddata = () => {
+  if (video.currentSrc !== cuts[active]) return;
+  if (duration() && video.videoWidth) setReady(true);
+  else setReady(false, 'Choose a playable video with a finite duration.');
+};
+video.onerror = () => setReady(false, 'This browser cannot play the file. Try an H.264 MP4.');
+video.onplay = () => {
+  if (!elapsed) droppedAtStart = dropped();
+  started = performance.now();
+  update();
+};
+function countTime() {
+  if (started !== null) elapsed += (performance.now() - started) / 1000;
+  started = null;
+  update();
+}
+video.onpause = countTime;
+video.onseeked = update;
+video.onended = () => {
+  countTime();
+  if (!ready || !video.ended) return;
+  const expected = plays * duration() - from;
+  const lost = dropped() - droppedAtStart;
+  const warning = Math.abs(expected - elapsed) > Math.max(0.25, expected * 0.05);
+  const summary = [expected.toFixed(2) + ' s of video in ' + elapsed.toFixed(2) + ' s of playback'];
+  if (Number.isFinite(lost)) summary.push(lost + ' dropped frames');
+  if (warning) summary.push('Timing drift. Recheck at normal speed before judging pace.');
+  el('timing').classList.toggle('warn', warning);
+  el('timing').textContent = summary.join(' · ');
+};
+document.addEventListener('visibilitychange', () => { if (document.hidden) video.pause(); });
+// Native looping avoids a scripted stop/start at the seam. Let the final pass end normally.
+function tick() {
+  if (ready && !video.paused && !video.seeking) {
+    const now = video.currentTime;
+    if (video.loop && last - now > duration() * .5) {
+      plays++;
+      if (plays >= 3) video.loop = false;
+    }
+    last = now;
+    update();
+  }
+  requestAnimationFrame(tick);
+}
+el('play').onclick = async () => {
+  if (!video.paused) { video.pause(); return; }
+  if (video.ended || video.currentTime >= duration()) startAt(0);
+  try { await video.play(); }
+  catch (e) { if (e.name !== 'AbortError') setReady(false, 'Playback failed. Reopen the file or try a browser-compatible export.'); }
+};
+el('reset').onclick = el('repeat').onchange = () => startAt(0);
+seek.oninput = () => startAt(seek.valueAsNumber);
+el('mute').onclick = () => {
+  video.muted = !video.muted;
+  el('mute').setAttribute('aria-pressed', String(video.muted));
+  el('mute').textContent = video.muted ? 'Muted' : 'Sound on';
+};
+resize();
+tick();
+</script>
+</body>
+</html>

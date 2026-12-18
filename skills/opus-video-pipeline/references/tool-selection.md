@@ -1,5 +1,7 @@
 # Tool selection — research snapshot (2026-10-02, deltas 2026-10-15, 2026-10-23 and 2026-11-13)
 
+See the [December 2026 survey](../../../docs/video-craft-survey-2026-12.md) for current choices and tested versions. Historical notes follow.
+
 Contents: Delta 2026-11-13 · Delta 2026-10-23 · Delta 2026-10-15 · Chosen · Considered and not used
 · Educational-video skills seen · Music generation landscape · Verified in the build sandbox vs not.
 
@@ -58,7 +60,7 @@ commit 688229314 (#5651), local V4 ElevenLabs takes; verified 2026-10-23 (produc
 | Versions (2026-10-15) | p5 2.3.4, p5.brush 2.2.3, tone 15.1.22, three 0.186.1, @lottiefiles/dotlottie-web 0.81.0, @fal-ai/client 1.10.1 | Pin exact versions per project |
 | Local video generation (ComfyUI, LTX) | retired 2026-10-15 (failed the quality round) | Removed from the repo; `fleet.py retire-h3` removes old installs |
 | MiniMax H3 (local or hosted) | user decision 2026-12-07: the quality is bad | Never |
-| Higgsfield | official API (`api.higgsfield.ai`, `HF_API_KEY`+`HF_API_SECRET`), prepaid balance | Paid route on explicit instruction (render-to-real notes) |
+| Higgsfield | official API (`api.higgsfield.ai`, `HF_API_KEY`+`HF_API_SECRET`), prepaid balance | Paid route on explicit instruction (the `higgsfield` skill, through its MCP server) |
 | ACE-Step 1.5 | installed in `~/.local/share/ACE-Step-1.5` (own uv env, MLX), REST API on :8001 | Local song demo (songwriting.md §3) |
 | BreezyVoice | CPU-only on Mac, pins torch 2.3.1 and Linux-only wheels | Not installed; edge-tts is the zh-TW demo voice |
 | Survey MV skills | Take One, cinetic, ClaudeAnimationBase, huashu-art-motion: methods ported (review.md, design-spec.md); HiAPI skill ignored (reseller proxy) | 2026-10-16: pinned local clones as selectable routes (`scripts/toolkits.sh`, style-menu.md); pdoom-video kept as a method reference |

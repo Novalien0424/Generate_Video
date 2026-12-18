@@ -1,38 +1,15 @@
 ---
 name: video-code-render
-description: Render video scenes with Manim, Blender or FFmpeg. Use for those requested engines, mathematical animation, 3D shots or footage assembly.
+description: Render or edit footage, 3D shots, diagrams or canvas animation using FFmpeg, Blender, Manim, p5.js, Three.js or custom code.
 ---
 
 # Code rendering
 
-Read the [project contract](../../../skills/opus-video-pipeline/references/project-contract.md)
-and the video's nested `AGENTS.md`. `video-pipeline` owns story approval, timing and delivery.
-Keep the existing engine and source builders. Use narration spans or the approved shot list;
-convert seconds to frame boundaries once and verify actual clip lengths before assembly.
+Read the [project contract](../../../skills/opus-video-pipeline/references/project-contract.md) and local film instructions. Keep the existing builders. Derive each frame boundary once from the narration, song or approved edit. Check actual clip lengths and judge the [motion between poses](../video-pipeline/references/direction.md#stage-the-move).
 
-- **Manim:** use `.venv-mv/bin/python -m manim`, one `Scene` per narrated scene. Animate to
-  the measured span, using a deliberate hold only for the remainder. `MathTex` needs LaTeX;
-  use `Text` with an installed CJK font for Chinese. Match size/fps across clips.
-- **Blender:** use `/Applications/Blender.app/Contents/MacOS/Blender -b --python-exit-code 1 -P <builder.py>`
-  with `PYTHONDONTWRITEBYTECODE=1`. Edit Python builders; preserve shot handles, camera/action
-  continuity and asset licences. Prefer the project's resumable queue and assemble tools.
-- **FFmpeg:** inspect inputs with `ffprobe`; match fps, size, pixel format and time base before
-  concatenation. Preserve source media and audio. Keep filters and edit decisions in a script.
-  Check `ffmpeg -filters` before caption burn: the installed 9.0.1 build lacks libass/drawtext.
-  An isolated alternative is transparent caption PNGs in ffconcat, each with `option framerate 30`
-  and frame-quantized duration, an explicit blank terminal image, then `fps=30` and `overlay`.
-  Match the actual project fps; validate a short rendered sample before the full pass. Do not
-  replace the global FFmpeg just to obtain subtitles.
+- **FFmpeg and recorded screens.** Probe frame timestamps, rotation, range, matrix and audio before editing. Align time bases and formats before joining. Keep native cadence when appropriate. Convert colors before tagging them. Save source ranges and the transform used by both picture and annotations. See [recorded timing](../video-pipeline/references/recorded-timing.md) for edits and [technical notes](references/finishing.md) for scaling, type and captions.
+- **Blender.** Use `PYTHONDONTWRITEBYTECODE=1 /Applications/Blender.app/Contents/MacOS/Blender -b --python-exit-code 1 -P <builder.py>`. Block camera, lens, contact and action with handles before materials and lighting. Check a moving draft from the edit camera. Use [shot construction](../../../skills/blender-shots/SKILL.md), [5.x notes](../../../skills/blender-shots/references/blender-5x.md) and [toon look](../../../skills/blender-shots/references/toon-look.md) as relevant. Trace authorized marks with `trace_logo.py` and inspect the contour at final scale.
+- **Manim.** Use `.venv-mv/bin/python -m manim`. Keep matching objects or terms identifiable through transformations. Time each scene to its measured span. Check LaTeX for `MathTex` or a real TC font for `Text`.
+- **Canvas, p5.js and Three.js.** Seek from explicit time with seeded state. Resolve local fonts and assets before capture. Test a nonsequential seek against the same frame reached in order. For a requested external toolkit, check [route overrides](../../../skills/opus-video-pipeline/references/toolkit-routes.md).
 
-Use current official engine docs for new APIs; do not upgrade an existing project incidentally.
-Long local renders use `caffeinate -i`; save the command, job state and outputs in
-`work/PROGRESS.md`. Validate affected stills, transitions, full decode and final audio through
-the pipeline. A successful process exit alone does not establish visual quality.
-
-For product-interface reconstruction, use an actual product screenshot as the scale reference,
-not a marketing hero or the surrounding presentation's type ramp. Keep native CSS sizes and
-apply one explicit viewport scale; verify resolved fonts with Chrome's
-`CSS.getPlatformFontsForNode`, since a declared family can silently fall back. In the 2026-10-22
-Copilot correction, 16 px message text at 125% produced 20 px output, replacing 64 px cards;
-all 38 original dialogue views fit. Respect a user's desktop-fidelity requirement over generic
-phone-readability defaults, and keep teaching labels outside the simulated application.
+Use the film’s resumable queue where available. Check the joined frames and [final mix](../video-pipeline/references/review.md) in the delivered crop.

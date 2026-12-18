@@ -5,10 +5,7 @@ Re-run `deploy.py survey` when something here looks out of date; it only reads.
 ## What is there
 - `avon-hosthatch` (tailnet), Ubuntu 24.04, x86_64, 8 cores, 32 GB, a 112 GB disk at 79 %. Everything
   runs in Docker (about 43 containers, a dozen sites); no web server is installed on the host itself.
-- **Login**: `ssh novalien0424@avon-hosthatch` from a Mac that carries `tag:deployer`; that account has
-  `sudo` without a password. `root` is not permitted by the tailnet policy and the tools do not need
-  it. "tailnet policy does not permit you to SSH…" means the Mac lacks the tag or the rule changed:
-  the user fixes that in the Tailscale admin console; do not try other accounts.
+- **Login**: as in SKILL.md, "Server login".
 - **Public proxy**: Caddy 2.11 in the container `n8n-docker-caddy-caddy-1` holds ports 80 and 443 on
   the public address. Its configuration is one file for every site on the server,
   `/root/n8n-docker-caddy/caddy_config/Caddyfile` (seen in the container as `/etc/caddy/Caddyfile`;

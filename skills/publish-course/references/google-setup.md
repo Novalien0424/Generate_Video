@@ -27,9 +27,7 @@ a browser: [google-setup-agent.md](google-setup-agent.md).
 ## What Testing mode means
 - The sign-in lasts 7 days. After that `yt.py` says to run `auth` again; nothing is lost. To end
   that, see "A sign-in that lasts" below.
-- Quota per project per day (resets at midnight Pacific): 100 uploads, and 10,000 units for everything
-  else. Captions cost 400 units each, a playlist entry 50, so a 24-film course needs two days for the
-  captions. `yt.py plan` prints the arithmetic and `sync` stops by itself and can be run again.
+- Quota per project per day: SKILL.md, "Quota"; `yt.py plan` prints the arithmetic.
 - Google's audit page said in December 2026 that uploads from an unverified project "aren't restricted
   to private viewing mode". Earlier (2020 to 2025) such uploads were locked private. `sync` checks the
   first upload of every run and stops if the video did not stay unlisted. If that happens: upload the
@@ -60,8 +58,9 @@ Done on 2026-12-11 for the course channel's project; the page offers "Back to te
    A Testing token's answer carries `refresh_token_expires_in` (seconds left); a production token's
    does not. Print the field names only, never the values of the tokens.
 
-These changes are the account owner's to allow. An agent presses "Publish app" only when the user
-has said so for that account.
+These changes are the account owner's to allow: on `novahome2733` the user has allowed them
+(2026-12-11); on any other account press "Publish app" only when the user has said so for that
+account.
 
 ## Removing access
 myaccount.google.com, "Security", "Third-party apps & services": remove the app. Delete

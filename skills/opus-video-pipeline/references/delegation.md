@@ -6,6 +6,11 @@ implementer brief · §4 accepting work. Elsewhere: the worked map example in
 `delegation-costs.md` · §7 revising a delivered film and §8 a second-language version in
 `delegation-after-delivery.md`.
 
+**Feature films (user, 2026-12-18).** The main session still directs, but Codex does the
+hands-on work: Terra operates the research browser and Astra builds and renders. Commands,
+briefs and acceptance are in `codex-dispatch.md`; §2 (the animation map) applies unchanged and
+§3–§6 do not. Everything below is the route for every other film.
+
 **Models (user, 2026-12-07).** Fable writes, reviews and audits; Opus animates; work with nothing
 to judge goes to a lighter model. Name models by alias (`fable`, `opus`, `sonnet`, `haiku`), which
 always resolves to the newest release, never by a versioned id.

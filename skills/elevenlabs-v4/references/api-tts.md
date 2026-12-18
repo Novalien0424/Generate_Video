@@ -2,6 +2,8 @@
 
 Holds §1 Eleven v4 TTS, §3 Continuity across requests and §4 Output formats and tiers. `[Sn]` sources are in `api-sources.md`; conventions (UNVERIFIED, CONFLICT) are in `api.md`.
 
+## Contents
+
 - 1. Eleven v4 TTS
   - 1.1 Model IDs, limits, languages
   - 1.2 Taiwan-Mandarin accent

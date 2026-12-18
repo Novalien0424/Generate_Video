@@ -1,6 +1,6 @@
 ---
 name: speak-human-tw
-description: Polish Traditional Chinese narration, lyrics or viewer-facing prose into natural Taiwan usage while preserving facts and the writer's voice.
+description: Polish Traditional Chinese narration, lyrics, articles and reports in natural Taiwan usage while preserving meaning.
 ---
 
 # 說人話
@@ -15,7 +15,7 @@ description: Polish Traditional Chinese narration, lyrics or viewer-facing prose
 
 審稿請求：列「位置／原句／原因／建議」。明確要求改寫時直接完成可回復的編輯。
 影片初稿：把修正建議與 `SCRIPT.md`、`FACTS.md` 合併成同一次故事審核，不另加確認關卡。
-已核准文案若改變意思，回到故事審核；只修發音時重建受影響的音訊與時間資料。
+已核准文案若改變意思，回到故事審核；只修發音時，把讀音提示留在配音稿，保留畫面與逐字稿上的正式寫法。重建受影響的音訊與時間資料。
 供應的歌詞與原始錄音需保持原樣，除非使用者要求改寫。
 
-交稿前逐項比對原文與 `FACTS.md`，確認資訊、語氣和事實強度未變，簡述實際修改。
+交稿前逐項比對原文，有 `FACTS.md` 時也一併核對，確認資訊、語氣和事實強度未變，簡述實際修改。

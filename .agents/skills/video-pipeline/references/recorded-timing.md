@@ -1,0 +1,19 @@
+# Timing recorded speech and picture
+
+For Edge TTS word captions, collect `WordBoundary` events with each take (100 ns units). Align them to the original text and add the take’s measured start in the master. Check complete normalized text coverage. ASR can hallucinate words in trailing silence, especially after Mandarin speech.
+
+Insert a reading pause at a measured inter-word boundary. Preserve the original take, shift subsequent events by the exact number of inserted samples, then regenerate captions and visual cues. Removing the inserted silence should recover the original speech PCM byte for byte. This preserved all 41 takes in the October 2026 course revision and placed the corrected comparison cue within one 30 fps frame.
+
+For fixed page dwell, use an approved shorter spoken scope. Excerpt complete sentences at measured pauses and retain source sample ranges and hashes. Check speech at the cut and limit caption coverage to the selected words. The course’s two-second revision reused seven intro excerpts with the last 30 ms below −55 dBFS and kept 89 pages at 60 frames each.
+
+For a narrated product reveal, inspect the encoded frame where a viewer can first identify the answer, the spoken cue, and the frame where the visual emphasis arrives. In an early VORTEX study the graphic gave away the answer at least 4.6 seconds before the line. A later lesson pointed to the subject 5.8 seconds after naming it. Play the passage once at normal speed and once muted. Keep pauses that let the viewer observe a change, and align the emphasis to the discovery the shot is meant to teach.
+
+Check repeated inputs against individual words. In a two-field example, “eleven thirty” started during the second date click. A 798 ms pause at an existing word boundary let the date finish. Separate recorded changes then followed “thirty” and “forty” by 282 and 182 ms. Pick the lead or delay by ear for each action. A subtitle spanning the whole instruction can hide the error.
+
+In a 360 px muted screening, a full-width zoom hid the controls beside a typed query. Hold the complete field in place and magnify the recorded letters above it. Check adjacent frames when labels share a baseline. In the revised 50 fps cut, the first label clears at 17.67 s and the next begins at 17.69 s. A crossfade left both strings visible over each other.
+
+For a source-to-note transfer, map the real field rectangle through the same crop and scale as the footage. Check the moving bounds of secondary fields, especially where their vertical order reverses. For a time comparison, retain the exact source frame beneath the moving copy at separation. The VORTEX Archive exposure study retains frames 740, 790 and 840 of a 25 fps capture, giving the viewer directly comparable two-second intervals.
+
+For a thumbnail opening into playback, first compare the aspect ratio and landmarks. The portal may squeeze the full scene into a narrow card. Match that first image, then restore natural proportions before it plays. For a crop at uniform scale, [match_cut.py](../../../../skills/codex-harness/match_cut.py) ranks local frames by normalized grayscale correlation. In a 34-frame test, adjacent frames scored 0.84359 and 0.84347. Use the coordinates for alignment, verify time and identity independently, and inspect the cut at player size.
+
+For a large push into a real input, record the lettering at the final display scale. A static field can use a wider capture made from adjacent sections with verified identical overlaps. Keep the moving text and caret together in one take. Finish the fast move before the first character appears. Across 96 frames of one 50 fps edit, the minimum high-frequency correlation with the 25 fps source rose from 0.36 to 0.95 after moving the camera stop. A clean score on the completed phrase had missed that blur.

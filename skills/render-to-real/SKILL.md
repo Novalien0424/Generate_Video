@@ -1,6 +1,6 @@
 ---
 name: render-to-real
-description: Use ONLY when the user explicitly asks for a paid fal.ai run (video-generation APIs are opt-in per the 2026-10-15 policy) to turn Blender or other 3D renders, animatics or previz shots into photoreal live-action video through fal.ai video models (Seedance 2.5, LTX render-to-real, Wan, Kling), when a cut film must be split into model-legal requests and cut back frame-exactly, when preparing restyle prompts or reference images, or when quoting, submitting, recovering, conforming, lip-syncing or checking paid fal video jobs.
+description: Use only when the user explicitly asks for a paid fal.ai run. Turns Blender or other 3D renders, animatics or previz shots into photoreal live-action video through fal.ai video models (Seedance, LTX, Wan). Splits a cut film into model-legal requests and cuts the takes back frame-exactly, prepares restyle prompts and reference images, and quotes, submits, recovers, conforms, lip-syncs and checks paid fal jobs.
 ---
 
 # Render to real
@@ -9,7 +9,8 @@ Blender owns timing, camera and blocking; the video model only replaces the look
 stays on the film's clock, and every dollar is quoted and approved before it is spent.
 
 Scripts in `scripts/` (Python 3.10+; run with the project venv, which has numpy and Pillow; ffmpeg on PATH;
-`qa_face.py` runs with `~/.venvs/restyle-qa/bin/python`). Every script has `--help`. Project files live in
+`qa_face.py` runs with `~/.venvs/restyle-qa/bin/python`). Every stage script has `--help`; `refprep.py`,
+`pricing.py` and `r2r_common.py` are libraries the others import. Project files live in
 `<project>/restyle/`: `restyle.json`, `bible.json`, `beats.json` ([project-setup.md](references/project-setup.md)).
 Model contracts: `models/<id>.json`, each with a dated `verified` block.
 Shot IDs (N10–N16, HY26), the 62-shot counts and the film totals in these files come from the first film,
@@ -30,8 +31,13 @@ Shot IDs (N10–N16, HY26), the 62-shot counts and the film totals in these file
 | 7b | Mouth repair where the mouth check fails | `repair.py lipsync-draft / lipsync-apply` (vocal stem) | paid |
 | 8 | Rebuild the film | the project's editor (`assemble.py --src restyled`), mux, verify | free |
 
-Read before acting: [models.md](references/models.md) (routes, limits, prices, API), [prompting.md](references/prompting.md),
-[segmentation.md](references/segmentation.md), [qa.md](references/qa.md), [credentials.md](references/credentials.md).
+| File | Read when |
+|---|---|
+| [models.md](references/models.md) | choosing a route, a limit or a price; what `fal_jobs.py` sends |
+| [segmentation.md](references/segmentation.md) | planning or cutting back (stages 1 and 7) |
+| [prompting.md](references/prompting.md) | writing `bible.json`, `beats.json` or an override (stage 4) |
+| [qa.md](references/qa.md) | reading a QA verdict or reviewing a take (stage 7) |
+| [credentials.md](references/credentials.md) | storing or checking the key; how approval and budgets are recorded |
 
 ## Pilot before the film (each step needs its own quote and approval)
 
@@ -54,8 +60,9 @@ Read before acting: [models.md](references/models.md) (routes, limits, prices, A
   after review = a new quote. If the user's request can't run as asked (e.g. a photoreal face for Seedance),
   ask one concrete A/B question with prices before spending.
 - **One POST per job.** Timeout or dropped connection = unknown outcome: `fal_jobs.py recover --search` (request
-  history, exact input), the dashboard, or `--request-id`. Never submit the same job again, even when asked.
-  Only when the search and the dashboard show no request: `fal_jobs.py abandon` (releases its budget), then a
+  history, exact input), the dashboard, or `--request-id`. Do not POST a job whose outcome is unknown a second
+  time: it may already be queued and billed. If the user asks for a retry, run `recover` first and show them
+  what it found. Only when the search and the dashboard show no request: `fal_jobs.py abandon` (releases its budget), then a
   new job and a new quote.
 - **References follow the model:** LTX and Wan need approved photoreal refs and a look plate of the *same* set
   (CG character renders are refused by the lint). Seedance on fal refuses photoreal faces: stylized face crops
@@ -73,23 +80,17 @@ Read before acting: [models.md](references/models.md) (routes, limits, prices, A
 |---|---|
 | One request per 1.5 s shot on Seedance | `segment.py` merges same-scene shots to reach the 4 s edit minimum |
 | Photoreal anchor as a Seedance reference | Refused upstream; use a face-free plate from `lookdev.py plates` |
-| A turnaround sheet as identity reference | One headshot + one figure crop per look (`refprep.py`) |
+| A turnaround sheet as identity reference | One headshot + one figure crop per look (`lookdev.py` and `prompts.py` prepare them through `refprep.py`) |
 | Approving "the batch" without a number | Show `BATCH.md`; record the user's cap |
 | Re-rolling a bad-looking take automatically | Report defect and cause; fix input; quote a new take |
 | Deleting takes or selections | Keep everything; promote moves old frames to `stale_frames/` |
 
-## Higgsfield (second paid provider, not yet integrated)
-Same rule as fal: only when the user names Higgsfield, with a quoted, capped batch. The scripts here speak
-fal only; on the first instructed Higgsfield job, add a provider adapter rather than calling it ad hoc.
-Facts checked 2026-10-15 (re-verify before quoting):
-- Official API `https://api.higgsfield.ai`, header `Authorization: Key <key_id>:<key_secret>`.
-- The Python SDK `higgsfield-client` reads `HF_KEY="id:secret"` or `HF_API_KEY` + `HF_API_SECRET`. Keep them in
-  the owner-only `.env` (`.env.example`); read them with `opus-video-pipeline/scripts/secret.sh`.
-- Jobs: submit → poll `GET /requests/{id}/status` (or webhook). Statuses: queued, in_progress, completed, failed,
-  nsfw, canceled.
-- A price-estimate endpoint exists; quote from it. Failed or NSFW jobs are not charged.
-- Billing: a prepaid API balance, separate from website plans and credits.
-- Models via API: Seedance, Kling, Wan, PixVerse, LTX, Higgsfield Soul/DoP, … (the API catalog
-  differs from the website's).
-- Docs: https://docs.higgsfield.ai/docs/llms.txt
+## Higgsfield
+Generation on Higgsfield goes through its MCP server: the `higgsfield` skill. Its REST API is a separate
+prepaid balance (`HF_API_KEY` + `HF_API_SECRET` in `.env`) that these scripts do not speak; on the first
+instructed API job add a provider adapter here instead of calling it ad hoc. API facts as checked 2026-10-15
+(re-verify before quoting): base `https://api.higgsfield.ai`, header `Authorization: Key <key_id>:<key_secret>`;
+the Python SDK is `higgsfield-client`; submit, then poll `GET /requests/{id}/status` (queued, in_progress,
+completed, failed, nsfw, canceled); a price-estimate endpoint exists; failed and NSFW jobs are not charged; the
+API's model catalog differs from the website's. Docs: https://docs.higgsfield.ai/docs/llms.txt
 

@@ -2,14 +2,13 @@
 
 | What | Default | Paid route allowed when |
 |---|---|---|
-| **Visuals** | Code-rendered locally: HyperFrames, Remotion, Manim, p5/p5.brush, Three.js, Blender | Paid video generation (fal, Higgsfield; models such as Seedance, hosted H3, Veo, Kling, LTX) only on the user's explicit instruction naming the service, plus a quoted batch with a USD cap |
-| **Voice** | Demo: macOS `say`, edge-tts, Kokoro, local TTS via `narrate.py --engine cmd` | Final: ElevenLabs / Azure TTS after the user OKs the demo and a blind A/B (references/audio.md) |
+| **Visuals** | Code-rendered locally: HyperFrames, Remotion, Manim, p5/p5.brush, Three.js, Blender | Paid video generation (fal, Higgsfield; models such as Seedance, Veo, Kling, LTX) only on the user's explicit instruction naming the service, plus a quoted batch with a USD cap |
+| **Voice** | Demo: macOS `say`, edge-tts, Kokoro, local TTS via `narrate.py --engine cmd` | ElevenLabs / Azure TTS under the demo, series and quote rules below |
 | **Music / song** | Demo: code (Tone.js) or local models (ACE-Step); MusicGen is CC-BY-NC and not installed | Final: Suno (user's plan) / ElevenLabs Music after the user OKs the demo |
 | **SFX** | Local files or local models | Final: ElevenLabs SFX |
 | **Never** | Local video generation (ComfyUI, LTX, any local video model): retired 2026-10-15, it did not pass the quality round. MiniMax H3 on any route, local or hosted (user, 2026-12-07: the quality is bad). media-use `resolve --type video` / `hyperframes videogen` (their ladders reach local LTX) | — |
 
-Paid audio in a final needs the user's explicit OK of the local demo (Claude's review does not
-count). Then:
+Paid audio in a final needs the user's explicit OK of the local demo. An agent review cannot supply that approval.
 
 - **In-plan credits** the user already pays for (Suno downloads): say what you'll use, then proceed.
 - **Metered APIs** (ElevenLabs characters, Azure TTS): quote the batch (characters × rate) and ask

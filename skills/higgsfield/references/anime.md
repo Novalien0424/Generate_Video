@@ -1,6 +1,6 @@
 # A 2D anime look from generated video
 
-Tags as in `magi-2.md` (**D**, **R**, **M**). Most anime evidence is on other models (mainly
+Tags: **D** documented with an example, **R** a named user's report, **M** measured on this account. Most anime evidence is on other models (mainly
 Seedance); each line says so. The look is decided by pictures more than by words: on MAGI-2 "the
 style lives in the reference sheets" (R), and in Frames mode the first frame decides it.
 

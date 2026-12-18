@@ -6,8 +6,9 @@ Writing the lyrics and the style prompt: the `opus-video-pipeline` skill's
 `references/songwriting.md`. `audio-create` in custom mode takes `lyrics`, `style`, `title`,
 `negative_style`, `model`, `duration` with `duration_strict`, `vocal_gender`, `controls` (style
 influence, weirdness, variety) and an `idempotency_key` for a safe retry; `description` alone is
-simple mode and cannot be mixed with `style`. Models on this plan: `v6` (reliable, the default),
-`v6-wild` (exploration), `v6-mini` (fast). Tell the user which model is being sent.
+simple mode and cannot be mixed with `style`. Models on this plan when read (2026-11-30): `v6`
+(reliable, the default), `v6-wild` (exploration), `v6-mini` (fast); `account-usage` lists the current
+ones. Tell the user which model is being sent.
 
 Measured on this account (five generations, 2026-11-28/29):
 

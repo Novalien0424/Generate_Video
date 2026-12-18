@@ -11,8 +11,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[3]
 SCRIPTS = ROOT / "skills/opus-video-pipeline/scripts"
-CLAUDE_SKILLS = ("mac-fleet", "render-to-real", "opus-video-pipeline", "video-doctor", "elevenlabs-v4", "suno",
-                 "publish-course", "higgsfield", "blender-shots")   # the list in skills/sync.sh
+CLAUDE_SKILLS = {manifest.parent.name for manifest in (ROOT / "skills").glob("*/SKILL.md")}
 BLOCKED = (
     "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL",
     "CLAUDE_CODE_USE_BEDROCK", "CLAUDE_CODE_USE_VERTEX", "CLAUDE_CODE_USE_FOUNDRY",
@@ -90,7 +89,7 @@ class ClaudeCompatibilityTests(unittest.TestCase):
             env=self.environment, text=True, capture_output=True, check=True,
         )
         destination = self.home / ".claude/skills"
-        self.assertEqual({path.name for path in destination.iterdir()}, set(CLAUDE_SKILLS))
+        self.assertEqual({path.name for path in destination.iterdir()}, CLAUDE_SKILLS)
         for name in CLAUDE_SKILLS:
             source = ROOT / "skills" / name
             expected = {

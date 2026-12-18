@@ -1,0 +1,24 @@
+{
+  "hyperframes": {
+    "repo": "heygen-com/hyperframes",
+    "method": "download",
+    "ref": "cfdddd8a90d1c0247a491ebb37cff7a51595fd28",
+    "sha256": "c6ad8a9d4a616f0a795e51a03886b15a1a9ad45c0da09b89cd650342d21302b8",
+    "paths": [
+      "skills/hyperframes", "skills/hyperframes-core", "skills/hyperframes-cli",
+      "skills/hyperframes-creative", "skills/hyperframes-animation", "skills/hyperframes-audio",
+      "skills/hyperframes-keyframes", "skills/hyperframes-registry", "skills/hyperframes-studio",
+      "skills/media-use", "skills/music-to-video", "skills/faceless-explainer",
+      "skills/motion-graphics", "skills/general-video", "skills/product-launch-video",
+      "skills/pr-to-video", "skills/slideshow", "skills/embedded-captions",
+      "skills/remotion-to-hyperframes", "skills/talking-head-recut", "skills/figma"
+    ]
+  },
+  "remotion": {
+    "repo": "remotion-dev/skills",
+    "method": "download",
+    "ref": "039e8a2fc78b67efc228d5645367838b85818a1c",
+    "sha256": "f8b268268de3386731e1402865934e59e0d208a28a21c60980f504a6ecf835ca",
+    "paths": ["skills/remotion-best-practices"]
+  }
+}

@@ -6,7 +6,7 @@ Use `skills/sync.sh install` to put the reviewed repo versions on a new Mac.
 
 | skill | what it does |
 |---|---|
-| `opus-video-pipeline` | entry point: explainers and music/lyric videos (incl. songwriting for Suno) with HyperFrames, Remotion and Manim; design treatment and independent review |
+| `opus-video-pipeline` | entry point: explainers, product feature films on real screen captures (feature mode; Codex Astra builds, Terra captures), and music/lyric videos (incl. songwriting for Suno) with HyperFrames, Remotion and Manim; design treatment and independent review |
 | `video-doctor` | health check and installer for the local video toolchain |
 | `render-to-real` | paid fal.ai 3D-to-video restyle (quote, approval, one POST, recover); only on the user's explicit instruction with a capped approval |
 | `mac-fleet` | split work across the Mac minis over Tailscale (`scripts/fleet.py`: check, jobs, remote upscale, cleanup, `retire-h3`) |
@@ -15,7 +15,7 @@ Use `skills/sync.sh install` to put the reviewed repo versions on a new Mac.
 | `publish-course` | put finished videos online: unlisted YouTube uploads with captions and playlists (`yt.py`), a static catalogue page (`site.py`), and a password-gated dated release on the HostHatch apps host (`deploy.py`); sign-ins live in `~/.config/publish-course/`, never in the repo |
 | `higgsfield` | Higgsfield through its MCP server: models and prices, MAGI-2 prompts, character sheets, Blender previs, anime look, pictures for a song, credit budget and log |
 | `blender-shots` | finished toon shots from Blender Python scripts (logo and product exact, no credits): toon kit, logo tracer, contact sheets, the director-and-builders method, Blender 5.x pitfalls |
-| `vortex-portal` | the real VORTEX portal through the research browser on this Mac: sign-in stays with the user, what may be read or tried, filing dated captures (`capture.py`), from capture to a claim in FACTS.md |
+| `vortex-portal` | the real VORTEX portal through the research browser on this Mac, and the VORTEX manual: sign-in stays with the user, what may be read or tried, takes and 2× stills for a film (`still2x.py`), filing dated captures (`capture.py`), from capture to a claim in FACTS.md |
 | `openai-image` | still images from OpenAI's image models (gpt-image-2.6-sunburst / -flare): prompting that works, a base picture plus edits for a consistent series, cost per picture, a spend ledger (`oai_image.py` gen, edit, batch, ledger); the local FLUX / Z-Image route was dropped 2026-12-09 |
 
 Third-party packs come from their own sources. Codex engine references are restored into the
@@ -24,6 +24,9 @@ Secrets never live in skills: keys stay in the git-ignored `.env`.
 
 ## Claude Code
 
+`check_skills.py` checks the Claude skills against Anthropic's skill-authoring guide
+(frontmatter, description length, body length, links, contents lists); run it after editing one.
+
 Keep using `CLAUDE.md`, the maintained skill folders above and the existing installed
 engine/polish skills. Claude's launcher, cost guard, model settings and hooks are unchanged.
 The Codex entrypoints, configuration, reference cache and smoke dependencies are separate;
@@ -31,27 +34,22 @@ The Codex entrypoints, configuration, reference cache and smoke dependencies are
 
 ## Codex
 
-Codex discovers the compact entrypoints in [`../.agents/skills/`](../.agents/skills/).
-They reuse this directory's scripts and selected references; no global installation or copying
-of shared Python code is needed. `video-pipeline` corresponds to `opus-video-pipeline`;
-the other three first-party skills keep their names. Five additional entrypoints cover
-HyperFrames, Remotion, Manim/Blender/FFmpeg, Traditional Chinese and English script polishing.
-Do not install the legacy Claude entrypoints into Codex's skill catalog.
+Codex discovers the [project skills](../.agents/skills/) and inherits model selection from the host.
+Start with [video-pipeline](../.agents/skills/video-pipeline/SKILL.md) for production or
+[video-doctor](../.agents/skills/video-doctor/SKILL.md) for repair. The specialized skills load
+shared scripts directly. The [December study](../docs/video-craft-survey-2026-12.md) records the
+craft tests and the [harness audit](../docs/codex-harness-audit.md) records measured results.
 
-`elevenlabs-voice` adds expressive V4 narration direction, offline quotes and explicitly approved
-API batches via `skills/codex-harness/elevenlabs_voice.py`. It does not authorize spending or
-change the free-demo-first rule. Run `check-env` to inspect credential presence without exposing it;
-read its skill for model-specific controls and approval/QA requirements. No live paid validation
-is implied by the offline tests.
+For a [VORTEX website feature](../.agents/skills/video-pipeline/references/feature-intros.md), Astra directs the edit and final review. Use [vortex-operations](../.agents/skills/vortex-operations/SKILL.md) for operator paths and limits. [vortex-portal](../.agents/skills/vortex-portal/SKILL.md) briefs Terra on authorized browser work. The [VSaaS study](../docs/vsaas-feature-films-2026-12.md) compares VORTEX, Alta and Verkada, with timed examples, checks and the repository split.
 
-Edit Codex instructions in `.agents/skills/` and project `AGENTS.md` files directly.
-`sync.sh pull` refreshes only the seven Claude folders and uses `rsync --delete`:
-review differences first so it cannot erase uninstalled repo script changes. It never syncs
-the Codex entrypoints. The two engine routers load the pinned upstream references on demand;
-all 21 HyperFrames skill directories and Remotion's comprehensive bundle remain available.
-`.codex/config.toml` selects GPT-6 Astra for trusted project sessions; it does not change a
-running session or grant permissions. Newly added skills appear on the next turn; restart
-Codex if discovery has not refreshed.
+Edit Codex instructions in `.agents/skills/` and project `AGENTS.md` files.
+Review local changes before `sync.sh pull`. It replaces the shared Claude folders with
+`rsync --delete` and leaves the Codex entrypoints alone. Keep the two catalogs separate.
+
+The [lock](codex-harness/engines.lock.json) selects HyperFrames 0.10.36 and the Remotion
+reference snapshot tested with 4.0.549. Reference updates leave existing film dependencies
+alone. For a film using retired workflows such as `music-to-video`, add `--legacy` to the
+commands below to select the [archived pack](codex-harness/engines.legacy.lock.json).
 
 From the repository root, restore/check the reference bundles:
 
@@ -65,7 +63,7 @@ It verifies the entire downloaded bundle and preserves any existing drifted inst
 It does not install Python, Blender or npm dependencies. Use `video-doctor` for missing runtimes;
 keep Python 3.12 and torch/torchaudio 2.8.*. This Mac has Blender 5.2.2 LTS and MPFB installed.
 
-Reproduce the local render checks (first install the locked fixture dependencies):
+Reproduce the local render checks (install the locked fixture dependencies first):
 
 ```bash
 npm ci --prefix skills/codex-harness/smoke --ignore-scripts --no-audit --no-fund
@@ -78,6 +76,9 @@ can resume a fixture directory beneath `videos/_codex-smoke/` (other paths are r
 Check `results.json`, logs, sheets and final audio. Automated
 passes leave perceptual review marked pending. These are technical fixtures, not a finished
 creative film or verification of every production asset/provider.
+
+For teasers, product introductions and feature lessons, use the [editorial guide](../.agents/skills/video-pipeline/references/product-films.md) and [film review tool](codex-harness/film_review.py) alongside the export checks. Open [Cut review](codex-harness/player_review.html) locally to compare two cuts at website size. For small text, inspect [three samples from each read](codex-harness/screen_reads.py). With smoke dependencies installed, `node skills/codex-harness/smoke/player-review.mjs` tests the player offline in a disposable Chrome profile.
+For a stationary control, [check its change against two original crops](codex-harness/state_change.py) on every frame of a short hold.
 
 Harness regression checks (including Claude launcher/guard and sync isolation in a temporary HOME):
 

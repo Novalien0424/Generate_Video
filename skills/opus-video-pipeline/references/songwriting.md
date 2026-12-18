@@ -1,5 +1,8 @@
 # M0 — Song stage (original songs)
 
+Contents: §1 write, critique, approve · §2 Suno prompt · §3 demo audio before Suno · §4 gate
+before visuals
+
 Use when an MV needs an original song, or an explainer needs a theme song. Skip it when the user
 supplies a finished song. The song is the biggest quality lever in an MV. The strongest public
 code-rendered MVs iterated lyrics hard before any audio existed, then generated the song in Suno. Visuals come

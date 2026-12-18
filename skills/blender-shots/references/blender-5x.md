@@ -1,6 +1,6 @@
 # Blender 5.x in background mode: API rules, failures, speed
 
-Tags as in `director-builder.md`. Installed here: Blender 5.2.2 LTS (`/opt/homebrew/bin/blender`),
+Tags: **D** documented, **R** a named user's report, **M** measured on this Mac. Installed here: Blender 5.2.2 LTS (`/opt/homebrew/bin/blender`),
 Python 3.13 inside it, EEVEE on Metal in background mode (M).
 
 ## API rules that old habits get wrong (D: `EL4CTEO/blender-skills`, checked against 5.2)
@@ -34,6 +34,7 @@ Python 3.13 inside it, EEVEE on Metal in background mode (M).
 | Render 5× slower | do not toggle `hide_render` per frame for many objects; park them out of frame | R |
 | Frames missing after a crash or sleep | `caffeinate -i`; skip existing frames; count frames before encoding | R |
 | Machine freezes | one render at a time; two builders at most | R, M |
+| Blender hangs at launch, 0 % CPU, even `-b --version` | macOS 27 found `.pyc` files written inside the app bundle. Prevent it: `import sys; sys.dont_write_bytecode = True` at the top of every script run with `blender -P`. `codesign --verify --deep --strict /Applications/Blender.app` lists the added files; deleting them did not end the hang, so tell the user | M |
 
 ## Speed on this Mac (M)
 

@@ -1,5 +1,8 @@
 # Compose & delivery (FFmpeg)
 
+Contents: what compose.py guarantees · flags · chapters a viewer can see · delivery targets ·
+manual recipes
+
 `compose.py` and `verify.py` cover the normal path. Read this when choosing flags or handling an
 edge case.
 

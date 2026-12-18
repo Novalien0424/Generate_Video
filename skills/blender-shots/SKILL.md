@@ -1,13 +1,13 @@
 ---
 name: blender-shots
-description: Makes finished animated shots in headless Blender from Python scripts, in a flat toon look (three tones, ink lines, light as flat colour) over a painted backdrop, with one model directing and reviewing frames while sub-agents build and render. Covers the shot brief, a reusable toon kit, tracing a logo from its file into geometry, contact-sheet review and Blender 5.x API pitfalls. Use when a film needs shots that must be exact (a logo, a product, an object that generated video draws wrong), when generation credits have run out, when the user asks for Blender, 3D, cel-shaded or toon shots made by code, or asks one model to direct while another renders.
+description: "Makes short finished shots in headless Blender from Python scripts (3D, cel-shaded, a flat toon look over a painted backdrop) for things a film must show exactly: a logo, a product, a hard object that generated video draws wrong. Use when the user asks for Blender, 3D, cel-shaded or toon shots made by code, when a shot must be exact, or when generation credits have run out. Covers a reusable toon kit, a logo traced from its own file, contact-sheet review, Blender 5.x API pitfalls, and a director-and-builders split for when sub-agents build."
 ---
 
 # Blender shots
 
 Short finished shots (0.4–3.5 s) written as Python, rendered by `blender -b`, and cut into a film
 beside drawn or generated footage. Free and repeatable: the same script gives the same frames.
-Worked example with every file: `pdoom-video/films/vortex-heroes/blender/` (seven shots, 2026-12-03).
+Worked example with every file: `~/Projects/pdoom-video/films/vortex-heroes/blender/` (seven shots, 2026-12-03).
 
 A grey-box blockout that only steers a video model is a different job: the `higgsfield` skill's
 `references/previs.md`.
@@ -21,13 +21,13 @@ A grey-box blockout that only steers a video model is a different job: the `higg
 | a symbol as light: thrown, slicing, locking on | titles, lyrics, screen overlays, glow (the edit adds them) |
 | a camera move through a painted backdrop | long takes: a toon prop holds for about three seconds |
 
-Measured on one film (2026-12-04, the user's ranking of a four-way people test): people who act stay
-generated footage; drawn cut-out cards and light effects came out better and about thirty times faster
-in the MV studio's three.js engine than in Blender (`mv-studio`, `references/people.md`). For that film's
-next cut the product, chains and logo light were rebuilt in the engine as well (`mv-studio`,
-`references/toon-inserts.md`): inside the MV studio start there, and use Blender when the user asks for it
-or the work is outside that repo. **A real product is researched before it is modelled**: the maker's
-photos and datasheet dimensions first, then a likeness sheet beside the real photo for the user.
+Inside the MV studio repo (`~/Projects/pdoom-video`) build cards, light effects, the product and logo
+inserts in its three.js engine first (its `mv-studio` skill: `references/people.md`,
+`references/toon-inserts.md`): measured about thirty times faster than Blender with a better result
+(2026-12-04). Use Blender there when the user asks for it, and for work outside that repo. People who act
+stay generated footage (the user's ranking in the same test). **A real product is researched before it is
+modelled**: the maker's photos and datasheet dimensions first, then a likeness sheet beside the real photo
+for the user.
 
 ## Workflow
 
@@ -35,7 +35,8 @@ photos and datasheet dimensions first, then a likeness sheet beside the real pho
 - [ ] 1. Shot list: for each shot its seconds on screen, the one thing it must tell, the frame where it reads best
 - [ ] 2. Kit copied into the project; logo traced and its check image read
 - [ ] 3. Per shot: stills at 5–6 times → sheet → Read it → write what is wrong → fix (at least two rounds)
-- [ ] 4. Full render (one at a time, under caffeinate), frame count, encode
+- [ ] 4. Full render (one at a time, under caffeinate; in Generate_Video the main session starts it as
+         one background shell job: AGENTS.md), frame count, encode
 - [ ] 5. Director's review on frames; numbered notes; one fix pass a round
 - [ ] 6. Cut in at the best in-point; check the frames the cut really uses
 ```
@@ -59,7 +60,7 @@ photos and datasheet dimensions first, then a likeness sheet beside the real pho
 
 Run them; read one only to extend it.
 
-- `blender -b -P scripts/toon_kit.py -- demo --out DIR [--still 0.1,0.5] [--logo trace.json] [--plate IMG]`:
+- `blender -b -P scripts/toon_kit.py -- demo --out DIR [--still 0.1,0.5] [--step N] [--resume] [--logo trace.json] [--plate IMG]`:
   the kit (looks, `toon`, `flat`, `image_mat`, `prim`, `outline`, `setup_scene`, `logo_curve`,
   `render_shot`) with one worked shot. Its header shows how a shot script imports it.
 - `uv run --with numpy --with opencv-python-headless python scripts/trace_logo.py LOGO.png OUT.json --check CHECK.png [--x0 0 --x1 640]`:
@@ -78,5 +79,5 @@ Run them; read one only to extend it.
 | [references/director-builder.md](references/director-builder.md) | sub-agents build the shots: roles, the brief, review |
 | [references/blender-5x.md](references/blender-5x.md) | writing or debugging the Python: 5.x API changes, the failure table, speed |
 
-A third party's logo or product is never modelled; an antagonist may allude to a kind of rival, never
-to a real mark.
+Model only the logo and products of the brand the film is for. A rival is alluded to as a kind of
+company, without its real mark or product.

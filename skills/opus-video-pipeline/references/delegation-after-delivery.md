@@ -1,5 +1,7 @@
 # Revising a delivered film, and a second-language version
 
+Contents: §7 revising a delivered film · §8 a second-language version of a delivered unit
+
 This file holds §7 and §8; roles and §1–§4 are in `delegation.md`.
 
 ## 7. Revising a delivered film

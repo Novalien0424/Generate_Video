@@ -88,3 +88,15 @@ videos/cloud-course/shared/kit/assets/
 videos/cloud-course/**/review/scratch/
 # The paid ElevenLabs takes cannot be regenerated identically and every cue frame depends on them
 !videos/cloud-course/ch*/work/voice/takes/*.mp3
+
+# Private VORTEX browser originals, source URLs and operational notes
+videos/**/shared/vortex/captures/
+videos/**/shared/vortex/captures.jsonl
+videos/**/shared/vortex/PORTAL.md
+
+# Portal capture scripts can hold real customer names (the name map)
+videos/**/capture/
+
+# Research working notes (the finished study is in docs/)
+research_notes/
+reports/

@@ -40,7 +40,14 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     logs = output / "logs"
     logs.mkdir(exist_ok=True)
-    environment = dict(os.environ, HYPERFRAMES_PYTHON=str(PYTHON), HYPERFRAMES_SKIP_SKILLS="1", PYTHONDONTWRITEBYTECODE="1")
+    environment = dict(
+        os.environ,
+        HYPERFRAMES_PYTHON=str(PYTHON),
+        HYPERFRAMES_SKIP_SKILLS="1",
+        HYPERFRAMES_NO_TELEMETRY="1",
+        HYPERFRAMES_NO_UPDATE_CHECK="1",
+        PYTHONDONTWRITEBYTECODE="1",
+    )
     report_path = output / "results.json"
     report = json.loads(report_path.read_text()) if report_path.is_file() else {}
 
@@ -53,24 +60,22 @@ def main():
             raise RuntimeError(f"{label} exited {result.returncode}; see {logs / (label + '.log')}")
 
     def inspect(engine, video, width, height, duration):
-        run(f"{engine}-decode", ["ffmpeg", "-v", "error", "-xerror", "-i", video, "-f", "null", "-"])
-        probe = json.loads(subprocess.check_output([
-            "ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(video),
+        mode = [] if engine == "hyperframes" else ["--video-only", "--expect-duration", str(duration)]
+        run(f"{engine}-verify", [
+            PYTHON, PIPELINE / "verify.py", "--final", video, "--qa-dir", output / f"{engine}-qa",
+            "--expect-size", f"{width}x{height}", "--expect-fps", "30", "--expect-subtitles", "0", *mode,
+        ])
+        actual_duration = float(subprocess.check_output([
+            "ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=duration",
+            "-of", "csv=p=0", video,
         ], text=True))
-        stream = next(item for item in probe["streams"] if item["codec_type"] == "video")
-        numerator, denominator = map(int, stream["avg_frame_rate"].split("/"))
-        actual_duration = float(stream["duration"])
-        if (stream["width"], stream["height"], stream["codec_name"], stream["pix_fmt"]) != (width, height, "h264", "yuv420p"):
-            raise RuntimeError(f"{engine}: unexpected video stream")
-        if abs(numerator / denominator - 30) > 0.01 or abs(actual_duration - duration) > 1 / 30 + 0.05:
-            raise RuntimeError(f"{engine}: incorrect fps or duration")
         run(f"{engine}-sheet", [
             "ffmpeg", "-v", "error", "-y", "-i", video,
             "-vf", f"fps=3/{duration},scale=640:-2,tile=3x1", "-frames:v", "1",
             output / f"{engine}-sheet.jpg",
         ])
         return {"status": "pass", "path": str(video.relative_to(output)), "width": width,
-                "height": height, "fps": numerator / denominator, "duration_sec": actual_duration,
+                "height": height, "fps": 30, "duration_sec": actual_duration,
                 "full_decode": True, "visual_review": "pending", "checked_at": datetime.now(timezone.utc).isoformat()}
 
     engines = args.engine or ["hyperframes", "remotion", "manim", "blender"]
@@ -92,13 +97,15 @@ def main():
                 for name in ("scene-one.html", "scene-two.html"):
                     shutil.copyfile(FIXTURE / name, project / "compositions" / name)
                 shutil.copyfile(FIXTURE / "node_modules/gsap/dist/gsap.min.js", project / "gsap.min.js")
-                (project / "package.json").write_text(json.dumps({"private": True, "scripts": {"render": "npx --yes hyperframes@0.8.183 render"}}, indent=2) + "\n")
-                run("hyperframes-check", [BIN / "hyperframes", "check", project, "--at-transitions", "--frame-check", "--strict"])
+                run("hyperframes-check", [
+                    BIN / "hyperframes", "check", "--at-transitions", "--frame-check", "--strict", "--no-cache",
+                ], cwd=project)
                 raw = output / "hyperframes-raw.mp4"
-                run("hyperframes-render", [BIN / "hyperframes", "render", project, "--quality", "delivery", "--workers", "2", "--fps", "30", "--output", raw])
+                run("hyperframes-render", [
+                    BIN / "hyperframes", "render", "--quality", "delivery", "--workers", "2", "--fps", "30", "--output", raw,
+                ], cwd=project)
                 video = output / "final.mp4"
                 run("compose", [PYTHON, PIPELINE / "compose.py", "--video", raw, "--voice", work / "narration.wav", "--offset", "0", "--out", video])
-                run("verify", [PYTHON, PIPELINE / "verify.py", "--final", video, "--expect-size", "1280x720", "--expect-fps", "30"])
                 report[engine] = inspect(engine, video, 1280, 720, duration)
                 report[engine]["audio_review"] = "pending"
             elif engine == "remotion":

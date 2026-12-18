@@ -1,0 +1,24 @@
+{
+  "enabledPlugins": {
+    "figma@claude-plugins-official": false,
+    "chrome-devtools-mcp@claude-plugins-official": false,
+    "playwright@claude-plugins-official": false,
+    "telegram@claude-plugins-official": false,
+    "context7@claude-plugins-official": false,
+    "physical-ai-company-screener@synced": false,
+    "video-meeting-minutes@synced": false
+  },
+  "skillOverrides": {
+    "agent-reach": "off",
+    "browse": "off",
+    "gstack-upgrade": "off",
+    "setup-browser-cookies": "off",
+    "anthropic-skills:android-widget-builder": "off",
+    "anthropic-skills:iphone-widget-builder": "off",
+    "anthropic-skills:morning": "off",
+    "anthropic-skills:import-memory": "off",
+    "anthropic-skills:xlsx": "off",
+    "anthropic-skills:pptx": "off",
+    "anthropic-skills:docx": "off"
+  }
+}

@@ -76,7 +76,10 @@ class ElevenLabsVoiceTests(unittest.TestCase):
                 voice.build_plan(self.batch, rate, date.today().isoformat(), "https://elevenlabs.io/pricing/api")
 
     def test_tagged_limit_and_ssml(self):
-        for text in ["字" * 10000, '<break time="1s"/>你好']:
+        batch = copy.deepcopy(self.batch)
+        batch["items"][0]["text"] = "字" * (100_000 - len("[curious] "))
+        self.assertEqual(self.plan(batch)["characters"], 100_000)
+        for text in [batch["items"][0]["text"] + "字", '<break time="1s"/>你好']:
             batch = copy.deepcopy(self.batch)
             batch["items"][0]["text"] = text
             with self.assertRaises(ValueError):

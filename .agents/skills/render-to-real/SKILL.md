@@ -1,37 +1,39 @@
 ---
 name: render-to-real
-description: Prepare fal restyle quotes, recover existing jobs and verify takes. Submit only after the user names fal and approves the exact batch and USD cap.
+description: Plan, quote, submit, recover or conform explicitly requested fal video restyles, including reference plates and face or lip-sync QA.
 ---
 
-# Paid render to real
+# fal render to real
+
+Follow the [project contract](../../../skills/opus-video-pipeline/references/project-contract.md). Keep the renderer, blocking, cuts and audio clock. For a new fal project or pilot, use the [shared workflow](../../../skills/render-to-real/SKILL.md). Use [Higgsfield](../higgsfield/SKILL.md) for that provider. Exclude local video generation and MiniMax H3.
 
 Run `.venv-mv/bin/python skills/render-to-real/scripts/<tool>.py --help` from repo root.
-Exception: run `qa_face.py` with `~/.venvs/restyle-qa/bin/python` (OpenCV/face dependencies).
-`--project` takes the project's `restyle/restyle.json`, not its directory. Begin with
-`status.py --project <config>` to reuse existing plans/jobs. Local video generation was retired
-on 2026-10-15. Preparation and read-only recovery do not authorize uploads or paid submissions.
+For an existing restyle, begin with `status.py --project "$P/restyle/restyle.json"` to reuse plans and jobs. Use the face-QA environment in the QA guide when running `qa_face.py`.
 
-Read only the reference needed for the stage:
-
-| Stage | Shared reference / tools |
+| Stage | Shared instructions |
 |---|---|
-| New project | [Project schema](../../../skills/render-to-real/references/project-setup.md) |
-| Route and segmentation | [Model profiles](../../../skills/render-to-real/references/models.md), [segmentation](../../../skills/render-to-real/references/segmentation.md); `segment.py`, `guides.py` |
-| References and prompts | [Prompting](../../../skills/render-to-real/references/prompting.md); `refprep.py`, `lookdev.py`, `prompts.py` |
-| Upload, quote or paid request | [Credentials and spend](../../../skills/render-to-real/references/credentials.md); `quote.py`, `fal_jobs.py` |
-| Conform and inspect | [QA](../../../skills/render-to-real/references/qa.md); `conform.py`, `qa.py`, `qa_face.py`, `repair.py` |
+| New restyle config | [Project schema](../../../skills/render-to-real/references/project-setup.md) |
+| Model, segmentation and guides | [Model profiles](../../../skills/render-to-real/references/models.md), [segmentation](../../../skills/render-to-real/references/segmentation.md) |
+| References and prompts | [Prompting](../../../skills/render-to-real/references/prompting.md) |
+| Upload, quote, approve and recover | [Credentials and spend](../../../skills/render-to-real/references/credentials.md) |
+| Conform, face checks and repair | [QA](../../../skills/render-to-real/references/qa.md) |
 
-Treat saved model prices, endpoint schemas and restrictions as dated evidence: verify the chosen
-route and calibrate live pricing before finalizing a quote. Prepare exact requests and `BATCH.md`
-before asking for the user's cap. Approval covers that frozen scope only; a different model,
-resolution or reroll needs a new quote. Image generation and lip-sync submits also spend money.
-
-Submit once per job. An interrupted/ambiguous submit is an unknown outcome: recover using
-request history or request ID. Only abandon after history and dashboard show no request;
-never use a retry to resolve uncertainty. Credentials stay in owner-only ignored `.env` or
-Keychain, loaded by the harness; never echo them into chat or command arguments.
-
-Keep every take on the film clock. Timing-locked output permits at most ±2 frames; otherwise
-align by content without silent retiming, especially for singing. Composite text locally.
-Inspect framing, identity and mouth motion before promotion; preserve prior takes. Rebuild
-through the project's editor and the `video-pipeline` audio/verification contract.
+- Treat saved schemas, prices and model restrictions as dated evidence. Before a live quote,
+  calibrate the selected model with `quote.py calibrate` and compare the live unit price to the
+  profile before accepting it. Use the saved OpenAPI schema for the exact endpoint.
+- Use `quote.py draft`, authorized upload of the selected project media, then
+  `quote.py finalize` to write `BATCH.md`. Offline quotes are planning estimates.
+  Upload only media approved for fal. Obtain the user's approval of the frozen batch and
+  its USD cap. Save their words with `fal_jobs.py approve --message-file … --cap …`. Image
+  generation and lip-sync submits count. Added requests, higher resolution or a reroll
+  need a new quote. A named budget can track several approved batches under one cap.
+- Submit once per job. Resume with `status` or `recover --search` or `recover --request-id` and
+  download the recovered result. For `abandon`, keep evidence from history and the
+  user's dashboard confirmation with the job using `--reason` and `--confirmed`.
+  Preserve job and take records. Let the harness resolve credentials and keep
+  signed asset URLs out of shared notes.
+- Conform on the film clock. Timing-locked sources have a two-frame default
+  input tolerance. Check zero drift and planned cuts after conform. Align other
+  takes by content without silent retiming. Preserve singing timing and composite
+  text locally. Compare framing, planted contacts, occlusion and identity during the fastest move. Inspect mouth motion across phonemes and both sides of each cut, then verify the rebuilt film
+  with the pipeline's audio.

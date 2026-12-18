@@ -5,7 +5,7 @@ description: Use when working with the user's Suno account from Claude Code thro
 
 # Suno (official MCP server)
 
-Suno's MCP server (beta since 2026-10-28) is registered in Claude Code as `suno`
+Suno's MCP server is registered in Claude Code as `suno`
 (`https://api.suno.com/mcp`, browser sign-in, no API key). Tool names below were read from the
 connected server on 2026-11-30 (Pro plan). The tools are deferred: load a tool's schema with
 ToolSearch (`select:mcp__suno__<name>`) before the first call and trust the schema over this page;
@@ -14,14 +14,15 @@ each description states its own cost and limits.
 | Job | Tools (`mcp__suno__…`) | Cost |
 |---|---|---|
 | Plan, credits, allowed models | `account-usage`, `account-me` | free |
+| Current credit cost of stems, MIDI and sounds | `audio-costs` | free |
 | Find a song | `library-search` (title or style), `library-list`, `library-liked`, `workspaces-list`, `playlists-list` | free |
 | One song's state, lyrics and settings | `audio-retrieve` (library lists leave the lyrics out) | free |
 | Word timings | `audio-lyrics-alignment` | free |
 | Beats, bar positions, tempo, key, sections | `audio-analysis` | free |
 | A description of what a take sounds like | `audio-listen` then `audio-listen-wait` (200 questions a day, 5 open at once) | free |
 | Audio file | `audio-download` (`mp3` or `wav`) | a download credit when it answers `requires_credit` |
-| Stems | `audio-stems-create` (`two` or `twelve`), `audio-stems-retrieve` | 10 credits (`two`), 50 (`twelve`): two takes each |
-| MIDI | `audio-midi` | 10 credits; Premier only |
+| Stems | `audio-stems-create` (`two` or `twelve`), `audio-stems-retrieve` | 10 credits (`two`), 50 (`twelve`) when read 2026-11-30: two takes each |
+| MIDI | `audio-midi` | 10 credits when read 2026-11-30; Premier only |
 | New song | `audio-create`, then `audio-wait` | credits; two songs per call |
 | From an existing song | `audio-covers-create`, `audio-extensions-create`, `audio-mashups-create`, `audio-full-song`, `audio-edit` | credits |
 | Short sounds, speech, voices | `sounds-create`, `speech-create`, `voices-list`, `characters-list` | credits to create |
@@ -34,7 +35,9 @@ Reading is always fine. Before a call that spends credits or a download, say wha
 ahead when the user asked for that work in this job (a song to be fetched, a brief to be generated);
 ask first when they did not. Sign-in alone is not a request to spend. Read `account-usage` before and
 after and record both balances with the take ids in the project's log. Max Mode and making a song
-public happen only when the user names them.
+public happen only when the user names them. `video-create`, `video-assemble` and `image-create` are
+picture and video generation: AGENTS.md's rule for video-generation services applies (the user names
+Suno video for this job, with a quoted batch and a cap), not the audio rule above.
 
 ## Fetch a finished song for a video
 
@@ -77,4 +80,4 @@ vocal-stem alignment and the user's ear; lyric highlighting still must not run a
 
 Songs made on a paid plan and downloaded through Suno's own channels (this server is one) can be
 used commercially, including in video; Free-plan songs are personal and non-commercial. Record the
-plan with the take.
+plan with the take. Re-read Suno's terms before a commercial release.

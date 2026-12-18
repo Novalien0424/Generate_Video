@@ -1,11 +1,7 @@
 # ElevenLabs API reference: Eleven v4 narration, timing, SFX, music
 
-Researched 2026-10-23 from official ElevenLabs docs, the API reference, the changelog, pricing pages and the ElevenLabs blog.
-No paid endpoint was called and no API key was read. I made only two unauthenticated GETs, both free: `GET /v1/voices/accents?language=zh`
-returned 200 with data, and `GET /v1/shared-voices` with filters returned 401 ("You must be logged in to use filters").
-Changelog re-checked 2026-11-13 (no paid call): no change to `eleven_v4` tags or `/with-timestamps`; the credit
-minimum (§5.1) and SFX v3 (§7) are noted where they apply.
-Fact-checked 2026-11-29 against the docs, API reference, changelog and pricing pages (no paid call); changes cite S54–S64.
+Researched 2026-10-23 from the official docs, API reference, changelog, pricing pages and blog; changelog re-checked
+2026-11-13; fact-checked 2026-11-29 (changes cite S54–S64). No paid endpoint was called.
 
 How this repository's tools use the API is in `SKILL.md` (`scripts/el.py`, `scripts/voice_qa.py`); these reference files are
 the service contract and the research behind it.

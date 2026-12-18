@@ -1,5 +1,8 @@
 # Design stage — TREATMENT.md, look tests, craft rules
 
+Contents: §1 TREATMENT.md and its template (palette, type roles, section idioms, motion,
+texture, don't) · §2 look tests · §3 craft rules · §4 render spec
+
 The goal is video that is beautiful, elegant and eye-catching. Elegance comes from restraint and
 consistency: a small palette, a few type roles, one motif and one motion language. Eye-catching
 comes from a few earned moments of contrast: one rare accent, one signature move, and hooks that

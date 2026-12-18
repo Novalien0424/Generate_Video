@@ -9,3 +9,6 @@
   `~/Projects/Generate_Video/.env` (`HF_API_KEY`, `HF_API_SECRET`) are a separate prepaid balance
   for scripts and are not used by these tools.
 - Tools listed but every call asking for authorisation: the token expired; `/mcp` again.
+- Tools absent in Generate_Video: the server is switched off for this project so its roughly 190
+  tool names stay out of context. The user turns it on with `/mcp` for a Higgsfield job and off
+  again afterwards.
