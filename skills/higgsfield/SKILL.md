@@ -1,6 +1,6 @@
 ---
 name: higgsfield
-description: Generates images and video on the user's Higgsfield account through its MCP server (mcp__higgsfield__* tools). Chooses models, writes prompts for MAGI-2 and other video models, makes character sheets and Blender previs, keeps characters and a 2D anime look consistent across takes, times shots to a song, and quotes and logs credits. Use when the user names Higgsfield, MAGI-2, Seedance, Nano Banana or Soul, asks for generated video, anime shots, keyframes or character sheets, or when the Higgsfield tools are missing or ask for sign-in.
+description: "Paid, opt-in: generates images and video on the user's Higgsfield account through its MCP server (mcp__higgsfield__* tools), only when the user names Higgsfield or a model on it (MAGI-2, Soul, Seedance or Nano Banana on Higgsfield) for the job. Covers model choice, MAGI-2 prompts, character sheets, a Blender previs as video reference, a consistent 2D anime look across takes, shots timed to a song, and the credit budget and log. Also when the Higgsfield tools are missing or ask for sign-in."
 ---
 
 # Higgsfield
@@ -37,8 +37,10 @@ a URL. Roles differ per model.
 - Write the budget before the first paid call: every take and image, its credits, the total, and
   what is held back for retakes. **Recompute the balance by subtraction after each submission and
   check it against `balance`**; a reserve that exists only in memory gets spent.
-- Go ahead when the user asked for the work and the balance covers it. Sign-in alone is not a
-  request to spend.
+- Run a paid generation only when the user named Higgsfield, or a model on it, for this job
+  (AGENTS.md: video generation is opt-in per service). The written budget is the quote and its
+  total is the cap: go ahead once the user agreed to it or had already set a credit limit for the
+  job. Sign-in alone is not a request to spend.
 - A generation is not idempotent. After a transport timeout, find the job before any retry.
 - `failed` and `nsfw` jobs were refunded here; confirm with `balance`.
 - Log every paid job in the project: job id, model, seconds, credits, prompt file, kept or not, why.
@@ -63,7 +65,8 @@ Copy this list and tick it off:
 - **Stills before video.** A sheet costs about as much as half a second of video.
 - **One take at a time while learning; two at once after that.** Each result corrects the next
   prompt. The most informative take goes first, not the easiest.
-- **Text, logos, UI and the soundtrack are added in the edit**, never generated. A logo or product
+- **In video takes, text, logos, UI and the soundtrack are added in the edit**, not generated
+  (models misspell and redraw them). A logo or product
   that must move in 3D is a finished Blender shot (`blender-shots` skill), which costs no credits.
 - **Never judge a take from its first frame.** Run `scripts/look_at_take.py`, then Read the sheet.
 

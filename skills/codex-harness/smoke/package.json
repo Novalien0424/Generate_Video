@@ -7,11 +7,11 @@
     "remotion": "remotion"
   },
   "dependencies": {
-    "@remotion/cli": "4.0.537",
+    "@remotion/cli": "4.0.549",
     "gsap": "3.14.2",
-    "hyperframes": "0.8.183",
+    "hyperframes": "0.10.36",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "remotion": "4.0.537"
+    "remotion": "4.0.549"
   }
 }

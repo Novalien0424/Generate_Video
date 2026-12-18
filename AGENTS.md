@@ -5,6 +5,9 @@ Use `.venv-mv/bin/python` from the repo root; set `HYPERFRAMES_PYTHON` to its ab
 when invoking HyperFrames. Keep Python 3.12 and torch/torchaudio 2.8.* in this environment;
 tools requiring newer torch (audio-separator) use separate environments.
 
+Aim for the craft of Apple’s product films and leading motion studios. Choose a visual idea
+specific to the story. Judge the motion between keyframes, the sound and the result at viewing size.
+
 ## Working agreements
 
 - Visuals are rendered by code by default (HyperFrames, Remotion, Manim, p5, Three.js, Blender).
@@ -33,6 +36,10 @@ tools requiring newer torch (audio-separator) use separate environments.
   Ask before deleting project renders or user assets. Never print `.env` or credentials.
 - Record reusable, measured fixes in the relevant skill/reference; keep project state in the
   project. Check current sources when selecting a new model/tool, not before routine edits.
+- Before relying on an OpenAI or marketplace skill, check its current supported release and
+  update it if stale. Use the Codex release bundle for system skills. Preserve local edits
+  and version pins for existing films. Use maintained guidance for new work and flag any
+  update that could not be applied.
 - For major route/spend/toolchain proposals, the user prefers a Fable review. If that reviewer
   is unavailable, disclose the missing review; do not claim a substitute is Fable.
 - Keep harness changes versioned. Do not switch branches under running batches or stage secrets,
@@ -42,30 +49,17 @@ tools requiring newer torch (audio-separator) use separate environments.
 
 ## Load only what the task needs
 
-**Claude Code:** use maintained skills in `skills/` (`opus-video-pipeline`, `elevenlabs-v4`, `suno`,
-`video-doctor`, `render-to-real`, `mac-fleet`, `publish-course`) and its existing installed engine/polish skills. Keep Claude's
-model settings, hooks, cost guard and launcher; Codex-specific exemptions do not apply.
-Models, by alias so each is the newest release: Fable writes, reviews and audits; Opus animates;
-Sonnet or Haiku take mechanical work (user, 2026-12-07).
-The main session (Fable) writes the script, voice direction and animation map and judges the result;
-reviewers are fresh sub-agents with `model: "fable"`;
-`video-implementer` sub-agents (`.claude/agents/`, Opus) build the frames; every render runs in one
-background shell job started by the main session, and `tester` runs checks whose output must be
-read (`skills/opus-video-pipeline/references/delegation.md`).
+**Claude Code** follows [CLAUDE.md](CLAUDE.md): its own skills in `skills/`, model roles, launcher,
+cost guard, settings and hooks. Codex-specific exemptions do not apply to it.
 
-**Codex:** repo skills are in `.agents/skills/`: `video-pipeline` (production), `video-doctor` (repair),
-`render-to-real` (fal quotes/recovery and authorized paid jobs), `mac-fleet` (remote compute),
-`hyperframes`, `remotion-best-practices`, `video-code-render` (engines), `speak-human-tw`
-and `humanizer` (script polishing), plus `elevenlabs-voice` (expressive TTS, quotes and approved
-paid batches). Upstream engine references are pinned in
-`skills/codex-harness/engines.lock.json`; restore missing bundles with
-`.venv-mv/bin/python skills/codex-harness/setup.py install`.
-`.agents/`, `.codex/`, `skills/codex-harness/` and `skills/vendor/` are Codex-only; do not sync
-them into Claude's installation. The workflow agreements and production scripts are shared.
-Local video generation (ComfyUI, LTX) was retired on 2026-10-15 after failing the quality round.
-Preserve the requested or existing engine: Blender, Manim, Remotion, FFmpeg and custom code
-are valid routes. Use the installed `hyperframes` router when HyperFrames is selected or the
-engine is undecided; reading it does not require migrating another engine.
+**Codex** prefers [.agents/skills/](.agents/skills/) over global namesakes.
+Use `video-pipeline` for production or critique, `video-doctor` for toolchain repairs.
+For standalone tasks, select by directory name or frontmatter. Read only the matching
+`SKILL.md` sections and references. Reuse instructions already in context. Use plugins
+only for needed capabilities. Preserve the chosen renderer. Use the repo `hyperframes`
+router for HyperFrames or undecided work. Keep `.agents/`, `.codex/`,
+`skills/codex-harness/` and `skills/vendor/` [Codex-only](skills/README.md#codex).
+
 For video work, read [the workflow contract](skills/opus-video-pipeline/references/project-contract.md)
 before engine workflows. It explicitly overrides their repeated approval gates, automatic
 updates and provider defaults in this repository. The active pipeline (`opus-video-pipeline`

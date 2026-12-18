@@ -2,7 +2,7 @@
 
 A rough 3D blockout rendered to video and attached as `video_references` fixes camera, staging,
 cut times and scale, so fewer takes are lost. Evidence: producers' reports on MAGI-2 and Seedance
-(survey with URLs: `pdoom-video/films/vortex-heroes/sources/research-blender-guided.md`) and one
+(survey with URLs: `~/Projects/pdoom-video/films/vortex-heroes/sources/research-blender-guided.md`) and one
 measured take. Tags: **D** documented, **R** a producer's report, **M** measured on this account.
 
 A previs only steers a video model. A shot that must be exact in the film itself (a logo, a

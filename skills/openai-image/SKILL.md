@@ -1,26 +1,26 @@
 ---
 name: openai-image
-description: Makes and edits still images with OpenAI's image models (gpt-image-2.6-sunburst / -flare) through the API - photoreal stand-in footage such as security-camera frames, a consistent series of one scene made by editing a base picture, product or object stills, backgrounds and plates for code-rendered films, pictures with short text. Covers the user's authorization, prompting that works, parameters, cost per picture, the spend ledger and checking outputs. Use when a film, lesson or lab needs a picture that code cannot draw, when the user mentions OpenAI images, gpt-image, Sunburst or Flare, or asks for generated stills or test footage.
+description: "Makes and edits still images with OpenAI's image models (gpt-image) through the API: photoreal stand-in footage such as security-camera frames, a consistent series of one scene made by editing a base picture, product or object stills, backgrounds and plates for code-rendered films, pictures with short text. Use when a film, lesson or lab needs a picture that code cannot draw, or when the user mentions OpenAI images, gpt-image, Sunburst or Flare, or asks for generated stills or test footage."
 ---
 
 # openai-image: stills from OpenAI's image models
 
-Script: `scripts/oai_image.py` (stdlib Python; `--help` on every command). Status: written 2026-12-09 after the
-AI course's first set of 13 back-door test pictures (`videos/ai-agent-course/lab/scenes/`).
+Script: `scripts/oai_image.py` (stdlib Python; `--help` on every command; `--dry-run` prints a request without
+sending it). Worked example: `videos/ai-agent-course/lab/scenes/` (13 pictures, 2026-12-09).
 
 ## Authorization (user, 2026-12-09)
 
 "For image generation - please consider using OPENAI latest image generation model with good quality - I've put
 Openai API key there and you can freely use it, I have API cap so dont worry about spending", then "You can be the
 judge if openai image is better, drop the local model". So in this workspace OpenAI is the image route: no quote
-before a batch, but every call is logged (the script does it) and the total goes in the project's notes. The local
-Z-Image / FLUX route was dropped that day (weights deleted). This authorization covers still images only:
+before a batch, but every call is logged (the script does it) and the total goes in the project's notes. Do not
+reinstall a local image model: Z-Image and FLUX were dropped that day. This authorization covers still images only:
 video generation still needs the user's explicit instruction naming the service (AGENTS.md).
 
 Key: `OPENAI_API_KEY` in the repo's owner-only `.env` (or the environment, or the Keychain service of that name).
-The script reads it itself; never print it, never pass it to a sub-agent's brief, never put it in a file.
+The script reads it itself: do not print it, pass it in a sub-agent's brief or copy it into any other file.
 
-## Models and defaults (checked against the key's model list and OpenAI's docs, 2026-12-09)
+## Models and defaults (checked against the key's model list and OpenAI's docs, 2026-12-09; `oai_image.py models` lists what the key can use now)
 
 | Need | Model | Size | quality | complexity |
 |---|---|---|---|---|
@@ -37,7 +37,7 @@ The script reads it itself; never print it, never pass it to a sub-agent's brief
 
 ## Cost (measured here)
 
-Price: image output US$30 per 1M tokens, image input US$8, text input US$5 (same for 2.6 / 2.5 / 2).
+Price as read 2026-12-09: image output US$30 per 1M tokens, image input US$8, text input US$5 (same for 2.6 / 2.5 / 2).
 
 | Call | Measured | US$ |
 |---|---|---|
@@ -105,5 +105,5 @@ after the base (at most two, each named by role in the prompt).
 
 ## Not verified
 
-Per-size token tables for 2.6 (only the measured calls above); xhigh/max on 2.6; OpenAI's written policy on
+Per-size token tables for 2.6 (only the measured calls above); OpenAI's written policy on
 realistic people and security-camera scenes (none found); how Traditional Chinese text renders (not tested yet).

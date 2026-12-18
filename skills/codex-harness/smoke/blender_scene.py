@@ -22,7 +22,8 @@ scene.render.filepath = str(output / "frame_")
 bpy.ops.mesh.primitive_torus_add(major_radius=1, minor_radius=0.18)
 ring = bpy.context.object
 material = bpy.data.materials.new("Turquoise")
-material.use_nodes = True
+if material.node_tree is None:
+    material.use_nodes = True
 material.diffuse_color = (0.12, 0.8, 0.65, 1)
 material.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.12, 0.8, 0.65, 1)
 ring.data.materials.append(material)
@@ -38,6 +39,7 @@ bpy.context.object.data.energy = 500
 bpy.context.object.data.shape = "DISK"
 bpy.context.object.data.size = 5
 scene.world = bpy.data.worlds.new("Background")
-scene.world.use_nodes = True
+if scene.world.node_tree is None:
+    scene.world.use_nodes = True
 scene.world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.04, 0.06, 0.09, 1)
 bpy.ops.render.render(animation=True)

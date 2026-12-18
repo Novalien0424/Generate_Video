@@ -25,6 +25,8 @@ ROOT = Path(__file__).resolve().parents[2]
 KEY_NAME = "ELEVENLABS_API_KEY"
 API = "https://api.elevenlabs.io/v1/text-to-speech/"
 FORMATS = {"mp3_44100_128", "mp3_44100_192"}
+# ElevenLabs v4 request limit documented in skills/elevenlabs-v4/references/api-tts.md.
+MAX_CHARACTERS = 100_000
 
 
 def digest(value: object) -> str:
@@ -119,8 +121,8 @@ def build_plan(batch: dict, rate: str, rate_date: str, rate_source: str) -> dict
             if not isinstance(tag, str) or not re.fullmatch(r"[A-Za-z][A-Za-z0-9 ,.'-]{0,99}", tag):
                 raise ValueError("Tags must be short bracket-free vocal directions")
         synthesis = "".join(f"[{tag}] " for tag in tags) + text
-        if len(synthesis) > 10000:
-            raise ValueError("Split at a semantic boundary: V4 limit is 10000 tagged characters")
+        if len(synthesis) > MAX_CHARACTERS:
+            raise ValueError(f"Split at a semantic boundary: V4 limit is {MAX_CHARACTERS:,} tagged characters")
         cost = (Decimal(len(synthesis)) * price / 1000).quantize(Decimal("0.000001"), rounding=ROUND_UP)
         requests.append({
             "id": name,

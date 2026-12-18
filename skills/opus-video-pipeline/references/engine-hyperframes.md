@@ -8,12 +8,13 @@ storyboard, one frame-worker sub-agent per scene, assembly, render. This skill w
 prepares the Suno audio and lyrics before, and replaces the audio, verifies and packages after.
 
 > `music-to-video` and the other workflow skills are retired upstream (0.8.185, #5651). They stay
-> installed here (the core skills are at the 0.9.41 tag) and the Codex pack pins them
-> (`skills/codex-harness/engines.lock.json`). Run every `init` / `skills` command with
+> installed here (the core skills are at the 0.9.41 tag) and Codex can restore the archived pack
+> with `.venv-mv/bin/python skills/codex-harness/setup.py install --legacy --engine hyperframes`. Run every `init` / `skills` command with
 > `HYPERFRAMES_SKIP_SKILLS=1`: 0.8.185's `skills update` prunes retired skills that
 > `~/.agents/.skill-lock.json` attributes to heygen-com/hyperframes (0.9.41's never removes one).
 
-> New projects pin 0.9.41, the latest at the 2026-11-13 audit (`doctor` and a draft render
+> For the current Codex route see the [pinned engine](../../../.agents/skills/hyperframes/SKILL.md).
+> The 2026-11-13 workflow below used 0.9.41 (`doctor` and a draft render
 > pass). `render --start <s> --end <s>` re-renders one span as its own MP4, and renders are
 > seeded. The fast-capture bug #5415 is untested on 0.9.x, so the delivery command below keeps
 > fast capture off.

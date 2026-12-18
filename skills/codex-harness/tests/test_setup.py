@@ -1,4 +1,6 @@
+from contextlib import redirect_stdout
 import importlib.util
+from io import StringIO
 from pathlib import Path
 import tempfile
 import unittest
@@ -63,6 +65,67 @@ class InstallationTests(unittest.TestCase):
         with patch.object(setup.subprocess, "run", side_effect=download):
             setup.install({"engine": self.bundle}, self.installer)
         self.assertTrue(setup.bundle_ready("engine", self.bundle))
+
+    def test_versioned_cache_preserves_existing_snapshot(self):
+        self.write_bundle(self.vendor / "engine", "prior release")
+        new = dict(self.bundle, version="1.2.3", method="download")
+
+        def download(command, **kwargs):
+            self.assertEqual(command[command.index("--method") + 1], "download")
+            self.write_bundle(Path(command[command.index("--dest") + 1]))
+
+        with patch.object(setup.subprocess, "run", side_effect=download) as execute:
+            setup.install({"engine": new}, self.installer)
+            setup.install({"engine": new}, self.installer)
+            execute.assert_called_once()
+        self.assertTrue(setup.bundle_ready("engine", new))
+        self.assertEqual((self.vendor / "engine/fixture/SKILL.md").read_text(), "prior release")
+
+    def test_linked_content_cannot_satisfy_integrity_check(self):
+        folder = self.vendor / "engine/fixture"
+        folder.mkdir(parents=True)
+        (folder / "SKILL.md").symlink_to(self.source / "fixture/SKILL.md")
+        with self.assertRaisesRegex(ValueError, "symlink"):
+            setup.install({"engine": self.bundle}, self.installer)
+
+
+class RuntimeChecks(unittest.TestCase):
+    def test_project_skills_are_required_and_model_can_be_inherited(self):
+        project_skills = setup.ROOT / ".agents/skills"
+        expected_skills = {manifest.parent.name for manifest in project_skills.glob("*/SKILL.md")}
+        blender = Path("/Applications/Blender.app/Contents/MacOS/Blender")
+        is_file = Path.is_file
+
+        def fixture_is_file(path):
+            return path == blender or is_file(path)
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            skills = root / ".agents/skills"
+            for name in expected_skills:
+                manifest = skills / name / "SKILL.md"
+                manifest.parent.mkdir(parents=True)
+                manifest.touch()
+
+            with (
+                patch.object(setup, "ROOT", root),
+                patch.object(setup.sys, "version_info", (3, 12, 0)),
+                patch.object(setup.importlib.metadata, "version", return_value="2.8.0"),
+                patch.object(setup.shutil, "which", return_value="/fixture/executable"),
+                patch.object(Path, "is_file", fixture_is_file),
+                redirect_stdout(StringIO()) as output,
+            ):
+                self.assertFalse(setup.check({}))
+                passed_skills = {
+                    line.removeprefix("PASS skill ")
+                    for line in output.getvalue().splitlines()
+                    if line.startswith("PASS skill ")
+                }
+                self.assertEqual(passed_skills, expected_skills)
+
+                (skills / "suno/SKILL.md").unlink()
+                self.assertTrue(setup.check({}))
+                self.assertIn("FAIL skill suno", output.getvalue())
 
 
 if __name__ == "__main__":

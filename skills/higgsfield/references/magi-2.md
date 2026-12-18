@@ -78,7 +78,7 @@ AUDIO
 None.
 ```
 
-Every prompt of that film as sent: `pdoom-video/films/vortex-heroes/prompts/`.
+Every prompt of that film as sent: `~/Projects/pdoom-video/films/vortex-heroes/prompts/`.
 
 - One framing and one camera move per shot, with an end point ("push in from medium to close-up,
   ending on her eyes"). Crew words work: dolly in, orbit, crane up, tracking, handheld, locked-off (D).
@@ -119,14 +119,15 @@ quality better and fail cheaper (the user's standing instruction):
 - Round the take up to the whole second and give the spare time to the last shot as a slow
   continuing action (not "hold": that freezes the frame): it is the trimming handle.
 - The same sheets in the same order and the same style block in every take of the film.
-- Run the takes one at a time, the cheapest informative one first, and look at each result before
+- Run the takes one at a time while the prompts are still changing (two at once after that), the
+  cheapest informative one first, and look at each result before
   the next is submitted: every take corrects the prompts that follow it.
 - A shot that is only an insert under a second is cut from a longer shot or made from a still in
   the edit; it does not get a take.
 
 ## References
 
-- Labels: plain `Image 1`, `Video 1`, `Audio 1`, numbered per kind in the order attached (M).
+- Labels: plain `Image 1`, `Video 1`, `Audio 1`, numbered per kind in the order attached; no `@` (M).
   Attach in a fixed order and define each one in the first block.
 - One job per reference, and say what it does not control: "Image 1 sets her face, hair and
   uniform only, not the pose, light or background; ignore the sheet's layout and white ground" (D, R).
@@ -180,14 +181,12 @@ quality better and fail cheaper (the user's standing instruction):
 
 **What worked**
 
-- **Labels**: plain `Image 1`, `Image 2`, `Video 1` in the order attached. No `@` needed.
 - **A sheet holds a drawn design** across cuts and across separate takes (two heroes, three
   giants; front and back views both used). A plate attached as "the look and scale of the world"
   kept palette and giant-to-city scale without copying its composition.
 - **Named anime devices appear when asked**: an opaque smear on a thrown arm, a white impact
   frame at a named tenth of a second, speed lines, a shockwave ring.
 - **Close-ups come out on twos by themselves** (frame differences alternate); wides do not.
-- Two jobs render at once on a Lite plan; a take takes several minutes.
 
 **What went wrong, and the wording that fixes it**
 
@@ -204,5 +203,4 @@ quality better and fail cheaper (the user's standing instruction):
 | An asked-for "opaque ink smear" came out as two frames of brown fibrous blur | cut those frames in the edit (wind-up straight to the hit pose); do not ask for smears on a face-level action |
 | A job sat in the queue and failed with "Generation timed out" (refunded) | submit the same request again |
 
-Output runs slightly long (106 frames for 4 s, 154 for 6 s, at 25 fps). A quote lives 2 hours; a
-signed upload URL stopped working within 8 hours.
+Output runs slightly long (106 frames for 4 s, 154 for 6 s, at 25 fps).

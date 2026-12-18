@@ -1,6 +1,6 @@
 ---
 name: opus-video-pipeline
-description: Produce videos whose visuals are rendered by code (HyperFrames, Remotion, Manim) - narrated explainers and lessons (教學影片, 知識解說), music and lyric videos including writing the song for Suno (MV, 歌詞影片), short motion films, and art-style character shorts (動畫短片). Owns the design treatment, voice (local for demos, paid only in approved finals), mix, verification and independent review. Use for any request to make an explainer, lesson, animated explanation, music or lyric video, or a video for a song, including a plain "make a video about X".
+description: Produces videos whose visuals are rendered by code (HyperFrames, Remotion, Manim) - narrated explainers and lessons (教學影片, 知識解說), software product feature films, page loops and operator lessons built on real screen captures (產品功能影片, VORTEX feature videos), music and lyric videos including writing the song for Suno (MV, 歌詞影片), short motion films, and art-style character shorts (動畫短片). Owns the design treatment, voice (local for demos, paid only in approved finals), mix, verification and independent review. Use for any request to make an explainer, lesson, animated explanation, product or feature video, launch film, music or lyric video, or a video for a song, including a plain "make a video about X".
 ---
 
 # Opus video pipeline
@@ -21,14 +21,17 @@ animation map, review verdicts, every spend decision. `video-implementer` sub-ag
 the frames, one per part, and leave words, timing and look as given; reviewers and auditors are
 fresh Fable sub-agents; every render runs in a background shell job, and `tester` (Sonnet) runs
 the checks whose output must be read. Mechanical work goes to Sonnet or Haiku. The main session makes a few-line fix
-itself and sends new scene code to a builder (when each pays: top of delegation.md).
+itself and sends new scene code to a builder (when each pays: top of delegation.md). In feature
+mode the hands-on work goes to Codex instead: Terra operates the research browser, Astra builds
+and renders ([references/codex-dispatch.md](references/codex-dispatch.md)).
 
-Two modes share one toolchain:
+Three modes share one toolchain:
 
 | Mode | Clock (what everything is timed to) | Typical request |
 |---|---|---|
 | **explainer** (default for teaching) | the narration you generate | "Explain why the sky is blue in 2 minutes" |
 | **mv** | the song (supplied, or written in M0 and generated in Suno) | "Make a lyric video for this track" / "Write a song about X and make the MV" |
+| **feature** | the narration, or the picture for a silent page loop | "Make a feature video for VORTEX Think Search" / "a launch film for this feature" |
 
 Short motion films and character shorts (style-menu.md) run in mv mode when a song or track is the
 clock, explainer mode when narrated, and with the toolkit's own code score when the picture leads.
@@ -140,7 +143,16 @@ lyric choreography). Approve a new MV story once.
 (delegation.md; the map's cues are lyric lines and beats instead of narration).
 **M6 Compose.** `compose.py --video $P/renders/raw.mp4 --audio $P/work/master.wav --out $P/renders/final.mp4 [--offset <beat_bias>]`
 
-## Verify, review and deliver (both modes)
+## Feature mode
+
+A software feature shown on the real product: a feature film, a silent page loop, an operator
+lesson or an overview. Follow [references/feature-film.md](references/feature-film.md):
+F0 job and format → F1 story (opening and ending written together) → F2 facts → F3 the one
+approval (script, facts, capture plan) → F4 capture by Terra (`vortex-portal` skill) → F5 voice
+and animation map → F6 build and render by Astra → F7 review (muted and retelling, phone size,
+facts) → deliver. E2 and E5 supply voice and compose; verify, review and tidy below apply.
+
+## Verify, review and deliver (all modes)
 
 `verify.py --final $P/renders/final.mp4 --expect-size <WxH> --expect-fps <fps> [--timeline … | --audiomap …] [--lyrics …]`
 (the audio of record is read from final.compose.json). Exit 1 = fix and re-run.
@@ -189,7 +201,9 @@ every intermediate file, artifact and video goes.
 | a project PROGRESS.md | its state block and the next command it names |
 | brief only | E1 / M0 (no song) / M1 (song supplied) |
 | approved lyrics, no song file | M0 Suno step |
-| approved SCRIPT.md + FACTS.md | E2 |
+| approved SCRIPT.md + FACTS.md | E2 (feature mode: F4 capture) |
+| filed captures + marks.json, no storyboard | F5 |
+| a Codex report in `work/codex/` | accept it (codex-dispatch.md), then F7 or the next brief |
 | work/scenes.json or work/master.wav, no TREATMENT.md | Stage 2 (design) |
 | TREATMENT.md + look chosen | E3 / M2 |
 | approved storyboard / animation map | E4 / M5 (brief the implementers) |
@@ -202,6 +216,9 @@ every intermediate file, artifact and video goes.
 | File | Read when |
 |---|---|
 | references/delegation.md | before the storyboard and before any build: roles (who does what), order of work, the animation map, the implementer brief, accepting work (§1–§4) |
+| references/feature-film.md | feature mode: formats, story, scouting, facts, capture plan, the feature-mode review checks, deliverables |
+| references/screen-in-picture.md | writing the map or a build brief for any shot that shows a real interface: text size, 2× stills, zooms, pointer, waits, frame rate |
+| references/codex-dispatch.md | before sending work to Codex Astra (build, render) or Terra (research browser): commands, brief templates, accepting work |
 | references/animation-map-example.md | when writing the first animation map of a film: one scene written out in full, keys and beat table |
 | references/delegation-costs.md | before spawning more than one builder, or when budgeting a run: what a run costs (§5), several builders at once (§6) |
 | references/delegation-after-delivery.md | before revising a delivered film (§7) or making a second-language version of a delivered unit (§8) |

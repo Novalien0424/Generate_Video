@@ -2,6 +2,8 @@
 
 Holds §2 Timing and alignment and §10 Syncing a code-rendered video to TTS. `[Sn]` sources are in `api-sources.md`; conventions (UNVERIFIED, CONFLICT) are in `api.md`.
 
+## Contents
+
 - 2. Timing and alignment
   - 2.1 `POST /v1/text-to-speech/{voice_id}/with-timestamps` [S4]
   - 2.2 Streaming variant [S5]

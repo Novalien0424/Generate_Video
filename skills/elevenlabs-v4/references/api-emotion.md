@@ -2,11 +2,13 @@
 
 Holds §11 Directing emotion with v4. `[Sn]` sources are in `api-sources.md`; conventions (UNVERIFIED, CONFLICT) are in `api.md`.
 
+## Contents
+
 - 11. Directing emotion with v4: energy only at the peaks
   - 11a. Official audio-tag guidance
   - 11b. Punctuation, emphasis, sentence length, paragraphing
   - 11c. Stability on v4
-  - 11d. Emotion map method for a 12-minute lesson (proposal; tags from S3/S35 unless noted as mine)
+  - 11d. Emotion map method for a 12-minute lesson (pre-production proposal, superseded by emotion.md)
   - 11e. Consistency when tags change between segments
 
 ## 11. Directing emotion with v4: energy only at the peaks
@@ -97,7 +99,7 @@ Official guidance:
   voice identity constant. The one exception is the retake of a flat take at 0.4 (SKILL.md), kept only when
   `voice_qa.py --against` measures it more varied.
 
-### 11d. Emotion map method for a 12-minute lesson (proposal; tags from S3/S35 unless noted as mine)
+### 11d. Emotion map method for a 12-minute lesson (pre-production proposal, superseded by emotion.md, which holds the method in use; tags from S3/S35 unless noted as mine)
 1. **Baseline (about 85–90% of the runtime):** warm, clear, mid-pace. Open every segment with
    `[warm, clear, measured narration]`. This descriptive tag is mine, built on the official pattern
    `[Quiet, measured narration]`. Or use no tag at all and let context carry it.

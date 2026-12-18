@@ -2,6 +2,8 @@
 
 Holds §5 Pricing, credits, quota and §9 Rate limits, errors, retries, retention. `[Sn]` sources are in `api-sources.md`; conventions (UNVERIFIED, CONFLICT) are in `api.md`.
 
+## Contents
+
 - 5. Pricing, credits, quota
   - 5.1 Plans and credits [S11, S12, S13]
   - 5.2 Free quota-reading endpoints [S14, S15]

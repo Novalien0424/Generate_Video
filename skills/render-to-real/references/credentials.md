@@ -41,20 +41,16 @@ price API; submits nothing). To remove it: `security delete-generic-password -s 
 - If the user pastes a key into the conversation anyway, treat it as exposed: ask them to rotate it in the fal
   dashboard and store the new one with the command above.
 
-## Spend authorization (possession of a key is not permission to spend)
+## Spend authorization
 
 - Every paid request is a job folder with an immutable `quote.json`: the exact input, the price lines and the
   live unit-price check. `quote.py finalize` writes `BATCH.md`, the table the user approves.
 - Approval is the user's own words naming a cap, saved to `approval.txt` and recorded with
-  `fal_jobs.py approve --cap <USD>`. The batch estimate must be at or under the cap. A standing "go ahead"
-  covers the quoted batch only: more takes, another model, a higher resolution or re-rolls after visual review
-  are new quotes.
+  `fal_jobs.py approve --cap <USD>`. The batch estimate must be at or under the cap. What needs a new
+  quote, and what to do after an unknown outcome: SKILL.md, "Rules".
 - One user cap covering several batches (e.g. plates, then the video) is a named budget:
   `fal_jobs.py approve --budget climax --cap 5`. Every later batch under that name must fit what is left; the
   cap of an existing budget can't be raised without a new name and the user's words.
-- A timed-out or dropped submit is an unknown outcome, not a failure. Recover it; never POST it again. Close it
-  with `abandon` only when the request history search and the dashboard both show nothing (this releases its
-  budget reservation).
-- fal documents no per-key spend limit for self-serve accounts; billing is prepaid and the account locks below its
-  threshold. The hard backstop is to load only the planned budget, and to use a dedicated key for this project
-  that is deleted afterwards.
+- The hard backstop (fal has no per-key spend cap: models.md): billing is prepaid and the account locks below
+  its threshold, so load only the planned budget and use a dedicated key for this project that is deleted
+  afterwards.

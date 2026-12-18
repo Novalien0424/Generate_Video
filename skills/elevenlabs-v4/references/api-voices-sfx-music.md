@@ -2,6 +2,8 @@
 
 Holds §6 Voice discovery, §7 Sound Effects and §8 Music. `[Sn]` sources are in `api-sources.md`; conventions (UNVERIFIED, CONFLICT) are in `api.md`.
 
+## Contents
+
 - 6. Voice discovery
 - 7. Sound Effects [S20, S21, S32, S10]
 - 8. Music [S22–S25, S10]

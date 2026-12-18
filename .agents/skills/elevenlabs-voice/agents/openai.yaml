@@ -2,3 +2,5 @@ interface:
   display_name: "ElevenLabs Voice Direction"
   short_description: "Direct expressive V4 narration with approved spending"
   default_prompt: "Use $elevenlabs-voice to prepare an emotion-directed narration batch and quote before generating audio."
+policy:
+  allow_implicit_invocation: false

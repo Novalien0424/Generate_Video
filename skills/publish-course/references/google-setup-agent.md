@@ -17,8 +17,9 @@ The consent screen, 5. The client, 6. Put the file in place, 7. Sign in, 8. Chec
 ## Rules for the agent
 - Work only in the Google account `novahome2733@gmail.com`. If the browser is in another account,
   switch (account picker, top right) before each step.
-- The user does these by hand; stop and ask when you reach one: typing a password or a 2-step code,
-  accepting Google Cloud's Terms of Service, and pressing "Allow" on the final consent page (step 7).
+- Never type or ask for a password or a 2-step code: the user enters those. On the agents-only
+  account `novahome2733` (user, 2026-12-11) accept Google Cloud's Terms of Service and press "Allow"
+  yourself, and report it; on any other account stop and ask at those two.
 - Never open, print, paste or screenshot the contents of the downloaded client file. Move it, do not
   read it.
 - Do not add a billing account, do not press "Publish app" (unless the user has asked
@@ -36,7 +37,7 @@ The consent screen, 5. The client, 6. Put the file in place, 7. Sign in, 8. Chec
 
 ### 2. The Cloud project
 1. Open `https://console.cloud.google.com/projectcreate`. On a first visit Google shows its Terms of
-   Service: the user accepts.
+   Service: accept them as the rules above say.
 2. Project name: `course-uploader`. Organisation: "No organization". Create.
 3. Select that project in the project picker (top bar). Every later step must show `course-uploader`
    there.
@@ -86,7 +87,8 @@ python3 skills/publish-course/scripts/yt.py auth
 1. A browser tab opens. Choose `novahome2733@gmail.com`.
 2. "Google hasn't verified this app": **Continue** (on some layouts "Advanced", then "Go to
    course-uploader"). The app is the user's own.
-3. The permission "Manage your YouTube account" must be ticked/allowed. The user presses **Allow**.
+3. The permission "Manage your YouTube account" must be ticked/allowed. Press **Allow** as the rules
+   above say.
 4. The tab says the sign-in is complete and the Terminal prints the channel.
 
 The command waits five minutes for the browser and prints nothing meanwhile: start it in the
@@ -97,7 +99,8 @@ If the default browser is not the one signed in to this account, run the command
 `--no-browser` and open the printed link in the right browser on this same Mac. On a Mac where the
 user's own Chrome is closed and only automation browsers run, the plain command opens the link in one
 of those and nothing appears on screen (2026-12-07): use `--no-browser`, open the link in the browser
-that holds the account's session, bring that window to the front, and the user presses Allow there.
+that holds the account's session, and press Allow there (on another account, bring that window to the
+front for the user).
 
 ### 8. Check
 ```sh

@@ -1,6 +1,6 @@
 ---
 name: elevenlabs-v4
-description: Use when generating narration, voiceover or speech with the ElevenLabs API (Eleven v4, eleven_v4, ElevenLabs TTS), choosing or auditioning ElevenLabs voices (e.g. Taiwan Mandarin narrators), directing emotion with audio tags, syncing captions or video to TTS character timestamps, checking ElevenLabs quota or spend, recovering a lost generation from history, or considering ElevenLabs sound effects, music, forced alignment, stems or its MCP server.
+description: Use when generating narration, voiceover or speech with the paid ElevenLabs API (Eleven v4, eleven_v4, ElevenLabs TTS), choosing or auditioning ElevenLabs voices (e.g. Taiwan Mandarin narrators), directing emotion with audio tags, syncing captions or video to TTS character timestamps, checking ElevenLabs quota or spend, recovering a lost generation from history, or considering ElevenLabs sound effects, music, forced alignment, stems or its MCP server.
 ---
 
 # ElevenLabs v4
@@ -14,14 +14,17 @@ Free: `check` (key present, quota, v4 available) · `voices` (Voice Library sear
 `previews` · `plan` (validate + cost) · `captions` · `history` (find a generation) · `resolve` (close an
 uncertain request in the ledger).
 Paid: `tts` · `sfx` · `music` · `forced-align`, each needing `--max-usd` and `--authorized-by`.
-`sfx` defaults to `eleven_text_to_sound_v3` (v2 is removed on 2027-03-01); not yet exercised with a paid call.
+`sfx` sends `eleven_text_to_sound_v3` (why: api-voices-sfx-music.md §7). No paid `sfx` call has been made
+yet, so listen to the first result before a batch.
 
 ## Spend rule (non-negotiable)
 
 An API key, a free allowance or a skill request is never permission to spend. Run a paid command only
-after the user explicitly authorizes ElevenLabs for this job; quote the batch first (`plan` prints
-characters and USD) unless the user already authorized the work, and record their own words in
-`--authorized-by`. A quote gives both numbers: the list-rate estimate `plan` prints, which is what
+after the user authorizes ElevenLabs for this job, or where the project's BRIEF.md records their standing
+OK for it (AGENTS.md). Without a standing OK, quote the batch first (`plan` prints characters and USD)
+and wait for their yes; with one, state the estimate, proceed and record the spend. Paid narration is
+for the final after the user OK'd the local demo; a series keeps its approved voice. `--authorized-by`
+carries their own words, or the BRIEF.md line. A quote gives both numbers: the list-rate estimate `plan` prints, which is what
 `--max-usd` caps and so the figure the user must agree to, and the expected billing (about a fifth of it
 for Traditional Chinese). No automatic retries: an interrupted request stays "submitted" in the ledger and
 blocks that segment. Look for it with `history --voice-id V` (match the text and time; `--request-id` when
@@ -106,14 +109,11 @@ text; then retake only that segment.
 
 ## Emotion (energy only where it matters)
 
-Read [references/emotion.md](references/emotion.md). In short: tags are English, in square brackets,
-placed before the words; a tag's emotion **carries forward until the next tag**, so every peak is
-followed by a return tag: the scene's baseline (`[warm]` when explaining, `[thoughtful]` before a
-caveat). The narration should feel alive and hold attention without overacting (user, 2026-11-14):
-each scene gets one baseline and one or two directed turns (`[curious]`, `[playful]`,
-`[confident]`, `[optimistic]`, `[thoughtful, serious]`; `[excited]` sparingly), and the picture
-answers each turn. Write the turn into the words too (a question, a short line). Leave out SFX and
-reaction tags (`[applause]`, `[laughs]`): v4 renders them as sounds.
+Read [references/emotion.md](references/emotion.md) before tagging a script. The direction (user,
+2026-11-14): alive and attention-holding without overacting, so one baseline per scene and one or two
+directed turns, each followed by a return tag because a tag's emotion carries forward until the next
+tag; the picture answers each turn. Leave out SFX and reaction tags (`[applause]`, `[laughs]`): v4
+renders them as sounds.
 
 ## Timing and captions
 

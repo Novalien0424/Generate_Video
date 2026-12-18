@@ -70,11 +70,16 @@ def stamp(d: dict) -> float:
         return 0.0
 
 
+def transcript_lines(path: Path):
+    with path.open(errors="replace") as stream:
+        yield from stream
+
+
 def read_agent(path: Path, name: str, since: float = 0.0) -> dict:
     """One transcript -> totals, per-turn records and the files it read; turns before `since` are left out."""
     turns, uses, reads = {}, {}, collections.Counter()
     a = dict(name=name, label="", model="", images=0, handback=None, renders=0, write_5m=0, write_1h=0)
-    for line in path.open(errors="replace"):
+    for line in transcript_lines(path):
         try:
             d = json.loads(line)
         except ValueError:

@@ -6,7 +6,8 @@ once on the look test (design-spec.md §2) and on the full draft render. Method 
 from them is copied.
 
 Contents: 1. Automated gates · 2. Review pack · 3. Reviewer — one fresh sub-agent per round · 4.
-Budget.
+Budget. Feature mode adds checks of its own (muted and retelling, phone size, facts):
+feature-film.md, F7.
 
 ## 1. Automated gates (scripts, run first — these are the verifier)
 
@@ -77,7 +78,7 @@ Budget.
   eight-minute lesson unseen).
 - **Strips:** for up to 6 key moments (hook words, slams, the busiest cut), one 12-frame strip each:
   ```
-  ffmpeg -ss <t-0.2> -i final.mp4 -frames:v 12 -vf "scale=320:-2,tile=6x2" strip_<t>.jpg
+  ffmpeg -ss <t-0.2> -i final.mp4 -vf "scale=320:-2,tile=6x2" -frames:v 1 strip_<t>.jpg
   ```
 - **Phone check:** the sheet at 360 px per tile.
 - `qa/report.json` from verify.py.

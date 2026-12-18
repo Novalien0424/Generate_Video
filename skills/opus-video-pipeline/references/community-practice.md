@@ -1,5 +1,7 @@
 # Code-rendered video playbook — what the community converged on (checked 2026-10-02, last updated 2026-11-13)
 
+See the [December 2026 survey](../../../docs/video-craft-survey-2026-12.md) for current choices and tested versions. Historical notes follow.
+
 Background, not a per-session read: SKILL.md and the other references carry the rules that came
 out of this. Read it when starting a new kind of film or auditing the toolchain.
 

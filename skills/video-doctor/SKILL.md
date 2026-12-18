@@ -8,11 +8,12 @@ description: Health check for the local video toolchain behind opus-video-pipeli
 Run the check and read every FAIL/WARN line:
 
 ```bash
-bash $VIDEO_HOME/skills/video-doctor/scripts/doctor.sh           # checks only (~30 s)
-bash $VIDEO_HOME/skills/video-doctor/scripts/doctor.sh --smoke   # + 2-scene say→manim→compose→verify render
+VIDEO_HOME="${VIDEO_HOME:-$HOME/Projects/Generate_Video}"        # set once; the fixes below use it
+bash "$VIDEO_HOME/skills/video-doctor/scripts/doctor.sh"           # checks only (~30 s)
+bash "$VIDEO_HOME/skills/video-doctor/scripts/doctor.sh" --smoke   # + 2-scene say→manim→compose→verify render
 ```
 
-`VIDEO_HOME` (default `~/Projects/Generate_Video`) locates `.venv-mv` and the repository's `skills/`; run these
+Shell state does not carry between tool calls: repeat the first line in each call. Run these repository
 copies, not the older ones installed under `~/.claude/skills`.
 
 ## Fixes
@@ -21,7 +22,7 @@ copies, not the older ones installed under `~/.claude/skills`.
 |---|---|
 | Python package import FAIL | `cd $VIDEO_HOME && bash $VIDEO_HOME/skills/opus-video-pipeline/scripts/setup.sh --engine both --tts --manim --lyrics --stems --global` (safe to re-run) |
 | only `kokoro_onnx` import FAIL | `uv pip install --python $VIDEO_HOME/.venv-mv/bin/python kokoro-onnx` (additive; leaves torch alone). `setup.sh --tts` installs it on fresh setups |
-| `ld: tapi error … unknown architecture` during a native build | Xcode is older than macOS: the user updates Xcode and runs `sudo xcode-select --switch /Applications/Xcode.app`; stopgap: prefix the install with `SDKROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk` |
+| `ld: tapi error … unknown architecture` during a native build | Xcode is older than macOS: the user updates Xcode and runs `sudo xcode-select --switch /Applications/Xcode.app`; stopgap: prefix the install with the `SDKROOT=…` the doctor prints in its WARN line |
 | venv conflicts (`uv pip check` fails, torchaudio won't load) | WhisperX needs torch/torchaudio 2.8.*: `uv pip install --python $VIDEO_HOME/.venv-mv/bin/python "torch==2.8.*" "torchaudio==2.8.*" "torchvision==0.23.*"`; put tools that need newer torch in their own env |
 | venv missing | `uv venv --python 3.12 .venv-mv` first; Python 3.13+ lacks wheels for torch/whisperx/manim deps |
 | Skill missing | same setup command; it reinstalls HyperFrames and Remotion skills into `~/.claude/skills` |
@@ -30,5 +31,6 @@ copies, not the older ones installed under `~/.claude/skills`.
 | LaTeX packages / libass / whisper-cpp / OCR / local AI tools (parakeet-mlx, upscaler) missing | the user runs `brew install --cask basictex` (if `/Library/TeX/texbin/tlmgr` is absent), then `bash $VIDEO_HOME/skills/video-doctor/scripts/install-extras.sh` (needs their password; `--help` for options). Neither prompts reliably inside a `!` command: have them use a separate Terminal |
 | Meijia Enhanced voice | manual: System Settings → Accessibility → Spoken Content → Manage Voices |
 
-Installs that need sudo or a password are the user's to run: suggest the command with a `!` prefix.
+Installs that need sudo or a password are the user's to run in their own Terminal window (a `!` command
+cannot show the password prompt reliably): give them the exact command.
 After a fix, re-run the doctor and report the final RESULT line.

@@ -2,7 +2,7 @@
 
 The song comes first and is never altered to fit the picture. Generated takes are raw material:
 the edit owns every cut, every title and the audio. Worked example with all its files:
-`pdoom-video/films/vortex-heroes/` (47.5 s anime opening, nine takes, 110 credits, then a third
+`~/Projects/pdoom-video/films/vortex-heroes/` (47.5 s anime opening, nine takes, 110 credits, then a third
 cut that added the story with no credits).
 
 Contents: 1. Measure the song · 2. Story before shots · 2b. Shot table, then takes · 3. Budget
@@ -97,6 +97,9 @@ freeze check (`ffmpeg -vf freezedetect=n=0.003:d=0.5`).
 
 ## 6. Review
 
+Rounds are capped as in `opus-video-pipeline`'s `references/review.md` (a final: at most three); what
+follows is what each kind of round found on one film.
+
 A fresh sub-agent that sees only the rendered file and the timing data scores it (hook,
 readability, motion, composition, consistency, generation defects, sync, story) and lists issues
 as P0/P1/P2 with edit-only fixes. Three rounds raised this film's weakest scores from 5 to 7–8
@@ -117,8 +120,6 @@ Record the master's size and SHA-256, and back up the takes and sheets with it: 
 generated again without credits. The Google Drive connector uploads at most about 7 MB a file (a
 720p preview at 930 kb/s video fits 47 s); the master goes through Drive for desktop.
 
-`Resource deadlock avoided` from `ls`, `mkdir` or `cp` on a Drive folder is not a Drive fault: the folder is
-an un-downloaded placeholder (`ls -lOd` shows `dataless`) and the agent's shell has macOS's
-dataless-materialisation policy off. Do the copy in a process that turns it on first: in Python,
-`ctypes.CDLL(None).setiopolicy_np(3, 0, 2)`, then `os.makedirs` / `shutil.copyfile` / compare SHA-256.
-Restarting Google Drive does not help.
+`Resource deadlock avoided` on a Drive folder: run the command through
+`~/Projects/Generate_Video/skills/opus-video-pipeline/scripts/drive_run.py` (it turns on macOS's
+on-demand download for that process). Restarting Google Drive does not help.
