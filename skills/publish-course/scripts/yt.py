@@ -18,6 +18,10 @@ playlistItems.insert 50, list calls 1); quotas reset at midnight Pacific; resuma
 multiples of 256 KiB, intermediate chunks answer 308 with `Range: bytes=0-N`, the last 201.
 Checked 2026-12-10: videos.delete and playlistItems.delete cost 50 units each and answer 204;
 only `retire` calls them, and only for videos this tool recorded as replaced.
+Checked 2026-12-23: captions.update costs 450 units: PUT to the upload URI .../captions with
+uploadType=multipart, part=snippet, a Caption body carrying the track's `id` (only
+snippet.isDraft is writable) and the new file as the media part; 404 captionNotFound when the
+track is gone. Only `recaption` calls it, and it never creates or deletes a track.
 """
 
 from __future__ import annotations
@@ -56,7 +60,8 @@ PACIFIC = ZoneInfo("America/Los_Angeles")
 # bucket (UPLOADS_PER_DAY); every other kind is drawn from UNITS_PER_DAY.
 COST = {"videos.insert": 1, "videos.list": 1, "captions.insert": 400, "captions.list": 50,
         "playlists.insert": 50, "playlistItems.insert": 50, "playlistItems.list": 1,
-        "channels.list": 1, "videos.delete": 50, "playlistItems.delete": 50}
+        "channels.list": 1, "videos.delete": 50, "playlistItems.delete": 50,
+        "captions.update": 450}
 UPLOADS_PER_DAY = 100
 UNITS_PER_DAY = 10_000
 CHUNK_KB = 8 * 1024             # 8 MiB, a multiple of the protocol's 256 KiB
@@ -75,8 +80,10 @@ DRIVE_HINT = ("run through skills/opus-video-pipeline/scripts/drive_run.py "
               "or point the manifest at a local copy")
 NO_CHANNEL = ("This Google account has no YouTube channel. Create one at "
               "https://www.youtube.com/create_channel, then run `yt.py whoami`.")
+# captionSha256 / captionUpdatedAt (also inside each "subtitles" entry) came with `recaption`;
+# records written before it lack them and read as "content not known".
 RECORD_KEYS = ("videoId", "bytes", "sha256", "mtime", "uploadedAt", "privacy", "captionId",
-               "playlistItemId", "adopted", "subtitles")
+               "captionSha256", "captionUpdatedAt", "playlistItemId", "adopted", "subtitles")
 SESSION_KEYS = ("uploadUrl", "uploadBytes", "uploadSha256", "uploadMtime", "uploadStartedAt")
 
 # ---------------------------------------------------------------- output and errors
@@ -617,18 +624,27 @@ class YouTube:
                 found[item["id"]] = item
         return found
 
-    def insert_caption(self, video_id: str, lang: str, name: str, data: bytes) -> dict:
+    def caption_media(self, kind: str, method: str, meta: dict, data: bytes) -> dict:
+        """captions.insert or captions.update: JSON metadata and the file as one multipart body."""
         boundary = "publish-course-" + secrets.token_hex(12)
-        meta = json.dumps({"snippet": {"videoId": video_id, "language": lang, "name": name,
-                                       "isDraft": False}}, ensure_ascii=False).encode("utf-8")
         body = b"".join([
             f"--{boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n".encode(),
-            meta, b"\r\n",
+            json.dumps(meta, ensure_ascii=False).encode("utf-8"), b"\r\n",
             f"--{boundary}\r\nContent-Type: application/octet-stream\r\n\r\n".encode(),
             data, b"\r\n", f"--{boundary}--\r\n".encode()])
-        return self.call("captions.insert", "POST", f"{self.upload_base}/captions",
+        return self.call(kind, method, f"{self.upload_base}/captions",
                          {"uploadType": "multipart", "part": "snippet"}, body,
                          {"Content-Type": f"multipart/related; boundary={boundary}"})[2]
+
+    def insert_caption(self, video_id: str, lang: str, name: str, data: bytes) -> dict:
+        return self.caption_media("captions.insert", "POST", {"snippet": {
+            "videoId": video_id, "language": lang, "name": name, "isDraft": False}}, data)
+
+    def update_caption(self, caption_id: str, data: bytes) -> dict:
+        """New content for an existing track; its id, language and name stay. isDraft is the
+        only writable field and is sent as sync sets it (published)."""
+        return self.caption_media("captions.update", "PUT", {
+            "id": caption_id, "snippet": {"isDraft": False}}, data)
 
     # -- resumable upload
 
@@ -1450,7 +1466,8 @@ class Sync:
                     rec["subtitles"][sub] = {}
                 slot = rec["subtitles"][sub]
             if "captionId" in values:
-                slot.pop("captionError", None)
+                for key in ("captionError", "captionSha256", "captionUpdatedAt"):
+                    slot.pop(key, None)     # a hash left from an earlier track is not this one's
             slot.update(values)
             self.save()
 
@@ -1459,7 +1476,7 @@ class Sync:
         except ApiError as err:
             if err.status == 409 or err.reason == "captionExists":
                 found = self.find_caption(rec["videoId"], lang, name)
-                if found:
+                if found:                   # its content is not known: no captionSha256
                     record(captionId=found)
                     return
             record(captionError=f"HTTP {err.status} {err.reason}".strip())
@@ -1467,7 +1484,7 @@ class Sync:
             (self.failed if err.reason in CAPTION_HARD else self.retry_later).append(line)
             warn(line)
             return
-        record(captionId=caption["id"])
+        record(captionId=caption["id"], captionSha256=hashlib.sha256(data).hexdigest())
         self.captions_added += 1
         say(f"{e.key}: caption track added ({caption['id']})" if sub is None
             else f"{e.key}: {sub} caption track added ({caption['id']})")
@@ -1647,6 +1664,145 @@ def cmd_retire(args) -> int:
         say(f"{e.key}: {vid} " + ("deleted" if deleted else "was already gone")
             + ("; taken out of the playlist" if entries else ""))
     return EXIT_PROBLEM if refused else EXIT_OK
+
+
+@dataclass
+class Retrack:
+    """One existing caption track that `recaption` looks at."""
+    e: Episode
+    lang: str
+    path: Path
+    sub: str | None                 # None: the episode's main track; else the "subtitles" language
+    action: str = ""                # replace, unchanged, unknown, not uploaded, no track, ...
+    data: bytes = b""
+    sha: str = ""
+    error: str = ""
+
+    @property
+    def who(self) -> str:
+        return self.e.key if self.sub is None else f"{self.e.key} {self.sub}"
+
+    def slot(self, state: State) -> dict:
+        rec = state.get(self.e.key)
+        return rec if self.sub is None else sub_record(rec, self.sub)
+
+    def where(self, state: State) -> str:
+        return (f'episodes."{self.e.key}"' if self.sub is None
+                else f'episodes."{self.e.key}".subtitles."{self.sub}"')
+
+
+RECAPTION_PROBLEMS = ("file missing", "cannot read", "too large")
+
+
+def recaption_tracks(course: Course, state: State, only: str | None, lang: str | None):
+    selected = course.select(only)
+    named = {e.key for e in selected} if only else set()
+    tracks = []
+    for e in selected:
+        found = [Retrack(e, e.lang, e.captions, None)] if e.captions else []
+        found += [Retrack(e, s.lang, s.captions, s.lang) for s in e.subs if s.captions]
+        tracks += [t for t in found if lang is None or t.lang.lower() == lang.lower()]
+    for t in tracks:
+        rec, slot = state.get(t.e.key), t.slot(state)
+        if not rec.get("videoId"):
+            t.action = "not uploaded"
+            continue
+        if not slot.get("captionId"):
+            t.action = "no track"
+            continue
+        try:
+            t.data = t.path.read_bytes()
+        except FileNotFoundError:
+            t.action = "file missing"
+            continue
+        except OSError as exc:
+            t.action, t.error = "cannot read", unreadable(t.path, exc)
+            continue
+        if len(t.data) > CAPTION_MAX:
+            t.action = "too large"
+            continue
+        t.sha = hashlib.sha256(t.data).hexdigest()
+        if not slot.get("captionSha256"):
+            t.action = "replace" if t.e.key in named else "unknown"
+        else:
+            t.action = "unchanged" if slot["captionSha256"] == t.sha else "replace"
+    return tracks
+
+
+RECAPTION_NOTE = {"unchanged": "same file as the track", "no track": "sync adds it",
+                  "not uploaded": "sync uploads the film first",
+                  "unknown": "unknown: name it with --only to replace",
+                  "too large": "over 20 MiB"}
+
+
+def cmd_recaption(args) -> int:
+    """Replace the content of caption tracks whose files changed, keeping each track's id."""
+    course = load_course(args, allow_public=True)
+    state = State(course.state_path)
+    if args.lang:
+        langs = {e.lang for e in course.episodes} | {s.lang for e in course.episodes for s in e.subs}
+        if args.lang.lower() not in {x.lower() for x in langs}:
+            raise Stop(EXIT_USAGE, f"--lang: no caption language {args.lang} in the manifest "
+                                   f"(it has: {', '.join(sorted(langs))})")
+    tracks = recaption_tracks(course, state, args.only, args.lang)
+    if not tracks:
+        say("No caption track matches.")
+        return EXIT_OK
+    for t in tracks:
+        vid = state.get(t.e.key).get("videoId") or "-"
+        detail = t.error or str(t.path)
+        note = RECAPTION_NOTE.get(t.action)
+        if t.action == "replace" and not t.slot(state).get("captionSha256"):
+            note = "no recorded hash; named with --only"
+        say(f"  {t.e.key:<8} {t.lang:<6} {vid:<12} {t.action:<12} {detail}"
+            + (f"  ({note})" if note else ""))
+    todo = [t for t in tracks if t.action == "replace"]
+    problems = [t for t in tracks if t.action in RECAPTION_PROBLEMS]
+    unknown = sum(t.action == "unknown" for t in tracks)
+    ledger = Ledger(args.uploads_per_day, args.units_per_day)
+    day, cost = ledger.today(), COST["captions.update"]
+    say(f"Work: {len(todo)} caption track(s) to replace, "
+        f"{sum(t.action == 'unchanged' for t in tracks)} unchanged, {unknown} unknown.")
+    say(f"Quota: this run needs about {len(todo) * cost:,} units ({cost} a track); today "
+        f"(Pacific {pacific_day()}) {day['units']:,}/{ledger.max_units:,} units are used.")
+    room = 0 if day.get("unitsExhausted") else max(0, ledger.max_units - day["units"]) // cost
+    if len(todo) > room:
+        say(f"Today's quota runs out at: {todo[room].who}. Recaption stops there (exit 4); "
+            f"run it again after midnight Pacific ({until_reset()} from now).")
+    if not args.yes:
+        say("Dry run: no caption track was changed. Add --yes to replace the ones marked replace.")
+        return EXIT_PROBLEM if problems else EXIT_OK
+
+    yt = YouTube(args, ledger)
+    done, failed = 0, []
+    try:
+        for t in todo:
+            slot_id = t.slot(state)["captionId"]
+            try:
+                yt.update_caption(slot_id, t.data)
+            except ApiError as err:
+                line = f"{t.who}: {err}"
+                if err.status == 404:
+                    line += (f". The track {slot_id} is no longer on YouTube: remove \"captionId\" "
+                             f"and \"captionSha256\" from {t.where(state)} in {state.path}, then "
+                             f"run `yt.py sync {args.manifest} --only {t.e.key} --yes` to add it "
+                             "again")
+                failed.append(line)
+                warn(line)
+                continue
+            t.slot(state).update(captionSha256=t.sha, captionUpdatedAt=now_iso())
+            state.save()
+            done += 1
+            say(f"{t.who}: caption track {slot_id} replaced")
+    finally:
+        say(f"Done: {done} caption track(s) replaced. State: {state.path}")
+        if failed:
+            warn("Failed:")
+            for line in failed:
+                warn(f"  {line}")
+    for t in problems:
+        warn(f"{t.who}: {t.action}: {t.error or t.path}")
+    return EXIT_PROBLEM if failed or problems else EXIT_OK
 
 
 def cmd_adopt(args) -> int:
@@ -1846,6 +2002,10 @@ examples:
   yt.py adopt course.json --yes      record videos uploaded by hand in YouTube Studio
   yt.py retire course.json           list the old videos that a newer upload replaced
   yt.py retire course.json --yes     delete them from the channel and the playlist (cannot be undone)
+  yt.py recaption course.json --only zh-01 --lang zh-TW
+                                     list caption tracks whose files changed (no API calls)
+  yt.py recaption course.json --only zh-01 --yes
+                                     replace their text in place (450 units a track)
 
 manifest (JSON; keys not listed here are ignored):
   {"slug": "cloud-course", "privacy": "unlisted", "category": "27",
@@ -1869,6 +2029,11 @@ manifest (JSON; keys not listed here are ignored):
   sync adds each such captions file as a track in that language after the main caption tracks
   (400 units each) and records it as "subtitles": {"en": {"captionId": "..."}} in the episode's
   state. Any episode may lack a language. Titles and labels are for the page (site.py).
+
+  corrected captions: sync records each inserted file's sha256 as "captionSha256" (main track
+  in the episode's record, extra languages in their "subtitles" entry). recaption replaces the
+  content of a track whose file no longer matches it, keeping the track's id; a track recorded
+  before the hash existed is replaced only when its episode is named with --only.
 
   tracks that are seasons, not languages (optional): tracks may share a "lang". Each track is
   still its own set of videos, its own playlist (state "playlists": {"s1": ..., "s2": ...}) and
@@ -1955,6 +2120,17 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--only", help="comma-separated episode keys, e.g. zh-01,zh-02")
     p.add_argument("--yes", action="store_true",
                    help="delete them (without: list only; a deleted video cannot be brought back)")
+    p = add("recaption", cmd_recaption,
+            "replace the text of existing caption tracks whose files were corrected, keeping "
+            "each track's id (450 units a track; no video, playlist or new track is touched)",
+            "yt.py recaption videos/<slug>/publish.json --only zh-01,zh-02 --lang zh-TW --yes")
+    p.add_argument("manifest", help="course manifest JSON")
+    p.add_argument("--only", help="comma-separated episode keys, e.g. zh-01,zh-02; also replaces "
+                                  "their tracks that have no recorded hash")
+    p.add_argument("--lang", help="only this caption language (the main track's is the track's "
+                                  "own \"lang\", e.g. zh-TW; extra ones e.g. en)")
+    p.add_argument("--yes", action="store_true",
+                   help="replace them (without: list each track and the quota, call nothing)")
     return parser
 
 

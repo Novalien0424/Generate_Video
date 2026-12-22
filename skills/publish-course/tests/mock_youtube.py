@@ -4,7 +4,8 @@ Implements only what yt.py uses: the token endpoint (authorization_code with PKC
 refresh_token), the resumable upload protocol (session start with Location, chunk PUTs answered
 308 with Range, the `bytes */total` status query, final 201), videos.list, captions.insert
 (multipart; several tracks per video, 409 captionExists for a second track with the same
-language and name) and captions.list, playlists.insert, playlistItems.insert/list and channels.list.
+language and name), captions.update (multipart PUT; 404 captionNotFound for an unknown id) and
+captions.list, playlists.insert, playlistItems.insert/list and channels.list.
 Knobs on the MockYouTube object inject failures for the tests.
 """
 
@@ -297,15 +298,31 @@ class MockYouTube:
                             f"&upload_id={uid}")
                 self.reply(200, None, {"Location": location}, kind="videos.insert")
 
-            def insert_caption(self, q):
-                if self.quota("captions.insert"):
-                    return
+            def multipart(self) -> tuple[dict, bytes]:
                 ctype = self.headers.get("Content-Type", "")
                 boundary = re.search(r"boundary=(\S+)", ctype).group(1).encode()
                 parts = self.body().split(b"--" + boundary)
                 meta_part, media_part = parts[1], parts[2]
                 meta = json.loads(meta_part.split(b"\r\n\r\n", 1)[1].rstrip(b"\r\n"))
-                media = media_part.split(b"\r\n\r\n", 1)[1][:-2]
+                return meta, media_part.split(b"\r\n\r\n", 1)[1][:-2]
+
+            def update_caption(self, q):
+                if self.quota("captions.update"):
+                    return
+                meta, media = self.multipart()
+                cap = mock.captions.get(meta.get("id"))
+                if cap is None:
+                    return self.reply(404, error_body(404, "captionNotFound", "no such track"),
+                                      kind="captions.update")
+                cap["data"] = media
+                cap.setdefault("updates", []).append({"params": q, "meta": meta})
+                self.reply(200, {"id": meta["id"], "snippet": cap["snippet"]},
+                           kind="captions.update")
+
+            def insert_caption(self, q):
+                if self.quota("captions.insert"):
+                    return
+                meta, media = self.multipart()
                 snip = meta["snippet"]
                 if snip["videoId"] not in mock.videos:
                     return self.reply(404, error_body(404, "videoNotFound", "x"),
@@ -335,6 +352,8 @@ class MockYouTube:
                 q = self.query()
                 if not self.authorised():
                     return
+                if self.route() == "/upload/youtube/v3/captions":
+                    return self.update_caption(q)
                 session = mock.sessions.get(q.get("upload_id", ""))
                 if session is None:
                     self.body()
