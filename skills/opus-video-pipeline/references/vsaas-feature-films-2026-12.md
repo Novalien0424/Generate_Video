@@ -1,5 +1,7 @@
 # VORTEX feature films for the web
 
+Contents: why the first survey missed the story · rewatch the beginning and the end · skill audit · what to change in VORTEX · what the competition does well · two cuts from one verified action · edit for attention · what fits on the page · who owns what · what the audit caught
+
 18 December 2026 · [Short directing guide](../../../.agents/skills/video-pipeline/references/feature-intros.md) · [Operator references](../../../.agents/skills/vortex-operations/SKILL.md) · [Evidence handoff](../../../.agents/skills/vortex-portal/SKILL.md)
 
 **Give the audience a reason to want the answer.** Before writing the middle, put the opening situation beside the final action. If a different answer would change the person’s next move, you have a reason for the viewer to watch. The feature earns its place by helping that person get there.

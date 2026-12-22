@@ -222,12 +222,16 @@ every intermediate file, artifact and video goes.
 |---|---|
 | references/delegation.md | before the storyboard and before any build: roles (who does what), order of work, the animation map, the implementer brief, accepting work (§1–§4) |
 | references/feature-film.md | feature mode: formats, story, scouting, facts, capture plan, the feature-mode review checks, deliverables |
+| references/product-film-direction-2026-12.md | feature mode, choosing the cut: what the audience needs from a teaser, overview, feature introduction or lesson |
+| references/vortex-feature-film-craft-2026-12.md | feature mode for VORTEX (product-specific study): what leading launches do and what the evidence supports |
+| references/vsaas-feature-films-2026-12.md | feature mode for VORTEX (product-specific study): worked cuts from one verified action |
 | references/screen-in-picture.md | writing the map or a build brief for any shot that shows a real interface: text size, 2× stills, zooms, pointer, waits, frame rate |
 | references/codex-dispatch.md | before sending work to Codex Astra (build, render) or Terra (research browser): commands, brief templates, accepting work |
 | references/animation-map-example.md | when writing the first animation map of a film: one scene written out in full, keys and beat table |
 | references/delegation-costs.md | before spawning more than one builder, or when budgeting a run: what a run costs (§5), several builders at once (§6) |
 | references/delegation-after-delivery.md | before revising a delivered film (§7) or making a second-language version of a delivered unit (§8) |
 | references/community-practice.md | a new kind of film, or a toolchain audit: the community practice these rules came from |
+| references/video-craft-survey-2026-12.md | a motion study before a new look: what the eye follows in leading product films (2026-12) |
 | references/style-menu.md | Stage 1: type + style menu, route to ours or a pinned toolkit |
 | references/toolkit-routes.md | after a toolkit route is chosen: that toolkit's section (its rules, what the contract overrides) |
 | references/cost-policy.md | Stage 0, or whenever a tool offers a paid/hosted option |
