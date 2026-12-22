@@ -18,7 +18,8 @@ same name. Check them with `.venv-mv/bin/python skills/check_skills.py` after ed
 ## Who does what
 
 The main session (Fable) writes, directs and judges: script, facts, voice direction, animation
-map, verdicts. Reviewers and auditors are fresh sub-agents with `model: "fable"`. Opus
+map, verdicts. Reviewers and auditors are fresh sub-agents with `model: "fable"`, or, when the
+review needs only files, the Claude API on Fable through the `delegate` skill. Opus
 `video-implementer` sub-agents build the frames; Sonnet or Haiku take mechanical work. For
 product feature films the hands-on work goes to Codex: Astra builds and renders, Terra operates
 the Macmini research browser. See

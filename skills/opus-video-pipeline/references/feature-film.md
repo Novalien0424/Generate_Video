@@ -86,8 +86,8 @@ shows an alert from a fourth does not close.
 manual page, a dated public page, an owner statement with its date. A recording proves what
 happened on screen that day and nothing about how the product works inside. What the owner has
 confirmed about VORTEX, and what a film does not say or show (no AI vendor or model named),
-is in `videos/ai-agent-course/ep11/FACTS.md` section F: copy what applies into the film's
-`FACTS.md`. A brief to a worker carries the resulting rule, not the private background.
+is in `videos/ai-agent-course/PRODUCT-FACTS.md` (current list, 2026-12-22): copy what applies into the
+film's `FACTS.md`. A brief to a worker carries the resulting rule, not the private background.
 
 ## F3 Approval (the one gate)
 

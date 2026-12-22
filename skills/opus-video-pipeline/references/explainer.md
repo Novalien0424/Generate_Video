@@ -3,7 +3,8 @@
 Pipeline: SCRIPT.md + FACTS.md (approved) → narrate.py → scenes.json → visuals per scene (each
 exactly `span_sec` long) → raw.mp4 → compose.py --voice [--music bed] → verify.py.
 
-Contents: SCRIPT.md format · De-AI pass · Voice · Visual engine by content · Music bed.
+Contents: SCRIPT.md format · De-AI pass · Fact check before the voice · Voice · Visual engine by
+content · Music bed.
 
 ## SCRIPT.md format (narrate.py reads it)
 
@@ -43,10 +44,21 @@ Teaching rules that reviews of delivered lessons enforced:
   stage the example's costs and counts on the example's own objects.
 - **A real product's mark leaves before anything fails**: beside a switched-off backup it reads
   as a claim about that product.
+- **A lab beside a product says what it tested.** A film's own measurement on a public model is
+  "a public model on our own computer: not a test of the product". Never "not the model in the
+  product": when the vendor and version are not published, the film cannot know that. Mistakes
+  shown next to a product sentence are named as the demonstration's.
+- **Education, not specification.** Two or three spoken figures a scene, the rest on screen; a
+  scene with three points and eight figures is split. No exhaustive count of a product's parts
+  ("we look at two", not "there are two"), and no pointer to a film, quiz or page that is not
+  published.
 - **One story across scenes.** Read the script once for the story's facts only, because scenes
   drift apart (one sends the new version straight to customers, the next says it was tested first).
 - **Local vocabulary.** Check technical terms against the audience's usage; for zh-TW avoid
   mainland terms (`secret` is 機密, not 密鑰).
+- **Words for the voice.** Letter names are written spaced in narration (`Edge V L M`, `L L M`)
+  so the voice spells them, and unspaced on screen. Fix one word per concept for the whole series
+  before the first recording: a later change re-records every film that says it.
 - **Every word the lesson leans on is owned somewhere.** For a series, write a concept ladder
   before the first script: each idea, the episode that owns it, its one-line version for episodes
   that only use it. Then read each script as a viewer who has seen no other episode and list every
@@ -102,6 +114,33 @@ labels, and the delivered transcript. VISUAL directions are instructions to the 
 Re-run the pass on any scene whose narration changes after approval. In a sub-agent or other
 non-interactive run, speak-human-tw applies its fixes and reports a summary instead of asking.
 If a skill is missing, say so and run `video-doctor`; do not skip the pass silently.
+
+## Fact check before the voice (fact-heavy films)
+
+A script whose sentences rest on a product fact sheet or on measured figures is not recorded on
+its writer's word. The order that held for a course of such films:
+
+1. Draft with FACTS.md.
+2. An independent fact check from the files alone by a fresh Fable reader: on the API through the
+   `delegate` skill (its `references/reviews-by-api.md`: brief, report shape, kit) or as a
+   sub-agent. Its "needs a local check" list goes to a local agent that has the files.
+3. One revision by the writer, from one decision message: each finding id with take, keep or the
+   director's wording, plus every rule added since the draft. A writer resumed with its context
+   also runs the local checks.
+4. A second check, with the first report attached, wherever the draft changed. Its paste-in
+   replacements are small: the director applies them with a replace that asserts each old string
+   occurs exactly once (`assert text.count(old) == 1`), then runs the lint.
+5. The director reads the narration through as it will be heard.
+6. Only then record.
+
+**Open figures.** A figure the lab has not produced yet is a fixed mark in the script (the course
+used 【待實測】), and the recording helper refuses any SCRIPT.md that still contains it. The stop
+also catches the mark quoted in a note ("no 【待實測】 remains"), so writers do not write its text.
+
+**Pinned lab inputs.** A lab that feeds films records, per part, the hash of each input it read.
+One constructed clip was rebuilt four times in a day and three lab parts had read different
+builds; only hashing the frames afterwards showed which figures were stale. Keep a figure that
+depends on an unsettled input out of the voice until the lab record is final.
 
 ## Voice (demo free; final per audio.md)
 
