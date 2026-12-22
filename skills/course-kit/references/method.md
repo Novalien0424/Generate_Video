@@ -16,7 +16,8 @@ The director (the main session) writes, directs and judges: the script, the fact
 storyboard and every verdict. Writers, fact checkers and storyboard drafters work from the briefs in
 `templates/briefs/` (a storyboard writer with file access from `references/storyboard-writer.md`); group builders from `references/builder-brief.md` and a filled `builder-map.md`. A fact check
 or text review that needs only files goes to the API through the `delegate` skill (`fact_check.sh`); checks that
-need tools (lint, renders, pictures, web pages) stay local. Builders never render, commit or spend.
+need tools (lint, renders, pictures, web pages) stay local. Builders never render, commit or spend. Agent reports
+sometimes mistype a path (most often the home folder): resolve a path yourself before concluding a file is missing.
 
 ## 0. A new course
 
@@ -57,6 +58,11 @@ bash $K/fact_check.sh u01 [records …]      # the check → work/checks/u01-che
 The checker sees the course's fact sheets, the script, the fact file and any records you add, never a file
 `fact_check.local_only` names. The director decides every finding, fixes the script, re-runs lint, and does the
 "Needs a local check" items. Gate: no WRONG or MISLEADING finding open; no open mark left.
+
+For the local checks: search for a product word or acronym case-sensitively and as a whole word
+(`grep -nw 'ABC'`); a case-insensitive search for a short acronym matches ordinary words and reports false hits.
+Read a large lab record by key, printing only the few keys a scene cites (`python3 -c` with `json`, or `jq`);
+never dump the whole file into the session.
 
 ## 4. Voice
 
@@ -108,6 +114,33 @@ new elements that more than one group shows, the builder of group A writes the f
 Gate per group: the check passes with every warning explained, and the director has looked at the review sheets
 at phone width.
 
+**Many groups at once.** Build in two stages per film: the kit builder writes the kit (a function for every
+picture that crosses a group boundary, the notes, proof stills, the ready marker) and builds group A; the other
+groups start only when the marker exists, briefed from the standing brief, a short builder map and the kit's
+notes. The director's rulings outrank the storyboard, and the storyboard outranks a builder's taste. A group that
+finds a kit fault works around it and reports it; send the report to the kit's author the same hour, so the fix
+reaches every group. A film whose groups were built before it had a kit gets one consistency pass across its
+groups (the same element drawn the same way on both sides of every boundary) before its final render, not a
+retrofit of the kit.
+
+**Judging a group.** First check that the sheet is from the final build: it is newer than `build.py`
+(`find u01/hf/A/review -name 'review-cues*.jpg' -newer u01/hf/A/build.py` lists it only then). A stale sheet is not judged; judge fresh stills or ask for a new
+sheet. Then read every cue of the sheet for the use of the frame:
+
+- the content centred vertically and using the width; the main element at least half the frame wide;
+- never a small picture in a mostly empty board (dashed slots for what is coming, or the first element landed
+  centred and moved when the next arrives);
+- text a viewer must read at or above the stated floor (builder-brief.md, "Composition"), smaller only in a recap
+  of text already read large; a picture the viewer must inspect at or above its own size floor;
+- no camera push that cuts required text or tiles at the frame edge;
+- no board bare at a cue for more than a few frames (exits and entries overlap).
+
+A builder's report is evidence to check, not a verdict: measure one seam again yourself (`magick compare -metric
+RMSE`), open the stills at full size wherever real footage is shown (faces and plates unreadable at full size),
+and trace two or three on-screen figures to the record they come from. Send a group back with numbers: which beats
+and frames, the target widths and text sizes, which stills to return; and say what is accepted, so it is not
+reopened. Log each verdict with the clock time (`date`, not an estimate) in the unit's work folder.
+
 ## 8. Sound
 
 ```
@@ -132,6 +165,16 @@ caffeinate -i $PY $K/deliver.py u01 all      # render, join, compose, verify
 
 Renders each group with the pinned engine, joins frame-exactly, mixes voice, bed and effects, adds two soft
 subtitle tracks and the chapter line, and runs the pipeline's `verify.py`. Gate: verify passes.
+
+A newly built unit is finished in this order: chapters made (or made again) first (step 9), then
+`bash $K/finish.sh u01`, which rebuilds and checks every group, makes the sound again and delivers; it stops
+before any render unless every group's check passes. Running beside many group builds on one machine, give the
+finish its own engine lane so it never waits behind them, and run one finish at a time: the delivery render
+itself does not wait for a slot.
+
+```
+HFGROUP_SLOTS=1 HFGROUP_SLOT_DIR=~/.cache/course-kit/finish-lane bash $K/finish.sh u01
+```
 
 ## 11. Review
 

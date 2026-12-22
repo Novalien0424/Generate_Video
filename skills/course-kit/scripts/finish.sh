@@ -1,6 +1,7 @@
 #!/bin/bash
 # finish.sh <unit> [--course PATH]
-# After every changed group of a revised film is rebuilt and accepted: rebuilds every group against the current
+# After every group of a new film (chapters made first), or every changed group of a revised film, is built and
+# accepted: rebuilds every group against the current
 # timeline (so each group's narration slice and sound events carry the new film offsets, also in groups whose
 # picture did not change), checks each, makes the bed and effects stems again (sound.py: a rebuild rewrites the
 # sfx-events files the stems were made from, and deliver.py refuses stems older than them), then renders, joins,
