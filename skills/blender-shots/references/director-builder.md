@@ -18,7 +18,7 @@ by Anthropic or a tool's own repo; **R** a named user's report; **M** measured o
 - **Two builders at most, one render at a time each.** Seven builders rendering froze a Mac (R); two
   Opus builders plus the director's own render ran here, slowly (M).
 - **In Generate_Video** a builder stops at stills and sheets and hands back: the full render is the
-  main session's one background shell job, one behind another (AGENTS.md). In the MV studio repo the
+  main session's one background shell job, one behind another (AGENTS.md). In an earlier music-video project the
   builder renders, as above.
 
 ## The brief (a contract, not a wish)

@@ -5,6 +5,9 @@ description: Use when working with the user's Suno account from Claude Code thro
 
 # Suno (official MCP server)
 
+If `LOCAL.md` exists beside this file, or in `~/.claude/skills/suno/`, read it: it holds this
+machine's hosts, accounts and standing decisions (here: where an earlier music-video project's files are).
+
 Suno's MCP server is registered in Claude Code as `suno`
 (`https://api.suno.com/mcp`, browser sign-in, no API key). Tool names below were read from the
 connected server on 2026-11-30 (Pro plan). The tools are deferred: load a tool's schema with
@@ -58,8 +61,8 @@ Suno video for this job, with a quoted batch and a cap), not the audio rule abov
    stem makes lyric timing more accurate, a drum stem helps beat tracking.
 6. Record id, link, model, style prompt, plan and download date in the project's brief or log.
 
-In the MV studio (`pdoom-video`) the files go to `./studio new <slug> --audio … --lyrics … --stems …`;
-in Generate_Video to `$P/input/` as in the `opus-video-pipeline` skill's `references/suno-handoff.md`.
+In this repository the files go to `$P/input/` as in the `opus-video-pipeline` skill's
+`references/suno-handoff.md` (an earlier music-video project had its own import command: `LOCAL.md`).
 
 **How far to trust Suno's timing** (one 15 s take read on 2026-11-30, so treat as a first look):
 alignment tokens are pieces of words with the preceding punctuation and line break attached

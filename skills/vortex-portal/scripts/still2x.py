@@ -6,7 +6,7 @@ pixel. A still that the film zooms into is taken through Chrome itself at twice 
 
 1. `browser_run_code_unsafe` with the code this script prints for `--snippet`
 2. `browser_evaluate` with function `() => window.__still2x` and `filename: "<name>.b64"`
-3. this script on the saved file (it lands in ~/Projects/mac-research-browser/)
+3. this script on the saved file (it lands in the research browser's folder; see the skill's LOCAL.md)
 
 The text file is removed once the PNG is written and its size is as expected.
 """

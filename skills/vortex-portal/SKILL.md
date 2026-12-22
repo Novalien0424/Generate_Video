@@ -37,9 +37,9 @@ a film shows; record both with their dates in `PORTAL.md`.
 
 | Thing | Where |
 |---|---|
-| Browser | `mcp__claude_ai_Macmini_Research_Browser__*` (a Chrome on this Mac shared with other assistants). Load the schemas with ToolSearch |
-| Stills | `browser_take_screenshot` with a `filename` lands in `~/Projects/mac-research-browser/`; automatic names go to the capped `~/Library/Logs/mac-research-browser/out/` |
-| Takes | `browser_video_start` / `browser_video_stop`; the WebM stays under `~/AgentBrowser/captures/YYYYMMDD/` |
+| Browser | `mcp__claude_ai_Macmini_Research_Browser__*`: the research browser, a Chrome on this Mac shared with other assistants and run by a separate repository; its location on this machine is in `LOCAL.md` and is written `<browser>` below. Load the schemas with ToolSearch |
+| Stills | `browser_take_screenshot` with a `filename` lands in `<browser>/`; automatic names go to the browser's capped output folder (`LOCAL.md`) |
+| Takes | `browser_video_start` / `browser_video_stop`; the WebM stays in the browser's dated captures folder (`LOCAL.md`) |
 | Filing | `scripts/capture.py` copies a file into the project and writes its record |
 | Project folder | `videos/<slug>/shared/vortex/`: `PORTAL.md`, `captures/`, `captures.jsonl`. Not committed |
 
@@ -49,9 +49,9 @@ The owner's account is stored on the Mac, so the password never passes through y
 
 1. Open the portal in a new tab of your own (`browser_tabs`, `new`).
 2. On the sign-in page (`/login`) call `vortex_login`. Do not type, ask for or read the
-   credential. From a shell: `bash ~/Projects/mac-research-browser/rb.sh vortex-login`.
+   credential. From a shell: `bash <browser>/rb.sh vortex-login`.
 3. If `vortex_login` is not accepted, or a verification page shows: stop. The user runs
-   `bash ~/Projects/mac-research-browser/rb.sh login vortex`, signs in in that Chrome window,
+   `bash <browser>/rb.sh login vortex`, signs in in that Chrome window,
    then `rb.sh login-done`.
 4. Signed in means a page only an account sees (a device list, the organisation name) in
    `browser_snapshot`.
@@ -117,7 +117,7 @@ recorder delivers, 2× stills, the marks file, sample data and footage privacy.
    `.venv-mv/bin/python skills/vortex-portal/scripts/capture.py --project "$P" --file "$SOURCE" --url "$SAFE_PAGE_URL" --note "$OBSERVED"`
    The record holds the id, filing time, URL, note and SHA-256. Put the observation date in the
    note and leave private URL parameters out.
-5. At the end of the survey, delete the originals you wrote to `~/Projects/mac-research-browser/`
+5. At the end of the survey, delete the originals you wrote to `<browser>/`
    (stills and `.b64` files, by the names you gave them) once their filed copies are checked:
    uncropped pages show users' names and e-mails. Say in the report that you did. One survey
    left 71 behind.

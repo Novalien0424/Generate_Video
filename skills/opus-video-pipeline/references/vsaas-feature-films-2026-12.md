@@ -145,8 +145,8 @@ Terra scouted the [public Traditional Chinese page](https://www.vortexcloud.com/
 | Place | Responsibility |
 |---|---|
 | `Generate_Video` | Astra owns audience, proposed wording and substantiation, the authorized VORTEX path, source filing, story approval, motion, original audio timing, edit, mix, render and release judgment. Use the [pipeline](../../../.agents/skills/video-pipeline/SKILL.md), [portal brief](../../../.agents/skills/vortex-portal/SKILL.md), [source check](../../../.agents/skills/video-interaction-mapper/SKILL.md) and [encoded review](../../../.agents/skills/video-pipeline/references/review.md) at the relevant stage. |
-| `~/Macmini_Deploy/manifest/research-browser/` | Versioned browser service, its tests and `.agents/skills/macmini-browser-capture/SKILL.md`. The installer in `.claude/skills/macmini-research/` deploys them. Browser ownership, login tools, capture controls and file receipts stay here. |
-| `~/Projects/mac-research-browser/` | Installed runtime. Terra uses its capture skill and one dedicated session to report observable facts and keep sources local. The video project decides what a screen proves. No second copy of the editing guide or recorder in the other repository. |
+| The research-browser service's repository | Versioned browser service, its tests and `.agents/skills/macmini-browser-capture/SKILL.md`. The installer in `.claude/skills/macmini-research/` deploys them. Browser ownership, login tools, capture controls and file receipts stay here. |
+| Its installed runtime | Installed runtime. Terra uses its capture skill and one dedicated session to report observable facts and keep sources local. The video project decides what a screen proves. No second copy of the editing guide or recorder in the other repository. |
 
 **Example handoff to Terra**
 

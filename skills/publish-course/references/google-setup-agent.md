@@ -66,9 +66,9 @@ The consent screen, 5. The client, 6. Put the file in place, 7. Sign in, 8. Chec
    secret again later. (If the dialog was closed without downloading, delete this client and create
    a new one.)
 4. Done when `~/Downloads/client_secret_….json` exists. A download made through the research browser
-   (the Macmini Research Browser connector) is saved instead as
-   `~/Library/Logs/mac-research-browser/out/client-secret-….json` (hyphens, mode 644): take it from
-   there in step 6. Check with `ls` that the file exists before saying the step is done.
+   (the Macmini Research Browser connector: a separate repository, whose download folder on this
+   machine is named in `LOCAL.md`) is saved instead in that folder as `client-secret-….json`
+   (hyphens, mode 644): take it from there in step 6. Check with `ls` that the file exists before saying the step is done.
 
 ### 6. Put the file in place (Terminal on the Mac you are working on)
 ```sh

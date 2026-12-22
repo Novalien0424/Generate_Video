@@ -3,8 +3,9 @@
 
   capture.py --project videos/<slug> --file NAME.png --url URL --note "what it shows"
 
-Looks for relative filenames in the browser's project folder and legacy output folder,
-or in --out-dir when specified. Absolute paths are accepted directly.
+Looks for relative filenames in the browser's project folder and legacy output folder
+($RESEARCH_BROWSER_DIR and $RESEARCH_BROWSER_OUT override the defaults below), or in --out-dir
+when specified. Absolute paths are accepted directly.
 Copies the file to <project>/shared/vortex/captures/<id>-NAME and appends one JSON
 line to captures.jsonl. Never overwrites; a verified duplicate adds no new line.
 """
@@ -12,13 +13,16 @@ import argparse
 import datetime
 import hashlib
 import json
+import os
 import pathlib
 import re
 import shutil
 import sys
 
-OUT = pathlib.Path.home() / "Library/Logs/mac-research-browser/out"
-BROWSER_ROOT = pathlib.Path.home() / "Projects/mac-research-browser"
+OUT = pathlib.Path(os.environ.get("RESEARCH_BROWSER_OUT")
+                   or pathlib.Path.home() / "Library/Logs/mac-research-browser/out").expanduser()
+BROWSER_ROOT = pathlib.Path(os.environ.get("RESEARCH_BROWSER_DIR")
+                            or pathlib.Path.home() / "Projects/mac-research-browser").expanduser()
 
 
 def resolve_source(name, out_dir):

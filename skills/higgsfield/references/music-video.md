@@ -1,9 +1,9 @@
 # Generated pictures for an existing song
 
 The song comes first and is never altered to fit the picture. Generated takes are raw material:
-the edit owns every cut, every title and the audio. Worked example with all its files:
-`~/Projects/pdoom-video/films/vortex-heroes/` (47.5 s anime opening, nine takes, 110 credits, then a third
-cut that added the story with no credits).
+the edit owns every cut, every title and the audio. Worked example: an earlier music-video project
+(47.5 s anime opening, nine takes, 110 credits, then a third cut that added the story with no
+credits; `LOCAL.md` says where its files are).
 
 Contents: 1. Measure the song · 2. Story before shots · 2b. Shot table, then takes · 3. Budget
 before generating · 4. Generate silent, one look at a time · 5. Edit · 6. Review · 7. Deliver.
@@ -44,7 +44,7 @@ time with free material: plates, held frames, comic-ink cards, type.
 **Spend the credits on people.** In a four-way test of the same shots (2026-12-04) the user ranked
 generated MAGI-2 footage far above drawn cut-out cards and code-built 3D characters: "MAGI2 is still
 very much needed for People to have fluid and natural motion". Logos, products, light effects and
-hard props are made by code for nothing (three.js in the MV studio, `blender-shots`), so no take is
+hard props are made by code for nothing (three.js in an earlier music-video project, `blender-shots`), so no take is
 spent on a shot without a person acting in it.
 
 ## 4. Generate silent, one look at a time

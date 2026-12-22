@@ -5,6 +5,9 @@ description: "Paid, opt-in: generates images and video on the user's Higgsfield 
 
 # Higgsfield
 
+If `LOCAL.md` exists beside this file, or in `~/.claude/skills/higgsfield/`, read it: it holds this
+machine's hosts, accounts and standing decisions (here: where an earlier music-video project's files are).
+
 One account, many image and video models, paid in credits. The server is registered in Claude Code
 as `higgsfield` (`https://mcp.higgsfield.ai/mcp`, browser sign-in, no API key). Its tools are
 deferred: load schemas with ToolSearch (`select:mcp__higgsfield__<name>`) and trust the schema over

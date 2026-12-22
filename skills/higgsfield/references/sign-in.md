@@ -1,7 +1,7 @@
 # Higgsfield sign-in
 
 - Registered per user: `claude mcp add --transport http --scope user higgsfield https://mcp.higgsfield.ai/mcp`
-  (in the MV studio repo, `./studio services --install` does this).
+  (an earlier music-video project's installer did this; `LOCAL.md`).
 - Sign in: the user runs `/mcp` in Claude Code, picks `higgsfield` and approves in the browser.
   Claude cannot do this step.
 - Check: `mcp__higgsfield__balance` answers with credits and the plan.

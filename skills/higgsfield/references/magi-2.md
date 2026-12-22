@@ -78,7 +78,7 @@ AUDIO
 None.
 ```
 
-Every prompt of that film as sent: `~/Projects/pdoom-video/films/vortex-heroes/prompts/`.
+Every prompt of that film as sent is kept with that earlier music-video project (`LOCAL.md` says where).
 
 - One framing and one camera move per shot, with an end point ("push in from medium to close-up,
   ending on her eyes"). Crew words work: dolly in, orbit, crane up, tracking, handheld, locked-off (D).
