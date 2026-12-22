@@ -146,6 +146,8 @@ Written by `timeline.py`; read-only for everyone else.
 - `cues.json`: a list of `{id: "S01-b03", scene, group, beat, kind: "quote" | "pad", cue, char, t, frame, t_end,
   t_local, frame_local, t_group, frame_group}` (`t`, `frame`: the film clock).
 - `captions.json` and `captions.srt`: clause-level Chinese captions from the character times, at most two lines.
+  They and `TRANSCRIPT.txt` join the letters the script spaces for the voice ("V L M" → "VLM", `despace.py`);
+  `timeline.json` keeps the spoken text. The English captions are written separately and were never affected.
 - `narration.wav`: 48 kHz 16-bit stereo, exactly `total_f / fps` seconds.
 - `timeline-before-inserts.json` (optional, copied by hand before inserting scenes): the basis that `verify()`
   compares against, so a group's render stays valid when an insert is added.
