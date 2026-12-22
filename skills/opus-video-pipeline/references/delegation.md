@@ -83,14 +83,12 @@ is not the main cost (§5, `delegation-costs.md`). Compare one scene at two leve
    session. Two units in one director session share the builders' wall time, but the director
    re-reads both units on every turn.
 
-Reference implementations (copy and adapt; promote a script into this skill only after a second
-film uses it unchanged):
-- `videos/ai-collab-course-v5/scripts/`: one project per chapter, 13 minutes. `timeline.py`,
-  `film_lib.py` + `scenes.py`, `check_all.sh`, `render_all.sh`, `join_chapters.sh`, `review_pack.py`.
-- `videos/cloud-course/scripts/` + `shared/`: a series with a shared kit. `timeline.py` (groups,
-  scenes inserted into a finished film without re-rendering the rest), `hfgroup.py`
-  (build / check / review / stills / render per group), `deliver.py` (render, stream-copy join,
-  compose, verify), `sound.py` (code-made bed and effects from the builders' event files).
+Reference implementation: the course kit, `skills/course-kit/` (start at its `SKILL.md`). Its
+`scripts/` hold `timeline.py` (groups, scenes inserted into a finished film without re-rendering
+the rest), `hfgroup.py` (build / check / review / stills / render per group), `deliver.py`
+(render, stream-copy join, compose, verify), `sound.py` (code-made bed and effects from the
+builders' event files) and `review_pack.py`; `lib/` is the picture library and `py/hfkit.py` the
+build helpers. Promote a script into the kit only after a second film uses it unchanged.
 
 ## 2. The animation map (what the main session hands over)
 

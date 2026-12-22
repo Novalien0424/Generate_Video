@@ -40,7 +40,7 @@ engine or toolkit, so you can see the look before you ask for it.
 
 | Style | Route | Example |
 |---|---|---|
-| Clean diagrams and kinetic type (Manim for formulas) | ours: HyperFrames / Remotion / Manim | Built here: [`videos/hemorrhoid-surgery-tw`](../../videos/hemorrhoid-surgery-tw/hf-portrait/BRIEF.md), a 9:16 clinic explainer with a mascot (source only; MP4s are not in git) |
+| Clean diagrams and kinetic type (Manim for formulas) | ours: HyperFrames / Remotion / Manim | Built with this skill: 16:9 and 9:16 narrated explainers with a mascot, and narrated course series (see `skills/course-kit`) |
 | Explainer grammars: 3b1b, Kurzgesagt, Vox, whiteboard | huashu-art-motion | [Style and grammar overview](https://github.com/alchaincyf/huashu-art-motion/blob/1468196505a51728686db118d52561aa27a25124/assets/showcase/hero.png) |
 | Painted art style (Monet, ink wash, pixel…) | huashu-art-motion | [Painted styles overview](https://github.com/alchaincyf/huashu-art-motion/blob/1468196505a51728686db118d52561aa27a25124/assets/全风格总览.jpg) |
 | Hand-drawn / storybook (crayon, paper cut-out, sketchbook) | Take One | [Style previews](https://github.com/talsiach/take-one/tree/43fd27b8878241deb50a5884a154b173272b858f/assets/previews) (`crayon`, `papercut`, `sketch`, `teach`) |
