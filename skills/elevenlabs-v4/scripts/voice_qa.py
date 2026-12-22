@@ -7,6 +7,19 @@ A take is <name>.mp3 plus the <name>.json that `el.py tts` wrote; a copy such as
 last spoken character, per-sentence prosody with FLAT / OVERDONE / RATE flags, and --against an
 earlier take. Local only; never modifies a take. Exit 0 no take flagged, 1 flagged, 2 bad input.
 
+ASR backend (--asr, or env VOICE_QA_ASR): `auto` (default) runs Whisper large-v3 on the Apple GPU
+through mlx-whisper when this is an Apple Silicon Mac, an mlx-whisper interpreter is found (env
+VOICE_QA_MLX_PYTHON, else the shebang of `mlx_whisper` on PATH, e.g. a `uv tool install mlx-whisper`)
+and mlx-community/whisper-large-v3-mlx is in the local Hugging Face cache; otherwise, or when MLX
+fails, faster-whisper on the CPU (int8). `mlx` fails instead of falling back; `cpu` forces the CPU.
+MLX runs in one helper process (voice_qa_mlx.py) under that interpreter, so this script's Python needs
+no MLX packages. Both are offline only and decode the same way (language, initial_prompt for the
+hinted pass, word timestamps, condition_on_previous_text=False) except that mlx-whisper 0.4.3 has no
+beam search (its decoder raises NotImplementedError for beam_size): MLX decodes greedily with the
+usual temperature fallback, the CPU path with beam_size=5; MLX runs fp16 weights, the CPU int8.
+Only one ASR phase runs at a time on the machine: an advisory lock on ~/.cache/voice_qa/asr.lock,
+held around the ASR phase only (--no-lock skips it).
+
   voice_qa.py takes/ch04-S04.mp3 takes/ch04-S06.mp3 --hint "secret, Secrets Manager, cache" \\
       --peak "誰拿到映像檔，誰就拿到密碼。" --against takes/ch04-S04.take1.mp3 \\
       --against takes/ch04-S06.take1.mp3 --out qa/
@@ -15,9 +28,12 @@ earlier take. Local only; never modifies a take. Exit 0 no take flagged, 1 flagg
 from __future__ import annotations
 
 import argparse
+import contextlib
 import difflib
 import itertools
 import json
+import os
+import platform
 import re
 import shlex
 import shutil
@@ -42,7 +58,9 @@ VARIED_ST = 1.0        # new: --against pitch-range change counted as measurable
 VARIED_DB = 1.0        # new: --against level-range change counted as measurable
 
 SR, HOP = 16000, 160   # every measure runs on 16 kHz mono in 10 ms frames
-ASR_MODEL = "large-v3"
+ASR_MODEL = "large-v3"  # faster-whisper, CPU
+MLX_MODEL = "mlx-community/whisper-large-v3-mlx"  # not -turbo: product terms matter more than speed
+MLX_HELPER = Path(__file__).with_name("voice_qa_mlx.py")
 SENT_END, CLAUSE_END, QUOTES = "。？！?!", "，、；：,;:", "「」『』"
 TAG = re.compile(r"\[([^\[\]]{1,80})\]")  # el.py's audio-tag syntax
 TAG_WORDS = ("warm playful curious confident optimistic thoughtful serious sad excited laugh "
@@ -132,6 +150,148 @@ def run_asr(takes, hint, lang="zh"):
                                         for s in segs for w in s.words]}
         t["asr_s"] = round(time.time() - t0, 1)
         print(f"voice_qa: {t['name']} ASR {t['asr_s']:.0f} s", file=sys.stderr, flush=True)
+
+
+class AsrError(Exception):
+    """The MLX helper failed at run time: fall back to the CPU in auto mode."""
+
+
+def apple_silicon():
+    return platform.system() == "Darwin" and platform.machine() == "arm64"
+
+
+def hf_snapshot(repo):
+    """Local snapshot directory of a Hugging Face model repo, or None; never downloads."""
+    home = os.environ.get("HF_HOME") or Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache", "huggingface")
+    d = Path(os.environ.get("HF_HUB_CACHE") or Path(home, "hub"), "models--" + repo.replace("/", "--"))
+    ref = d / "refs" / "main"
+    snaps = ([d / "snapshots" / ref.read_text().strip()] if ref.is_file() else []) + sorted(d.glob("snapshots/*"))
+    return next((s for s in snaps if (s / "config.json").is_file()
+                 and any((s / w).is_file() for w in ("weights.npz", "weights.safetensors"))), None)
+
+
+def mlx_python():
+    """mlx-whisper's interpreter: $VOICE_QA_MLX_PYTHON, else the shebang of `mlx_whisper` on PATH."""
+    py = os.environ.get("VOICE_QA_MLX_PYTHON")
+    if not py and (exe := shutil.which("mlx_whisper")):
+        try:
+            with open(exe, "rb") as f:
+                first = f.readline().decode("utf-8", "replace").strip()
+        except OSError:
+            first = ""
+        py = shlex.split(first[2:])[0] if first.startswith("#!") and first[2:].strip() else None
+    return py if py and os.path.isabs(py) and os.access(py, os.X_OK) else None
+
+
+def choose_asr(mode):
+    """(backend, interpreter, model dir, reason MLX was not chosen) for --asr auto|mlx|cpu."""
+    if mode == "cpu":
+        return "cpu", None, None, "--asr cpu"
+    why, py, model = None, None, None
+    if not apple_silicon():
+        why = "not an Apple Silicon Mac"
+    elif not (py := mlx_python()):
+        why = "no mlx-whisper interpreter (set VOICE_QA_MLX_PYTHON, or uv tool install mlx-whisper)"
+    elif not (model := hf_snapshot(MLX_MODEL)):
+        why = f"{MLX_MODEL} is not in the local Hugging Face cache"
+    if why is None:
+        return "mlx", py, model, None
+    if mode == "mlx":
+        raise InputError(f"--asr mlx unavailable: {why}")
+    return "cpu", None, None, why
+
+
+def run_asr_mlx(takes, hint, lang, py, model):
+    """All takes in one helper process (the model loads once); fills t["asr"] only if every take succeeds."""
+    with tempfile.TemporaryDirectory(prefix="voice_qa_mlx.") as tmp:
+        job = {"model": str(model), "language": lang, "takes": []}
+        for i, t in enumerate(takes):
+            Path(tmp, f"{i}.f32").write_bytes(t["audio"].tobytes())  # the same 16 kHz float32 the CPU path hears
+            job["takes"].append({"audio": str(Path(tmp, f"{i}.f32")),
+                                 "passes": [["plain", None]] + ([["hint", hint]] if hint else [])})
+        Path(tmp, "job.json").write_text(json.dumps(job), encoding="utf-8")
+        env = dict(os.environ, HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
+        try:
+            p = subprocess.Popen([py, str(MLX_HELPER), str(Path(tmp, "job.json"))], stdout=subprocess.PIPE,
+                                 stdin=subprocess.DEVNULL, text=True, encoding="utf-8", env=env)
+        except OSError as e:
+            raise AsrError(f"cannot start {py}: {e}")
+        done = {}
+        with p:
+            for line in p.stdout:
+                try:
+                    r = json.loads(line)
+                    t, _, _ = takes[r["i"]], r["asr"]["plain"], float(r["asr_s"])
+                    done[r["i"]] = r
+                except (ValueError, KeyError, IndexError, TypeError):
+                    print(f"voice_qa: mlx: {line.rstrip()}", file=sys.stderr, flush=True)
+                    continue
+                print(f"voice_qa: {t['name']} ASR {r['asr_s']:.0f} s", file=sys.stderr, flush=True)
+        if p.returncode or len(done) != len(takes):
+            raise AsrError(f"helper exited {p.returncode} after {len(done)} of {len(takes)} takes")
+    for i, t in enumerate(takes):
+        t["asr"], t["asr_s"] = done[i]["asr"], done[i]["asr_s"]
+
+
+def lock_path():
+    return Path.home() / ".cache" / "voice_qa" / "asr.lock"
+
+
+@contextlib.contextmanager
+def asr_lock(enabled=True):
+    """One ASR phase at a time on this machine (advisory flock); says so on stderr while waiting."""
+    if not enabled:
+        yield
+        return
+    import fcntl
+    path = lock_path()
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        f = open(path, "a+")
+    except OSError as e:
+        print(f"voice_qa: cannot open lock {path} ({e}); ASR runs unlocked", file=sys.stderr, flush=True)
+        yield
+        return
+    with f:
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            f.seek(0)
+            holder = f.read().strip() or "another run"
+            print(f"voice_qa: waiting for another ASR run to finish ({holder}; lock {path}; --no-lock skips)",
+                  file=sys.stderr, flush=True)
+            t0 = time.time()
+            fcntl.flock(f, fcntl.LOCK_EX)
+            print(f"voice_qa: ASR lock acquired after {time.time() - t0:.0f} s", file=sys.stderr, flush=True)
+        f.seek(0)
+        f.truncate()
+        f.write(f"pid {os.getpid()}\n")
+        f.flush()
+        try:
+            yield
+        finally:
+            f.seek(0)
+            f.truncate()
+            fcntl.flock(f, fcntl.LOCK_UN)
+
+
+def asr_phase(takes, hint, lang, mode, lock=True):
+    """Run ASR on every take under the lock; returns the backend that ran ("mlx" or "cpu")."""
+    backend, py, model, why = choose_asr(mode)
+    with asr_lock(lock):
+        if backend == "mlx":
+            print(f"voice_qa: ASR backend mlx ({MLX_MODEL}, Apple GPU)", file=sys.stderr, flush=True)
+            try:
+                run_asr_mlx(takes, hint, lang, py, model)
+                return "mlx"
+            except AsrError as e:
+                if mode == "mlx":
+                    raise InputError(f"--asr mlx failed: {e}")
+                why = f"MLX failed: {e}"
+                print(f"voice_qa: {why}; falling back to the CPU", file=sys.stderr, flush=True)
+        print(f"voice_qa: ASR backend cpu (faster-whisper {ASR_MODEL} int8; {why})", file=sys.stderr, flush=True)
+        run_asr(takes, hint, lang)
+        return "cpu"
 
 
 def to_traditional(lines):
@@ -413,9 +573,10 @@ def run(args):
     hint = [h.strip() for h in args.hint.split(",") if h.strip()]
     hint_terms = sorted(hint, key=len, reverse=True)  # longest first for term matching only
     takes, olds = [load_take(p) for p in args.takes], [load_take(p) for p in args.against]
-    asr_note = "--skip-asr"
+    asr_note, backend = "--skip-asr", None
     if not args.skip_asr:
-        run_asr(takes, ", ".join(hint), LANG)  # the prompt keeps the given order: order changes what Whisper hears
+        # the prompt keeps the given order: order changes what Whisper hears
+        backend = asr_phase(takes, ", ".join(hint), LANG, args.asr, lock=not args.no_lock)
         texts = [r["text"] for t in takes for r in t["asr"].values()]
         conv, asr_note = to_traditional(texts) if LANG == "zh" else (texts, f"ASR language {LANG}")
         for (t, r), text_t in zip([(t, r) for t in takes for r in t["asr"].values()], conv):
@@ -448,7 +609,8 @@ def run(args):
     if args.out:
         args.out.mkdir(parents=True, exist_ok=True)
         keep = lambda t: {k: v for k, v in t.items() if k not in ("audio", "timing", "old")}
-        doc = {"hint": hint, "asr": None if args.skip_asr else ASR_MODEL, "asr_note": asr_note,
+        doc = {"hint": hint, "asr": {None: None, "cpu": ASR_MODEL, "mlx": MLX_MODEL}[backend],
+               "asr_backend": backend, "asr_note": asr_note,
                "takes": [dict(keep(t), old=keep(t["old"]) if "old" in t else None) for t in takes]}
         (args.out / "voice_qa.json").write_text(json.dumps(doc, ensure_ascii=False, indent=1, default=str) + "\n")
     return 1 if any(t["flags"] for t in takes) else 0
@@ -465,8 +627,13 @@ def main(argv=None):
                     help="earlier take of the same text, for prosody side by side; once per take, in order")
     ap.add_argument("--lang", default="zh", help="take language for ASR and text comparison: zh (default) or en")
     ap.add_argument("--skip-asr", action="store_true", help="audio-only checks (no text, term or tag check)")
+    ap.add_argument("--asr", choices=("auto", "mlx", "cpu"), default=os.environ.get("VOICE_QA_ASR") or "auto",
+                    help="ASR backend: auto (MLX on Apple Silicon when ready, else CPU), mlx, cpu; env VOICE_QA_ASR")
+    ap.add_argument("--no-lock", action="store_true", help="do not wait for other voice_qa ASR runs on this machine")
     ap.add_argument("--out", type=Path, metavar="DIR", help="also write DIR/voice_qa.json with every measurement")
     args = ap.parse_args(argv)
+    if args.asr not in ("auto", "mlx", "cpu"):
+        ap.error(f"VOICE_QA_ASR={args.asr!r}: use auto, mlx or cpu")
     global LANG
     LANG = args.lang
     try:
