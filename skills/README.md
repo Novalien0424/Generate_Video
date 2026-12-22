@@ -2,7 +2,13 @@
 
 The skills built for this workspace, originally backed up from `~/.claude/skills/`.
 Review differences before using `skills/sync.sh pull`; it can overwrite newer repo changes.
-Use `skills/sync.sh install` to put the reviewed repo versions on a new Mac.
+Use `skills/sync.sh install` to put the reviewed repo versions on a new Mac. A listed skill whose
+folder is missing on the source side is skipped with a notice.
+
+Hosts, accounts and standing decisions of one machine do not belong in a skill. Each skill that
+needs them says near its top: read `LOCAL.md` beside this file if it exists. `skills/*/LOCAL.md`
+is ignored by git, and `sync.sh` never copies, overwrites or deletes a `LOCAL.md` in either
+direction, so the installed copy keeps its own.
 
 | skill | what it does |
 |---|---|
@@ -12,10 +18,12 @@ Use `skills/sync.sh install` to put the reviewed repo versions on a new Mac.
 | `mac-fleet` | split work across the Mac minis over Tailscale (`scripts/fleet.py`: check, jobs, remote upscale, cleanup, `retire-h3`) |
 | `suno` | Suno through its official MCP server (`claude mcp get suno`): find a take, download audio, stems and lyrics, check credits, generate from a brief; what each action costs and what was measured |
 | `elevenlabs-v4` | ElevenLabs Eleven v4 narration: voice audition, per-scene emotion direction, request stitching, character timestamps for captions/timing, take QA by measurement (`voice_qa.py`), spend ledger; paid calls need `--max-usd` and `--authorized-by` |
-| `publish-course` | put finished videos online: unlisted YouTube uploads with captions and playlists (`yt.py`), a static catalogue page (`site.py`), and a password-gated dated release on the HostHatch apps host (`deploy.py`); sign-ins live in `~/.config/publish-course/`, never in the repo |
+| `publish-course` | put finished videos online: unlisted YouTube uploads with captions and playlists (`yt.py`), a static catalogue page (`site.py`), and a password-gated dated release on your own server behind a Caddy proxy (`deploy.py`, settings from `assets/deploy.example.json`); sign-ins live in `~/.config/publish-course/`, never in the repo |
 | `higgsfield` | Higgsfield through its MCP server: models and prices, MAGI-2 prompts, character sheets, Blender previs, anime look, pictures for a song, credit budget and log |
 | `blender-shots` | finished toon shots from Blender Python scripts (logo and product exact, no credits): toon kit, logo tracer, contact sheets, the director-and-builders method, Blender 5.x pitfalls |
 | `vortex-portal` | the real VORTEX portal through the research browser on this Mac, and the VORTEX manual: sign-in stays with the user, what may be read or tried, takes and 2× stills for a film (`still2x.py`), filing dated captures (`capture.py`), from capture to a claim in FACTS.md |
+| `delegate` | hands file-only work (fact checks, text reviews, drafts, digests, batches) to the Claude API on the user's API credits (`delegate.py` run, batch, ledger; `kit.sh` for a fixed brief per kind of job, `unpack.py` for files returned between markers); the key lives in `~/.config/delegate/env` |
+| `course-kit` | the course-film kit (scripts, picture library, templates): start a course in `videos/<slug>/` and take each unit from script to delivery |
 | `openai-image` | still images from OpenAI's image models (gpt-image-2.6-sunburst / -flare): prompting that works, a base picture plus edits for a consistent series, cost per picture, a spend ledger (`oai_image.py` gen, edit, batch, ledger); the local FLUX / Z-Image route was dropped 2026-12-09 |
 
 Third-party packs come from their own sources. Codex engine references are restored into the

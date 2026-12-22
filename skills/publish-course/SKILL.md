@@ -1,6 +1,6 @@
 ---
 name: publish-course
-description: Use when finished videos (a course, a series, a few films) should go online for other people - uploading them to the user's YouTube channel as unlisted videos, building a catalogue page that plays them, putting that page behind a basic password on the user's own web server (the apps host: a VPS with a Caddy proxy, reached over SSH), adding or replacing an episode later, or checking that the page and its password gate still work.
+description: Use when finished videos (a course, a series, a few films) should go online for other people - uploading them to the user's YouTube channel as unlisted videos, building a catalogue page that plays them, putting that page behind a basic password on the user's own web server (the apps host, a VPS with a Caddy proxy reached over SSH), adding or replacing an episode later, or checking that the page and its password gate still work.
 ---
 
 # publish-course: unlisted YouTube videos behind a password-gated page
