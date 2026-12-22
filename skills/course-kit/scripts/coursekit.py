@@ -160,6 +160,7 @@ def hanzi_range(cfg, unit):
 def fact_files(course, cfg, unit, extra=()):
     """(prompt file, [files to attach]) for a fact check of `unit`; raises ValueError on a local-only file or a
     missing one."""
+    course = Path(course).resolve()   # a symlinked temp or home folder must not hide a local-only file
     fc = cfg["fact_check"]
     brief = (course / fc["brief"]) if fc["brief"] else KIT / "templates/briefs/fact-check.md"
     files = [course / s for s in fc["sheets"]] + [course / unit / "SCRIPT.md", course / unit / "FACTS.md"]
