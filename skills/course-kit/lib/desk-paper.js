@@ -382,7 +382,7 @@
     return H;
   });
 
-  /** S.sign({text: "松柏店", x, y, size: 110, hollow: true}) — a shop sign; hollow = dashed board and outlined
+  /** S.sign({text: "氣象站", x, y, size: 110, hollow: true}) — a shop sign; hollow = dashed board and outlined
       letters (a place that does not exist). */
   D.def("sign", function (S, o) {
     const sz = o.size || 110, w = Math.round(D.tw(o.text, sz, "black") + sz * 1.0), h = Math.round(sz * 1.6);
