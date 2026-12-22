@@ -135,11 +135,21 @@ sheet. Then read every cue of the sheet for the use of the frame:
 - no camera push that cuts required text or tiles at the frame edge;
 - no board bare at a cue for more than a few frames (exits and entries overlap).
 
+A cue sheet shows each cue's instant. Where the beat has a camera push the sheet understates the frame's use, so
+ask for a still at the end of the push before ruling. On a tiled sheet, judge position inside each tile.
+
 A builder's report is evidence to check, not a verdict: measure one seam again yourself (`magick compare -metric
 RMSE`), open the stills at full size wherever real footage is shown (faces and plates unreadable at full size),
 and trace two or three on-screen figures to the record they come from. Send a group back with numbers: which beats
 and frames, the target widths and text sizes, which stills to return; and say what is accepted, so it is not
-reopened. Log each verdict with the clock time (`date`, not an estimate) in the unit's work folder.
+reopened. Name each element by the text it shows (the dark tape `…`, the card headed `…`), not by its role: told to
+enlarge "the recall chip", a builder enlarged the card beside it. A second return on the same point repeats the
+string, the size and the place. Log each verdict with the clock time (`date`, not an estimate) in the unit's work
+folder.
+
+When the last group of a film is accepted, tell its builders the group is closed (the finish run rebuilds from
+`build.py`, so an edit after acceptance reaches the film unseen), then start the finish run. Finish runs go one at
+a time: start the next one from a waiter that watches for the previous run's exit line in its log.
 
 ## 8. Sound
 
