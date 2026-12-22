@@ -1,0 +1,20 @@
+# Builder message for one group (fill in and send with the standing brief)
+
+The standing rules are the course kit's `references/builder-brief.md` and `references/library.md`; this message
+names the job. One builder per group; builders run in parallel on different groups.
+
+- **Unit and group:** `<unit>` group `<G>` (`<unit>/hf/<G>/`, already made with `hfgroup.py new <unit> <G>`).
+- **Scenes:** S__–S__ (`<frames>` frames in the group's render; `work/timeline.json` has every scene's span).
+- **Read:** `BRIEF.md`, `TREATMENT.md`, the storyboard rows of your scenes (skim the neighbours), `SCRIPT.md`,
+  `work/cues.json`.
+- **Shared frames:** the frame this group shares with the group before it (its last frame = your first) is built
+  with this exact call: `…` (copy the earlier group's code, not its description). The same for the group after.
+- **Objects another group also shows** and the exact call or geometry for each: `…`.
+- **Pictures and footage:** the files, crops and labels the storyboard names: `…`.
+- **Key beats** for `KEY` (at most 3 per scene file, the PEAK first): `…`.
+- **Known library limits** to work around: `…`.
+- **Write only** your `hf/<G>/build.py` (and files it generates), `work/sfx-events-<G>.json` and your scratch folder
+  `…`. No renders, no commits, no paid service.
+- **Report:** the check result with every warning explained; the review sheets you opened; stills of every scene's
+  first and last frame and of each board, card and stamp at its settled size; the smallest text a viewer must read
+  per scene; the sfx event count and the busiest 2 s window; anything in the library you had to work around.

@@ -1,0 +1,215 @@
+"""Shared helpers of the course kit: find the course, read course.json, find the repository's own scripts.
+
+Standard library only (the shell tools call it with any python3).
+
+    python3 coursekit.py root [--course PATH]           print the course folder
+    python3 coursekit.py get voice.model_id [--course PATH]   print one setting (JSON for lists and objects)
+    python3 coursekit.py skill elevenlabs-v4 scripts/el.py   print the path of another skill's file
+    python3 coursekit.py fact-files <unit> [extra …] [--course PATH]
+                                                        the files a fact check attaches, one per line; refuses a
+                                                        file that course.json marks as local-only
+
+The course is found in one way only: `--course PATH`, else the environment variable COURSE_ROOT, else the
+nearest parent of the current folder that holds a course.json.
+"""
+import copy
+import fnmatch
+import json
+import os
+import sys
+from pathlib import Path
+
+KIT = Path(__file__).resolve().parents[1]          # skills/course-kit (or an installed copy of it)
+MARKER = "course.json"
+
+# Everything a course may set. course.json overrides any key; nested objects are merged key by key.
+DEFAULTS = {
+    "title": "",
+    "language": "zh-Hant-TW",
+    "voice": {
+        "voice_id": "",                 # the course's narrator (ElevenLabs voice id); voice_batch.py refuses an empty one
+        "model_id": "eleven_v4",
+        "language_code": "zh",
+        "output_format": "mp3_44100_128",
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+    },
+    "open_mark": "待實測",              # a script that still holds this string is not recorded (voice.sh)
+    "lint": {
+        "hanzi_range": {},              # {"glob on the unit name": [low, high]}: first match in file order; a WARN outside
+    },
+    "captions": {
+        "vocab": [],                    # words jieba must keep whole when a long caption line is split
+        "tracks": [{"lang": "zho", "title": "中文"}, {"lang": "eng", "title": "English"}],
+    },
+    "media": {
+        "footage_dir": "media/footage",  # recordings the films may show (already blurred where needed)
+        "photos_dir": "media/photos",    # still pictures for S.print, S.contactSheet, S.tabletPhoto
+        "detections": "",                # a detector run's JSON for hfkit.detections (course-relative), optional
+        "top_crop": 0,                   # px always cropped from the top of a recording (56 for browser recordings
+                                         # whose automation labels sit there)
+        "pixelate": {},                  # {"recording file name": [[x, y, w, h], …]} extra pixelation, source px
+        "pix_block": 16,
+    },
+    "fonts": {
+        "dirs": ["~/Library/Fonts", "/Library/Fonts"],
+        "bold": "NotoSansCJKtc-Bold.otf",
+        "black": "NotoSansCJKtc-Black.otf",
+        "medium": "NotoSansCJKtc-Medium.otf",
+        "mono": "JetBrainsMono-Bold.ttf",
+    },
+    "python": "",                       # interpreter whose folder holds pyftsubset (default: the one running)
+    "engine": "hyperframes@0.10.21",    # the pinned HyperFrames CLI, used by hfgroup.py and deliver.py
+    "chapters": {
+        "style": {"bg": "#12322F", "track": "#3F6F68", "fill": "#FFB000", "text": "#FFF6E0", "text_dim": "#9DBBB4",
+                  "font_size": 28, "min_font_size": 22},
+        "font": "bold",                 # a fonts key or a path
+    },
+    "delivery": {"size": "1920x1080", "fps": 30, "music_db": -5, "sfx_db": 2},
+    "fact_check": {
+        "model": "fable",
+        "effort": "high",
+        "max_tokens": 100000,
+        "brief": "",                    # course-relative prompt file; default: the kit's templates/briefs/fact-check.md
+        "sheets": [],                   # course-relative files every check attaches (the course's fact sheets)
+        "local_only": [],               # course-relative globs never sent to an API
+        "out_dir": "work/checks",
+    },
+}
+
+
+def merge(base, over):
+    out = copy.deepcopy(base)
+    for k, v in (over or {}).items():
+        if isinstance(v, dict) and isinstance(out.get(k), dict):
+            out[k] = merge(out[k], v)
+        else:
+            out[k] = copy.deepcopy(v)
+    return out
+
+
+def find_course(explicit=None, start=None):
+    """The course folder: `explicit`, else $COURSE_ROOT, else the nearest parent of `start` (default: the current
+    folder) holding course.json. Exits with a message when none is found."""
+    for given in (explicit, os.environ.get("COURSE_ROOT")):
+        if given:
+            p = Path(given).expanduser().resolve()
+            if not (p / MARKER).is_file():
+                sys.exit(f"{p} has no {MARKER}: not a course folder")
+            return p
+    here = Path(start or Path.cwd()).resolve()
+    for p in (here, *here.parents):
+        if (p / MARKER).is_file():
+            return p
+    sys.exit(f"no course found: pass --course PATH, set COURSE_ROOT, or run inside a folder that holds {MARKER}")
+
+
+def load(course):
+    """course.json merged over DEFAULTS."""
+    raw = json.loads((Path(course) / MARKER).read_text(encoding="utf-8"))
+    return merge(DEFAULTS, raw)
+
+
+def pop_course(argv):
+    """(--course value or None, argv without it)."""
+    out, course, i = [], None, 0
+    while i < len(argv):
+        a = argv[i]
+        if a == "--course" and i + 1 < len(argv):
+            course, i = argv[i + 1], i + 2
+            continue
+        if a.startswith("--course="):
+            course = a.split("=", 1)[1]
+        else:
+            out.append(a)
+        i += 1
+    return course, out
+
+
+def skill_file(skill, rel):
+    """A file of another skill: beside this kit (skills/<skill>/<rel>), else in ~/.claude/skills/<skill>/<rel>."""
+    for base in (KIT.parent / skill, Path.home() / ".claude/skills" / skill):
+        p = base / rel
+        if p.exists():
+            return p
+    return KIT.parent / skill / rel   # the caller reports it missing
+
+
+def font_path(cfg, face):
+    """The font file for a face key of course.json "fonts" (bold, black, medium, mono), or a path as given."""
+    fonts = cfg["fonts"]
+    name = fonts.get(face, face)
+    p = Path(name).expanduser()
+    if p.is_absolute():
+        return p
+    for d in fonts["dirs"]:
+        q = Path(d).expanduser() / name
+        if q.exists():
+            return q
+    return Path(fonts["dirs"][0]).expanduser() / name
+
+
+def hanzi_range(cfg, unit):
+    """[low, high] for this unit from lint.hanzi_range (first glob that matches), or None."""
+    for pattern, rng in cfg["lint"]["hanzi_range"].items():
+        if fnmatch.fnmatchcase(unit, pattern):
+            return rng
+    return None
+
+
+def fact_files(course, cfg, unit, extra=()):
+    """(prompt file, [files to attach]) for a fact check of `unit`; raises ValueError on a local-only file or a
+    missing one."""
+    fc = cfg["fact_check"]
+    brief = (course / fc["brief"]) if fc["brief"] else KIT / "templates/briefs/fact-check.md"
+    files = [course / s for s in fc["sheets"]] + [course / unit / "SCRIPT.md", course / unit / "FACTS.md"]
+    files += [Path(e) if Path(e).is_absolute() else (Path.cwd() / e) for e in extra]
+    problems = []
+    for f in [brief] + files:
+        if not f.is_file():
+            problems.append(f"missing: {f}")
+            continue
+        try:
+            rel = f.resolve().relative_to(course).as_posix()
+        except ValueError:
+            rel = None
+        for pattern in fc["local_only"]:
+            if rel is not None and fnmatch.fnmatchcase(rel, pattern):
+                problems.append(f"local-only by course.json ({pattern}): {rel}")
+    if problems:
+        raise ValueError("\n".join(problems))
+    return brief, files
+
+
+def main(argv):
+    course_arg, args = pop_course(argv)
+    if not args:
+        sys.exit(__doc__)
+    cmd = args[0]
+    if cmd == "skill" and len(args) == 3:
+        print(skill_file(args[1], args[2]))
+        return 0
+    course = find_course(course_arg)
+    if cmd == "root":
+        print(course)
+    elif cmd == "get" and len(args) == 2:
+        v = load(course)
+        for k in args[1].split("."):
+            v = v[k]
+        print(json.dumps(v, ensure_ascii=False) if isinstance(v, (dict, list)) else v)
+    elif cmd == "fact-files" and len(args) >= 2:
+        try:
+            brief, files = fact_files(course, load(course), args[1], args[2:])
+        except ValueError as e:
+            print(f"fact check refused:\n{e}", file=sys.stderr)
+            return 1
+        print(brief)
+        for f in files:
+            print(f)
+    else:
+        sys.exit(__doc__)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

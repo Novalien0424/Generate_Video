@@ -1,0 +1,53 @@
+{
+ "_doc": "Settings of this course for the course-kit skill. Every key and its default: the kit's references/formats.md, section course.json.",
+ "title": "__TITLE__",
+ "language": "zh-Hant-TW",
+ "voice": {
+  "voice_id": "",
+  "model_id": "eleven_v4",
+  "language_code": "zh",
+  "output_format": "mp3_44100_128",
+  "stability": 0.5,
+  "similarity_boost": 0.75
+ },
+ "open_mark": "待實測",
+ "lint": {
+  "hanzi_range": {"*": [1400, 2600]}
+ },
+ "captions": {
+  "vocab": ["天氣圖", "等壓線", "高氣壓", "低氣壓", "颱風", "鋒面", "氣象站"],
+  "tracks": [{"lang": "zho", "title": "中文"}, {"lang": "eng", "title": "English"}]
+ },
+ "media": {
+  "footage_dir": "media/footage",
+  "photos_dir": "media/photos",
+  "detections": "",
+  "top_crop": 0,
+  "pixelate": {},
+  "pix_block": 16
+ },
+ "fonts": {
+  "dirs": ["~/Library/Fonts", "/Library/Fonts"],
+  "bold": "NotoSansCJKtc-Bold.otf",
+  "black": "NotoSansCJKtc-Black.otf",
+  "medium": "NotoSansCJKtc-Medium.otf",
+  "mono": "JetBrainsMono-Bold.ttf"
+ },
+ "python": "",
+ "engine": "hyperframes@0.10.21",
+ "chapters": {
+  "style": {"bg": "#12322F", "track": "#3F6F68", "fill": "#FFB000", "text": "#FFF6E0", "text_dim": "#9DBBB4",
+            "font_size": 28, "min_font_size": 22},
+  "font": "bold"
+ },
+ "delivery": {"size": "1920x1080", "fps": 30, "music_db": -5, "sfx_db": 2},
+ "fact_check": {
+  "model": "fable",
+  "effort": "high",
+  "max_tokens": 100000,
+  "brief": "",
+  "sheets": ["COURSE.md"],
+  "local_only": ["media/**", "*.env", "*.key", "*secret*", "*credential*"],
+  "out_dir": "work/checks"
+ }
+}
