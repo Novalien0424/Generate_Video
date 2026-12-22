@@ -87,7 +87,7 @@ Shot IDs (N10–N16, HY26), the 62-shot counts and the film totals in these file
 
 ## Higgsfield
 Generation on Higgsfield goes through its MCP server: the `higgsfield` skill. Its REST API is a separate
-prepaid balance (`HF_API_KEY` + `HF_API_SECRET` in `.env`) that these scripts do not speak; on the first
+prepaid balance (a key id and secret from its API console; not in `.env.example`) that these scripts do not speak; on the first
 instructed API job add a provider adapter here instead of calling it ad hoc. API facts as checked 2026-10-15
 (re-verify before quoting): base `https://api.higgsfield.ai`, header `Authorization: Key <key_id>:<key_secret>`;
 the Python SDK is `higgsfield-client`; submit, then poll `GET /requests/{id}/status` (queued, in_progress,

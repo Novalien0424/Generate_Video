@@ -11,20 +11,21 @@ Tool: `skills/mac-fleet/scripts/fleet.py` in this repository, not an installed c
 (hosts, check, sh, push, pull, job start/status/tail/wait/stop, usage, upscale, clean, retire-h3).
 There is no per-command help: `fleet.py <command> --help` is read as a host name.
 
-## The fleet (tailnet tailf9113c.ts.net; as checked 2026-10-07, `fleet.py check` prints the current values)
-| name | machine | Tailscale IP | notes |
-|---|---|---|---|
-| (this Mac) | macmini-m6-anhe, Apple M6, 32 GB, 12-core GPU | 100.90.64.101 | Blender, Drive sync, the project |
-| `m4` | Louis's Mac mini, Apple M4, 16 GB, 10-core GPU | 100.112.33.79 | tag:macmini; prep/finishing node |
-| `m6b` | macmini-m6-33, Apple M6, 32 GB, 12-core GPU | 100.64.215.110 | tag:macmini; Blender / code-video renders (H3 install to retire) |
+If `LOCAL.md` exists beside this file, or in `~/.claude/skills/mac-fleet/`, read it: it holds this
+machine's hosts, accounts and standing decisions (the fleet table with each Mac's name, address and role).
 
-Config lives in `~/Projects/Generate_Video/.env` (owner-only, git-ignored; the fal key is in there too, so never
-`cat` it - read or change FLEET_ lines only): `FLEET_HOSTS=m4,m6b`, then `FLEET_<NAME>_HOST`, `_USER`, `_KEY`.
-The user fills the USER values. `$FLEET_ENV` points the tool at another env file. `fleet.py check` prints the real
-chip/RAM, so fix the names if M4/M6 are swapped.
-If `fleet.py hosts` lists nothing, the `FLEET_*` lines are missing from `.env` (they were on 2026-12-09): add
-them from the table above and `.env.example`, touching no other line. Until then plain `ssh louiss-mac-mini`
-reaches the M4 (it did on that date).
+## The fleet (`fleet.py check` prints the current values)
+Each remote Mac is one short name in `FLEET_HOSTS` (for example `m4`, `m6b`) with
+`FLEET_<NAME>_HOST` (its tailnet name or `100.x.y.z` address), `FLEET_<NAME>_USER` and optionally
+`FLEET_<NAME>_KEY`. Keep a table of your machines (name, chip, RAM, GPU cores, tailnet address, role)
+in `LOCAL.md`, not here.
+
+Config lives in the repository's `.env` (owner-only, git-ignored; paid keys are in there too, so never
+`cat` it - read or change FLEET_ lines only). The tool reads `$FLEET_ENV`, else `$VIDEO_ENV`, else
+`$VIDEO_HOME/.env`, else `~/Projects/Generate_Video/.env`. The user fills the USER values.
+`fleet.py check` prints the real chip/RAM, so fix the names if two Macs are swapped.
+If `fleet.py hosts` lists nothing, the `FLEET_*` lines are missing from `.env`: add them from
+`LOCAL.md` and `.env.example`, touching no other line.
 
 ## One-time setup per remote Mac (the user does the clicks)
 1. SSH login without a password prompt (jobs run unattended, `BatchMode=yes`). Either:

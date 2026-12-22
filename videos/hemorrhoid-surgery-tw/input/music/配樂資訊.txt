@@ -1,9 +1,0 @@
-配樂資訊（V3）
-曲名：Playground Fun
-作者：Ahjay Stelino
-來源：Mixkit（https://mixkit.co/free-stock-music/tag/ukulele/），檔案 https://assets.mixkit.co/music/12/12.mp3
-授權：Mixkit Stock Music Free License（2026-10-03 查閱 https://mixkit.co/license/）
-  可以：商業與非商業使用；網站、社群媒體影片、YouTube、Podcast、線上行銷廣告；不需標註出處。
-  不可以：CD／DVD、電視與廣播播出、電子遊戲；不可把音樂單獨重混或發行，不可登記到版權管理系統（例如 YouTube Content ID）。
-  若收到版權聲明，可把細節轉寄到 team@mixkit.co 協助處理。
-使用方式：從原曲第 6.03 秒（小節起拍）開始，讓樂曲自然結尾對上影片結尾；講話時自動壓低約 18 dB，停頓時回升。

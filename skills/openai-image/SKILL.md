@@ -6,16 +6,18 @@ description: "Makes and edits still images with OpenAI's image models (gpt-image
 # openai-image: stills from OpenAI's image models
 
 Script: `scripts/oai_image.py` (stdlib Python; `--help` on every command; `--dry-run` prints a request without
-sending it). Worked example: `videos/ai-agent-course/lab/scenes/` (13 pictures, 2026-12-09).
+sending it). A worked series of 13 pictures (one base scene and its edits) was made this way on 2026-12-09.
 
-## Authorization (user, 2026-12-09)
+If `LOCAL.md` exists beside this file, or in `~/.claude/skills/openai-image/`, read it: it holds this
+machine's hosts, accounts and standing decisions.
 
-"For image generation - please consider using OPENAI latest image generation model with good quality - I've put
-Openai API key there and you can freely use it, I have API cap so dont worry about spending", then "You can be the
-judge if openai image is better, drop the local model". So in this workspace OpenAI is the image route: no quote
-before a batch, but every call is logged (the script does it) and the total goes in the project's notes. Do not
-reinstall a local image model: Z-Image and FLUX were dropped that day. This authorization covers still images only:
-video generation still needs the user's explicit instruction naming the service (AGENTS.md).
+## Authorization
+
+Every call is paid from the OpenAI account behind the key. Use this skill when the user has asked for
+OpenAI images, or when `LOCAL.md` records a standing authorization for still images; otherwise quote the
+batch and ask first. Every call is logged (the script does it) and the total goes in the project's notes.
+An authorization for stills covers still images only: video generation still needs the user's explicit
+instruction naming the service (AGENTS.md).
 
 Key: `OPENAI_API_KEY` in the repo's owner-only `.env` (or the environment, or the Keychain service of that name).
 The script reads it itself: do not print it, pass it in a sub-agent's brief or copy it into any other file.

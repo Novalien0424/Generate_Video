@@ -35,8 +35,8 @@ Keychain), so the key never sits in Claude Code's environment, where skills coul
 Never run `secret.sh` bare: it prints the key. The output may be MP3: narrate re-encodes `{out}` to
 WAV. JSON braces are doubled because the template goes through Python `str.format`.
 
-ElevenLabs: use the `elevenlabs-v4` skill (verified in production 2026-10-23,
-videos/ai-collab-course-v5). It searches the Voice Library (`--accent "taiwan mandarin"`), plans and
+ElevenLabs: use the `elevenlabs-v4` skill (verified in production on a course film, 2026-10-23;
+the course kit's `voice_batch.py` and `voice.sh` drive it for a series). It searches the Voice Library (`--accent "taiwan mandarin"`), plans and
 caps spend, generates stitched segments with `/with-timestamps`, maps the alignment to tag-free text
 for captions and cues, and directs emotion with inline tags plus return tags (its `references/emotion.md`).
 Measure each take (ASR, peaks) and place takes by their first character on the master timeline
@@ -44,8 +44,8 @@ instead of running them through `narrate.py --engine cmd`, which has no timestam
 spend ledger.
 
 Azure TTS needs SSML with XML-escaped text. When it is first chosen, write a 20-line wrapper
-(`scripts/tts_azure.py --text-file --voice --out`, getting `AZURE_SPEECH_KEY` / `AZURE_SPEECH_REGION` via `secret.sh`)
-and test it on one sentence.
+(`scripts/tts_azure.py --text-file --voice --out`, getting `AZURE_SPEECH_KEY` / `AZURE_SPEECH_REGION` via `secret.sh`;
+add both to `.env` then, since `.env.example` lists only keys a script reads) and test it on one sentence.
 
 Re-voice a single scene with `--scene S03` to save characters.
 
@@ -54,5 +54,4 @@ Re-voice a single scene with `--scene S03` to save characters.
 - Loudness: −14 LUFS integrated, −1 dBTP (YouTube; also a safe single master for Reels and TikTok).
   Use `--tp -1.5` if the AAC encode overshoots.
 - Bed: −20 dB, side-chain ducked (ratio 8, attack 20 ms, release 400 ms).
-- Clean a recorded voice before use: high-pass ~80 Hz, de-ess, ~3:1 compression. See the cleanup
-  chain in `videos/hemorrhoid-surgery-tw/AUDIT.md`.
+- Clean a recorded voice before use: high-pass ~80 Hz, de-ess, ~3:1 compression.

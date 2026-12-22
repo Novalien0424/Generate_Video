@@ -1,0 +1,19 @@
+{
+  "host": "my-server",
+  "user": "deploy",
+  "sudo": true,
+  "apps_root": "/srv/apps",
+  "caddy": {
+    "container": "caddy",
+    "file": "/srv/caddy/Caddyfile",
+    "file_in_container": "/etc/caddy/Caddyfile",
+    "site": "apps.example.com"
+  },
+  "sites": {
+    "my-course": {
+      "url": "https://apps.example.com/my-course/",
+      "auth_user": "course",
+      "password": "replace-me"
+    }
+  }
+}

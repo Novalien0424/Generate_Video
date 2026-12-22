@@ -1,6 +1,6 @@
 # Tool selection — research snapshot (2026-10-02, deltas 2026-10-15, 2026-10-23 and 2026-11-13)
 
-See the [December 2026 survey](../../../docs/video-craft-survey-2026-12.md) for current choices and tested versions. Historical notes follow.
+See the [December 2026 survey](video-craft-survey-2026-12.md) for current choices and tested versions. Historical notes follow.
 
 Contents: Delta 2026-11-13 · Delta 2026-10-23 · Delta 2026-10-15 · Chosen · Considered and not used
 · Educational-video skills seen · Music generation landscape · Verified in the build sandbox vs not.
@@ -38,9 +38,9 @@ Opus 5.5, elevenlabs.io/docs/changelog, toolkit release pages; local `doctor` an
 | ElevenLabs | `eleven_v4` `/with-timestamps` alignment confirmed on V4 takes; audio tags appear inside the alignment arrays | Captions map from clean text |
 
 Sources: npm registry and release notes for hyperframes/remotion, GitHub issues #5415/#5685/#5959,
-commit 688229314 (#5651), local V4 ElevenLabs takes; verified 2026-10-23 (production: videos/ai-collab-course-v5).
+commit 688229314 (#5651), local V4 ElevenLabs takes; verified 2026-10-23 on a 13-minute course production.
 
-## Delta 2026-10-15 (full audit: docs/video-stack-audit-2026-10-15.md)
+## Delta 2026-10-15
 
 | Area | Change | Action |
 |---|---|---|

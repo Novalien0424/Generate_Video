@@ -14,15 +14,19 @@ verify counts the episodes of every track on the page (a course with several tra
 seasons of one language, also gets the count per track), checks the gate on a poster, a transcript
 and a subtitle transcript, and with --state compares the page's ids with all the recorded ones.
 
-Settings: ~/.config/publish-course/deploy.json, mode 600 (override with $PUBLISH_COURSE_CONFIG):
-  {"host": "avon-hosthatch", "user": "novalien0424", "sudo": true,
-   "apps_root": "/root/apps",
-   "caddy": {"container": "n8n-docker-caddy-caddy-1",
-             "file": "/root/n8n-docker-caddy/caddy_config/Caddyfile",
+Settings: ~/.config/publish-course/deploy.json, mode 600 (override with $PUBLISH_COURSE_CONFIG).
+Every value comes from this file; there are no built-in hosts. Start from
+skills/publish-course/assets/deploy.example.json:
+  {"host": "my-server", "user": "deploy", "sudo": true,
+   "apps_root": "/srv/apps",
+   "caddy": {"container": "caddy",
+             "file": "/srv/caddy/Caddyfile",
              "file_in_container": "/etc/caddy/Caddyfile",
-             "site": "apps.novalien.com"},
-   "sites": {"cloud-course": {"url": "https://apps.novalien.com/cloud-course/",
-                              "auth_user": "vortex", "password": "..."}}}
+             "site": "apps.example.com"},
+   "sites": {"my-course": {"url": "https://apps.example.com/my-course/",
+                           "auth_user": "course", "password": "..."}}}
+host: the SSH host (leave it out to run on this machine); user: the SSH login (default root);
+sudo: true when that login reaches the apps folder through passwordless sudo.
 
 Layout on the server (the apps folder's own convention): each release is a folder
 <apps_root>/.<slug>-releases/<UTC stamp>/ and <apps_root>/<slug> is a symlink to the live one.
@@ -42,6 +46,7 @@ import urllib.error
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+EXAMPLE = os.path.join(os.path.dirname(HERE), "assets", "deploy.example.json")
 CONFIG = os.environ.get("PUBLISH_COURSE_CONFIG") or os.path.expanduser("~/.config/publish-course/deploy.json")
 SSH = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10"]
 SLUG = re.compile(r"^[a-z0-9][a-z0-9-]{1,40}$")
@@ -66,14 +71,14 @@ def die(msg, code=2):
 
 def load():
     if not os.path.isfile(CONFIG):
-        die(f"no settings file at {CONFIG}; see `deploy.py` with no arguments")
+        die(f"no settings file at {CONFIG}; copy {EXAMPLE} there, fill it in and chmod 600 it")
     if os.stat(CONFIG).st_mode & 0o077:
         die(f"{CONFIG} is readable by others; run: chmod 600 {CONFIG}")
     with open(CONFIG, encoding="utf-8") as f:
         cfg = json.load(f)
     root = cfg.get("apps_root", "")
     if not root.startswith("/") or root.rstrip("/") in ("", "/root", "/srv", "/var", "/home", "/opt"):
-        die(f"apps_root must be the absolute path of the apps folder (got '{root}')")
+        die(f"settings: apps_root must be the absolute path of the apps folder on the server (got '{root}')")
     cfg["apps_root"] = root.rstrip("/")
     return cfg
 
@@ -83,7 +88,7 @@ def site(cfg, slug):
         die("the slug must be lower-case letters, digits and hyphens")
     s = cfg.get("sites", {}).get(slug)
     if not s:
-        die(f"no site '{slug}' in {CONFIG}")
+        die(f"settings: no sites.{slug} in {CONFIG}; add it with url, auth_user and password (see {EXAMPLE})")
     return s
 
 
@@ -125,7 +130,7 @@ def cmd_config(_):
 def cmd_survey(_):
     cfg = load()
     if not cfg.get("host"):
-        die("survey needs a host")
+        die("settings: survey needs host (the server's SSH host name)")
     r = subprocess.run(SSH + [target(cfg), "sh -s"], input=SURVEY, text=True)
     code, out = remote(cfg, f"ls -la {shlex.quote(cfg['apps_root'])}")
     print("== apps folder\n" + out.rstrip())
@@ -156,7 +161,7 @@ def caddy(cfg):
     c = cfg.get("caddy") or {}
     for k in ("container", "file", "file_in_container", "site"):
         if not c.get(k):
-            die(f"settings: caddy.{k} is missing")
+            die(f"settings: caddy.{k} is missing (see {EXAMPLE})")
     return c
 
 
@@ -184,7 +189,7 @@ def cmd_gate(args):
     c = caddy(cfg)
     user, pw = s.get("auth_user"), s.get("password")
     if not user or not pw or not re.match(r"^[A-Za-z0-9._-]+$", user):
-        die("the site needs auth_user (letters, digits, . _ -) and password in the settings")
+        die(f"settings: sites.{slug} needs auth_user (letters, digits, . _ -) and password")
     text = read_caddyfile(cfg)
     begin, end = markers(slug)
     present = gate_installed(cfg, slug, text)
@@ -352,10 +357,10 @@ def cmd_verify(args):
     url = s.get("url", "")
     local = bool(re.match(r"http://(127\.0\.0\.1|localhost)[:/]", url))
     if not url.endswith("/") or not (url.startswith("https://") or local):
-        die("the site url must be https and end with /")
+        die(f"settings: sites.{slug}.url must be https and end with /")
     user, pw = s.get("auth_user") or "course", s.get("password")
     if not pw:
-        die("no password in the settings for this site")
+        die(f"settings: sites.{slug}.password is missing")
     bad = []
 
     def want(label, ok, detail=""):

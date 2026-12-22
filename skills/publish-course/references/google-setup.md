@@ -47,7 +47,7 @@ Done on 2026-12-11 for the course channel's project; the page offers "Back to te
    as required. Two static pages are enough: what the tool is and who uses it (its owner only), and
    what it reads, stores and shares (the token stays on the owner's computer; nothing is collected).
    No name or e-mail of the user on them. They were put on the apps host as a plain public folder
-   (hosthatch-deploy skill, no gate).
+   (your own server's deploy notes, no gate).
 2. **Branding** (`console.cloud.google.com/auth/branding`): fill the home page and the privacy-policy
    link, "Add domain" with the registrable domain (`example.com`, not the host name), Save.
 3. **Audience** (`console.cloud.google.com/auth/audience`): "Publish app", read the dialog, Confirm.
@@ -58,9 +58,8 @@ Done on 2026-12-11 for the course channel's project; the page offers "Back to te
    A Testing token's answer carries `refresh_token_expires_in` (seconds left); a production token's
    does not. Print the field names only, never the values of the tokens.
 
-These changes are the account owner's to allow: on `novahome2733` the user has allowed them
-(2026-12-11); on any other account press "Publish app" only when the user has said so for that
-account.
+These changes are the account owner's to allow: press "Publish app" only on an account for which
+the user has said so (`LOCAL.md` records a standing permission, if there is one).
 
 ## Removing access
 myaccount.google.com, "Security", "Third-party apps & services": remove the app. Delete

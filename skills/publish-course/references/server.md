@@ -1,30 +1,33 @@
-# The apps host on the HostHatch server (surveyed 2026-12-06)
+# The apps host (the layout `deploy.py` was built for, surveyed 2026-12-06)
 
-Re-run `deploy.py survey` when something here looks out of date; it only reads.
+Re-run `deploy.py survey` when something here looks out of date; it only reads. Names in `code` that
+stand for a setting are the keys of `deploy.json` ([deploy.example.json](../assets/deploy.example.json));
+The skill's `LOCAL.md` holds this machine's values.
 
 ## What is there
-- `avon-hosthatch` (tailnet), Ubuntu 24.04, x86_64, 8 cores, 32 GB, a 112 GB disk at 79 %. Everything
+- `host`: a VPS on the tailnet (the one surveyed: Ubuntu 24.04, x86_64, 8 cores, 32 GB). Everything
   runs in Docker (about 43 containers, a dozen sites); no web server is installed on the host itself.
 - **Login**: as in SKILL.md, "Server login".
-- **Public proxy**: Caddy 2.11 in the container `n8n-docker-caddy-caddy-1` holds ports 80 and 443 on
-  the public address. Its configuration is one file for every site on the server,
-  `/root/n8n-docker-caddy/caddy_config/Caddyfile` (seen in the container as `/etc/caddy/Caddyfile`;
-  tracked by a git checkout there, with dated `Caddyfile.bak-*` copies beside it). It contains
+- **Public proxy**: Caddy 2.11 in the container `caddy.container` holds ports 80 and 443 on
+  the public address. Its configuration is one file for every site on the server, `caddy.file`
+  (seen in the container as `caddy.file_in_container`, usually `/etc/caddy/Caddyfile`; on the
+  surveyed server tracked by a git checkout, with dated `Caddyfile.bak-*` copies beside it). It contains
   addresses that are themselves secrets: never print the file or paste parts of it; `deploy.py` only
   ever prints the block it adds, with the hash masked.
-- **The apps page**: the `apps.novalien.com` block serves the host folder `/root/apps` (mounted
-  read-only at `/srv/onepage-apps`) as plain files, behind Cloudflare. `/root/apps` is a git checkout;
-  apps are either a plain folder (`Bomka/index.html`) or, for anything released more than once, a
-  symlink `<app>` pointing at `.<app>-releases/<stamp>`. Its root has no index page (404).
-  `/root` is closed to other accounts, so every read or write there goes through `sudo`.
+- **The apps page**: the `caddy.site` block (for example `apps.example.com`) serves the host folder
+  `apps_root` (mounted read-only into the proxy container) as plain files, behind Cloudflare. On the
+  surveyed server `apps_root` is a git checkout; apps are either a plain folder (`<app>/index.html`)
+  or, for anything released more than once, a symlink `<app>` pointing at `.<app>-releases/<stamp>`.
+  Its root has no index page (404). `apps_root` sat under `/root`, which is closed to other
+  accounts, so every read or write there goes through `sudo` (`"sudo": true`).
 
 ## How a course page sits there
-- Releases: `/root/apps/.<slug>-releases/<UTC stamp>/`, live one = symlink `/root/apps/<slug>`.
+- Releases: `<apps_root>/.<slug>-releases/<UTC stamp>/`, live one = symlink `<apps_root>/<slug>`.
   `deploy.py push` makes a new release (unchanged files are hard links to the previous one) and
   switches the symlink in one step. Going back: point the symlink at an older release
   (`deploy.py releases <slug>` lists them). The tool never deletes a release; ask the user before
   removing old ones, and remove them by naming the folder, not by a pattern.
-- The password gate is a marked block at the top of the `apps.novalien.com` block
+- The password gate is a marked block at the top of the `caddy.site` block
   (`deploy.py gate <slug>` prints it). It covers `/<slug>/` and `/.<slug>-releases/`, because Caddy's
   file server also serves the dot-folders by their own address: a gate on `/<slug>/` alone would
   leave every release open. `push` refuses to copy while the gate is missing.

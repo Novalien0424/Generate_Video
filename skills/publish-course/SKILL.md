@@ -1,9 +1,12 @@
 ---
 name: publish-course
-description: Use when finished videos (a course, a series, a few films) should go online for other people - uploading them to the user's YouTube channel as unlisted videos, building a catalogue page that plays them, putting that page behind a basic password on the user's HostHatch server (avon-hosthatch, the apps host), adding or replacing an episode later, or checking that the page and its password gate still work.
+description: Use when finished videos (a course, a series, a few films) should go online for other people - uploading them to the user's YouTube channel as unlisted videos, building a catalogue page that plays them, putting that page behind a basic password on the user's own web server (the apps host, a VPS with a Caddy proxy reached over SSH), adding or replacing an episode later, or checking that the page and its password gate still work.
 ---
 
 # publish-course: unlisted YouTube videos behind a password-gated page
+
+If `LOCAL.md` exists beside this file, or in `~/.claude/skills/publish-course/`, read it: it holds this
+machine's hosts, accounts and standing decisions.
 
 Tools: `skills/publish-course/scripts/` in this repository (stdlib Python, system `ssh`, `rsync`,
 `ffmpeg`). `yt.py -h`, `yt.py <command> -h`, `site.py -h` and `deploy.py -h` print the formats.
@@ -27,17 +30,18 @@ treats it as protection.
    ([google-setup.md](references/google-setup.md); when an agent with a browser does the clicks,
    [google-setup-agent.md](references/google-setup-agent.md)). The sign-in lasts 7 days while the
    project is in Testing and has no time limit once it is In production (google-setup.md, "A sign-in
-   that lasts"). For the course channel's account (`novahome2733`, agents-only: user, 2026-12-11) an
-   agent does the console and consent clicks itself in the research browser and reports what it
-   changed. A password or a 2-step code is always the user's to type. On any other Google account
-   the user does the clicks.
-2. **Server login**: `ssh novalien0424@avon-hosthatch` from this Mac, an account with `sudo` and no
-   password prompt. The tailnet policy lets Macs tagged `tag:deployer` in; `root` is not permitted and
-   not needed. "tailnet policy does not permit you to SSH…" means the tag or the rule is missing: the
-   user fixes it in the Tailscale admin console. Do not try other accounts or another way in.
+   that lasts"). If `LOCAL.md` names the course channel's Google account as agents-only, an agent
+   does the console and consent clicks itself in the research browser and reports what it changed.
+   A password or a 2-step code is always the user's to type. On any other Google account the user
+   does the clicks.
+2. **Server login**: `ssh <user>@<host>` from this Mac (the `user` and `host` in `deploy.json`), an
+   account with `sudo` and no password prompt; `root` is not needed. Over Tailscale SSH the tailnet
+   policy must let this Mac in (for example a tag such as `tag:deployer` and an SSH rule for it):
+   "tailnet policy does not permit you to SSH…" means the tag or the rule is missing, and the user
+   fixes it in the Tailscale admin console. Do not try other accounts or another way in.
 3. **Settings**: `~/.config/publish-course/deploy.json`, mode 600 (format in `deploy.py -h`): host,
    user, the apps folder, the proxy's container and file, and per site the public address, the
-   sign-in name and the password.
+   sign-in name and the password. Start from [assets/deploy.example.json](assets/deploy.example.json).
 4. **The password**: the user gives one, or generate one (`python3 -c "import secrets;
    print(secrets.token_urlsafe(9))"`) and tell the user once, in the reply only. It lives in
    `deploy.json` and as a hash on the server; never in a repository, a log, a page or a command line
@@ -93,7 +97,7 @@ treats it as protection.
    dated release, and the site's symlink switches to it. `push` refuses while the gate is missing.
    `deploy.py` works only on a Mac that holds `deploy.json` (`deploy.py config` says so). When the
    site was built on another Mac, rsync the built folder and `<manifest>.state.json` there with the
-   full remote path (`host:/Users/<name>/fleet/<slug>-publish/site/`; a relative remote path
+   full remote path (`host:<absolute home>/fleet/<slug>-publish/site/`; a relative remote path
    reported success and left nothing), list the folder there, then run `push` and `verify` on that
    Mac over ssh.
    Then `deploy.py verify <slug> --state <manifest>.state.json`: 401 without the password, 200 with
@@ -134,7 +138,7 @@ The JSON example, the page's behaviour and the level-name and blurb keys:
   The page loads the player from www.youtube.com, so a viewer signed in to Google in Chrome or Edge
   passes, and after play it tells everyone else to use "Open on YouTube". youtube-nocookie.com
   hides the viewer's sign-in and made the prompt more common. Only playing the films from our own
-  server removes it; apps.novalien.com is behind Cloudflare, whose terms do not allow serving video
+  server removes it; if the page's domain is behind Cloudflare, its terms do not allow serving video
   through its CDN without a paid video product or an Enterprise plan, so that needs a DNS-only
   subdomain (the user's change) or a paid host.
 - **An episode is being redone**: leave it out of `sync` with `--only`. If its old film is already

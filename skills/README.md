@@ -2,7 +2,15 @@
 
 The skills built for this workspace, originally backed up from `~/.claude/skills/`.
 Review differences before using `skills/sync.sh pull`; it can overwrite newer repo changes.
-Use `skills/sync.sh install` to put the reviewed repo versions on a new Mac.
+Use `skills/sync.sh install` to put the reviewed repo versions on a new Mac. A listed skill whose
+folder is missing on the source side is skipped with a notice.
+
+Hosts, accounts and standing decisions of one machine do not belong in a skill. Each skill that
+needs them says near its top: read `LOCAL.md` beside this file, or in `~/.claude/skills/<name>/`,
+if it exists. The notes normally live beside the installed copy (`~/.claude/skills/<name>/LOCAL.md`),
+not in the repository tree, so the installed copy and the repository stay mirrors of each other.
+`skills/*/LOCAL.md` is ignored by git all the same, and `sync.sh` never copies, overwrites or
+deletes a `LOCAL.md` in either direction.
 
 | skill | what it does |
 |---|---|
@@ -12,10 +20,12 @@ Use `skills/sync.sh install` to put the reviewed repo versions on a new Mac.
 | `mac-fleet` | split work across the Mac minis over Tailscale (`scripts/fleet.py`: check, jobs, remote upscale, cleanup, `retire-h3`) |
 | `suno` | Suno through its official MCP server (`claude mcp get suno`): find a take, download audio, stems and lyrics, check credits, generate from a brief; what each action costs and what was measured |
 | `elevenlabs-v4` | ElevenLabs Eleven v4 narration: voice audition, per-scene emotion direction, request stitching, character timestamps for captions/timing, take QA by measurement (`voice_qa.py`), spend ledger; paid calls need `--max-usd` and `--authorized-by` |
-| `publish-course` | put finished videos online: unlisted YouTube uploads with captions and playlists (`yt.py`), a static catalogue page (`site.py`), and a password-gated dated release on the HostHatch apps host (`deploy.py`); sign-ins live in `~/.config/publish-course/`, never in the repo |
+| `publish-course` | put finished videos online: unlisted YouTube uploads with captions and playlists (`yt.py`), a static catalogue page (`site.py`), and a password-gated dated release on your own server behind a Caddy proxy (`deploy.py`, settings from `assets/deploy.example.json`); sign-ins live in `~/.config/publish-course/`, never in the repo |
 | `higgsfield` | Higgsfield through its MCP server: models and prices, MAGI-2 prompts, character sheets, Blender previs, anime look, pictures for a song, credit budget and log |
 | `blender-shots` | finished toon shots from Blender Python scripts (logo and product exact, no credits): toon kit, logo tracer, contact sheets, the director-and-builders method, Blender 5.x pitfalls |
 | `vortex-portal` | the real VORTEX portal through the research browser on this Mac, and the VORTEX manual: sign-in stays with the user, what may be read or tried, takes and 2× stills for a film (`still2x.py`), filing dated captures (`capture.py`), from capture to a claim in FACTS.md |
+| `delegate` | hands file-only work (fact checks, text reviews, drafts, digests, batches) to the Claude API on the user's API credits (`delegate.py` run, batch, ledger; `kit.sh` for a fixed brief per kind of job, `unpack.py` for files returned between markers); the key lives in `~/.config/delegate/env` |
+| `course-kit` | the course-film kit (scripts, picture library, templates): start a course in `videos/<slug>/` and take each unit from script to delivery |
 | `openai-image` | still images from OpenAI's image models (gpt-image-2.6-sunburst / -flare): prompting that works, a base picture plus edits for a consistent series, cost per picture, a spend ledger (`oai_image.py` gen, edit, batch, ledger); the local FLUX / Z-Image route was dropped 2026-12-09 |
 
 Third-party packs come from their own sources. Codex engine references are restored into the
@@ -37,10 +47,10 @@ The Codex entrypoints, configuration, reference cache and smoke dependencies are
 Codex discovers the [project skills](../.agents/skills/) and inherits model selection from the host.
 Start with [video-pipeline](../.agents/skills/video-pipeline/SKILL.md) for production or
 [video-doctor](../.agents/skills/video-doctor/SKILL.md) for repair. The specialized skills load
-shared scripts directly. The [December study](../docs/video-craft-survey-2026-12.md) records the
-craft tests and the [harness audit](../docs/codex-harness-audit.md) records measured results.
+shared scripts directly. The [December study](opus-video-pipeline/references/video-craft-survey-2026-12.md)
+records the craft tests.
 
-For a [VORTEX website feature](../.agents/skills/video-pipeline/references/feature-intros.md), Astra directs the edit and final review. Use [vortex-operations](../.agents/skills/vortex-operations/SKILL.md) for operator paths and limits. [vortex-portal](../.agents/skills/vortex-portal/SKILL.md) briefs Terra on authorized browser work. The [VSaaS study](../docs/vsaas-feature-films-2026-12.md) compares VORTEX, Alta and Verkada, with timed examples, checks and the repository split.
+For a [VORTEX website feature](../.agents/skills/video-pipeline/references/feature-intros.md), Astra directs the edit and final review. Use [vortex-operations](../.agents/skills/vortex-operations/SKILL.md) for operator paths and limits. [vortex-portal](../.agents/skills/vortex-portal/SKILL.md) briefs Terra on authorized browser work. The [VSaaS study](opus-video-pipeline/references/vsaas-feature-films-2026-12.md) compares VORTEX, Alta and Verkada, with timed examples, checks and the repository split.
 
 Edit Codex instructions in `.agents/skills/` and project `AGENTS.md` files.
 Review local changes before `sync.sh pull`. It replaces the shared Claude folders with
@@ -99,5 +109,4 @@ Audio composition regression checks use synthetic media and local FFmpeg:
 ```
 
 The tests use temporary projects and localhost mock endpoints. For instructions-only edits,
-validate frontmatter, local links and the affected commands instead. See the
-[audit](../docs/codex-harness-audit.md) for scope and findings.
+validate frontmatter, local links and the affected commands instead.

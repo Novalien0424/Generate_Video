@@ -21,7 +21,7 @@ Contents: 1. TREATMENT.md (the template) · 2. Look tests · 3. Craft rules · 4
 ## 1. TREATMENT.md (one per film, before the storyboard)
 
 Write `$P/TREATMENT.md` (for HyperFrames, also link it as the engine's `frame.md`/design spec).
-Template; the reference implementation is `videos/hemorrhoid-surgery-tw/hf/frame.md`:
+Template:
 
 ```markdown
 # TREATMENT — <title>
@@ -123,7 +123,7 @@ one judge) costs four sub-agents. Offer it to the user; never run it by default.
   - GenSeki Gothic, GenSen Rounded, GenYo Min (Taiwan-tuned Source Han derivatives).
   - jf open-huninn 粉圓: rounded, friendly.
   - LXGW WenKai TC: handwritten kai.
-- Self-host and subset to the glyphs used (`videos/hemorrhoid-surgery-tw/hf/tools/subset_fonts.sh`).
+- Self-host and subset to the glyphs used (`scripts/subset_fonts.sh <hf project>`).
 - Never fake bold or italic CJK: use a real weight.
 - Lengths: on-screen text in explainers ≤ 8 characters per beat where possible; lyric lines ≤ 12–14
   characters.

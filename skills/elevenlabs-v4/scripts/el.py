@@ -5,7 +5,8 @@ Stdlib only, so it runs from any project. Paid commands (tts, sfx, music, forced
 explicit --max-usd ceiling and --authorized-by text quoting the user's instruction; the key alone
 is never permission. Free commands: check, voices, add-voice, previews, plan, captions, history.
 The API key is read from $ELEVENLABS_API_KEY, an owner-only .env (--env-file, else the nearest one
-above the working directory, else the one above this script) or the macOS Keychain item
+above the working directory, else the one above this script, else $VIDEO_ENV or $VIDEO_HOME/.env) or the
+macOS Keychain item
 ELEVENLABS_API_KEY. It is never printed.
 Run `el.py <command> --help` for arguments.
 """
@@ -90,8 +91,12 @@ def load_key(env_file: str | None) -> str:
     if value and not placeholder(value):
         return value
     # without --env-file: the nearest .env above the working directory, then the one above this script
-    # (the repository that keeps the skill), so the CLI also works when called from another project
-    paths = [Path(env_file).expanduser()] if env_file else [find_env(Path.cwd()), find_env(Path(__file__).resolve().parent)]
+    # (the repository that keeps the skill), so the CLI also works when called from another project;
+    # an installed copy under ~/.claude/skills finds the repository through $VIDEO_ENV or $VIDEO_HOME
+    video_env = os.environ.get("VIDEO_ENV") or (os.environ.get("VIDEO_HOME") and str(Path(os.environ["VIDEO_HOME"]) / ".env"))
+    paths = [Path(env_file).expanduser()] if env_file else [
+        find_env(Path.cwd()), find_env(Path(__file__).resolve().parent),
+        Path(video_env).expanduser() if video_env else None]
     for path in dict.fromkeys(paths):
         if path and path.is_file():
             value = read_env_file(path) or ""

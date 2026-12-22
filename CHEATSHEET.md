@@ -7,7 +7,7 @@ only for a final you approved. Video-generation APIs only when you name one.
 ## Start a session
 
 ```bash
-cd ~/Projects/Generate_Video
+cd <your clone of this repository>
 bash skills/opus-video-pipeline/scripts/safe-claude.sh                     # demo session: strips API keys
 bash skills/opus-video-pipeline/scripts/safe-claude.sh --with-audio-keys   # final-audio session
 ```
@@ -19,6 +19,7 @@ run `/video-doctor` (add `--smoke` for a test render).
 
 | Kind | Clock (everything is timed to it) | Engine | Skill |
 |---|---|---|---|
+| **Course film** (a narrated series, one unit per film) | the narration | HyperFrames | `skills/course-kit` |
 | **Explainer / lesson** (教學解說) | the narration | Manim (formulas, graphs, physics) · HyperFrames (diagrams, typography, Chinese text) · Remotion (React, 3D, charts) | `opus-video-pipeline` |
 | **Music / lyric video** (MV、歌詞影片) | your Suno song, or one Claude writes with you first | HyperFrames (kinetic type, default) · Remotion · p5.brush (hand-drawn) | `opus-video-pipeline` |
 | Short English explainer | Kokoro voice (offline) | HyperFrames | `/faceless-explainer` |
@@ -42,8 +43,6 @@ surveyed toolkits are pinned locally (`bash skills/opus-video-pipeline/scripts/t
 | huashu-art-motion | painted art styles (Monet, Van Gogh, ink, pixel… 36) and explainer grammars (3b1b, Kurzgesagt, Vox) | code score, or your voice/song |
 | pdoom-video | reference film for karaoke lyrics and cinematic three.js plates | (method only) |
 
-The HiAPI hand-painted skill isn't installed: it runs through a reseller proxy. Its route (Claude
-writes the lyrics → a sung song → p5.brush animation) runs here as songwriting → Suno → claude-animation-base.
 Whatever the route, our pipeline keeps the approval, the audio clock, compose, verify and review.
 
 **Not used unless you name the service:** generated AI footage or avatar presenters (visuals are
@@ -64,7 +63,7 @@ Music video:
 > Write a Mandarin pop song about leaving home with me, then make its lyric video
 > (I'll generate it in Suno). Elegant, warm, 16:9.
 
-> Make a lyric video for videos/neon-rain/input/song.wav with stems in input/stems and
+> Make a lyric video for videos/<slug>/input/song.wav with stems in input/stems and
 > input/lyrics.txt. 16:9 and a 9:16 version, kinetic typography, neon blue/magenta palette.
 
 Short pieces:
@@ -107,7 +106,7 @@ Handy follow-ups: "re-voice S03 with 'H₂O' spelled as 水", "re-render only sc
 | `edge-tts` (zh-TW-HsiaoChenNeural / HsiaoYu / YunJhe) | best free zh-TW | online | Unofficial use of a Microsoft service |
 | Kokoro (inside HyperFrames) | good English | offline | Chinese voices exist but sound mainland Mandarin |
 | `cmd` (BreezyVoice Taiwan accent, VoxCPM, mlx-audio…) | varies | offline | Any local model via a command template; not installed by default |
-| ElevenLabs / Azure (final only) | best | online, paid | After you OK the demo and pick by blind A/B — see `references/audio.md` |
+| ElevenLabs (final only) | best | online, paid | After you OK the demo and pick by blind A/B — see `references/audio.md` |
 
 ## How audio is handled
 
@@ -179,5 +178,6 @@ stills-only review pack (up to 3 rounds) before delivery.
 | Pipeline skill + scripts | `skills/opus-video-pipeline/` (installed copy in `~/.claude/skills/` via `skills/sync.sh install`) |
 | Health check / installer | `skills/video-doctor/` (`doctor.sh [--smoke]`, `install-extras.sh`) |
 | Python env (torch 2.8 pinned for WhisperX) | `.venv-mv/` |
-| Videos | `videos/<slug>/{input,work,renders}` |
-| Global instructions | `~/.claude/CLAUDE.md` |
+| Videos (ignored by git) | `videos/<slug>/{input,work,renders}` |
+| Project instructions | `CLAUDE.md`, `AGENTS.md` |
+| Keys (names only in git) | `.env` from `.env.example`; the `delegate` key in `~/.config/delegate/env` |

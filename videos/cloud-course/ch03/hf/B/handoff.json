@@ -1,4 +1,0 @@
-{
- "note": "Group B ends (S06's last frame) on the rented VM: the floor line (world y 720), two station nodes on it (虛擬機 at x 470 with its two-line sign 虛擬機 / Virtual machine・VM below, 容器 at x 1450 with sign 容器), a large VM frame (x 460–1460, y 234–664, blank milk floor plate) holding five running boxes, the 出租 tag on its top edge, the official EC2 tile on its top-right corner, 小單 happy at x 300 on the line. Camera centre (960, 540), zoom 1. The 研發術語 tag has left. Group C opens with a hard cut, so nothing here has to continue.",
- "last_frame": 1354
-}

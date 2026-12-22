@@ -48,11 +48,12 @@ What follows from it:
 ```
 
 prints the code for `browser_run_code_unsafe`. It answers with the size (2880×1800). Then
-`browser_evaluate` with function `() => window.__still2x` and `filename: "<name>.b64"`, and
+`browser_evaluate` with function `() => window.__still2x` and `filename: "<name>.b64"` (the file
+lands in the research browser's folder, `<browser>` in SKILL.md, named in `LOCAL.md`), and
 
 ```bash
 .venv-mv/bin/python skills/vortex-portal/scripts/still2x.py \
-  --b64 ~/Projects/mac-research-browser/<name>.b64 --out "$P/work/stills/<name>.png"
+  --b64 <browser>/<name>.b64 --out "$P/work/stills/<name>.png"
 ```
 
 - File each still with `capture.py` straight away: `marks.json` cites the id it prints.

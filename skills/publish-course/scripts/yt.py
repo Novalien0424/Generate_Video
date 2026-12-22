@@ -1937,20 +1937,20 @@ def build_parser() -> argparse.ArgumentParser:
         p.add_argument("--no-playlists", action="store_true", help="skip playlists")
 
     selection(add("plan", cmd_plan, "show what sync would do and the quota it needs "
-                                    "(no API calls)", "yt.py plan videos/cloud-course/publish.json"),
+                                    "(no API calls)", "yt.py plan videos/<slug>/publish.json"),
               sync=False)
     selection(add("sync", cmd_sync, "upload what is missing, then playlists, then captions",
-                  "yt.py sync videos/cloud-course/publish.json --yes --only zh-01"), sync=True)
+                  "yt.py sync videos/<slug>/publish.json --yes --only zh-01"), sync=True)
     p = add("status", cmd_status, "privacy, upload and processing state of uploaded episodes",
-            "yt.py status videos/cloud-course/publish.json")
+            "yt.py status videos/<slug>/publish.json")
     p.add_argument("manifest", help="course manifest JSON")
     p = add("adopt", cmd_adopt, "match videos uploaded by hand in Studio by file name",
-            "yt.py adopt videos/cloud-course/publish.json --yes")
+            "yt.py adopt videos/<slug>/publish.json --yes")
     p.add_argument("manifest", help="course manifest JSON")
     p.add_argument("--yes", action="store_true", help="write the matches to the state file")
     p = add("retire", cmd_retire, "delete the old videos that a newer upload replaced "
                                   "(only on the owner's word)",
-            "yt.py retire videos/cloud-course/publish.json --only zh-01 --yes")
+            "yt.py retire videos/<slug>/publish.json --only zh-01 --yes")
     p.add_argument("manifest", help="course manifest JSON")
     p.add_argument("--only", help="comma-separated episode keys, e.g. zh-01,zh-02")
     p.add_argument("--yes", action="store_true",

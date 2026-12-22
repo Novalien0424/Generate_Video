@@ -11,7 +11,7 @@ says otherwise.
 | Brief, story, script, facts, capture plan, storyboard with animation map, verdicts, delivery | main session (Fable) |
 | Operating the portal: rehearsing, takes, stills, marks, filing captures | Terra (`agent-model` role `terra`) through the Macmini research browser |
 | Composition code, checks, renders, compose, harness QA | Astra (`agent-model` role `astra`) |
-| Review of the encoded film | a fresh sub-agent with `model: "fable"` (review.md) |
+| Review of the encoded film | a fresh sub-agent with `model: "opus"` (review.md); the main session rules on each finding |
 
 A Codex run starts with the repository's `AGENTS.md` and Codex's own skills in `.agents/skills/`
 (`video-pipeline`, `vortex-portal`, `vortex-operations`, `video-interaction-mapper`). It knows

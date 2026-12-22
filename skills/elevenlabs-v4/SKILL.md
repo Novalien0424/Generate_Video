@@ -129,7 +129,7 @@ characters per line.
 
 ## Songs and music videos
 
-- **Lyric timing comes from the local analysis** of the song (the MV studio measured a 168 ms 95th
+- **Lyric timing comes from the local analysis** of the song (an earlier music-video project measured a 168 ms 95th
   percentile on word starts). `forced-align` on a sung recording is a second opinion at most:
   ElevenLabs' own test on 22 songs reports a mean start error of 0.82 s, with Mandarin untested
   ([references/api-timing.md](references/api-timing.md) §2).

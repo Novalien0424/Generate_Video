@@ -22,7 +22,8 @@ bash "$SK/cost_guard.sh" | grep -E "FAIL|WARN|RESULT" | sed 's/^/  /'
 echo "== python env ($PY)"
 if [[ -x "$PY" ]]; then
   P "$("$PY" --version)"
-  for m in librosa numpy scipy soundfile whisperx torchaudio edge_tts manim kokoro_onnx transformers torch; do
+  for m in librosa numpy scipy soundfile whisperx faster_whisper torchaudio edge_tts manim kokoro_onnx transformers torch \
+           jieba fontTools PIL yaml; do
     "$PY" -W ignore -c "import $m" 2>/dev/null && P "$m" || F "$m import failed — re-run setup.sh"
   done
   [[ -x "$(dirname "$PY")/edge-tts" ]] && P "edge-tts CLI" || F "edge-tts CLI missing in venv"
@@ -46,6 +47,11 @@ elif /opt/homebrew/opt/ffmpeg-full/bin/ffmpeg -hide_banner -filters 2>/dev/null 
 else W "no ffmpeg with libass — burned subtitles unavailable (brew install ffmpeg-full); soft subs work"; fi
 command -v whisper-cli >/dev/null && P "whisper-cpp" || W "whisper-cpp missing (brew install whisper-cpp)"
 command -v latex >/dev/null && P "LaTeX" || W "LaTeX missing — Manim MathTex unavailable (brew install --cask basictex)"
+# The fonts the films and scripts name (install-extras.sh installs them as Homebrew casks into ~/Library/Fonts)
+for f in "Noto Sans CJK TC:NotoSansCJKtc-Regular" "Inter:Inter-Regular" "JetBrains Mono:JetBrainsMono-Regular"; do
+  if compgen -G "$HOME/Library/Fonts/${f#*:}.*" >/dev/null || compgen -G "/Library/Fonts/${f#*:}.*" >/dev/null; then P "font ${f%%:*}"
+  else W "font ${f%%:*} missing — bash skills/video-doctor/scripts/install-extras.sh (or brew install --cask the font)"; fi
+done
 say -v '?' 2>/dev/null | grep -c '^Meijia' >/dev/null && P "say voice Meijia (zh-TW)" || W "Meijia voice missing (System Settings → Accessibility → Spoken Content)"
 tmpc=$(mktemp -d)
 if printf 'int main(void){return 0;}' | cc -x c - -o "$tmpc/a" 2>/dev/null; then P "C toolchain links"
@@ -61,8 +67,9 @@ for s in opus-video-pipeline hyperframes music-to-video faceless-explainer remot
 done
 
 echo "== de-AI script pass"
-# speak-human-tw syncs from claude.ai; humanizer is a directory plugin.
-if compgen -G "$HOME/.claude/skills/synced/*/speak-human-tw/SKILL.md" >/dev/null || [[ -f "$HOME/.claude/skills/speak-human-tw/SKILL.md" ]]; then
+# speak-human-tw syncs from claude.ai (as a skill, or as a plugin under plugins/synced/<id>/); humanizer is a directory plugin.
+if compgen -G "$HOME/.claude/skills/synced/*/speak-human-tw/SKILL.md" >/dev/null || [[ -f "$HOME/.claude/skills/speak-human-tw/SKILL.md" ]] \
+   || compgen -G "$HOME/.claude/plugins/synced/*/speak-human-tw" >/dev/null; then
   P "skill speak-human-tw (Traditional Chinese)"
 else W "speak-human-tw missing — enable it on claude.ai (Settings → Capabilities → Skills)"; fi
 if compgen -G "$HOME/.claude/plugins/cache/*/humanizer*/*/SKILL.md" >/dev/null; then P "plugin humanizer (English)"

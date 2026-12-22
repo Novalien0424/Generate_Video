@@ -9,6 +9,9 @@ In Generate_Video, read [the project contract](references/project-contract.md) b
 skills. It owns approval, brief/audio handoffs, providers and pinned versions; conflicting
 installed workflow defaults do not add gates or replace this project's timing.
 
+If `LOCAL.md` exists beside this file, or in `~/.claude/skills/opus-video-pipeline/`, read it: it holds this
+machine's hosts, accounts and standing decisions.
+
 You are the producer. The quality bar is **beautiful, elegant and eye-catching, and fun and
 interesting to watch** (the user's words: "very best high quality and fun/interesting videos").
 Decide the look once (design stage), build to it, and have it reviewed by fresh eyes. Interest is
@@ -18,8 +21,8 @@ written in, not added in post: a hook worth staying for, and planned beats of su
 **Roles (user rule, [references/delegation.md](references/delegation.md)).** The main session
 (Fable) writes and directs: script, facts, voice direction, treatment, the storyboard with its
 animation map, review verdicts, every spend decision. `video-implementer` sub-agents (Opus) build
-the frames, one per part, and leave words, timing and look as given; reviewers and auditors are
-fresh Fable sub-agents; every render runs in a background shell job, and `tester` (Sonnet) runs
+the frames, one per part, and leave words, timing and look as given; auditors that need the
+files are Opus sub-agents and reviews that need only files go to the Claude API (`delegate`); every render runs in a background shell job, and `tester` (Sonnet) runs
 the checks whose output must be read. Mechanical work goes to Sonnet or Haiku. The main session makes a few-line fix
 itself and sends new scene code to a builder (when each pays: top of delegation.md). In feature
 mode the hands-on work goes to Codex instead: Terra operates the research browser, Astra builds
@@ -160,7 +163,7 @@ facts) → deliver. E2 and E5 supply voice and compose; verify, review and tidy 
 (the audio of record is read from final.compose.json). Exit 1 = fix and re-run.
 
 Then run the independent review ([references/review.md](references/review.md)): automated gates,
-a stills-only review pack, and one fresh reviewer sub-agent (`model: "fable"`) per round. Pass = all axes ≥ 8 with no
+a stills-only review pack, and one fresh reviewer sub-agent (`model: "opus"`, named; it reads the stills) per round. Pass = all axes ≥ 8 with no
 P0. Final ≤ 3 rounds; log each round in the project's `PROGRESS.md`. For explainers, also re-read FACTS.md
 against what is on screen.
 
@@ -219,12 +222,16 @@ every intermediate file, artifact and video goes.
 |---|---|
 | references/delegation.md | before the storyboard and before any build: roles (who does what), order of work, the animation map, the implementer brief, accepting work (§1–§4) |
 | references/feature-film.md | feature mode: formats, story, scouting, facts, capture plan, the feature-mode review checks, deliverables |
+| references/product-film-direction-2026-12.md | feature mode, choosing the cut: what the audience needs from a teaser, overview, feature introduction or lesson |
+| references/vortex-feature-film-craft-2026-12.md | feature mode for VORTEX (product-specific study): what leading launches do and what the evidence supports |
+| references/vsaas-feature-films-2026-12.md | feature mode for VORTEX (product-specific study): worked cuts from one verified action |
 | references/screen-in-picture.md | writing the map or a build brief for any shot that shows a real interface: text size, 2× stills, zooms, pointer, waits, frame rate |
 | references/codex-dispatch.md | before sending work to Codex Astra (build, render) or Terra (research browser): commands, brief templates, accepting work |
 | references/animation-map-example.md | when writing the first animation map of a film: one scene written out in full, keys and beat table |
 | references/delegation-costs.md | before spawning more than one builder, or when budgeting a run: what a run costs (§5), several builders at once (§6) |
 | references/delegation-after-delivery.md | before revising a delivered film (§7) or making a second-language version of a delivered unit (§8) |
 | references/community-practice.md | a new kind of film, or a toolchain audit: the community practice these rules came from |
+| references/video-craft-survey-2026-12.md | a motion study before a new look: what the eye follows in leading product films (2026-12) |
 | references/style-menu.md | Stage 1: type + style menu, route to ours or a pinned toolkit |
 | references/toolkit-routes.md | after a toolkit route is chosen: that toolkit's section (its rules, what the contract overrides) |
 | references/cost-policy.md | Stage 0, or whenever a tool offers a paid/hosted option |

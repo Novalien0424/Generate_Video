@@ -1,7 +1,6 @@
 # Portrait (9:16) versions of an existing explainer
 
-Reference project: `videos/hemorrhoid-surgery-tw/hf-portrait/`, the 1080x1920 remake of that explainer
-(2026-10-05).
+Method from a 1080x1920 remake of a finished 16:9 narrated explainer (2026-10-05).
 
 ## Set-up
 - A new aspect is a **new HyperFrames project** next to the old one (`hf-portrait/` beside `hf/`), sharing

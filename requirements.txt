@@ -1,0 +1,38 @@
+# Python 3.12 environment for this repository's scripts: .venv-mv at the repository root.
+#   uv venv --python 3.12 .venv-mv
+#   uv pip install --python .venv-mv/bin/python -r requirements.txt
+# (skills/opus-video-pipeline/scripts/setup.sh runs these two lines for you, then the optional extras.)
+#
+# torch and torchaudio stay on 2.8.*: WhisperX pins them. Anything that wants a newer torch gets its own
+# environment (audio-separator is installed as a uv tool by setup.sh --stems for that reason).
+
+# Audio analysis, mixing and timing (opus-video-pipeline compose.py, analyze_music.py, beat_bias.py;
+# elevenlabs-v4 voice_qa.py)
+numpy
+scipy
+soundfile
+librosa
+
+# Pictures, fonts and Chinese word breaks (contact sheets, chapter lines, font subsetting, captions)
+pillow
+fonttools
+jieba
+
+# skills/check_skills.py
+pyyaml
+
+# Word timing for narration and lyrics (align_lyrics.py, voice QA); brings faster-whisper
+whisperx
+torch==2.8.*
+torchaudio==2.8.*
+
+# Free online voices for demos (zh-TW-HsiaoChenNeural and others)
+edge-tts
+
+# OpenCV (cv2) is deliberately not here: no script that imports it runs in .venv-mv.
+# blender-shots/scripts/trace_logo.py and higgsfield/scripts/grey_ground.py run under
+# `uv run --with numpy --with opencv-python-headless python <script>` (their headers say so);
+# render-to-real/scripts/qa_face.py runs in its own env ~/.venvs/restyle-qa (mediapipe, onnxruntime, OpenCV).
+
+# Offline tests (elevenlabs-v4/tests uses pytest; the others run under unittest)
+pytest
