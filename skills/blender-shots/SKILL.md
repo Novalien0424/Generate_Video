@@ -7,7 +7,10 @@ description: "Makes short finished shots in headless Blender from Python scripts
 
 Short finished shots (0.4–3.5 s) written as Python, rendered by `blender -b`, and cut into a film
 beside drawn or generated footage. Free and repeatable: the same script gives the same frames.
-Worked example with every file: `~/Projects/pdoom-video/films/vortex-heroes/blender/` (seven shots, 2026-12-03).
+Worked out on an earlier project, a film of seven shots (2026-12-03).
+
+If `LOCAL.md` exists beside this file, read it: it holds this machine's hosts, accounts and
+standing decisions (here: where that earlier project's files are).
 
 A grey-box blockout that only steers a video model is a different job: the `higgsfield` skill's
 `references/previs.md`.
@@ -21,10 +24,10 @@ A grey-box blockout that only steers a video model is a different job: the `higg
 | a symbol as light: thrown, slicing, locking on | titles, lyrics, screen overlays, glow (the edit adds them) |
 | a camera move through a painted backdrop | long takes: a toon prop holds for about three seconds |
 
-Inside the MV studio repo (`~/Projects/pdoom-video`) build cards, light effects, the product and logo
-inserts in its three.js engine first (its `mv-studio` skill: `references/people.md`,
-`references/toon-inserts.md`): measured about thirty times faster than Blender with a better result
-(2026-12-04). Use Blender there when the user asks for it, and for work outside that repo. People who act
+In an earlier project that had its own three.js engine, building cards, light effects, the product and
+logo inserts in that engine was measured about thirty times faster than Blender with a better result
+(2026-12-04). Where such an engine exists, try it first; use Blender when the user asks for it, and for
+work outside it. People who act
 stay generated footage (the user's ranking in the same test). **A real product is researched before it is
 modelled**: the maker's photos and datasheet dimensions first, then a likeness sheet beside the real photo
 for the user.

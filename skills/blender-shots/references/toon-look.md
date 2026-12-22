@@ -1,6 +1,6 @@
 # The toon look, staging and story devices
 
-Measured on one film (`~/Projects/pdoom-video/films/vortex-heroes`, 2026-12-03, Blender 5.2, EEVEE): numbers are
+Measured on one film of an earlier project (2026-12-03, Blender 5.2, EEVEE): numbers are
 starting points that worked there, not limits.
 
 ## The look as rules

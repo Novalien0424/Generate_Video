@@ -2,8 +2,8 @@
 
 One model directs and reviews; other agents write the Blender code and render. Tags: **D** documented
 by Anthropic or a tool's own repo; **R** a named user's report; **M** measured on this Mac
-(2026-12-03, film `~/Projects/pdoom-video/films/vortex-heroes`). Full survey with URLs:
-`~/Projects/pdoom-video/films/vortex-heroes/sources/research-claude-blender-video.md`.
+(2026-12-03, on a film of an earlier project). The full survey with URLs stayed with that project
+(`LOCAL.md` beside the skill, if present, says where).
 
 ## Who does what
 
