@@ -3,8 +3,10 @@
 # For a unit whose STORYBOARD.md is written: rebuilds the timeline (timeline.py), runs the on-screen strings check
 # (storyboard_strings.py), makes every group project that does not exist yet (hfgroup.py new; an existing
 # <unit>/hf/<G> is left alone), and prints one line per group, "<unit> <group> <scenes> <frames>" (scenes comma-
-# separated, frames = the group's dur_f), ready for the builder messages. Stops when the timeline fails. Exit 1 when
-# the strings check printed anything or a scaffold failed. Log of hfgroup.py: <unit>/work/scaffold.log.
+# separated, frames = the group's dur_f), ready for the builder messages. Stops when the timeline fails, and before
+# any group project when work/bed-map.json is missing or still the template (draft_bed_map.py <unit> --write drafts
+# one). Exit 1 when the strings check printed anything or a scaffold failed. Log of hfgroup.py:
+# <unit>/work/scaffold.log.
 # Python: $PY, else course.json "python", else python3. No render, no paid service.
 set -u
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -32,6 +34,8 @@ echo "$out" >> "$LOG"; echo "$out" | tail -2 | cut -c1-200
 bad=0
 python3 "$HERE/storyboard_strings.py" --course "$C" "$U" 2>&1 | cut -c1-200
 [ "${PIPESTATUS[0]}" = 0 ] || bad=1
+
+python3 "$HERE/draft_bed_map.py" --course "$C" "$U" --check || exit 1
 
 LINES=$("$PY" -c '
 import json, sys
