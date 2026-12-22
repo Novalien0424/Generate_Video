@@ -2,8 +2,10 @@
 # finish.sh <unit> [--course PATH]
 # After every changed group of a revised film is rebuilt and accepted: rebuilds every group against the current
 # timeline (so each group's narration slice and sound events carry the new film offsets, also in groups whose
-# picture did not change), checks each, then renders, joins, composes and verifies the film (deliver.py all).
-# Stops before any render when a group fails its build or check. Log: <unit>/work/finish.log. No paid service.
+# picture did not change), checks each, makes the bed and effects stems again (sound.py: a rebuild rewrites the
+# sfx-events files the stems were made from, and deliver.py refuses stems older than them), then renders, joins,
+# composes and verifies the film (deliver.py all). Stops before any render when a group fails its build or check,
+# or sound.py fails. Log: <unit>/work/finish.log. No paid service.
 # Python: $PY, else course.json "python", else python3.
 set -u
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -24,4 +26,8 @@ for G in $GROUPS_; do
   echo "$out" | grep -q '^ok: True' || bad=1
 done
 [ $bad = 0 ] || { echo "STOP: a group failed its build or check; nothing rendered" | tee -a "$LOG"; exit 1; }
+# The stems are made for one set of events files: the rebuild above rewrote them, so make the stems again.
+"$PY" "$HERE/sound.py" --course "$C" "$U" >> "$LOG" 2>&1 \
+  || { echo "STOP: sound.py failed (see $LOG); nothing rendered" | tee -a "$LOG"; exit 1; }
+echo "sound: bed.wav and sfx.wav made again" | tee -a "$LOG"
 caffeinate -i "$PY" "$HERE/deliver.py" --course "$C" "$U" all 2>&1 | tee -a "$LOG" | tail -40

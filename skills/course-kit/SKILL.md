@@ -27,7 +27,8 @@ content: every course keeps its own folder, found by `course.json`, and its own 
 | [references/method.md](references/method.md) | planning or running any step: the order of work, roles, gates |
 | [references/formats.md](references/formats.md) | writing or reading any course file: course.json, SCRIPT, STORYBOARD, cues, captions, sound maps |
 | [references/library.md](references/library.md) | building a picture group or changing the library: commands, time rule, every component |
-| [references/builder-brief.md](references/builder-brief.md) | briefing a group builder (send it with a filled `templates/briefs/builder-map.md`) |
+| [references/storyboard-writer.md](references/storyboard-writer.md) | briefing an agent that writes a storyboard in the course folder and runs its checks; the director's rulings |
+| [references/builder-brief.md](references/builder-brief.md) | briefing a group builder (send it with a filled `templates/briefs/builder-map.md`); a film kit shared by groups |
 | [references/revisions.md](references/revisions.md) | correcting a published film: proposal, apply, re-voice, rebuild, splice or patch |
 
 ## Order of work (one film)
@@ -41,17 +42,25 @@ content: every course keeps its own folder, found by `course.json`, and its own 
 3. Lint: `python $K/lint_script.py u01` (no ERROR before anything else).
 4. Fact check by API: `bash $K/fact_check.sh u01 --dry`, then without `--dry`; decide every finding.
 5. Voice (paid): `bash $K/voice.sh u01 --max-usd N --authorized-by "…"`; the ceiling and the requester's words come
-   from the requester each time. It refuses while an open-figure mark is left.
+   from the requester each time. It refuses while an open-figure mark is left. Tail fades the voice check proposes:
+   `python $K/fix_tails.py u01 [--rev NAME] [--dry-run]`.
 6. Timeline: `python $K/timeline.py u01` (after the storyboard exists; voice.sh runs it when it can).
-7. Storyboard: STORYBOARD.md and work/bed-map.json (`templates/briefs/storyboard.md`); lint again; timeline again.
-8. Picture groups: `python $K/hfgroup.py new|build|check|review|stills u01 A`, one builder per group.
+7. Storyboard: STORYBOARD.md and work/bed-map.json (`templates/briefs/storyboard.md`, or
+   `references/storyboard-writer.md` for a writer with file access); lint again;
+   `python $K/storyboard_strings.py u01` (on-screen strings the script does not give); timeline again.
+   Director's rulings: the director answers the writer's "For the director" list in
+   `u01/work/STORYBOARD-RULINGS.md`; a ruling wins over the writer's notes, and builders read both.
+8. Picture groups: `bash $K/scaffold.sh u01` (timeline, strings check, every missing group project, one
+   `<unit> <group> <scenes> <frames>` line per group), then `python $K/hfgroup.py build|check|review|stills u01 A`,
+   one builder per group; a film kit first when groups share new elements (builder-brief.md).
 9. Sound: `python $K/sound.py u01`.
 10. Captions and chapters: `python $K/captions_en.py u01`, `python $K/chapters.py u01`.
 11. Delivery: `caffeinate -i python $K/deliver.py u01 all` (render, join, compose, verify).
 12. Review: `python $K/review_pack.py u01`, judged by a fresh reviewer.
 13. Publish with `publish-course` after the owner's go-ahead; tidy with the pipeline's `tidy.py` when asked.
 
-Revisions: `apply_revision.py`, `voice.sh --scenes`, `finish.sh`, `splice_tail.py`, `patch_groups.py`
+Revisions: `apply_revision.py`, `voice.sh --scenes`, `fix_tails.py --rev`, `finish.sh` (rebuild, sound, deliver),
+`splice_tail.py`, `patch_groups.py`
 (references/revisions.md). One GPU job at a time on a machine: `gpu_run.sh <command>`.
 
 ## Rules the tools keep

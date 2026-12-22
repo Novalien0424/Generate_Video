@@ -14,7 +14,7 @@ Roles · 0. A new course · 1. Script and facts · 2. Lint · 3. Fact check · 4
 
 The director (the main session) writes, directs and judges: the script, the facts, voice direction, the
 storyboard and every verdict. Writers, fact checkers and storyboard drafters work from the briefs in
-`templates/briefs/`; group builders from `references/builder-brief.md` and a filled `builder-map.md`. A fact check
+`templates/briefs/` (a storyboard writer with file access from `references/storyboard-writer.md`); group builders from `references/builder-brief.md` and a filled `builder-map.md`. A fact check
 or text review that needs only files goes to the API through the `delegate` skill (`fact_check.sh`); checks that
 need tools (lint, renders, pictures, web pages) stay local. Builders never render, commit or spend.
 
@@ -69,6 +69,10 @@ Runs lint, refuses while an open mark is left, writes the batch (`voice_batch.py
 storyboard exists, the timeline. The ceiling and the authorization come from the requester every time; the kit
 holds no default. Gate: the director listens to every take the QA report flags and to every PEAK.
 
+A take with a stray sound after its last word gets a `fix:` line (a tail fade) in the report.
+`$PY $K/fix_tails.py u01 --dry-run` lists them, without `--dry-run` applies them (the take as recorded stays as
+`<take>.pre-fade.mp3`; safe to run twice); run the timeline again afterwards.
+
 ## 5. Timeline
 
 ```
@@ -80,22 +84,29 @@ storyboard change. Gate: it writes nothing unless every cue resolves.
 
 ## 6. Storyboard
 
-The director (or a drafter, brief `templates/briefs/storyboard.md`, then the director) writes `u01/STORYBOARD.md`
-and `u01/work/bed-map.json`. Run lint again (it checks every cue against the narration) and the timeline. Gate: the
-director has read the storyboard against the script scene by scene.
+The director (or a drafter, brief `templates/briefs/storyboard.md`, or a writer with file access,
+`references/storyboard-writer.md`, then the director) writes `u01/STORYBOARD.md` and `u01/work/bed-map.json`. Run
+lint again (it checks every cue against the narration), `$PY $K/storyboard_strings.py u01` (on-screen strings the
+script does not give) and the timeline. The director rules on the writer's "For the director" list in
+`u01/work/STORYBOARD-RULINGS.md`. Gate: the director has read the storyboard against the script scene by scene,
+and both checks end clean.
 
 ## 7. Picture groups
 
 ```
-$PY $K/hfgroup.py new    u01 A      # once per group
+bash $K/scaffold.sh u01             # timeline, strings check, every missing group project, a line per group
+$PY $K/hfgroup.py new    u01 A      # once per group (scaffold.sh does it for all)
 $PY $K/hfgroup.py build  u01 A      # after every build.py or library change
 $PY $K/hfgroup.py check  u01 A      # the pinned strict check
 $PY $K/hfgroup.py review u01 A      # review sheets, every cue
 $PY $K/hfgroup.py stills u01 A 0,240
 ```
 
-One builder per group, in parallel, each with the standing brief and a filled builder map. Gate per group: the
-check passes with every warning explained, and the director has looked at the review sheets at phone width.
+One builder per group, in parallel, each with the standing brief and a filled builder map. When the storyboard has
+new elements that more than one group shows, the builder of group A writes the film kit first (`hf/filmkit.py`,
+`FILMKIT.md`, `FILMKIT.ready`; builder-brief.md, "The film kit") and the other builders start when it is ready.
+Gate per group: the check passes with every warning explained, and the director has looked at the review sheets
+at phone width.
 
 ## 8. Sound
 

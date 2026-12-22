@@ -39,7 +39,9 @@ bash $K/voice.sh <unit> --scenes S03,S10 --rev <rev-folder-name> --max-usd 1 --a
 
 The old batch, plan, timeline and the named scenes' takes are copied to `<unit>/work/<rev>/before/`; only the named
 scenes are recorded again (`--retake`); the voice check compares each new take with its old one
-(`<unit>/work/voice/qa-<rev>-report.txt`); the timeline is rebuilt. Listen to every changed scene.
+(`<unit>/work/voice/qa-<rev>-report.txt`); the timeline is rebuilt. Listen to every changed scene. Tail fades the
+check proposes: `$PY $K/fix_tails.py <unit> --rev <rev-folder-name>` (only that report; `--dry-run` first), then
+`timeline.py <unit>` again.
 
 When a scene is inserted (a letter-suffixed id such as `S03T`), copy `work/timeline.json` to
 `work/timeline-before-inserts.json` and run `sound.py <unit> --make-basis` **before** the insert: the timeline then
@@ -57,8 +59,9 @@ bash $K/finish.sh <unit>
 ```
 
 Rebuilds every group against the current timeline (so narration slices and sound events carry the new offsets,
-also in groups whose picture did not change), checks each, then `deliver.py <unit> all`. It stops before any
-render when a group fails. Log: `<unit>/work/finish.log`. Then the review pack, the reviewer, and the owner.
+also in groups whose picture did not change), checks each, makes the sound stems again (`sound.py`: the rebuild
+rewrote the effects files they were made from), then `deliver.py <unit> all`. It stops before any render when a
+group or the sound step fails. Log: `<unit>/work/finish.log`. Then the review pack, the reviewer, and the owner.
 
 ## 7. Picture-only fixes
 

@@ -6,10 +6,15 @@ names the job. One builder per group; builders run in parallel on different grou
 - **Unit and group:** `<unit>` group `<G>` (`<unit>/hf/<G>/`, already made with `hfgroup.py new <unit> <G>`).
 - **Scenes:** S__–S__ (`<frames>` frames in the group's render; `work/timeline.json` has every scene's span).
 - **Read:** `BRIEF.md`, `TREATMENT.md`, the storyboard rows of your scenes (skim the neighbours), `SCRIPT.md`,
-  `work/cues.json`.
+  `work/cues.json`, and the parts about your group of `work/STORYBOARD-NOTES.md` and `work/STORYBOARD-RULINGS.md`
+  (a ruling wins over a note).
 - **Shared frames:** the frame this group shares with the group before it (its last frame = your first) is built
   with this exact call: `…` (copy the earlier group's code, not its description). The same for the group after.
 - **Objects another group also shows** and the exact call or geometry for each: `…`.
+- **Film kit:** none / you are the film-kit builder (write `hf/filmkit.py`, `FILMKIT.md` and `FILMKIT.ready`
+  first, then group A) / the film has a film kit (start when `hf/FILMKIT.ready` exists; read `hf/FILMKIT.md`).
+  The brief's section "The film kit" says what each means.
+- **Earlier build to reuse:** the folder of an earlier film's group that built the same picture, if any: `...`.
 - **Pictures and footage:** the files, crops and labels the storyboard names: `…`.
 - **Key beats** for `KEY` (at most 3 per scene file, the PEAK first): `…`.
 - **Known library limits** to work around: `…`.

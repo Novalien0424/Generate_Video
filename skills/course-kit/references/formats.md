@@ -21,10 +21,13 @@ hand-written file (a two-scene film about reading a weather map).
     TRANSCRIPT.txt  TRANSCRIPT.en.txt                             written by timeline.py / captions_en.py
     work/voice/batch.json  segments-meta.json  takes/            voice_batch.py, the paid voice step
     work/voice/qa-inputs.json  qa-report.txt                      voice_qa_inputs.py, voice_qa.py
+    work/voice/takes/<take>.pre-fade.mp3                          fix_tails.py (the take before its tail fade)
+    work/STORYBOARD-NOTES.md  STORYBOARD-RULINGS.md               storyboard writer, director
     work/timeline.json  cues.json  captions.json|srt  narration.wav   timeline.py
     work/captions.en.srt  chapters.json                           captions_en.py, chapters.py
     work/bed-map.json  sfx-events-<G>.json  bed.wav  sfx.wav  sound-report.json   director, builders, sound.py
     hf/<G>/                                                       one HyperFrames project per group
+    hf/filmkit.py  FILMKIT.md  FILMKIT.ready                      the film kit (optional; builder-brief.md)
     renders/groups/<G>.mp4  raw.mp4  <unit>-final.mp4  qa/        deliver.py, review_pack.py
 ```
 
@@ -117,7 +120,13 @@ Then one section per scene:
 
 The cue column is a verbatim quote of that scene's NARRATION in 「」 (short, unique in the scene, in spoken order) or
 `(pad)` (0.3 s after the narration ends). `timeline.py` stops the unit before writing anything if a cue is missing,
-ambiguous or out of order. Inside a table cell `\|` is a literal pipe.
+ambiguous or out of order. Inside a table cell `\|` is a literal pipe. `storyboard_strings.py` lists every `code`
+string that neither SCRIPT.md nor the kit's library.md and builder-brief.md give (exit 1 when there is one).
+
+Beside it, `work/STORYBOARD-NOTES.md` (the writer's notes: groups and frames, decisions, strings shortened or
+split, VISUAL against NARRATION, new elements, a closing "For the director" list) and
+`work/STORYBOARD-RULINGS.md` (the director's ruling on each item of that list). A ruling wins over a note; both
+are read by the builders of the groups they name. See `storyboard-writer.md`.
 
 ## 6. Takes
 
