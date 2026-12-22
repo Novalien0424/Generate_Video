@@ -3,7 +3,7 @@
 
 A take is <name>.mp3 plus the <name>.json that `el.py tts` wrote; a copy such as
 <name>.with-tail-noise.mp3 falls back to <name>.json. Per take: ASR text and English-term check
-(faster-whisper large-v3, plain and --hint passes), tags read aloud, timing, stray sound after the
+(Whisper large-v3, plain and --hint passes), tags read aloud, timing, stray sound after the
 last spoken character, per-sentence prosody with FLAT / OVERDONE / RATE flags, and --against an
 earlier take. Local only; never modifies a take. Exit 0 no take flagged, 1 flagged, 2 bad input.
 
