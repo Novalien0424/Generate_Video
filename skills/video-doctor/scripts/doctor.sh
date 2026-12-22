@@ -39,6 +39,12 @@ if command -v audio-separator >/dev/null; then
 else
   W "audio-separator missing (only needed without Suno stems) — uv tool install 'audio-separator[cpu]' --with audioread"
 fi
+if command -v mlx_whisper >/dev/null; then
+  compgen -G "${HF_HUB_CACHE:-${HF_HOME:-$HOME/.cache/huggingface}/hub}/models--mlx-community--whisper-large-v3-mlx/snapshots/*/weights.*" >/dev/null \
+    && P "mlx-whisper (uv tool) + large-v3: voice_qa.py ASR on the GPU" || W "mlx-whisper large-v3 not cached — voice_qa.py ASR runs on the CPU (hf download mlx-community/whisper-large-v3-mlx)"
+else
+  W "mlx-whisper missing — voice_qa.py ASR runs on the CPU (uv tool install mlx-whisper)"
+fi
 
 echo "== system tools"
 command -v ffmpeg >/dev/null && P "ffmpeg $(ffmpeg -version | head -1 | awk '{print $3}')" || F "ffmpeg missing (brew install ffmpeg)"
