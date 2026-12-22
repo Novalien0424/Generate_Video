@@ -350,7 +350,14 @@
           for (let k = 0; k <= 3; k++) { const t = k / 3; if (Wb * (1 - t * t * t) <= lit.cs[i - a]) { fr = f - 3 + k; break; } }
           S.set(L.chars[i], fr, { color: L.base[i] });
         }
-      } else for (let i = a; i < b; i++) S.set(L.chars[i], f - 2, { color: L.base[i] });
+      } else {            // each letter goes back on the first frame the shrinking band has left its middle (until
+        // 2026-12-22 all went back on f - 2, two frames of paper on amber)
+        for (let i = a; i < b; i++) {
+          let fr = f;
+          for (let k = 1; k <= 3; k++) { const t = k / 3; if (lit.wb * (1 - t * t * t) <= lit.cm[i - a]) { fr = f - 3 + k; break; } }
+          S.set(L.chars[i], fr, { color: L.base[i] });
+        }
+      }
       lit = null;
     };
     /** light(L | index, f, {word}) — the line (or the run `word` in it, e.g. '"finish_reason": "length"') on the amber
@@ -370,16 +377,24 @@
       S.set(L.band, f - 4, { autoAlpha: 1, left: x0 - 10, width: ww + 20 });
       S.to(L.band, f - 4, f, { scaleX: 1 }, "power2.out");
       const follow = oo.follow != null ? !!oo.follow : !!o.follow;
-      const chs = [...L.text], wb = ww + 20, cs = [];
+      const chs = [...L.text], wb = ww + 20, cs = [], cm = [];
       for (let i = a; i < b; i++) cs.push(10 + D.tw(chs.slice(a, i).join(""), sz, "mono"));   // each letter's left edge on the band
+      for (let i = a; i < b; i++) cm.push(cs[i - a] + D.tw(chs[i], sz, "mono") / 2);   // each letter's middle on the band
       if (follow) {       // a later film: each letter turns ink on the first frame the growing band (power2.out) reaches it
         for (let i = a; i < b; i++) {
           let fr = f;
           for (let k = 0; k <= 4; k++) { const t = k / 4; if (wb * (1 - (1 - t) * (1 - t) * (1 - t)) > cs[i - a]) { fr = f - 4 + k; break; } }
           S.set(L.chars[i], fr, { color: C.ink });
         }
-      } else for (let i = a; i < b; i++) S.set(L.chars[i], f - 2, { color: C.ink });
-      lit = { L, a, b, follow, wb, cs };
+      } else {            // each letter turns ink on the first frame the growing band covers its middle (until 2026-12-22
+        // all turned on f - 2, paper on a part-grown band)
+        for (let i = a; i < b; i++) {
+          let fr = f;
+          for (let k = 1; k <= 4; k++) { const t = k / 4; if (wb * (1 - (1 - t) * (1 - t) * (1 - t)) > cm[i - a]) { fr = f - 4 + k; break; } }
+          S.set(L.chars[i], fr, { color: C.ink });
+        }
+      }
+      lit = { L, a, b, follow, wb, cs, cm };
       return T;
     };
     T.unlight = (f) => { unl(f); return T; };
