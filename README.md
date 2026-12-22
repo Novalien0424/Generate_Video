@@ -13,7 +13,8 @@ Codex users: the Codex side has its own entry points in `.agents/`, `.codex/` an
 
 ## What you need
 
-- macOS on Apple Silicon. The scripts use `caffeinate`, the macOS Keychain, `say` and `~/Library/Fonts`.
+- macOS on Apple Silicon: the harness is written for it and tested only there (the scripts use
+  `caffeinate`, the macOS Keychain, `say` and `~/Library/Fonts`).
 - [Claude Code](https://code.claude.com), on a subscription plan.
 - Homebrew, and through it: `uv` (for Python 3.12), Node 22 or newer, `ffmpeg` (`ffmpeg-full` for
   burned subtitles), BasicTeX for Manim formulas (`brew install --cask basictex`).
@@ -39,14 +40,10 @@ Run everything from the repository root.
    bash skills/opus-video-pipeline/scripts/setup.sh --engine both --tts --manim --global
    ```
    This creates `.venv-mv` (Python 3.12), installs `requirements.txt` (torch and torchaudio stay on
-   2.8.* because WhisperX pins them), adds `kokoro-onnx` and Manim, and installs the third-party skill
-   packs with their own installers:
-   ```bash
-   npx -y skills add heygen-com/hyperframes --skill hyperframes --skill hyperframes-core ... -a claude-code -y --full-depth -g
-   npx -y skills add remotion-dev/skills --skill '*' -a claude-code -y -g
-   ```
-   (`setup.sh` lists the 21 HyperFrames skills it selects.) Add `--stems` for `audio-separator`, which
-   gets its own uv tool environment because it needs a newer torch.
+   2.8.* because WhisperX pins them), adds `kokoro-onnx` and Manim, and runs the third-party packs'
+   own installers (the HyperFrames and Remotion skills, through `npx skills add`); `setup.sh --help`
+   lists its flags. Add `--stems` for `audio-separator`, which gets its own uv tool environment
+   because it needs a newer torch.
 3. System tools, fonts and models, in your own Terminal (it asks for your password once):
    ```bash
    bash skills/video-doctor/scripts/install-extras.sh            # --help for options; --no-models skips ~25 GB
@@ -170,6 +167,7 @@ CLAUDE.md AGENTS.md CHEATSHEET.md
 .venv-mv/bin/python -m unittest discover -s skills/vortex-portal/scripts/tests
 .venv-mv/bin/python -m pytest skills/elevenlabs-v4/tests
 .venv-mv/bin/python -m unittest discover -s skills/codex-harness/tests
+.venv-mv/bin/python -m unittest discover -s skills/course-kit/tests
 ```
 
 All of them run offline (local mock servers and synthetic media).

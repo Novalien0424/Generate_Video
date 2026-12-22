@@ -29,5 +29,10 @@ torchaudio==2.8.*
 # Free online voices for demos (zh-TW-HsiaoChenNeural and others)
 edge-tts
 
+# OpenCV (cv2) is deliberately not here: no script that imports it runs in .venv-mv.
+# blender-shots/scripts/trace_logo.py and higgsfield/scripts/grey_ground.py run under
+# `uv run --with numpy --with opencv-python-headless python <script>` (their headers say so);
+# render-to-real/scripts/qa_face.py runs in its own env ~/.venvs/restyle-qa (mediapipe, onnxruntime, OpenCV).
+
 # Offline tests (elevenlabs-v4/tests uses pytest; the others run under unittest)
 pytest
