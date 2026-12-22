@@ -1,3 +1,0 @@
-file '/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/renders/groups/A.mp4'
-file '/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/renders/groups/B.mp4'
-file '/Users/novalien0424/Projects/Generate_Video/videos/cloud-course/ch04/renders/groups/C.mp4'
