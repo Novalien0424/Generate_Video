@@ -1,0 +1,8 @@
+# English captions for __UNIT__. One line per caption: FIRST[-LAST] <tab> text
+# FIRST/LAST are 1-based caption numbers in work/captions.json (written by timeline.py); the English caption takes
+# their times. " | " splits one span into several captions, timed in proportion to their length. Every Chinese
+# caption is covered exactly once, in order. Write this file after timeline.py, then run captions_en.py __UNIT__.
+# Glossary (keep terms the same in every film): 天氣圖 "weather map"; 等壓線 "isobar"; 氣壓 "air pressure".
+# Example (the numbers depend on how timeline.py split the Chinese captions):
+# 1	Open a weather map,
+# 2-3	and the first thing you see is lines, round and round.

@@ -1,0 +1,67 @@
+---
+name: course-kit
+description: Builds a course of narrated Traditional Chinese explainer films whose pictures are drawn by code (HyperFrames with a ready picture library, "the duty desk"), from a new course folder through script lint, an API fact check, paid narration, a timeline cued to the voice, group-by-group picture projects, synthesized sound, captions in two languages, chapters and frame-exact delivery, plus the tools to revise a film after publication. Use when starting or continuing a multi-film course, lesson series or teaching season in this style, adding a film to one, re-voicing or correcting a published film, or building, checking or extending the picture library and its kit sheet.
+---
+
+# course-kit: narrated course films, from course folder to delivered file
+
+A generic, tested copy of the machinery behind the first course made in this repository. It holds no course
+content: every course keeps its own folder, found by `course.json`, and its own settings in that file.
+
+- Scripts: `scripts/` (Python 3.12 with numpy, scipy, soundfile, jieba, Pillow, fontTools; shell for the paid and
+  API steps). Each prints its usage with no arguments. They find the course by `--course PATH`, else `COURSE_ROOT`,
+  else the nearest `course.json` at or above the working directory.
+- Picture side: `py/hfkit.py` (writes the HyperFrames files), `py/build_template.py` (a group's first build.py),
+  `lib/` (the JavaScript and CSS library), `kit/build.py` (the kit sheet: every family of components, sample text
+  and pictures drawn by code).
+- Starting points: `templates/course/`, `templates/unit/` (a two-scene sample film that passes lint),
+  `templates/briefs/` (writer, fact check, storyboard, builder map, reviser).
+- Other skills it calls: `elevenlabs-v4` (el.py, voice_qa.py), `opus-video-pipeline` (compose.py, verify.py,
+  chapter_timeline.py, tidy.py), `delegate` (the API fact check), `publish-course`. Each is looked up beside this
+  skill, then in `~/.claude/skills/`.
+
+## Read when
+
+| File | When |
+|---|---|
+| [references/method.md](references/method.md) | planning or running any step: the order of work, roles, gates |
+| [references/formats.md](references/formats.md) | writing or reading any course file: course.json, SCRIPT, STORYBOARD, cues, captions, sound maps |
+| [references/library.md](references/library.md) | building a picture group or changing the library: commands, time rule, every component |
+| [references/builder-brief.md](references/builder-brief.md) | briefing a group builder (send it with a filled `templates/briefs/builder-map.md`) |
+| [references/revisions.md](references/revisions.md) | correcting a published film: proposal, apply, re-voice, rebuild, splice or patch |
+
+## Order of work (one film)
+
+`K=<this skill>/scripts`; run inside the course folder.
+
+1. New course (once): `python $K/new_course.py <folder> --title "…"`, then fill `course.json`, BRIEF, TREATMENT,
+   COURSE.
+2. New film: `python $K/new_unit.py u01 --title "…"`; a writer fills SCRIPT.md and FACTS.md
+   (`templates/briefs/writer.md`).
+3. Lint: `python $K/lint_script.py u01` (no ERROR before anything else).
+4. Fact check by API: `bash $K/fact_check.sh u01 --dry`, then without `--dry`; decide every finding.
+5. Voice (paid): `bash $K/voice.sh u01 --max-usd N --authorized-by "…"`; the ceiling and the requester's words come
+   from the requester each time. It refuses while an open-figure mark is left.
+6. Timeline: `python $K/timeline.py u01` (after the storyboard exists; voice.sh runs it when it can).
+7. Storyboard: STORYBOARD.md and work/bed-map.json (`templates/briefs/storyboard.md`); lint again; timeline again.
+8. Picture groups: `python $K/hfgroup.py new|build|check|review|stills u01 A`, one builder per group.
+9. Sound: `python $K/sound.py u01`.
+10. Captions and chapters: `python $K/captions_en.py u01`, `python $K/chapters.py u01`.
+11. Delivery: `caffeinate -i python $K/deliver.py u01 all` (render, join, compose, verify).
+12. Review: `python $K/review_pack.py u01`, judged by a fresh reviewer.
+13. Publish with `publish-course` after the owner's go-ahead; tidy with the pipeline's `tidy.py` when asked.
+
+Revisions: `apply_revision.py`, `voice.sh --scenes`, `finish.sh`, `splice_tail.py`, `patch_groups.py`
+(references/revisions.md). One GPU job at a time on a machine: `gpu_run.sh <command>`.
+
+## Rules the tools keep
+
+- Nothing paid runs without `--max-usd` and `--authorized-by` from the caller; nothing is sent to the API that
+  `course.json` marks local-only, and `fact_check.sh` prints its attachments first.
+- Narration is the clock: no time is typed in seconds; every move lands on a cue quoted from the narration.
+- The engine is pinned (`course.json` `engine`, default `hyperframes@0.10.21`); no cloud render, no sign-in.
+- Sound is synthesized in code; no downloaded or generated music.
+
+## Tests
+
+`python -m unittest discover -s skills/course-kit/tests` (offline, synthetic data only).

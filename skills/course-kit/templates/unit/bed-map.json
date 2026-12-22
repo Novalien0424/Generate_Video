@@ -1,0 +1,10 @@
+{
+ "note": "Music-bed states, written by the director with the storyboard. Times come from work/cues.json at build time, never typed here. States: out, sparse, normal, drive, resolve. sound.py treats resolve as final (every later change is ignored).",
+ "start": "out",
+ "changes": [
+  {"cue": "S01-b01", "state": "normal", "why": "the bed enters with the map"},
+  {"cue": "S01-b03", "state": "sparse", "why": "the guess: room to think"},
+  {"cue": "S02-b01", "state": "normal", "why": "the answer"},
+  {"cue": "S02-b03", "state": "resolve", "why": "the rule to take away: the bed resolves to the end"}
+ ]
+}
