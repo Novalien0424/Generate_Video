@@ -9,16 +9,16 @@
 
 ## 第一次安裝
 
-1. 解壓後放到要做影片的 repo：`.claude/skills/opus-video-pipeline/`
-2. 在 repo 根目錄執行：
+1. Clone 這個 repo，這個 skill 在 `skills/opus-video-pipeline/`（完整步驟見 repo 根目錄的 `README.md`）。
+2. 在 repo 根目錄執行（會建立 Python 3.12 的 `.venv-mv`，並安裝 `requirements.txt`）：
    ```bash
-   bash .claude/skills/opus-video-pipeline/scripts/setup.sh --engine hyperframes --tts --manim
+   bash skills/opus-video-pipeline/scripts/setup.sh --engine hyperframes --tts --manim --global
    ```
-   需要 FFmpeg、Node 22+、Python 3.10+。Manim 在 macOS 另需 `brew install cairo pango pkg-config`；
+   需要 FFmpeg、Node 22+、uv（Python 3.12）。Manim 在 macOS 另需 `brew install cairo pango pkg-config`；
    畫數學式要 LaTeX：`brew install --cask basictex`。
 3. 之後每次都用這個啟動 Claude Code：
    ```bash
-   bash .claude/skills/opus-video-pipeline/scripts/safe-claude.sh
+   bash skills/opus-video-pipeline/scripts/safe-claude.sh
    ```
    它只在 Claude Code 這個行程裡移除 `ANTHROPIC_API_KEY` 和各種付費服務金鑰，你的 shell、OpenClaw 不受影響。
    要製作最終版付費配音（ElevenLabs、Azure）時，改用 `safe-claude.sh --with-audio-keys`。

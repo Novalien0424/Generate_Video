@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
-# opus-video-pipeline setup — run from the root of the repo/folder where you'll make videos.
+# opus-video-pipeline setup — run from the root of this repository (where you'll make videos).
 #
-#   bash .claude/skills/opus-video-pipeline/scripts/setup.sh [--engine hyperframes|remotion|both]
+#   bash skills/opus-video-pipeline/scripts/setup.sh [--engine hyperframes|remotion|both]
 #        [--lyrics] [--stems] [--tts] [--manim] [--global]
 #
-#   --engine   which render engine skills to install (default: hyperframes)
-#   --lyrics   WhisperX for lyric/narration word timing (large download; CPU on Mac is fine but slow)
+#   Always: a Python 3.12 venv ./.venv-mv with ./requirements.txt (numpy, librosa, pillow, fonttools, jieba,
+#           pyyaml, whisperx with torch/torchaudio 2.8.*, edge-tts, pytest). Without requirements.txt in the
+#           current folder it installs only the audio basics and honours the flags below.
+#   --engine   which third-party render engine skill packs to install (default: hyperframes)
+#   --lyrics   WhisperX for lyric/narration word timing (already in requirements.txt; large download)
 #   --stems    audio-separator (only needed if Suno stems are unavailable)
 #   --tts      edge-tts (free online zh-TW voices) + kokoro-onnx (offline Kokoro for HyperFrames tts);
 #              macOS `say` needs nothing
@@ -27,7 +30,7 @@ while [[ $# -gt 0 ]]; do
     --tts)    TTS=1; shift ;;
     --manim)  MANIM=1; shift ;;
     --global) SCOPE=(-g); shift ;;
-    -h|--help) sed -n '2,16p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,19p' "$0"; exit 0 ;;
     *) echo "unknown option: $1"; exit 2 ;;
   esac
 done
@@ -54,17 +57,27 @@ import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)
 EOF
 ok "python $("$PY" -c 'import platform;print(platform.python_version())')"
 
-echo "== python env (.venv-mv)"
+echo "== python env (.venv-mv, Python 3.12)"
 if command -v uv >/dev/null; then
-  [[ -d .venv-mv ]] || uv venv -q .venv-mv
+  [[ -d .venv-mv ]] || uv venv -q --python 3.12 .venv-mv
   PIP=(uv pip install -q --python .venv-mv/bin/python)
 else
+  warn "uv not found: using $PY for the venv (the scripts are tested on Python 3.12; brew install uv)"
   [[ -d .venv-mv ]] || "$PY" -m venv .venv-mv
   PIP=(.venv-mv/bin/python -m pip install -q)
 fi
-"${PIP[@]}" librosa numpy scipy soundfile
-ok "librosa / numpy / scipy / soundfile"
-if [[ $LYRICS -eq 1 ]]; then "${PIP[@]}" whisperx && ok "whisperx (models download on first use)"; fi
+# torch/torchaudio stay on 2.8.*: WhisperX pins them (requirements.txt says so too).
+TORCH_PIN=("torch==2.8.*" "torchaudio==2.8.*")
+if [[ -f requirements.txt ]]; then
+  "${PIP[@]}" -r requirements.txt
+  ok "requirements.txt (whisperx, torch 2.8, edge-tts, librosa, pillow, fonttools, jieba, pyyaml, pytest)"
+  LYRICS=0
+else
+  warn "no requirements.txt here: installing the audio basics only (run from the repository root for the full set)"
+  "${PIP[@]}" librosa numpy scipy soundfile
+  ok "librosa / numpy / scipy / soundfile"
+fi
+if [[ $LYRICS -eq 1 ]]; then "${PIP[@]}" whisperx "${TORCH_PIN[@]}" && ok "whisperx (models download on first use)"; fi
 if [[ $STEMS  -eq 1 ]]; then
   # Own env: audio-separator wants torch>=2.13 on Apple Silicon, WhisperX pins torch~=2.8.
   # prep_audio.py runs it as a CLI, so a uv tool on PATH (~/.local/bin) is all it needs.

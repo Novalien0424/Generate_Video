@@ -19,7 +19,11 @@ prepares the Suno audio and lyrics before, and replaces the audio, verifies and 
 > seeded. The fast-capture bug #5415 is untested on 0.9.x, so the delivery command below keeps
 > fast capture off.
 
-Requirements: Node ≥22, FFmpeg, Python 3.10+ with librosa (setup.sh). `npx hyperframes@<pin> doctor`
+> Course films: the course kit pins the engine version in its own scripts (`skills/course-kit/scripts/`,
+> the `hyperframes@…` they call). Read the version there rather than from this page; the 0.9.41
+> notes here describe the version that was current when they were written.
+
+Requirements: Node ≥22, FFmpeg, Python 3.12 with librosa (setup.sh). `npx hyperframes@<pin> doctor`
 must pass; Chrome Headless Shell is fetched on first local render. Since 0.8.178, check, snapshot and
 render use the Chrome the pin bundles, so hosts on the same pin render with the same browser.
 

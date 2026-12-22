@@ -111,9 +111,13 @@ How each toolkit's own rules are overridden here: [references/toolkit-routes.md]
 
 ## Setup
 
+From the repository root (the full order is in the repository's `README.md`):
+
 ```bash
-bash scripts/setup.sh --engine hyperframes --tts [--manim] [--lyrics]
-bash scripts/safe-claude.sh            # start Claude Code with API keys removed
+bash skills/opus-video-pipeline/scripts/setup.sh --engine hyperframes --tts [--manim] [--global]
+bash skills/opus-video-pipeline/scripts/safe-claude.sh   # start Claude Code with API keys removed
 ```
 
-Needs FFmpeg, Node 22+, Python 3.10+ and Chrome. Check the install with `/video-doctor`.
+`setup.sh` makes the Python 3.12 venv `.venv-mv` and installs `requirements.txt` (WhisperX with
+torch/torchaudio 2.8.* included). Needs FFmpeg, Node 22+, uv and Chrome. Check the install with
+`/video-doctor`.
