@@ -3,7 +3,9 @@
 
 Stdlib only, so it runs from any project. Paid commands (tts, sfx, music, forced-align) need an
 explicit --max-usd ceiling and --authorized-by text quoting the user's instruction; the key alone
-is never permission. Free commands: check, voices, add-voice, previews, plan, captions, history.
+is never permission. A paid request refused with HTTP 429 (too many at once) is sent again after a backoff,
+for up to --wait-429 seconds; no other error is retried. Free commands: check, voices, add-voice,
+previews, plan, captions, history.
 The API key is read from $ELEVENLABS_API_KEY, an owner-only .env (--env-file, else the nearest one
 above the working directory, else the one above this script, else $VIDEO_ENV or $VIDEO_HOME/.env) or the
 macOS Keychain item
@@ -15,11 +17,14 @@ from __future__ import annotations
 
 import argparse
 import base64
+import datetime
 import difflib
+import email.utils
 import fcntl
 import hashlib
 import json
 import os
+import random
 import re
 import shlex
 import subprocess
@@ -115,8 +120,36 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         raise urllib.error.HTTPError(args[0].full_url, 310, "redirect refused", args[3], None)
 
 
+WAIT_429_FIRST, WAIT_429_MAX = 5.0, 60.0  # seconds: first backoff step, longest single wait
+sleep = time.sleep  # tests replace these two
+jitter = random.uniform
+
+
+def retry_after(value: str | None) -> float | None:
+    """Seconds asked for by a Retry-After header (delta-seconds or an HTTP date), else None."""
+    if not value:
+        return None
+    try:
+        return max(0.0, float(value))
+    except ValueError:
+        pass
+    try:
+        when = email.utils.parsedate_to_datetime(value)
+    except (TypeError, ValueError):
+        return None
+    if when.tzinfo is None:
+        when = when.replace(tzinfo=datetime.timezone.utc)
+    return max(0.0, (when - datetime.datetime.now(datetime.timezone.utc)).total_seconds())
+
+
 def call(key: str, method: str, path: str, *, query: dict | None = None, body: dict | None = None,
-         raw: bytes | None = None, content_type: str | None = None, timeout: int = 300):
+         raw: bytes | None = None, content_type: str | None = None, timeout: int = 300, wait_429: float = 0):
+    """One API request. With `wait_429` > 0, a request refused with HTTP 429 (concurrency or rate limit)
+    is sent again after a backoff, for at most `wait_429` seconds of waiting in all.
+
+    Only 429 is retried: the server refused the request before generating anything. A 5xx, a timeout or a
+    broken connection is never retried here, because the request may have been processed and a second
+    send could be billed twice; those surface as before and `tts` leaves the segment "submitted"."""
     url = API + path + ("?" + urllib.parse.urlencode(query, doseq=True) if query else "")
     headers = {"xi-api-key": key}
     data = None
@@ -124,13 +157,36 @@ def call(key: str, method: str, path: str, *, query: dict | None = None, body: d
         data, headers["Content-Type"] = json.dumps(body, ensure_ascii=False).encode(), "application/json"
     elif raw is not None:
         data, headers["Content-Type"] = raw, content_type or "application/octet-stream"
-    request = urllib.request.Request(url, data=data, method=method, headers=headers)
-    try:
-        response = urllib.request.build_opener(NoRedirect()).open(request, timeout=timeout)
-    except urllib.error.HTTPError as error:
-        detail = error.read()[:600].decode("utf-8", "replace") if error.fp else ""
-        raise SystemExit(f"HTTP {error.code} on {method} {path}: {detail}") from None
-    return response.read(), dict(response.headers)
+    waited, attempt = 0.0, 1
+    while True:
+        request = urllib.request.Request(url, data=data, method=method, headers=headers)
+        try:
+            response = urllib.request.build_opener(NoRedirect()).open(request, timeout=timeout)
+        except urllib.error.HTTPError as error:
+            detail = error.read()[:600].decode("utf-8", "replace") if error.fp else ""
+            if error.code == 429 and wait_429 > 0:
+                left = wait_429 - waited
+                asked = retry_after(error.headers.get("Retry-After") if error.headers else None)
+                step = min(WAIT_429_MAX, WAIT_429_FIRST * 2 ** (attempt - 1))
+                delay = min(jitter(0.8 * step, step), left)  # jitter keeps parallel runs from retrying in step
+                if asked is not None:  # the server's Retry-After is a minimum, even past WAIT_429_MAX
+                    delay = max(asked, delay)
+                if 0 < left and delay <= left:
+                    reason = re.search(r'"code"\s*:\s*"([^"]+)"', detail)
+                    print(f"HTTP 429 on {method} {path}{f' ({reason[1]})' if reason else ''}: attempt {attempt} "
+                          f"refused, waiting {delay:.1f} s{' as Retry-After asks' if asked is not None else ''} "
+                          f"before attempt {attempt + 1} ({waited + delay:.0f} of {wait_429:g} s used)",
+                          file=sys.stderr, flush=True)
+                    sleep(delay)
+                    waited += delay
+                    attempt += 1
+                    continue
+                raise SystemExit(f"HTTP 429 on {method} {path}: still refused after {attempt} attempts and "
+                                 f"{waited:.0f} s of waiting (--wait-429 {wait_429:g}"
+                                 f"{f'; Retry-After asks {asked:.0f} s more' if asked is not None else ''}): "
+                                 f"{detail}") from None
+            raise SystemExit(f"HTTP {error.code} on {method} {path}: {detail}") from None
+        return response.read(), dict(response.headers)
 
 
 # ---------------------------------------------------------------- text layers
@@ -444,7 +500,8 @@ def cmd_tts(args) -> None:
             ledger["spent_estimate_usd"] = str(spent + cost)
             dump(ledger_path, ledger)
             body, headers = call(key, "POST", f"/v1/text-to-speech/{plan['voice_id']}/with-timestamps",
-                                 query={"output_format": plan["output_format"]}, body=payload)
+                                 query={"output_format": plan["output_format"]}, body=payload,
+                                 wait_429=args.wait_429)
             response = json.loads(body)
             low = {k.lower(): v for k, v in headers.items()}
             audio = base64.b64decode(response["audio_base64"])
@@ -540,7 +597,8 @@ def cmd_sfx(args) -> None:
             "model_id": args.model}
     if args.duration:
         body["duration_seconds"] = args.duration
-    audio, headers = call(key, "POST", "/v1/sound-generation", query={"output_format": args.format}, body=body)
+    audio, headers = call(key, "POST", "/v1/sound-generation", query={"output_format": args.format}, body=body,
+                          wait_429=args.wait_429)
     Path(args.out).write_bytes(audio)  # not kept in history: save now
     Path(args.out).with_suffix(".json").write_text(json.dumps(
         {"request": body, "authorized_by": args.authorized_by, "headers": {
@@ -558,7 +616,7 @@ def cmd_music(args) -> None:
     key = load_key(args.env_file)
     body = {"prompt": args.prompt, "music_length_ms": args.length_ms, "force_instrumental": True,
             "model_id": args.model}
-    audio, _ = call(key, "POST", "/v1/music", body=body, timeout=900)
+    audio, _ = call(key, "POST", "/v1/music", body=body, timeout=900, wait_429=args.wait_429)
     Path(args.out).write_bytes(audio)
     print(args.out)
 
@@ -575,7 +633,8 @@ def cmd_forced_align(args) -> None:
              f"--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"{Path(args.audio).name}\"\r\n"
              f"Content-Type: application/octet-stream\r\n\r\n".encode(), audio, f"\r\n--{boundary}--\r\n".encode()]
     body, _ = call(key, "POST", "/v1/forced-alignment", raw=b"".join(parts),
-                   content_type=f"multipart/form-data; boundary={boundary}", timeout=900)
+                   content_type=f"multipart/form-data; boundary={boundary}", timeout=900,
+                   wait_429=args.wait_429)
     Path(args.out).write_bytes(body)
     print(args.out)
 
@@ -651,6 +710,10 @@ def main() -> None:
         paid.add_argument("--max-usd", required=True, help="hard ceiling for this run's estimate")
         paid.add_argument("--authorized-by", required=True,
                           help="the user's own words authorizing this spend (recorded, never inferred)")
+        paid.add_argument("--wait-429", type=float, default=600, metavar="SECONDS",
+                          help="when the API refuses a request with HTTP 429 (too many at once), back off "
+                               "and send it again for up to this many seconds of waiting in all (default "
+                               "600; 0 = fail at once). Other errors are never retried")
 
     args = p.parse_args()
     {"check": cmd_check, "voices": cmd_voices, "add-voice": cmd_add_voice, "previews": cmd_previews,

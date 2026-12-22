@@ -60,6 +60,8 @@ under 50; film/TV excluded. For a company video, compose music in code or get th
    --max-usd N --authorized-by "<user's words>"`. Requests run in order with `previous_request_ids`
    (last 3, < 2 h old) so prosody carries across segments; `--only ID --retake` redoes one segment
    with neighbours on both sides and keeps the replaced take as `ID.take<N>.*`. `--max-usd` caps one run.
+   Runs may overlap: a request the account's concurrency limit refuses (HTTP 429) waits and is sent
+   again for up to `--wait-429` seconds (default 600, `0` fails at once), the only retry the paid commands make.
 5. **QA every take by measurement:** `.venv-mv/bin/python SKILL_DIR/scripts/voice_qa.py takes/*.mp3
    --hint "<the English terms>"` (free, local; Generate_Video's `.venv-mv`; `--lang en` for English
    takes; `--help` for the rest).
