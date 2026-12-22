@@ -44,8 +44,8 @@ instead of running them through `narrate.py --engine cmd`, which has no timestam
 spend ledger.
 
 Azure TTS needs SSML with XML-escaped text. When it is first chosen, write a 20-line wrapper
-(`scripts/tts_azure.py --text-file --voice --out`, getting `AZURE_SPEECH_KEY` / `AZURE_SPEECH_REGION` via `secret.sh`)
-and test it on one sentence.
+(`scripts/tts_azure.py --text-file --voice --out`, getting `AZURE_SPEECH_KEY` / `AZURE_SPEECH_REGION` via `secret.sh`;
+add both to `.env` then, since `.env.example` lists only keys a script reads) and test it on one sentence.
 
 Re-voice a single scene with `--scene S03` to save characters.
 
