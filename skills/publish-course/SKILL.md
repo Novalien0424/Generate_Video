@@ -15,7 +15,7 @@ to run again: nothing is uploaded or copied twice.
 
 | Tool | Does | Touches |
 |---|---|---|
-| `yt.py` | `auth`, `whoami`, `plan`, `sync`, `status`, `adopt`, `retire`: uploads the films as unlisted videos, adds caption tracks and one playlist per track, records the ids | the user's YouTube channel; `<manifest>.state.json` |
+| `yt.py` | `auth`, `whoami`, `plan`, `sync`, `status`, `adopt`, `retire`, `recaption`: uploads the films as unlisted videos, adds caption tracks and one playlist per track, records the ids | the user's YouTube channel; `<manifest>.state.json` |
 | `site.py` | `build`, `check`, `serve`: one static folder (`index.html`, posters, transcripts) from the manifest and the recorded ids | a local output folder |
 | `deploy.py` | `config`, `survey`, `gate`, `push`, `releases`, `verify`: installs the password gate in the proxy, copies the folder as a dated release, switches the site to it and proves the gate | the apps folder and one marked block of the proxy configuration on the server |
 
@@ -127,6 +127,9 @@ The JSON example, the page's behaviour and the level-name and blurb keys:
   titles; `--yes` takes each out of the playlist, deletes it and moves its record from `previous`
   to `removed` in the state file. Do it after the page with the new videos is live and verified.
   100 units a video. The page is not touched: no rebuild or push.
+- **Captions were corrected after upload**: `yt.py recaption M --only <keys> [--lang xx]` (dry run),
+  then `--yes`; 450 units a track; the film and its id do not change, no rebuild or push is needed
+  unless the transcript on the page changed too (then rebuild and push).
 - **The sign-in expired**: `yt.py auth` again. If that happens every 7 days the project is still in
   Testing: google-setup.md, "A sign-in that lasts".
 - **A new password**: change it in `deploy.json`, `deploy.py gate <slug> --apply`, then `verify`.
@@ -147,7 +150,8 @@ The JSON example, the page's behaviour and the level-name and blurb keys:
 
 ## Quota (per Cloud project per day, resets at midnight Pacific; read 2026-12-06)
 100 uploads at 1 unit in their own bucket; 10,000 units for the rest: a caption track 400, a playlist
-50, a playlist entry 50, a list call 1. Twenty-four films with captions and two playlists come to
+50, a playlist entry 50, a list call 1, replacing a caption track's text (`captions.update`,
+read 2026-12-23) 450. Twenty-four films with captions and two playlists come to
 10,900 units, so the captions finish on the second day.
 
 A new channel also has its own daily upload limit, which the API quota does not show: the eleventh

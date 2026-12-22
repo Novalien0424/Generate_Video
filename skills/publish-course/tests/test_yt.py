@@ -457,7 +457,9 @@ class TestSubtitles(Base):
             self.assertEqual(self.mock.captions[cid]["snippet"]["language"], "en")
             self.assertEqual(self.mock.captions[cid]["data"],
                              (self.media / f"zh{key[-1]}.en.srt").read_bytes())
-            self.assertEqual(rec["subtitles"], {"en": {"captionId": cid}})
+            self.assertEqual(rec["subtitles"], {"en": {
+                "captionId": cid, "captionSha256": sha(self.media / f"zh{key[-1]}.en.srt")}})
+            self.assertEqual(rec["captionSha256"], sha(self.media / f"zh{key[-1]}.srt"))
             self.assertNotIn(cid, (rec["captionId"],))
         # the main track goes in first, the extra language after it
         langs = [c["snippet"]["language"] for c in self.mock.captions.values()]
@@ -492,7 +494,7 @@ class TestSubtitles(Base):
 
         self.run_yt("sync", str(manifest), "--yes", code=0)
         rec = self.state(manifest)["episodes"]["zh-02"]
-        self.assertEqual(list(rec["subtitles"]["en"]), ["captionId"])
+        self.assertEqual(sorted(rec["subtitles"]["en"]), ["captionId", "captionSha256"])
         self.assertEqual(len(self.mock.captions), 4)
         self.assertEqual(len(self.mock.sessions), 2)
 
@@ -570,8 +572,9 @@ class TestSubtitles(Base):
         self.run_yt("sync", str(manifest), "--yes")
         st = self.state(manifest)
         for rec in st["episodes"].values():
-            self.assertEqual(sorted(rec), ["bytes", "captionId", "mtime", "playlistItemId", "previous",
-                                           "privacy", "sha256", "uploadedAt", "videoId"])
+            self.assertEqual(sorted(rec), ["bytes", "captionId", "captionSha256", "mtime",
+                                           "playlistItemId", "previous", "privacy", "sha256",
+                                           "uploadedAt", "videoId"])
         status = self.run_yt("status", str(manifest))
         self.assertNotIn("captions", status.stdout)
 
@@ -784,6 +787,149 @@ class TestRetire(Base):
         self.assertEqual(len(self.state(manifest)["episodes"]["zh-02"]["previous"]), 1)
 
 
+class TestRecaption(Base):
+    """`recaption` replaces the content of caption tracks already on YouTube, keeping their ids."""
+
+    def dual(self, n: int = 2) -> Path:
+        eps = [{"n": i, "title": f"第{i}課",
+                "video": str(self.make_file(f"zh{i}.mp4", 600_000 + i, seed=i)),
+                "captions": str(self.make_srt(f"zh{i}.srt", f"字幕 {i}")),
+                "subtitles": {"en": {"captions": str(self.make_srt(f"zh{i}.en.srt", f"line {i}"))}}}
+               for i in range(1, n + 1)]
+        manifest = self.manifest([self.track("zh", "zh-TW", eps, subtitles=[
+            {"lang": "en", "label": "English", "caption_name": "English"}])])
+        self.write_token()
+        self.run_yt("sync", str(manifest), "--yes")
+        return manifest
+
+    def fix(self, name: str, text: str = "A I 已修正") -> Path:
+        return self.make_srt(name, text)
+
+    def updates(self) -> list[tuple[str, dict]]:
+        return [(cid, u) for cid, cap in self.mock.captions.items() for u in cap.get("updates", [])]
+
+    def ledger(self) -> dict:
+        return json.loads((self.home / ".config/publish-course/quota.json").read_text())[today()]
+
+    def forget_hashes(self, manifest: Path) -> None:
+        """The state as sync wrote it before captionSha256 existed."""
+        st = self.state(manifest)
+        for rec in st["episodes"].values():
+            rec.pop("captionSha256", None)
+            for sub in rec.get("subtitles", {}).values():
+                sub.pop("captionSha256", None)
+        manifest.with_name("course.state.json").write_text(json.dumps(st), encoding="utf-8")
+
+    def test_dry_run_then_replace_only_the_changed_track(self):
+        manifest = self.dual(n=2)
+        before = self.state(manifest)
+        cid = before["episodes"]["zh-01"]["captionId"]
+        fixed = self.fix("zh1.srt")
+        calls, n_tracks = len(self.mock.log), len(self.mock.captions)
+
+        dry = self.run_yt("recaption", str(manifest))
+        self.assertEqual(len(self.mock.log), calls, "a dry run must not call the API")
+        self.assertEqual(self.state(manifest), before)
+        vid = before["episodes"]["zh-01"]["videoId"]
+        self.assertRegex(dry.stdout, rf"zh-01 +zh-TW +{vid} +replace +{fixed}")
+        self.assertEqual(dry.stdout.count("unchanged"), 4)       # three rows and the Work line
+        self.assertIn("1 caption track(s) to replace", dry.stdout)
+        self.assertIn("this run needs about 450 units (450 a track)", dry.stdout)
+        self.assertIn("Dry run", dry.stdout)
+
+        proc = self.run_yt("recaption", str(manifest), "--yes")
+        self.assertIn(f"zh-01: caption track {cid} replaced", proc.stdout)
+        self.assertEqual(self.mock.kinds()[calls:], ["captions.update"])
+        ((got, update),) = self.updates()
+        self.assertEqual(got, cid)
+        self.assertEqual(update["meta"], {"id": cid, "snippet": {"isDraft": False}})
+        self.assertEqual((update["params"]["uploadType"], update["params"]["part"]),
+                         ("multipart", "snippet"))
+        self.assertEqual(self.mock.captions[cid]["data"], fixed.read_bytes())
+        self.assertEqual(len(self.mock.captions), n_tracks, "no track created or deleted")
+        rec = self.state(manifest)["episodes"]["zh-01"]
+        self.assertEqual((rec["captionId"], rec["captionSha256"]), (cid, sha(fixed)))
+        self.assertIn("captionUpdatedAt", rec)
+        self.assertEqual(self.state(manifest)["episodes"]["zh-02"], before["episodes"]["zh-02"])
+        self.assertEqual(self.ledger()["calls"]["captions.update"], {"count": 1, "units": 450})
+
+        calls = len(self.mock.log)
+        again = self.run_yt("recaption", str(manifest), "--yes")
+        self.assertEqual(len(self.mock.log), calls, "an unchanged track is skipped")
+        self.assertIn("0 caption track(s) replaced", again.stdout)
+
+    def test_no_recorded_hash_needs_only_and_lang_filters(self):
+        manifest = self.dual(n=2)
+        self.forget_hashes(manifest)
+        st = self.state(manifest)
+        # an old state file still serves plan and status
+        self.assertIn("Nothing to do", self.run_yt("plan", str(manifest)).stdout)
+        self.assertEqual(self.run_yt("status", str(manifest)).stdout.count("captions en added"), 2)
+
+        calls = len(self.mock.log)
+        proc = self.run_yt("recaption", str(manifest), "--yes")
+        self.assertEqual(proc.stdout.count("unknown: name it with --only to replace"), 4)
+        self.assertEqual(len(self.mock.log), calls)
+        self.assertEqual(self.state(manifest), st)
+
+        en = self.fix("zh1.en.srt", "corrected")
+        dry = self.run_yt("recaption", str(manifest), "--only", "zh-01", "--lang", "en")
+        self.assertIn("no recorded hash; named with --only", dry.stdout)
+        self.assertNotIn("zh-TW", dry.stdout.split("Work:")[0])
+        self.assertNotIn("zh-02", dry.stdout)
+        self.run_yt("recaption", str(manifest), "--only", "zh-01", "--lang", "en", "--yes")
+        ((cid, _),) = self.updates()
+        rec = self.state(manifest)["episodes"]["zh-01"]
+        self.assertEqual(cid, rec["subtitles"]["en"]["captionId"])
+        self.assertEqual(self.mock.captions[cid]["data"], en.read_bytes())
+        self.assertEqual(rec["subtitles"]["en"]["captionSha256"], sha(en))
+        self.assertNotIn("captionSha256", rec)                   # the zh-TW track was filtered out
+
+        self.run_yt("recaption", str(manifest), "--only", "zh-01", "--yes")   # now the main track
+        self.assertEqual([c for c, _ in self.updates()].count(rec["captionId"]), 1)
+        self.assertEqual(len(self.updates()), 2)
+        proc = self.run_yt("recaption", str(manifest), "--lang", "fr", code=2)
+        self.assertIn("no caption language fr", proc.stderr)
+
+    def test_quota_stops_and_a_later_run_finishes(self):
+        manifest = self.dual(n=2)
+        for name in ("zh1.srt", "zh1.en.srt", "zh2.srt", "zh2.en.srt"):
+            self.fix(name)
+        limit = str(self.ledger()["units"] + 450 + 100)          # room for one update today
+        dry = self.run_yt("--units-per-day", limit, "recaption", str(manifest))
+        self.assertIn("runs out at: zh-01 en", dry.stdout)
+        proc = self.run_yt("--units-per-day", limit, "recaption", str(manifest), "--yes", code=4)
+        self.assertIn("resume after midnight Pacific", proc.stderr)
+        self.assertIn("1 caption track(s) replaced", proc.stdout)
+        st = self.state(manifest)["episodes"]
+        self.assertEqual(st["zh-01"]["captionSha256"], sha(self.media / "zh1.srt"))
+        self.assertNotEqual(st["zh-01"]["subtitles"]["en"]["captionSha256"],
+                            sha(self.media / "zh1.en.srt"))
+        self.assertEqual(len(self.updates()), 1)
+
+        self.run_yt("recaption", str(manifest), "--yes")
+        ids = [c for c, _ in self.updates()]
+        self.assertEqual(len(ids), 4)
+        self.assertEqual(len(set(ids)), 4, "a track replaced before the stop is not sent again")
+
+    def test_a_missing_track_is_reported_and_the_others_still_go(self):
+        manifest = self.dual(n=2)
+        st = self.state(manifest)["episodes"]
+        gone = st["zh-01"]["captionId"]
+        del self.mock.captions[gone]                             # removed in Studio
+        self.fix("zh1.srt")
+        fixed = self.fix("zh2.srt")
+        proc = self.run_yt("recaption", str(manifest), "--yes", code=1)
+        self.assertIn("HTTP 404 captionNotFound", proc.stderr)
+        self.assertIn(f"The track {gone} is no longer on YouTube", proc.stderr)
+        self.assertIn('remove "captionId" and "captionSha256" from episodes."zh-01"', proc.stderr)
+        self.assertIn("--only zh-01 --yes", proc.stderr)
+        now = self.state(manifest)["episodes"]
+        self.assertEqual(now["zh-01"], st["zh-01"], "the record is not changed silently")
+        self.assertEqual(now["zh-02"]["captionSha256"], sha(fixed))
+        self.assertEqual(self.mock.captions[now["zh-02"]["captionId"]]["data"], fixed.read_bytes())
+
+
 class TestOtherCommands(Base):
     def test_adopt_matches_file_names_after_nfc(self):
         nfc = "雲端課程 第1集 Yúnduān.mp4"
@@ -955,7 +1101,8 @@ class TestManifestChecks(Base):
     def test_help_has_examples(self):
         proc = self.run_yt("-h")
         self.assertIn("yt.py sync course.json --yes", proc.stdout)
-        for command in ("auth", "whoami", "plan", "sync", "status", "adopt"):
+        self.assertIn("yt.py recaption course.json --only zh-01 --yes", proc.stdout)
+        for command in ("auth", "whoami", "plan", "sync", "status", "adopt", "retire", "recaption"):
             self.assertIn("example:", self.run_yt(command, "-h").stdout)
 
 
