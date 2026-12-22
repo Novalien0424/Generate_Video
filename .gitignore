@@ -26,6 +26,8 @@ skills/vendor/
 
 # This machine's hosts, accounts and standing decisions, read by the skills beside them.
 skills/*/LOCAL.md
+# Claude Code's personal project notes, read beside CLAUDE.md.
+CLAUDE.local.md
 
 # Claude Code: personal settings and worktrees.
 .claude/settings.local.json
