@@ -638,6 +638,8 @@ past the frame edge on purpose; the wheel already carries `data-layout-allow-orb
 - A clip-path wipe on the *parent* of text reads as `text_occluded`; the library wipes the text element itself.
 - `left/top` tweens snap to whole px: the library moves things with transforms.
 - `init` writes a CDN GSAP tag; `hfgroup new` replaces it with `assets/desk/gsap.min.js`.
+- A shape drawn "hollow" (outlined letters, an empty slot) takes no fill, so the ground shows through. Filled with
+  the ground's own colour it looks the same and reads as text at 1:1 contrast whenever the contrast pass lands on it.
 - The contrast pass samples only five times across the whole project:
   a scene it misses is not contrast-checked. Run `hfgroup.py check <unit> <G> --range a,b` over a new scene's span
   (global seconds) as well.

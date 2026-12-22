@@ -155,6 +155,12 @@ When the last group of a film is accepted, tell its builders the group is closed
 `build.py`, so an edit after acceptance reaches the film unseen), then start the finish run. Finish runs go one at
 a time: start the next one from a waiter that watches for the previous run's exit line in its log.
 
+A finish run stops before rendering when one group's check warns, and in a queue that stop is found hours later.
+Two habits keep it from happening: after any change to a shared part (the film's kit, the picture library), rebuild
+and check every group that uses the part, not only the one the change was made for; and while the lane renders one
+film, build and check every group of the films waiting behind it (`hfgroup.py build` then `check`, group by group),
+so a failing group is mended before its turn.
+
 ## 8. Sound
 
 ```
