@@ -1,6 +1,6 @@
 # What makes the move work?
 
-December 12, 2026 · A study for [Generate_Video](../.agents/skills/video-pipeline/SKILL.md). The [audit](codex-harness-audit.md) separates local results from capabilities reviewed in documentation.
+December 12, 2026 · A study for [Generate_Video](../../../.agents/skills/video-pipeline/SKILL.md). Local results are kept apart from capabilities reviewed in documentation.
 
 ## What the eye follows
 
@@ -48,4 +48,4 @@ These timings describe what the eye follows. For a product story, also check whe
 
 [OpenAI’s GPT-6.3 migration guidance](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra#prompting-best-practices) favors comparing the same jobs as instructions shrink. The [skill guide](https://learn.chatgpt.com/docs/build-skills) and [evaluation examples](https://developers.openai.com/blog/eval-skills) support keeping entrypoints specific. Leave the creative solution open. Keep the approved facts, clock, spending authority, technical contract and a way to check the result. Use direct audio and selective video inspection where the host and permissions allow. Observe how the encoded result behaves before claiming a benefit.
 
-[Direct a passage](../.agents/skills/video-pipeline/references/direction.md) · [Review the master](../.agents/skills/video-pipeline/references/review.md) · [Reproduce the checks](../skills/README.md#codex)
+[Direct a passage](../../../.agents/skills/video-pipeline/references/direction.md) · [Review the master](../../../.agents/skills/video-pipeline/references/review.md) · [Reproduce the checks](../../README.md#codex)

@@ -37,10 +37,10 @@ The Codex entrypoints, configuration, reference cache and smoke dependencies are
 Codex discovers the [project skills](../.agents/skills/) and inherits model selection from the host.
 Start with [video-pipeline](../.agents/skills/video-pipeline/SKILL.md) for production or
 [video-doctor](../.agents/skills/video-doctor/SKILL.md) for repair. The specialized skills load
-shared scripts directly. The [December study](../docs/video-craft-survey-2026-12.md) records the
-craft tests and the [harness audit](../docs/codex-harness-audit.md) records measured results.
+shared scripts directly. The [December study](opus-video-pipeline/references/video-craft-survey-2026-12.md)
+records the craft tests.
 
-For a [VORTEX website feature](../.agents/skills/video-pipeline/references/feature-intros.md), Astra directs the edit and final review. Use [vortex-operations](../.agents/skills/vortex-operations/SKILL.md) for operator paths and limits. [vortex-portal](../.agents/skills/vortex-portal/SKILL.md) briefs Terra on authorized browser work. The [VSaaS study](../docs/vsaas-feature-films-2026-12.md) compares VORTEX, Alta and Verkada, with timed examples, checks and the repository split.
+For a [VORTEX website feature](../.agents/skills/video-pipeline/references/feature-intros.md), Astra directs the edit and final review. Use [vortex-operations](../.agents/skills/vortex-operations/SKILL.md) for operator paths and limits. [vortex-portal](../.agents/skills/vortex-portal/SKILL.md) briefs Terra on authorized browser work. The [VSaaS study](opus-video-pipeline/references/vsaas-feature-films-2026-12.md) compares VORTEX, Alta and Verkada, with timed examples, checks and the repository split.
 
 Edit Codex instructions in `.agents/skills/` and project `AGENTS.md` files.
 Review local changes before `sync.sh pull`. It replaces the shared Claude folders with
@@ -99,5 +99,4 @@ Audio composition regression checks use synthetic media and local FFmpeg:
 ```
 
 The tests use temporary projects and localhost mock endpoints. For instructions-only edits,
-validate frontmatter, local links and the affected commands instead. See the
-[audit](../docs/codex-harness-audit.md) for scope and findings.
+validate frontmatter, local links and the affected commands instead.

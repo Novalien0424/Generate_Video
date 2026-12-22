@@ -1,6 +1,6 @@
 # Directing a product film
 
-12 December 2026 · [Production guide](../.agents/skills/video-pipeline/references/product-films.md) · [Earlier motion study](video-craft-survey-2026-12.md)
+12 December 2026 · [Production guide](../../../.agents/skills/video-pipeline/references/product-films.md) · [Earlier motion study](video-craft-survey-2026-12.md)
 
 **The audience decides the edit.** A teaser earns the next look. An overview explains the product and makes its value credible. A feature introduction shows why someone needs help and what they can do once they get it. An operator lesson lets the viewer repeat the work. [What the first feature study missed](vsaas-feature-films-2026-12.md#why-the-first-survey-missed-the-story)
 

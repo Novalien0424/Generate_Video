@@ -6,9 +6,10 @@ languages · after release
 
 A feature-mode film shows one person getting one job done with the real product, so that a viewer
 who has never seen the brief can say what happened and what they would do next. The studies
-behind this page: `docs/vortex-feature-film-craft-2026-12.md` (what leading launches do and
-what the evidence supports), `docs/vsaas-feature-films-2026-12.md` (worked cuts) and
-`docs/product-film-direction-2026-12.md`.
+behind this page: [vortex-feature-film-craft-2026-12.md](vortex-feature-film-craft-2026-12.md)
+(what leading launches do and what the evidence supports),
+[vsaas-feature-films-2026-12.md](vsaas-feature-films-2026-12.md) (worked cuts) and
+[product-film-direction-2026-12.md](product-film-direction-2026-12.md).
 
 Roles: the main session directs; Terra captures the portal; Astra builds and renders
 ([codex-dispatch.md](codex-dispatch.md)). Stage 0 (cost gate) and Stage 1 (brief) run as in
@@ -86,8 +87,8 @@ shows an alert from a fourth does not close.
 manual page, a dated public page, an owner statement with its date. A recording proves what
 happened on screen that day and nothing about how the product works inside. What the owner has
 confirmed about VORTEX, and what a film does not say or show (no AI vendor or model named),
-is in `videos/ai-agent-course/PRODUCT-FACTS.md` (current list, 2026-12-22): copy what applies into the
-film's `FACTS.md`. A brief to a worker carries the resulting rule, not the private background.
+is kept in one product-facts file (`videos/<slug>/PRODUCT-FACTS.md` of the course that owns it;
+`LOCAL.md` names this machine's current one): copy what applies into the film's `FACTS.md`. A brief to a worker carries the resulting rule, not the private background.
 
 ## F3 Approval (the one gate)
 
