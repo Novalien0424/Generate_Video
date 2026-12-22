@@ -31,7 +31,7 @@ files): [references/reviews-by-api.md](references/reviews-by-api.md), with `scri
 Delegating spends the user's API credits, so it starts with the user's word: either a request for this job, or a
 standing permission recorded in `LOCAL.md`. **Where the user has given that standing permission, delegate on
 Claude's own initiative when the work can be done from files alone** (fact checks, text reviews, drafts,
-revisions, digests), above all work a Fable sub-agent would otherwise do. Work that must read the repository, run
+revisions, digests), above all Fable-grade work, which no sub-agent does. Work that must read the repository, run
 commands or look at pictures stays local. The spend rules below still hold, and a cut-off answer is a reason to
 raise `--max-tokens`, not to resend blindly. If the user pauses delegating, they lift it, not Claude.
 

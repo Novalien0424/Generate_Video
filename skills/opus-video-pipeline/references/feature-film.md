@@ -136,7 +136,7 @@ and screen-in-picture.md. Accept the work as that page says, then start the revi
 ## F7 Review
 
 The gates, the reviewer and the round caps of review.md apply. Feature mode adds one fresh
-sub-agent (`model: "fable"`) with no brief, and two checks the main session makes itself:
+sub-agent (`model: "opus"`, named) with no brief, and two checks the main session makes itself:
 
 1. **Muted, then retelling** (the extra agent). First from a one-frame-a-second sheet alone,
    then with the transcript, it answers: what happened, who was it for, what would they do

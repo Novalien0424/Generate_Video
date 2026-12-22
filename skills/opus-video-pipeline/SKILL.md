@@ -163,7 +163,7 @@ facts) → deliver. E2 and E5 supply voice and compose; verify, review and tidy 
 (the audio of record is read from final.compose.json). Exit 1 = fix and re-run.
 
 Then run the independent review ([references/review.md](references/review.md)): automated gates,
-a stills-only review pack, and one fresh reviewer sub-agent (`model: "fable"`) per round. Pass = all axes ≥ 8 with no
+a stills-only review pack, and one fresh reviewer sub-agent (`model: "opus"`, named; it reads the stills) per round. Pass = all axes ≥ 8 with no
 P0. Final ≤ 3 rounds; log each round in the project's `PROGRESS.md`. For explainers, also re-read FACTS.md
 against what is on screen.
 
