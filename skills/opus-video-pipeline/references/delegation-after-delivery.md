@@ -18,6 +18,13 @@ A revision of a few sentences the main session makes itself (when delegating pay
   narration, a boundary moved when scenes were inserted without a re-render) belongs in the
   part's build, computed from the timeline: a note in PROGRESS.md gets dropped by the next
   rebuild.
+- Which scenes need a new take: compare each scene's narration with the text its take was
+  recorded from (the timeline's `clean_text`) by letters only (for Chinese the characters,
+  without tags, spaces and punctuation). In four revised films that listed exactly the scenes to
+  re-record.
+- A reviser's list of what to change in a build belongs in a file the builder reads
+  (`<unit>/work/rev-<date>/REBUILD-<group>.md`), not only in its report to the director, and
+  says that the storyboard wins where the two disagree.
 - A cue found by searching the scene's text (a comma, a common word, "the nth 你") binds to
   another occurrence once the sentence changes, with no error. List the changed scene's cues
   with matched text and time, and read the list before building.

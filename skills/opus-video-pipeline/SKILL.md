@@ -96,6 +96,8 @@ claim, number and formula with its source or derivation; flag anything uncertain
 de-AI pass (references/explainer.md): `speak-human-tw` for Traditional Chinese, `humanizer` for
 English, re-checked against FACTS.md. `narrate.py --script $P/SCRIPT.md --work $P/work --dry-run`
 for the length estimate. Present script + facts; wait for approval. Never narrate unapproved text.
+A script that rests on a product fact sheet or a lab's figures also passes the fact-check gate in
+references/explainer.md before it is recorded.
 
 **E2 Voice.** Demo voice first: `narrate.py --script $P/SCRIPT.md --work $P/work --engine say|edge-tts|cmd [--voice …]`
 → `narration.wav`, `scenes.json` (each scene's `span_start`/`span_sec`), `captions.srt/json`.

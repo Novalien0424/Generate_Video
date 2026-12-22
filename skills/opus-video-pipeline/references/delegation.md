@@ -16,7 +16,9 @@ to judge goes to a lighter model. Name models by alias (`fable`, `opus`, `sonnet
 always resolves to the newest release, never by a versioned id.
 
 - **Fable**: the main session (`model: fable` in `~/.claude/settings.json`) and every reviewer or
-  auditor (film review, text review, facts audit), spawned with `model: "fable"`. If the session
+  auditor (film review, text review, facts audit), spawned with `model: "fable"`; a review that needs only
+  files (a fact check of a script, a text review) goes to the Claude API on Fable through the `delegate` skill
+  instead, with its "needs a local check" list given to a local agent (user, 2026-12-22). If the session
   is on another model (`/model`, fast mode), say so before writing a script or giving a verdict.
 - **Opus**: `video-implementer`, the frame code.
 - **Sonnet or Haiku**: `tester`, and any sub-agent whose task is mechanical (searching files,
@@ -115,6 +117,9 @@ Rules for writing it:
   §1); a hold longer than ~2 s gets a slow push.
 - **Hold a new name.** A scene that ends on a newly introduced term keeps it readable for at
   least 1.2 s after the last word (a scene pad in the script), or the cut eats it.
+- **A dated qualifier needs about 4 s.** A tape that limits a claim ("depends on the model; as
+  of <date>") is read, not glanced at: cued on the last clause before a cut it was up for 2 s.
+  Cue it a clause earlier.
 - **One read at a time**, in the order of `reads`; on-screen text ≤ 8 Chinese characters per beat
   and never a second copy of the narration. One treatment goes stale after ~6 s: change the
   treatment, never slow the tweens.
