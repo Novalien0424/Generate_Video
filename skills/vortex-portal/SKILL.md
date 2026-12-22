@@ -5,13 +5,15 @@ description: Reads and captures the real VORTEX portal (VIVOTEK's cloud surveill
 
 # vortex-portal: the real VORTEX portal through the research browser
 
-- Portal: `https://portal.vortexcloud.com/`, organisation `VORTEX_Pro_Demo_Org`, landing page `/group`.
+If `LOCAL.md` exists beside this file, read it: it holds this machine's hosts, accounts and
+standing decisions (the demo organisation's name, where earlier visits' notes and the manual are
+kept).
+
+- Portal: `https://portal.vortexcloud.com/`, your demo organisation, landing page `/group`.
 - Reseller portal: `https://reseller.vortexcloud.com/` (real customers; tighter rules below).
-- What earlier visits found (menus, terms, flows, sites with cameras online, dated captures):
-  `videos/vortex-intro-series/shared/vortex/PORTAL.md` and `videos/ai-agent-course/shared/vortex/PORTAL.md`.
-  Read the film's own `PORTAL.md` first; write what a visit adds back into it. The zh-TW words of
-  the interface, and what changed between portal 4.5.7 and 4.7.11, are in the second file's
-  section "zh-TW interface survey (2026-12-22)".
+- What earlier visits found (menus, terms, flows, sites with cameras online, dated captures) is
+  kept in each film's `videos/<slug>/shared/vortex/PORTAL.md`. Read the film's own `PORTAL.md`
+  first; write what a visit adds back into it.
 
 ## Who operates the browser
 
@@ -24,9 +26,8 @@ description: Reads and captures the real VORTEX portal (VIVOTEK's cloud surveill
 ## When you don't know how a feature works
 
 Read the manual before guessing from a screen: `Manual_VORTEX_EN.pdf` (116 pages; document 1.1,
-product 3.12.5, released 2026-07-31), cached at `videos/vortex-intro-series/input/`. If the
-cache is gone, download Drive file `1BWnhM7qvBEeO_oFMvJNuBzeLalzSF1gS` with
-`mcp__claude_ai_Google_Drive__download_file_content`. Read it by page range (Read, `pages`).
+product 3.12.5, released 2026-07-31), cached in a film's `videos/<slug>/input/` (`LOCAL.md` says
+where this machine's copy and its Drive original are). Read it by page range (Read, `pages`).
 Codex keeps page-cited notes by topic in `.agents/skills/vortex-operations/references/`
 (devices, events-alarms, investigations, monitor-review-share, organization, web-portal): start
 there to find the pages. Where the portal and the manual differ, the portal as observed is what

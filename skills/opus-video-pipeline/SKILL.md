@@ -9,6 +9,9 @@ In Generate_Video, read [the project contract](references/project-contract.md) b
 skills. It owns approval, brief/audio handoffs, providers and pinned versions; conflicting
 installed workflow defaults do not add gates or replace this project's timing.
 
+If `LOCAL.md` exists beside this file, read it: it holds this machine's hosts, accounts and
+standing decisions.
+
 You are the producer. The quality bar is **beautiful, elegant and eye-catching, and fun and
 interesting to watch** (the user's words: "very best high quality and fun/interesting videos").
 Decide the look once (design stage), build to it, and have it reviewed by fresh eyes. Interest is
@@ -18,8 +21,8 @@ written in, not added in post: a hook worth staying for, and planned beats of su
 **Roles (user rule, [references/delegation.md](references/delegation.md)).** The main session
 (Fable) writes and directs: script, facts, voice direction, treatment, the storyboard with its
 animation map, review verdicts, every spend decision. `video-implementer` sub-agents (Opus) build
-the frames, one per part, and leave words, timing and look as given; reviewers and auditors are
-fresh Fable sub-agents; every render runs in a background shell job, and `tester` (Sonnet) runs
+the frames, one per part, and leave words, timing and look as given; auditors that need the
+files are Opus sub-agents and reviews that need only files go to the Claude API (`delegate`); every render runs in a background shell job, and `tester` (Sonnet) runs
 the checks whose output must be read. Mechanical work goes to Sonnet or Haiku. The main session makes a few-line fix
 itself and sends new scene code to a builder (when each pays: top of delegation.md). In feature
 mode the hands-on work goes to Codex instead: Terra operates the research browser, Astra builds

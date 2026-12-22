@@ -128,7 +128,7 @@ def file_capture(args):
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--project", required=True, help="project folder, e.g. videos/ai-agent-course")
+    ap.add_argument("--project", required=True, help="project folder, e.g. videos/<slug>")
     ap.add_argument("--file", required=True, help="browser output filename or absolute path")
     ap.add_argument("--url", required=True, help="address of the page that was captured")
     ap.add_argument("--note", required=True, help="what it shows and how you got there")
