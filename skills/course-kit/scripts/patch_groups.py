@@ -20,7 +20,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve()
 sys.path.insert(0, str(HERE.parent))
 import coursekit  # noqa: E402
-sys.path.insert(0, str(coursekit.skill_file("opus-video-pipeline", "scripts")))
+sys.path.append(str(coursekit.skill_file("opus-video-pipeline", "scripts")))   # after the kit: its deliver.py wins
 import deliver as D  # noqa: E402
 import chapter_timeline as CT  # noqa: E402
 from splice_tail import even_pts, stream_md5, run  # noqa: E402

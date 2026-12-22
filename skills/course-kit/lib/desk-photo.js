@@ -753,7 +753,7 @@
      F = P.footage(...): the blurred recording's proxy, cropped and trimmed); the monitor takes it by name and lays it
      on its glass, with the clip's first frame shown before it plays and its last frame held after it (seek-safe:
      the engine decodes every frame). Nothing in the footage is redrawn.
-     still: P.still(file, crop) instead of film — a blurred portal screenshot on the glass, no video (rings, focus,
+     still: P.still(file, crop) instead of film — a blurred screenshot on the glass, no video (rings, focus,
      toGlass take the screenshot's px). One monitor shows one clip or one still: to change what the screen shows,
      make the next monitor `hidden` at the same x, y and swap by cut (out(f, "cut") / in(f, "cut")).
        ring(f, {x, y, w, h, pad: 14, seed, dur: 8, width: 7}) — a red ink ring drawn on the glass (over the footage,
