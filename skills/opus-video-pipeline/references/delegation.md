@@ -1,4 +1,4 @@
-# Roles and handoff — Fable directs and reviews, Opus builds, lighter models do the rest (user rule)
+# Roles and handoff — Fable directs, Opus builds and audits, the API reviews files, lighter models do the rest (user rule)
 
 Contents: roles and when to delegate · §1 order of work · §2 the animation map · §3 the
 implementer brief · §4 accepting work. Elsewhere: the worked map example in
@@ -11,16 +11,22 @@ hands-on work: Terra operates the research browser and Astra builds and renders.
 briefs and acceptance are in `codex-dispatch.md`; §2 (the animation map) applies unchanged and
 §3–§6 do not. Everything below is the route for every other film.
 
-**Models (user, 2026-12-07).** Fable writes, reviews and audits; Opus animates; work with nothing
-to judge goes to a lighter model. Name models by alias (`fable`, `opus`, `sonnet`, `haiku`), which
-always resolves to the newest release, never by a versioned id.
+**Models (user, 2026-12-07; sub-agents 2026-12-22).** Every sub-agent is started with a named
+model; none inherits the main session's. Opus writes, revises, builds and audits when the work needs
+file access; Sonnet or Haiku take mechanical work; Fable-grade work that needs only files (fact
+checks, text reviews, first drafts) goes to the Claude API through the `delegate` skill. Fable is
+the main session: it directs, rules on each finding and reads every script before it is recorded.
+Name models by alias (`fable`, `opus`, `sonnet`, `haiku`), which always resolves to the newest
+release, never by a versioned id.
 
-- **Fable**: the main session (`model: fable` in `~/.claude/settings.json`) and every reviewer or
-  auditor (film review, text review, facts audit), spawned with `model: "fable"`; a review that needs only
-  files (a fact check of a script, a text review) goes to the Claude API on Fable through the `delegate` skill
-  instead, with its "needs a local check" list given to a local agent (user, 2026-12-22). If the session
-  is on another model (`/model`, fast mode), say so before writing a script or giving a verdict.
-- **Opus**: `video-implementer`, the frame code.
+- **Fable**: the main session only (`model: fable` in `~/.claude/settings.json`): it directs, rules on
+  each finding and reads every script before it is recorded. No sub-agent inherits it. A review that
+  needs only files (a fact check of a script, a text review, a first draft) goes to the Claude API
+  through the `delegate` skill, with its "needs a local check" list given to a local agent (user,
+  2026-12-22). If the session is on another model (`/model`, fast mode), say so before writing a script
+  or giving a verdict.
+- **Opus**: `video-implementer` (the frame code), and every writer, reviser or auditor that needs file
+  access (film review from stills, facts audit against the repository), spawned with `model: "opus"`.
 - **Sonnet or Haiku**: `tester`, and any sub-agent whose task is mechanical (searching files,
   reading logs, converting formats, copying deliverables), spawned with `model: "sonnet"` or
   `"haiku"`. Their output is evidence, never a verdict on words or picture.
@@ -51,7 +57,7 @@ needs reporting go to `tester`.
 | Every render, the freeze scan, join → sound → compose → verify | the project's scripts, chained in one background shell job started by the main session; no agent waits on them |
 | Checks whose output has to be read (voice QA, reproductions, review packs) | `tester` (Sonnet; reports facts only) |
 | Mechanical work with nothing to judge (file searches, log reading, format conversion, copying deliverables) | a script, or a sub-agent with `model: "sonnet"` or `"haiku"` |
-| Review and audit | a fresh sub-agent with `model: "fable"` scores the stills (or audits the text or facts); the main session reads the stills itself and decides |
+| Review and audit | a fresh sub-agent with `model: "opus"` scores the stills (or audits facts against the files); a text-only review or fact check goes to the Claude API through `delegate`; the main session reads the stills itself and rules on each finding |
 | Deliver, tidy | main session |
 
 Spawn `video-implementer`. Its model and effort live only in `.claude/agents/video-implementer.md`
