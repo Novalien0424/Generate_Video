@@ -1,12 +1,14 @@
 #!/bin/bash
 # finish.sh <unit> [--course PATH]
 # After every group of a new film (chapters made first), or every changed group of a revised film, is built and
-# accepted: rebuilds every group against the current
+# accepted: tests the chapters (chapters.py --check: each name fits its share of the line; only when the storyboard
+# has a chapters: line or work/chapters.json exists), rebuilds every group against the current
 # timeline (so each group's narration slice and sound events carry the new film offsets, also in groups whose
 # picture did not change), checks each, makes the bed and effects stems again (sound.py: a rebuild rewrites the
 # sfx-events files the stems were made from, and deliver.py refuses stems older than them), then renders, joins,
-# composes and verifies the film (deliver.py all). Stops before any render when a group fails its build or check,
-# or sound.py fails. Log: <unit>/work/finish.log. No paid service.
+# composes and verifies the film (deliver.py all). Stops before any build when the chapter test fails, before any
+# render when a group fails its build or check or sound.py fails, and exits with deliver.py's own status (a failed
+# delivery prints "STOP: deliver.py failed"). Log: <unit>/work/finish.log. No paid service.
 # Python: $PY, else course.json "python", else python3.
 set -u
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -17,6 +19,11 @@ CK() { python3 "$HERE/coursekit.py" "$@" ${COURSE:+--course "$COURSE"}; }
 C=$(CK root) || exit 1
 CPY=$(CK get python); PY=${PY:-${CPY:-python3}}
 LOG="$C/$U/work/finish.log"; mkdir -p "$(dirname "$LOG")"; : > "$LOG"
+if grep -q '^chapters:' "$C/$U/STORYBOARD.md" 2>/dev/null || [ -f "$C/$U/work/chapters.json" ]; then
+  out=$("$PY" "$HERE/chapters.py" --course "$C" "$U" --check 2>&1); rc=$?; echo "$out" >> "$LOG"
+  [ $rc = 0 ] || { echo "STOP: chapter test failed, nothing built: $(echo "$out" | tail -1)" | tee -a "$LOG"; exit 1; }
+  echo "$out" | grep -E '^(note: |chapters: ok)'
+fi
 GROUPS_=$("$PY" -c "import json,sys; print(' '.join(g['id'] for g in json.load(open(sys.argv[1]))['groups']))" "$C/$U/work/timeline.json")
 echo "groups: $GROUPS_" | tee -a "$LOG"
 bad=0
@@ -32,3 +39,6 @@ done
   || { echo "STOP: sound.py failed (see $LOG); nothing rendered" | tee -a "$LOG"; exit 1; }
 echo "sound: bed.wav and sfx.wav made again" | tee -a "$LOG"
 caffeinate -i "$PY" "$HERE/deliver.py" --course "$C" "$U" all 2>&1 | tee -a "$LOG" | tail -40
+rc=${PIPESTATUS[0]}
+[ "$rc" = 0 ] || echo "STOP: deliver.py failed (exit $rc; see $LOG)" | tee -a "$LOG"
+exit "$rc"

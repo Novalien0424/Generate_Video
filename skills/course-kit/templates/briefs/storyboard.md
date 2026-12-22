@@ -39,7 +39,7 @@ not get built, and what is vague gets built wrong.
 6. **Continuity.** `transition_in` says how each scene's first picture grows out of the last one. Objects that
    return are named the same way each time and listed under "Recurring elements".
 7. **Chapters.** 4–6 chapters in the front matter (`chapters:` … `name film 0:00 · name S04 b1 · …`), each at least
-   10 seconds long.
+   10 seconds long, each name short enough for its share of the line (a short chapter takes a short name).
 8. **Names.** A product, model, tool or source is named on screen only as the script names it, with its
    qualifier and date exactly as the script gives them; no vendor, version or internal name the script does not
    use.

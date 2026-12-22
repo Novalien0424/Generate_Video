@@ -169,6 +169,9 @@ $PY $K/captions_en.py u01           # after writing u01/captions.en.txt
 $PY $K/chapters.py u01
 ```
 
+Each chapter name must fit its share of the line at the smallest font size (a short last chapter takes a short
+name); chapters.py tests that before it writes, and `chapters.py u01 --check` tests without writing.
+
 ## 10. Delivery
 
 ```
@@ -179,8 +182,9 @@ Renders each group with the pinned engine, joins frame-exactly, mixes voice, bed
 subtitle tracks and the chapter line, and runs the pipeline's `verify.py`. Gate: verify passes.
 
 A newly built unit is finished in this order: chapters made (or made again) first (step 9), then
-`bash $K/finish.sh u01`, which rebuilds and checks every group, makes the sound again and delivers; it stops
-before any render unless every group's check passes. Running beside many group builds on one machine, give the
+`bash $K/finish.sh u01`, which tests the chapters, rebuilds and checks every group, makes the sound again and
+delivers; it stops before any build when a chapter name does not fit, before any render unless every group's
+check passes, and exits with deliver.py's own status, so a queued chain of finishes stops at a failed one. Running beside many group builds on one machine, give the
 finish its own engine lane so it never waits behind them, and run one finish at a time: the delivery render
 itself does not wait for a slot.
 
