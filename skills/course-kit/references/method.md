@@ -93,14 +93,16 @@ storyboard change. Gate: it writes nothing unless every cue resolves.
 The director (or a drafter, brief `templates/briefs/storyboard.md`, or a writer with file access,
 `references/storyboard-writer.md`, then the director) writes `u01/STORYBOARD.md` and `u01/work/bed-map.json`. Run
 lint again (it checks every cue against the narration), `$PY $K/storyboard_strings.py u01` (on-screen strings the
-script does not give) and the timeline. The director rules on the writer's "For the director" list in
+script does not give) and the timeline. `$PY $K/draft_bed_map.py u01 --write` drafts the bed map from the storyboard
+and cues (title card in, guesses sparse, resolve near the end) for the director to read and edit; `scaffold.sh` stops
+while the map is missing or still the template. The director rules on the writer's "For the director" list in
 `u01/work/STORYBOARD-RULINGS.md`. Gate: the director has read the storyboard against the script scene by scene,
 and both checks end clean.
 
 ## 7. Picture groups
 
 ```
-bash $K/scaffold.sh u01             # timeline, strings check, every missing group project, a line per group
+bash $K/scaffold.sh u01             # timeline, strings check, bed map, every missing group project, a line per group
 $PY $K/hfgroup.py new    u01 A      # once per group (scaffold.sh does it for all)
 $PY $K/hfgroup.py build  u01 A      # after every build.py or library change
 $PY $K/hfgroup.py check  u01 A      # the pinned strict check

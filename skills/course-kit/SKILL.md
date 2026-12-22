@@ -47,12 +47,14 @@ content: every course keeps its own folder, found by `course.json`, and its own 
 6. Timeline: `python $K/timeline.py u01` (after the storyboard exists; voice.sh runs it when it can).
 7. Storyboard: STORYBOARD.md and work/bed-map.json (`templates/briefs/storyboard.md`, or
    `references/storyboard-writer.md` for a writer with file access); lint again;
-   `python $K/storyboard_strings.py u01` (on-screen strings the script does not give); timeline again.
+   `python $K/storyboard_strings.py u01` (on-screen strings the script does not give); timeline again; the bed map:
+   `python $K/draft_bed_map.py u01 --write` drafts it from storyboard and cues, the director reads and edits it.
    Director's rulings: the director answers the writer's "For the director" list in
    `u01/work/STORYBOARD-RULINGS.md`; a ruling wins over the writer's notes, and builders read both.
-8. Picture groups: `bash $K/scaffold.sh u01` (timeline, strings check, every missing group project, one
-   `<unit> <group> <scenes> <frames>` line per group), then `python $K/hfgroup.py build|check|review|stills u01 A`,
-   one builder per group; a film kit first when groups share new elements (builder-brief.md).
+8. Picture groups: `bash $K/scaffold.sh u01` (timeline, strings check, a stop without a bed map, every missing
+   group project, one `<unit> <group> <scenes> <frames>` line per group), then
+   `python $K/hfgroup.py build|check|review|stills u01 A`, one builder per group; a film kit first when groups share
+   new elements (builder-brief.md).
 9. Sound: `python $K/sound.py u01`.
 10. Captions and chapters: `python $K/captions_en.py u01`, `python $K/chapters.py u01`.
 11. Delivery: `caffeinate -i python $K/deliver.py u01 all` (render, join, compose, verify).

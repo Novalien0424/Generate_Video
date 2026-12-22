@@ -160,7 +160,8 @@ proportion to their length. Every Chinese caption is covered exactly once, in or
 
 ## 9. bed-map.json and sfx-events
 
-- `work/bed-map.json` (the director): `{"start": "out", "changes": [{"cue": "S01-b01", "state": "normal", "why": …}]}`.
+- `work/bed-map.json` (the director, from a `draft_bed_map.py` draft): `{"start": "out", "changes": [{"cue":
+  "S01-b01", "state": "normal", "why": …}]}`.
   States: `out`, `sparse`, `normal`, `drive`, `resolve` (final). Times come from cues.json.
 - `work/sfx-events-<G>.json` (a group's `G.write_sfx()`): `[{t, kind, note, scene}]`, `t` in film seconds. Kinds:
   stamp confirm strike step chime delay tap whoosh slide write flap tick pop. `sound.py --make-basis` (once, before
