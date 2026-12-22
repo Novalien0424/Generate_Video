@@ -10,7 +10,8 @@
 Every paid call appends one line to the ledger (default ~/.local/share/openai-image/ledger.jsonl, or
 $OPENAI_IMAGE_LEDGER) with model, size, quality, usage tokens and the US$ estimate from the token prices below.
 --dry-run prints the request without sending it. The key is read from $OPENAI_API_KEY, else from the project's
-.env (owner-only, parsed as text, never sourced; $VIDEO_ENV or ~/Projects/Generate_Video/.env), else from the
+.env (owner-only, parsed as text, never sourced; $VIDEO_ENV, else $VIDEO_HOME/.env, else
+~/Projects/Generate_Video/.env), else from the
 macOS Keychain (service OPENAI_API_KEY). It is never printed.
 """
 import argparse, base64, datetime, json, os, pathlib, re, subprocess, sys, time, urllib.error, urllib.request
@@ -26,7 +27,8 @@ def key():
     k = os.environ.get("OPENAI_API_KEY")
     if k:
         return k
-    env = pathlib.Path(os.environ.get("VIDEO_ENV", pathlib.Path.home() / "Projects/Generate_Video/.env"))
+    home = os.environ.get("VIDEO_HOME") or pathlib.Path.home() / "Projects/Generate_Video"
+    env = pathlib.Path(os.environ.get("VIDEO_ENV") or pathlib.Path(home) / ".env").expanduser()
     if env.is_file():
         if env.stat().st_mode & 0o077:
             sys.exit(f"{env} must be owner-only (chmod 600)")

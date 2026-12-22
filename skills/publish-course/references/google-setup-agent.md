@@ -4,22 +4,23 @@ The same setup as [google-setup.md](google-setup.md), written as steps an agent 
 that has this repository (`git pull` first; run the commands from the repository root; the system
 `python3` is enough).
 
-Goal: `yt.py whoami` prints the YouTube channel of **novahome2733@gmail.com**, and the two files
-`client.json` and `token.json` are in `~/.config/publish-course/` on the Mac mini that holds the films
-(`louiss-mac-mini` on the tailnet). Nothing is uploaded in this procedure; the uploads run afterwards
-in Claude Code on the Mac mini.
+Goal: `yt.py whoami` prints the YouTube channel of **the course channel's Google account**, and the
+two files `client.json` and `token.json` are in `~/.config/publish-course/` on the Mac that holds the
+films (the upload Mac). Nothing is uploaded in this procedure; the uploads run afterwards in Claude
+Code on the upload Mac. `LOCAL.md` beside the skill, if present, names this machine's account and
+upload Mac.
 
 Written 2026-12-07. Google renames console menus often: go by the result each step asks for.
 
 Contents: Rules for the agent · Steps (1. The channel, 2. The Cloud project, 3. Enable the API, 4.
-The consent screen, 5. The client, 6. Put the file in place, 7. Sign in, 8. Check, 9. Bring the two files to the Mac mini) · If something goes wrong.
+The consent screen, 5. The client, 6. Put the file in place, 7. Sign in, 8. Check, 9. Bring the two files to the upload Mac) · If something goes wrong.
 
 ## Rules for the agent
-- Work only in the Google account `novahome2733@gmail.com`. If the browser is in another account,
+- Work only in the course channel's Google account. If the browser is in another account,
   switch (account picker, top right) before each step.
-- Never type or ask for a password or a 2-step code: the user enters those. On the agents-only
-  account `novahome2733` (user, 2026-12-11) accept Google Cloud's Terms of Service and press "Allow"
-  yourself, and report it; on any other account stop and ask at those two.
+- Never type or ask for a password or a 2-step code: the user enters those. On an account that
+  `LOCAL.md` names as agents-only, accept Google Cloud's Terms of Service and press "Allow" yourself,
+  and report it; on any other account stop and ask at those two.
 - Never open, print, paste or screenshot the contents of the downloaded client file. Move it, do not
   read it.
 - Do not add a billing account, do not press "Publish app" (unless the user has asked
@@ -55,7 +56,7 @@ The consent screen, 5. The client, 6. Put the file in place, 7. Sign in, 8. Chec
 3. Audience: **External**.
 4. Contact e-mail: the account's own. Tick the data-policy box, **Create**.
 5. Open `https://console.cloud.google.com/auth/audience`. Publishing status must read **Testing**
-   (leave it). Under "Test users", **Add users**: `novahome2733@gmail.com`, Save.
+   (leave it). Under "Test users", **Add users**: the account's own address, Save.
 6. Done when the test-users list shows that address.
 
 ### 5. The client
@@ -84,7 +85,7 @@ The last line must print `['installed']`. `['web']` means the client type was wr
 ```sh
 python3 skills/publish-course/scripts/yt.py auth
 ```
-1. A browser tab opens. Choose `novahome2733@gmail.com`.
+1. A browser tab opens. Choose the course channel's account.
 2. "Google hasn't verified this app": **Continue** (on some layouts "Advanced", then "Go to
    course-uploader"). The app is the user's own.
 3. The permission "Manage your YouTube account" must be ticked/allowed. Press **Allow** as the rules
@@ -109,18 +110,18 @@ python3 skills/publish-course/scripts/yt.py whoami
 Done when it prints `Channel: <the name from step 1>`. The `longUploadsStatus` line needs nothing:
 every film is under 15 minutes.
 
-### 9. Bring the two files to the Mac mini
-Skip this step when you are already working on the Mac mini.
+### 9. Bring the two files to the upload Mac
+Skip this step when you are already working on the upload Mac.
 ```sh
 scp -p ~/.config/publish-course/client.json ~/.config/publish-course/token.json \
-    novalien0424@louiss-mac-mini:.config/publish-course/
-ssh novalien0424@louiss-mac-mini 'chmod 600 ~/.config/publish-course/client.json ~/.config/publish-course/token.json'
+    <user>@<upload-mac>:.config/publish-course/
+ssh <user>@<upload-mac> 'chmod 600 ~/.config/publish-course/client.json ~/.config/publish-course/token.json'
 ```
-If `scp` is refused, stop and ask the user how to move the files (AirDrop to the Mac mini, then the
+If `scp` is refused, stop and ask the user how to move the files (AirDrop to the upload Mac, then the
 same folder and `chmod 600`). Never send them through chat, e-mail or a shared drive.
 
-Tell the user: "Google setup finished, channel <name>; the two files are on the Mac mini". The user
-then tells Claude Code on the Mac mini to start the uploads; it runs `whoami` there first.
+Tell the user: "Google setup finished, channel <name>; the two files are on the upload Mac". The user
+then tells Claude Code on the upload Mac to start the uploads; it runs `whoami` there first.
 
 ## If something goes wrong
 | What you see | Cause | Do |
