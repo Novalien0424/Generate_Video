@@ -147,6 +147,10 @@ The JSON example, the page's behaviour and the level-name and blurb keys:
 - **An episode is being redone**: leave it out of `sync` with `--only`. If its old film is already
   up, build with `--state` pointing at a copy of the state file without that episode: the page shows
   it as coming soon.
+- **The old video stays on the page while its local files have moved on** (the remake is not
+  published yet): build with `--keep-from <the last built folder> --keep <keys>`. Those episodes keep
+  that build's length, poster and text, and their local files are not read; the build's log names
+  them. Without it the page shows the remake's length, poster and transcript beside the old video.
 
 ## Quota (per Cloud project per day, resets at midnight Pacific; read 2026-12-06)
 100 uploads at 1 unit in their own bucket; 10,000 units for the rest: a caption track 400, a playlist

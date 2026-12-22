@@ -33,9 +33,9 @@ def run(*args):
     return subprocess.run([sys.executable, str(SCRIPT), *map(str, args)], capture_output=True, text=True)
 
 
-def make_video(path, hue):
+def make_video(path, hue, seconds=4):
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "lavfi", "-i",
-                    f"testsrc=duration=4:size=320x180:rate=10,hue=h={hue}", "-c:v", "mpeg4", "-q:v", "5",
+                    f"testsrc=duration={seconds}:size=320x180:rate=10,hue=h={hue}", "-c:v", "mpeg4", "-q:v", "5",
                     "-pix_fmt", "yuv420p", str(path)], check=True)
 
 
@@ -685,6 +685,182 @@ class SiteTest(unittest.TestCase):
         v = self.visit(out, search="?lang=zh-TW", storage={"lang": "en"})
         self.assertEqual(v["track"], "zh")               # a language asked for by address wins
         self.assertEqual(self.visit(out, hash="#en-01")["track"], "en")
+
+    # ---------------------------------------------------------------- --keep-from: an old video stays on the page
+
+    def remade_manifest(self):
+        """The subtitles course after zh-01 and zh-02 were remade locally: a longer film, new text, and
+        zh-01's captions gone. Only zh-02's remake is published."""
+        s = self.src
+        remake = s / "remake_secret.mp4"
+        if not remake.exists():
+            make_video(remake, 240, seconds=8)
+        (s / "remake_transcript_secret.txt").write_text("新的逐字稿。\n", encoding="utf-8")
+        (s / "remake_en_secret.txt").write_text("A new English transcript.\n", encoding="utf-8")
+        m = self.subs_manifest()
+        zh1, zh2 = m["tracks"][0]["episodes"]
+        zh1.update(title="重做的第一集", video=str(remake), transcript=str(s / "remake_transcript_secret.txt"),
+                   captions=str(s / "gone_secret.srt"))
+        zh1["subtitles"]["en"].update(title="Remade one", transcript=str(s / "remake_en_secret.txt"))
+        zh2["video"] = str(remake)
+        return m
+
+    def keep_build(self, out, old, *keep, manifest=None, extra=()):
+        man = self.root / f"{out.name}.json"
+        self.write_manifest(manifest or self.remade_manifest(), man)
+        args = ["--keep-from", old] if old is not None else []
+        for k in keep:
+            args += ["--keep", k]
+        return run("build", man, "--out", out, "--state", self.state, *args, *extra)
+
+    def snapshot(self, d):
+        return {str(p.relative_to(d)): p.read_bytes() for p in sorted(d.rglob("*")) if p.is_file()}
+
+    def test_keep_from_freezes_the_kept_episode(self):
+        old = self.out("site-k1-old")
+        self.build_subs(old)
+        before = self.snapshot(old)
+        new = self.out("site-k1-new")
+        r = self.keep_build(new, old, "zh-01")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn(f"kept as built in {old.resolve()}: zh-01 (length, poster and text from there; "
+                      "local files not read)", r.stdout)
+        self.assertEqual(self.snapshot(old), before)             # the earlier build is only read
+        o, n = self.data(old)["tracks"][0]["episodes"], self.data(new)["tracks"][0]["episodes"]
+        # zh-01: the old video's length, poster and text, the manifest's titles, the state's id
+        for f in ("seconds", "poster", "transcript", "captions", "videoId"):
+            self.assertEqual(n[0][f], o[0][f], f)
+        self.assertAlmostEqual(n[0]["seconds"], 4.0, delta=0.2)
+        self.assertEqual(n[0]["title"], "重做的第一集")
+        self.assertEqual(n[0]["subtitles"], {"en": {"title": "Remade one", "transcript": "text/zh-01.en.txt",
+                                                    "captions": "text/zh-01.en.srt"}})
+        for rel in ("posters/zh-01.jpg", "text/zh-01.txt", "text/zh-01.srt", "text/zh-01.en.txt", "text/zh-01.en.srt"):
+            self.assertEqual((new / rel).read_bytes(), before[rel], rel)
+        rec_old = json.loads(before["posters/posters.json"])
+        rec_new = json.loads((new / "posters" / "posters.json").read_text(encoding="utf-8"))
+        self.assertEqual(rec_new["zh-01"], rec_old["zh-01"])
+        # zh-02 in the same run: built from its remade (8 s) film as usual, with a new poster
+        self.assertAlmostEqual(n[1]["seconds"], 8.0, delta=0.2)
+        self.assertNotEqual((new / "posters" / "zh-02.jpg").read_bytes(), before["posters/zh-02.jpg"])
+        self.assertNotEqual(rec_new["zh-02"], rec_old["zh-02"])
+        self.assertIn("posters made: 3", r.stdout)               # zh-02, en-01, en-02; not zh-01
+        for needle in ("secret", str(self.src)):
+            self.assertNotIn(needle, self.page(new))
+        r = run("check", new)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        # the same build without --keep shows the remake (and stops on its missing captions)
+        r = run("build", self.root / "site-k1-new.json", "--out", self.out("site-k1-plain"), "--state", self.state)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("zh-01: captions not found", r.stderr)
+
+    def test_keep_a_missing_film_under_strict(self):
+        old = self.out("site-k2-old")
+        self.build_ok(old)
+        m = self.remade_manifest()
+        en1 = m["tracks"][1]["episodes"][0]
+        en1.update(video=str(self.src / "gone_secret.mp4"), transcript=str(self.src / "gone_secret.txt"))
+        state = self.root / "all-ids.state.json"
+        state.write_text(json.dumps({"episodes": {
+            "zh-01": {"videoId": "abc123XYZ_-"}, "zh-02": {"videoId": "def456uvw-_"},
+            "en-01": {"videoId": "ghi789RST__"}, "en-02": {"videoId": "jkl012MNO__"}}}), encoding="utf-8")
+        new = self.out("site-k2-new")
+        man = self.root / "site-k2.json"
+        self.write_manifest(m, man)
+        r = run("build", man, "--out", new, "--state", state, "--strict",
+                "--keep-from", old, "--keep", "en-01,zh-01")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn(": en-01, zh-01 (length", r.stdout)
+        e = self.data(new)["tracks"][1]["episodes"][0]
+        self.assertEqual((e["transcript"], e["poster"], e["videoId"]), ("text/en-01.txt", "posters/en-01.jpg", "ghi789RST__"))
+        self.assertEqual((new / "text" / "en-01.txt").read_bytes(), (old / "text" / "en-01.txt").read_bytes())
+        # the old page had no subtitles; the track has them now: the kept episode lists none
+        self.assertEqual(self.data(new)["tracks"][0]["episodes"][0]["subtitles"], {})
+        self.assertFalse((new / "text" / "zh-01.en.txt").exists())
+        self.assertEqual(run("check", new).returncode, 0)
+
+    def test_keep_in_place_keeps_the_files(self):
+        site = self.out("site-k3")
+        self.build_subs(site)
+        before = self.snapshot(site)
+        for _ in range(2):                                       # a second run changes nothing more
+            r = self.keep_build(site, site, "zh-01")
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertNotIn("removed", r.stdout)
+            for rel in ("posters/zh-01.jpg", "text/zh-01.txt", "text/zh-01.srt", "text/zh-01.en.txt", "text/zh-01.en.srt"):
+                self.assertEqual((site / rel).read_bytes(), before[rel], rel)
+            rec = json.loads((site / "posters" / "posters.json").read_text(encoding="utf-8"))
+            self.assertEqual(rec["zh-01"], json.loads(before["posters/posters.json"])["zh-01"])
+            e = self.data(site)["tracks"][0]["episodes"][0]
+            self.assertAlmostEqual(e["seconds"], 4.0, delta=0.2)
+            self.assertEqual(e["title"], "重做的第一集")
+            self.assertEqual(run("check", site).returncode, 0)
+        # a later normal build (the remake published) takes it from the local film again
+        m = self.remade_manifest()
+        del m["tracks"][0]["episodes"][0]["captions"]
+        man = self.root / "site-k3-after.json"
+        self.write_manifest(m, man)
+        r = run("build", man, "--out", site, "--state", self.state)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("removed 1 stale file: text/zh-01.srt", r.stdout)
+        self.assertAlmostEqual(self.data(site)["tracks"][0]["episodes"][0]["seconds"], 8.0, delta=0.2)
+        self.assertNotEqual((site / "posters" / "zh-01.jpg").read_bytes(), before["posters/zh-01.jpg"])
+
+    def test_keep_refusals_write_nothing(self):
+        old = self.out("site-k4-old")
+        self.build_subs(old)
+        small = self.subs_manifest()
+        small["tracks"][1]["episodes"] = small["tracks"][1]["episodes"][:1]   # no en-02 on this page
+        man = self.root / "site-k4-small.json"
+        self.write_manifest(small, man)
+        self.assertEqual(run("build", man, "--out", old, "--state", self.state).returncode, 0)
+        empty = self.out("site-k4-empty")
+        empty.mkdir()
+        nodata = self.out("site-k4-nodata")
+        nodata.mkdir()
+        (nodata / "index.html").write_text("<html><body>old page</body></html>", encoding="utf-8")
+        broken = self.out("site-k4-broken")
+        shutil.copytree(old, broken)
+        (broken / "text" / "zh-01.en.txt").unlink()
+        renamed = self.out("site-k4-renamed")
+        shutil.copytree(old, renamed)
+        page = self.page(renamed)
+        data = json.loads(DATA_TAG.search(page).group(1))
+        data["tracks"][0]["episodes"][0]["poster"] = "posters/zh-02.jpg"
+        (renamed / "index.html").write_text(
+            DATA_TAG.sub(lambda mo: mo.group(0).replace(mo.group(1), psite.payload(data)), page), encoding="utf-8")
+        cases = [
+            (None, ["zh-01"], "error: --keep needs --keep-from (the earlier build whose episodes it keeps)"),
+            (old, [], "error: --keep-from needs --keep (the episode keys to take from it)"),
+            (old, [" , "], "error: --keep names no episode key"),
+            (old, ["zh-01,zh-09"], "error: --keep zh-09: not an episode of the manifest"),
+            (old, ["en-02"], f"error: --keep en-02: {old.resolve()}/index.html has no episode en-02"),
+            (empty, ["zh-01"], f"error: --keep-from {empty.resolve()}: cannot read index.html (No such file or directory)"),
+            (nodata, ["zh-01"], f'error: --keep-from {nodata.resolve()}: index.html has no <script id="course-data"> data'),
+            (broken, ["zh-01"], f"error: --keep zh-01: text/zh-01.en.txt is missing or empty in {broken.resolve()}"),
+            (renamed, ["zh-01"], f"error: --keep zh-01: poster in {renamed.resolve()}/index.html is "
+                                 "'posters/zh-02.jpg', not 'posters/zh-01.jpg'"),
+        ]
+        for src, keep, message in cases:
+            with self.subTest(message=message):
+                new = self.out("site-k4-new")
+                if src is None:
+                    r = self.keep_build(new, None, *keep)
+                elif keep:
+                    r = self.keep_build(new, src, *keep)
+                else:
+                    r = run("build", self.manifest, "--out", new, "--state", self.state, "--keep-from", src)
+                self.assertEqual(r.returncode, 1)
+                self.assertIn(message, r.stderr.splitlines())
+                self.assertFalse(new.exists())
+        # an in-place rebuild that is refused leaves the folder as it was
+        before = self.snapshot(broken)
+        r = self.keep_build(broken, broken, "zh-01")
+        self.assertEqual(r.returncode, 1)
+        self.assertEqual(self.snapshot(broken), before)
+        # without --keep the build is the one it always was
+        out = self.out("site-k4-golden")
+        self.build_ok(out)
+        self.assertEqual(self.page(out), (HERE / "golden" / "plain.html").read_text(encoding="utf-8"))
 
     # ---------------------------------------------------------------- serve
 
