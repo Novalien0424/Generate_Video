@@ -72,10 +72,43 @@ def scratch(proj):
     return Path(tempfile.mkdtemp(prefix="hfgroup-", dir=d))
 
 
+def engine_slot():
+    """Hold one of HFGROUP_SLOTS (default 4) engine slots for as long as the returned file stays open.
+
+    Every engine call starts a headless browser. Many builders working at once on one Mac push it into swap, and
+    then a check dies with `check_runtime_failure` / "Browser process did not exit" although the build is fine.
+    The slots are advisory locks shared by every course on the Mac (HFGROUP_SLOT_DIR); 0 turns the limit off.
+    """
+    n = int(os.environ.get("HFGROUP_SLOTS", "4") or 0)
+    if n <= 0:
+        return None
+    import fcntl
+    d = Path(os.environ.get("HFGROUP_SLOT_DIR", Path.home() / ".cache" / "course-kit" / "hf-slots"))
+    d.mkdir(parents=True, exist_ok=True)
+    waited = 0
+    while True:
+        for i in range(n):
+            fh = open(d / f"slot{i}.lock", "w")
+            try:
+                fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                return fh
+            except OSError:
+                fh.close()
+        if waited % 60 == 0:
+            print(f"hfgroup: all {n} engine slots are busy, waiting (HFGROUP_SLOTS)", file=sys.stderr, flush=True)
+        time.sleep(2)
+        waited += 2
+
+
 def hf(args, cwd, capture=False):
     cmd = ["npx", "-y", PIN] + args
-    print("$", " ".join(cmd), f"(in {cwd})", flush=True)
-    return subprocess.run(cmd, cwd=cwd, env=ENV, text=True, capture_output=capture)
+    slot = engine_slot()
+    try:
+        print("$", " ".join(cmd), f"(in {cwd})", flush=True)
+        return subprocess.run(cmd, cwd=cwd, env=ENV, text=True, capture_output=capture)
+    finally:
+        if slot:
+            slot.close()
 
 
 def proj_of(unit, gid):

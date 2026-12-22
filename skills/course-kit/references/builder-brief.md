@@ -149,3 +149,7 @@ cloud render or paid API.
 `check` result with every warning explained; the review sheets you opened; stills of every scene's first and last
 frame and of each board, card and stamp at its settled size; the smallest text a viewer must read per scene; the sfx
 event count and the busiest 2 s window; anything in the library you had to work around.
+
+Several builders can work on one Mac at once: `hfgroup.py` lets four engine runs (check, stills, review, render)
+go at a time and makes the rest wait (`HFGROUP_SLOTS`, 0 for no limit). A check that still dies with
+`check_runtime_failure` or "Browser process did not exit" is the machine, not the build: run it again later.
