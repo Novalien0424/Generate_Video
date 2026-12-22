@@ -94,15 +94,15 @@ FOOT = SAMPLES / "footage"
 # ---------------------------------------------------------------- 1. landing and re-read
 K1 = r"""
 // the rail, full size (112 px), with the slot and its amber cursor; the board lands directly above the slot end
-const R = S.rail({x: 30, y: 650, size: 112, pieces: ["明天", "台北", "會", "下"]});
-const B1 = S.board({over: R, rows: [{label: "雨", pct: 72.4}, {label: "其餘", pct: 27.6}], label: 84, fig: 76, track: 560});
+const R = S.rail({x: 30, y: 650, size: 112, pieces: ["明天", "下午會", "下", "大"]});
+const B1 = S.board({over: R, rows: [{label: "雨", pct: 91.3}, {label: "其餘", pct: 8.7}], label: 84, fig: 76, track: 560});
 B1.in(9, "top");                       // within 0.3 s of the cut
 B1.inkAll(14);                         // bars inked to scale after the labels; each figure prints as its bar finishes
 B1.discuss(0, 34);
 R.land(B1.row(0), 62, {board: B1});    // 13 frames: amber, lift, arc, tap under the lip, jolt, two ticks; rail +1 notch
 B1.out(80, "top");
 R.reread(84, 124);                     // the whole rail is read again: bracket, read head, slips tint as it passes
-const B2 = S.board({over: R, rows: [{label: "，", pct: 64.0}, {label: "其餘", pct: 36.0}], label: 84, fig: 76, track: 560});
+const B2 = S.board({over: R, rows: [{label: "，", pct: 99.8}, {label: "其餘", pct: 0.2}], label: 84, fig: 76, track: 560});
 B2.in(134, "top");
 B2.inkAll(138);
 B2.discuss(0, 158);
@@ -627,14 +627,14 @@ DC.ring(200, 290);
 DC.waver(204, 270, 7);
 DC.snap(7, 290);
 DC.out(320, "left");
-// (c) the 沒有 stamp: an always-the-same answer, hopping along three prints
-const PS = [0, 1, 2].map((k) => S.print({src: PH["P" + (k + 6)], id: "P" + (k + 6), x: 680 + k * 400, y: 300, w: 340, label: LABEL, hidden: true}));
-PS.forEach((Pp, k) => Pp.in(330 + 4 * k, "drop"));
-const NS = S.noStamp({x: 200, y: 300, plate: "永遠回答「不會下」", mark: "不會", hidden: true});
-NS.in(340, "left");
-NS.run(PS, 370, 4);
+// (c) the 沒有 stamp at rest with its plate (an always-the-same answer). Its hop / run press a mark under the moving
+// body, which the strict check reads as hidden text on the press frame: see the part's doc before using them.
+const NS = S.noStamp({x: 200, y: 120, plate: "永遠回答「不會下」", mark: "不會", hidden: true});
+NS.in(336, "left");
 // (d) the lens on a print: a rectangle of the picture enlarged
-const MG = S.magnifier({on: PS[1], rect: [540, 380, 760, 520], zoom: 2, r: 140, label: "放大 2 倍", hidden: true});
+const PR = S.print({src: PH.P7, id: "P7", x: 700, y: 480, w: 560, label: LABEL, hidden: true});
+PR.in(384, "drop");
+const MG = S.magnifier({on: PR, rect: [540, 380, 760, 520], zoom: 2, r: 140, label: "放大 2 倍", hidden: true});
 MG.in(400, "oversize");
 """
 
