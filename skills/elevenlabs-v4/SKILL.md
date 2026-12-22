@@ -64,7 +64,10 @@ under 50; film/TV excluded. For a company video, compose music in code or get th
    --hint "<the English terms>"` (free, local; Generate_Video's `.venv-mv`; `--lang en` for English
    takes; `--help` for the rest).
    It needs faster-whisper `large-v3` cached locally and never downloads it; without it,
-   `--skip-asr` runs the audio-only checks. It transcribes each take twice (plain and with the hint),
+   `--skip-asr` runs the audio-only checks. On Apple Silicon it runs ASR on the GPU through
+   mlx-whisper (`uv tool install mlx-whisper`, `mlx-community/whisper-large-v3-mlx` cached) and
+   otherwise on the CPU; `--asr cpu` (or `VOICE_QA_ASR=cpu`) forces the CPU. One ASR runs at a time
+   on the machine: a second run waits for the first (`--no-lock` skips the wait). It transcribes each take twice (plain and with the hint),
    diffs against `clean_text`, flags a tag read aloud, a stray sound after the last word, and takes
    that are flat, overdone or uneven in pace. Read the report before building a timeline:
    - A term wrong only in the plain pass is an ASR limit, not a TTS error. One wrong in both
