@@ -9,7 +9,8 @@ names the job. One builder per group; builders run in parallel on different grou
   `work/cues.json`, and the parts about your group of `work/STORYBOARD-NOTES.md` and `work/STORYBOARD-RULINGS.md`
   (a ruling wins over a note).
 - **Shared frames:** the frame this group shares with the group before it (its last frame = your first) is built
-  with this exact call: `…` (copy the earlier group's code, not its description). The same for the group after.
+  with this exact call: `…` (copy the earlier group's code, not its description), or "hard cut" where the
+  storyboard names one. The same for the group after.
 - **Objects another group also shows** and the exact call or geometry for each: `…`.
 - **Film kit:** none / you are the film-kit builder (write `hf/filmkit.py`, `FILMKIT.md` and `FILMKIT.ready`
   first, then group A) / the film has a film kit (start when `hf/FILMKIT.ready` exists; read `hf/FILMKIT.md`).
@@ -21,5 +22,6 @@ names the job. One builder per group; builders run in parallel on different grou
 - **Write only** your `hf/<G>/build.py` (and files it generates), `work/sfx-events-<G>.json` and your scratch folder
   `…`. No renders, no commits, no paid service.
 - **Report:** the check result with every warning explained; the review sheets you opened; stills of every scene's
-  first and last frame and of each board, card and stamp at its settled size; the smallest text a viewer must read
-  per scene; the sfx event count and the busiest 2 s window; anything in the library you had to work around.
+  first and last frame and of each board, card and stamp at its settled size; the seam RMSE at each boundary (or
+  "hard cut"); the smallest text a viewer must read per scene; the sfx event count and the busiest 2 s window;
+  anything in the library or the film kit you had to work around.

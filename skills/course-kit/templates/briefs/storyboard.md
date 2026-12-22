@@ -33,8 +33,9 @@ not get built, and what is vague gets built wrong.
    what leaves as well as what arrives; the bottom 180 px stay clear (nothing to read below y 900); no more than
    about five readable things on screen at once; text a viewer must read is 40 px or more.
 5. **Groups.** One HyperFrames project per group of two or three consecutive scenes (A, B, C…), the boundary where
-   the picture changes most; listed in the front matter. At each boundary say how the two sides meet: the same
-   call on both sides, or a hard cut.
+   the picture changes most; listed in the front matter. At each boundary say how the two sides meet: the next
+   group opens on the previous picture (the same call on both sides), or the words "hard cut", so that nobody tries
+   to match a seam that is meant to jump.
 6. **Continuity.** `transition_in` says how each scene's first picture grows out of the last one. Objects that
    return are named the same way each time and listed under "Recurring elements".
 7. **Chapters.** 4–6 chapters in the front matter (`chapters:` … `name film 0:00 · name S04 b1 · …`), each at least
