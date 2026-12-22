@@ -61,3 +61,7 @@ CLAUDE.local.md
 !skills/*/lib/**
 !skills/*/templates/**
 !skills/**/tests/**
+
+# ...and never the caches inside them.
+__pycache__/
+*.pyc
