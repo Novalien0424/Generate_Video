@@ -3,6 +3,7 @@
 needs ffmpeg and ffprobe on PATH.
 
   site.py build MANIFEST --out DIR [--state F] [--strict] [--no-posters]
+                [--keep-from OLD_SITE --keep KEY[,KEY…]]
       DIR/index.html (assets/template.html with the course data inlined), DIR/posters/<key>.jpg
       (1280 px wide, JPEG q 3, from `poster_at` seconds: episode, else track, else 3.0; one file for the
       player and the list), DIR/posters/posters.json (what each poster was taken from: film size and
@@ -14,6 +15,14 @@ needs ffmpeg and ffprobe on PATH.
       coming soon; --strict refuses to build while any is missing. Files in posters/ and text/ that no
       longer belong to an episode are removed (posters.json stays); nothing else in DIR is touched. The page holds no local
       path or source file name (the build refuses to write one that does).
+      --keep-from OLD_SITE --keep KEY[,KEY…] (both or neither; --keep may repeat): the named episodes
+      stay as OLD_SITE, an earlier build of this page (DIR itself is fine), shows them, for an old
+      video still on the page while its local film and text have moved on. Their seconds, poster,
+      transcript, captions and subtitle files come from OLD_SITE's page data and are copied from
+      there, with the poster's posters.json entry; their local film, caption and transcript files
+      are not read (they may be missing). Number and titles still come from the manifest, the video
+      id from the state. Refused before anything is written when a key is not in the manifest or
+      not in OLD_SITE's data, OLD_SITE has no readable data, or a file its data names is missing.
   site.py check DIR
       The data parses and has the agreed shape, every poster and text file it names exists, the page
       asks no host but www.youtube.com (the player at /embed/, after a click, and links to /watch),
@@ -145,8 +154,9 @@ def as_seconds(v, what, problems):
     return float(v)
 
 
-def read_inputs(manifest, state_file):
-    """Validate the manifest and state; return (course, problems, notes) without touching the output."""
+def read_inputs(manifest, state_file, frozen=()):
+    """Validate the manifest and state; return (course, problems, notes) without touching the output.
+    Episodes whose key is in `frozen` (--keep) read no local file: their paths come back as None."""
     m = load_json(manifest, "manifest")
     problems, notes = [], []
     if not isinstance(m, dict) or not isinstance(m.get("tracks"), list) or not m["tracks"]:
@@ -188,6 +198,9 @@ def read_inputs(manifest, state_file):
             problems.append(f"{where}: {field} not found: {p}")
             return None
         return p.resolve()
+
+    def no_src(e, field, where):
+        return None
 
     slug = m.get("slug") if isinstance(m.get("slug"), str) and m.get("slug") else "course"
     switch = read_track_switch(m, problems) if "track_switch" in m else None
@@ -246,15 +259,16 @@ def read_inputs(manifest, state_file):
                 problems.append(f"{key}: title is required")
                 title = ""
             at = as_seconds(e.get("poster_at"), key, problems)
+            fsrc = no_src if key in frozen else src
             out_eps.append({
                 "key": key, "n": n, "title": title.strip(),
-                "video": src(e, "video", key), "captions": src(e, "captions", key),
-                "transcript": src(e, "transcript", key),
+                "video": fsrc(e, "video", key), "captions": fsrc(e, "captions", key),
+                "transcript": fsrc(e, "transcript", key),
                 "poster_at": at if at is not None else (t_at if t_at is not None else DEFAULT_POSTER_AT),
                 "videoId": ids.get(key),
             })
             if subs is not None or "subtitles" in e:
-                out_eps[-1]["subtitles"] = read_episode_subtitles(e, key, tk, sub_langs, src, problems)
+                out_eps[-1]["subtitles"] = read_episode_subtitles(e, key, tk, sub_langs, fsrc, problems)
         track = {"key": tk, "label": (t.get("label") or "").strip(), "lang": lang.strip(),
                  "course_title": (t.get("course_title") or "").strip(), "tagline": tagline,
                  "episode_label": label, "episodes": out_eps}
@@ -519,14 +533,135 @@ def human(n):
         n /= 1024
 
 
-def build(manifest, out, state=None, strict=False, posters=True, log=print):
+# ---------------------------------------------------------------- --keep-from: episodes frozen to an earlier build
+
+def keep_keys(keep):
+    """--keep values ("zh-01,zh-02", given once or more) as a list of keys in order, without repeats."""
+    keys = []
+    for v in keep or []:
+        for k in v.split(","):
+            if k.strip() and k.strip() not in keys:
+                keys.append(k.strip())
+    return keys
+
+
+def read_old_site(old):
+    """An earlier build's episodes by key and its poster record; BuildError when its data is unreadable."""
+    try:
+        page = (old / "index.html").read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as e:
+        raise BuildError(f"--keep-from {old}: cannot read index.html ({getattr(e, 'strerror', None) or e})")
+    m = DATA_RE.search(page)
+    if not m:
+        raise BuildError(f'--keep-from {old}: index.html has no <script id="course-data"> data')
+    try:
+        data = json.loads(m.group(1))
+    except json.JSONDecodeError as e:
+        raise BuildError(f"--keep-from {old}: the data in index.html is not valid JSON ({e})")
+    if not isinstance(data, dict) or not isinstance(data.get("tracks"), list):
+        raise BuildError(f"--keep-from {old}: the data in index.html has no tracks list")
+    eps = {}
+    for t in data["tracks"]:
+        for e in (t.get("episodes") if isinstance(t, dict) and isinstance(t.get("episodes"), list) else []):
+            if isinstance(e, dict) and isinstance(e.get("key"), str):
+                eps[e["key"]] = e
+    return eps, load_record(old / "posters" / POSTER_RECORD)
+
+
+def plan_kept(course, keys, old, problems, notes):
+    """What each kept episode takes from the earlier build at `old`: {key: {"seconds", "poster",
+    "transcript", "captions", "subtitles"?, "files", "record"}}. A file must have the name this build
+    would give it (so the clean-up keeps it and no other episode's file is overwritten) and must exist
+    in `old`. Subtitle languages are the old page's, for the languages the track still lists; their
+    titles are the manifest's where it gives that language."""
+    old_eps, old_record = read_old_site(old)
+    by_key = {e["key"]: (t, e) for t in course["tracks"] for e in t["episodes"]}
+    plans = {}
+    for key in keys:
+        if key not in by_key:
+            problems.append(f"--keep {key}: not an episode of the manifest")
+            continue
+        o = old_eps.get(key)
+        if o is None:
+            problems.append(f"--keep {key}: {old}/index.html has no episode {key}")
+            continue
+        t, e = by_key[key]
+        files = []
+
+        def take(field, rel, want):
+            if rel is None:
+                return None
+            if rel != want:
+                problems.append(f"--keep {key}: {field} in {old}/index.html is {rel!r}, not {want!r}")
+                return None
+            p = old / rel
+            if not p.is_file() or p.stat().st_size == 0:
+                problems.append(f"--keep {key}: {rel} is missing or empty in {old}")
+                return None
+            files.append(rel)
+            return rel
+
+        seconds = o.get("seconds")
+        if isinstance(seconds, bool) or not isinstance(seconds, (int, float, type(None))):
+            problems.append(f"--keep {key}: seconds in {old}/index.html is not a number")
+            seconds = None
+        plan = {"seconds": seconds, "poster": take("poster", o.get("poster"), f"posters/{key}.jpg"),
+                "transcript": take("transcript", o.get("transcript"), f"text/{key}.txt"),
+                "captions": take("captions", o.get("captions"), f"text/{key}.srt"), "files": files}
+        plan["record"] = old_record.get(key) if plan["poster"] else None
+        old_subs = o.get("subtitles", {})
+        if not isinstance(old_subs, dict):
+            problems.append(f"--keep {key}: subtitles in {old}/index.html is not an object")
+            old_subs = {}
+        langs = [s["lang"] for s in t.get("subtitles") or []]
+        if "subtitles" in e:
+            plan["subtitles"] = {}
+            for lang in langs:
+                s = old_subs.get(lang)
+                if s is None:
+                    continue
+                if not isinstance(s, dict):
+                    problems.append(f"--keep {key}: subtitles {lang} in {old}/index.html is not an object")
+                    continue
+                title = e["subtitles"][lang]["title"] if lang in e["subtitles"] else s.get("title")
+                plan["subtitles"][lang] = {
+                    "title": title if isinstance(title, str) else None,
+                    "transcript": take(f"subtitles {lang} transcript", s.get("transcript"), f"text/{key}.{lang}.txt"),
+                    "captions": take(f"subtitles {lang} captions", s.get("captions"), f"text/{key}.{lang}.srt")}
+        dropped = [lang for lang in old_subs if lang not in langs]
+        if dropped:
+            notes.append(f"--keep {key}: subtitles {', '.join(dropped)} of {old} are left out: "
+                         f"track {t['key']} no longer lists them")
+        plans[key] = plan
+    return plans
+
+
+def copy_kept(src, dest):
+    """Copy a kept file from the earlier build; nothing to do when that build is this folder."""
+    if dest.exists() and os.path.samefile(src, dest):
+        return
+    data = read_bytes(src)
+    if not dest.exists() or dest.read_bytes() != data:
+        dest.write_bytes(data)
+
+
+def build(manifest, out, state=None, strict=False, posters=True, log=print, keep_from=None, keep=None):
     manifest = Path(manifest).expanduser().resolve()
     state_file = Path(state).expanduser().resolve() if state else state_path_for(manifest)
-    course, problems, notes = read_inputs(manifest, state_file)
+    keys = keep_keys(keep)
+    if keep is not None and not keys:
+        raise BuildError("--keep names no episode key")
+    if keys and not keep_from:
+        raise BuildError("--keep needs --keep-from (the earlier build whose episodes it keeps)")
+    if keep_from and not keys:
+        raise BuildError("--keep-from needs --keep (the episode keys to take from it)")
+    old = Path(keep_from).expanduser().resolve() if keep_from else None
+    course, problems, notes = read_inputs(manifest, state_file, set(keys))
+    kept = plan_kept(course, keys, old, problems, notes) if keys else {}
     eps = [e for t in course["tracks"] for e in t["episodes"]]
     if strict:
         no_id = [e["key"] for e in eps if not e["videoId"]]
-        no_film = [e["key"] for e in eps if not e["video"]]
+        no_film = [e["key"] for e in eps if not e["video"] and e["key"] not in keys]
         if no_id:
             problems.append("no video id yet (--strict): " + ", ".join(no_id))
         if no_film:
@@ -550,6 +685,20 @@ def build(manifest, out, state=None, strict=False, posters=True, log=print):
         t_eps = []
         for e in t["episodes"]:
             key, seconds = e["key"], None
+            if key in kept:   # --keep: as the earlier build shows it; no local file is read
+                k = kept[key]
+                for rel in k["files"]:
+                    sub, name = rel.split("/")
+                    copy_kept(old / rel, out / rel)
+                    keep[sub].add(name)
+                if k["record"] is not None:
+                    record[key] = k["record"]
+                t_eps.append({"key": key, "n": e["n"], "title": e["title"], "seconds": k["seconds"],
+                              "videoId": e["videoId"], "poster": k["poster"],
+                              "transcript": k["transcript"], "captions": k["captions"]})
+                if "subtitles" in e:
+                    t_eps[-1]["subtitles"] = k["subtitles"]
+                continue
             poster = out / "posters" / f"{key}.jpg"
             if e["video"]:
                 sources.append(e["video"])
@@ -624,6 +773,8 @@ def build(manifest, out, state=None, strict=False, posters=True, log=print):
         for s in t.get("subtitles", []):
             have = sum(1 for e in t["episodes"] if s["lang"] in e.get("subtitles", {}))
             log(f"  subtitles {s['lang']} ({s['label']}): {have} of {n} episode{'s' if n != 1 else ''}")
+    if kept:
+        log(f"kept as built in {old}: {', '.join(keys)} (length, poster and text from there; local files not read)")
     if removed:
         log(f"removed {len(removed)} stale file{'s' if len(removed) != 1 else ''}: " + ", ".join(removed))
     files = [p for p in out.rglob("*") if p.is_file()]
@@ -880,6 +1031,9 @@ def main(argv=None):
     b.add_argument("--state")
     b.add_argument("--strict", action="store_true", help="fail while any episode has no video id")
     b.add_argument("--no-posters", action="store_true", help="take no new posters (existing ones are kept)")
+    b.add_argument("--keep-from", metavar="OLD_SITE", help="an earlier build of this page that --keep takes episodes from")
+    b.add_argument("--keep", action="append", metavar="KEY[,KEY…]",
+                   help="episodes shown as OLD_SITE shows them (length, poster, text); local files not read")
     c = sub.add_parser("check", help="check a built folder")
     c.add_argument("dir")
     s = sub.add_parser("serve", help="local preview on 127.0.0.1")
@@ -889,7 +1043,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.cmd == "build":
         try:
-            build(a.manifest, a.out, a.state, a.strict, not a.no_posters)
+            build(a.manifest, a.out, a.state, a.strict, not a.no_posters, keep_from=a.keep_from, keep=a.keep)
         except BuildError as e:
             print("error: " + str(e).replace("\n", "\nerror: "), file=sys.stderr)
             return 1
