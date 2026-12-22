@@ -6,7 +6,7 @@ and scratch folder. This file is the rest. Paths are relative to the course fold
 ## Contents
 
 What this is · Read · Start from · Rules · Photos and footage · Composition · Layout faults the check does not
-catch · Library options instead of hand-made fixes · Code and shared frames · Boundaries · Report
+catch · Library options instead of hand-made fixes · Code and shared frames · The film kit · Boundaries · Report
 
 ## What this is
 
@@ -25,9 +25,14 @@ phone width.
 - `<kit>/references/library.md` in full (folders, commands, the time rule, every component, engine notes). The kit
   sheet `<kit>/kit/build.py` uses the components: copy from it; do not redraw what the library holds. Build it with
   `hfgroup.py kit` to see its stills.
-- Your unit's `STORYBOARD.md` (your scenes are the requirement; skim the neighbours), `SCRIPT.md`,
-  `work/timeline.json` and `work/cues.json` (`frame_local` is the frame inside the scene, `frame_group` the frame
-  inside your render).
+- Your unit's `STORYBOARD.md` (your scenes are the requirement; skim the neighbours; its "Conventions for this
+  film" and "Recurring elements" bind you), `SCRIPT.md`, `work/timeline.json` and `work/cues.json` (`frame_local`
+  is the frame inside the scene, `frame_group` the frame inside your render).
+- The parts about your group of `work/STORYBOARD-NOTES.md` (the storyboard writer's notes) and
+  `work/STORYBOARD-RULINGS.md` (the director's rulings on them), when they exist. A ruling wins over a note.
+- `<unit>/hf/FILMKIT.md` when your message says the film has a film kit (below).
+- Where an earlier film already built the same picture (your message names its folder), that `build.py`: reuse its
+  construction for the beats that still match; the new storyboard wins wherever they differ.
 
 ## Start from
 
@@ -76,6 +81,14 @@ through the script or as `HYPERFRAMES_SKIP_SKILLS=1 npx -y <engine> …`).
 - Use the frame. A stretch where everything sits in one band and half the frame is empty for more than about two
   seconds is a fault; so is one small slip alone in an empty frame. When one thing is the subject of a beat, it is
   large and near the middle (a lone sentence slip at 56–60 px, not 40).
+- The check does not see composition, and groups tend to come back top-heavy: cards and plates in the top half
+  with bare mat under them for many seconds. In any stretch longer than about 3 s the content is centred
+  vertically (roughly y 150 to 930) and uses the width; the lower third is never bare while the top is crowded.
+- Size for the frame, not for the minimum: the main card or plate of a beat is at least half the frame wide; text
+  a viewer must read is 52 px or more where it fits (40 px is the floor for quotes and tags, not the target); UI
+  text on a monitor's glass 24 px or more, or punch in on the line that matters.
+- When an element leaves, the rest re-centres (a slide on the next cue) rather than staying parked in a corner.
+  Read your cue sheet for all of this before you hand over.
 - What the voice names on a monitor must be readable there: show the still or clip large, or `M.focus` on the named
   rows (the page's own text at about 28 px or more), with the zh gloss beside it. A monitor about 500 px wide whose
   text is 5 px is decoration, not evidence.
@@ -137,19 +150,48 @@ Every one of these came back for a fix on the first course; look for them in you
 - A frame two groups share at a cut (the last frame of one, the first of the next) is built from one function with
   the exact same call in both groups; the later group copies the earlier group's code, not its description.
 
+## The film kit
+
+The groups of one film are built by different builders at the same time. Without a shared source each redraws the
+film's recurring new elements (a strip, a card, an outline, a tag) a little differently, and the film changes look
+at every group boundary. So, when the storyboard has new elements that more than one group shows:
+
+- **The film-kit builder** (your message says so; you also build group A). Before your own scenes, read the whole
+  storyboard's "Recurring elements", "Conventions" and every beat table, and list every element the library lacks
+  that appears in more than one group, and every picture that stands on both sides of a group boundary. Write them
+  once in `<unit>/hf/filmkit.py`: a Python module holding one JavaScript source string `FILMKIT_JS` that defines
+  a namespace `FK` (functions with explicit positions, sizes and options, the library's conventions: explicit
+  frames, no typed seconds), and the Python helper a `build.py` needs to include it (for example one that writes
+  `assets/filmkit.js` into a project and returns the script tag). Write `<unit>/hf/FILMKIT.md`: per function its
+  signature, options, the storyboard elements it draws, the geometry other groups must match (positions of things
+  that persist across a boundary) and one usage example. Prove each function in your group, or in a small extra
+  composition of your project where your group does not use it, with a still of each in
+  `<unit>/hf/A/stills/filmkit-*.png`. As soon as `filmkit.py` and `FILMKIT.md` are usable, before group A is
+  finished, write the empty file `<unit>/hf/FILMKIT.ready`; after that never change a function's signature or
+  geometry (add, do not alter). Then build group A with the kit.
+- **Every other builder** of that film starts only when `FILMKIT.ready` exists. Read `FILMKIT.md` first, include
+  `filmkit.py` the way it says, and draw every element it covers with it, without redrawing or restyling it. What
+  the kit lacks and you need in more than one place goes in your `build.py` and your report; a kit function that is
+  wrong for your scene is worked around in your group and reported, never edited.
+
 ## Boundaries
 
-Write only your own `<unit>/hf/<group>`, your sfx-events file and your scratch folder. Do not edit the kit, the
-scripts, STORYBOARD / SCRIPT / TREATMENT or another group, and never run `build` or `sync` on another group. A
-library defect: work around it in your build.py and report it. No commits, no renders, no skills update, sign-in,
-cloud render or paid API.
+Write only your own `<unit>/hf/<group>` (the film-kit builder also `<unit>/hf/filmkit.py`, `FILMKIT.md` and
+`FILMKIT.ready`), your sfx-events file and your scratch folder. Do not edit the kit, the scripts, STORYBOARD /
+SCRIPT / TREATMENT, the notes or rulings, the film kit (unless you are its builder) or another group, and never run
+`build` or `sync` on another group. A library defect: work around it in your build.py and report it. No commits,
+no renders, no skills update, sign-in, cloud render or paid API.
 
 ## Report
 
 `check` result with every warning explained; the review sheets you opened; stills of every scene's first and last
 frame and of each board, card and stamp at its settled size; the smallest text a viewer must read per scene; the sfx
-event count and the busiest 2 s window; anything in the library you had to work around.
+event count and the busiest 2 s window; anything in the library you had to work around; every place you departed
+from the storyboard and why. The film-kit builder adds the kit's functions, the time `FILMKIT.ready` was written,
+and its stills; every builder of a film with a kit adds what it needed that the kit lacks.
 
 Several builders can work on one Mac at once: `hfgroup.py` lets four engine runs (check, stills, review, render)
-go at a time and makes the rest wait (`HFGROUP_SLOTS`, 0 for no limit). A check that still dies with
-`check_runtime_failure` or "Browser process did not exit" is the machine, not the build: run it again later.
+go at a time and makes the rest wait (`HFGROUP_SLOTS`, 0 for no limit). A run that prints "all 4 engine slots are
+busy, waiting" is queued, not stuck: do not kill it and do not change `HFGROUP_SLOTS`; stop only processes you
+started. A check that still dies with `check_runtime_failure` or "Browser process did not exit" is the machine, not
+the build: run it again later.
