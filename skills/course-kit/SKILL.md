@@ -58,13 +58,14 @@ content: every course keeps its own folder, found by `course.json`, and its own 
 9. Sound: `python $K/sound.py u01`.
 10. Captions and chapters: `python $K/captions_en.py u01`, `python $K/chapters.py u01` (refuses a name that does not
     fit its share of the chapter line: a short last chapter takes a short name; `--check` tests without writing).
-11. Delivery: `caffeinate -i python $K/deliver.py u01 all` (render, join, compose, verify).
+11. Delivery: `caffeinate -i python $K/deliver.py u01 all` (render, join, compose, verify); a flash warning is
+    tested with `bash $K/check_flash.sh <film> <seconds>…` (`flash` or a camera `move`).
 12. Review: `python $K/review_pack.py u01`, judged by a fresh reviewer.
 13. Publish with `publish-course` after the owner's go-ahead; tidy with the pipeline's `tidy.py` when asked.
 
 Revisions: `apply_revision.py`, `voice.sh --scenes`, `fix_tails.py --rev`, `finish.sh` (chapter test, rebuild, sound,
 deliver; exits with deliver.py's status),
-`splice_tail.py`, `patch_groups.py`
+`splice_tail.py`, `patch_groups.py`, `despace.py` (spelled letters joined in an older film's captions)
 (references/revisions.md). One GPU job at a time on a machine: `gpu_run.sh <command>`.
 
 ## Rules the tools keep

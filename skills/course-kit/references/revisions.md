@@ -76,6 +76,11 @@ When only the picture of one or two groups changed and the other group renders a
 Both keep the old film beside the new one (`<unit>-final.before-splice.mp4` / `.before-patch.mp4` by default) and
 stop without replacing anything when a check fails. Re-run `deliver.py <unit> verify` afterwards.
 
+A film made before the captions joined spelled letters ("Edge V L M" on screen): `despace.py <unit>` rewrites its
+captions and transcript in place (`--check` lists what is left; times and file dates stay). The film's embedded
+caption track changes only when it is composed again (`deliver.py <unit> compose`, then `verify`); a caption track
+already published elsewhere is replaced there.
+
 ## 8. What to keep
 
 The revision folder (REVISION.md, `before/`, QA reports) stays with the unit as its record. The kept old film goes

@@ -56,7 +56,9 @@ the group's render stays valid when its scenes, total length and take positions 
 A cue that is missing, ambiguous or out of order stops the unit before anything is written.
 
 Captions break long lines at jieba word edges; course.json "captions.vocab" lists the course's own words that
-must stay whole (jieba's bundled dictionary is simplified Chinese and splits Traditional terms).
+must stay whole (jieba's bundled dictionary is simplified Chinese and splits Traditional terms). Captions and the
+transcript join the letters the script spaces for the voice ("V L M" -> "VLM"; despace.py), and a line never
+breaks inside such a spelling.
 """
 import json
 import math
@@ -70,6 +72,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import coursekit  # noqa: E402
+import despace  # noqa: E402
 
 ROOT = None     # the course folder: set by main() (coursekit.find_course) or by a caller before build()
 BASIS_FILE = "timeline-before-inserts.json"
@@ -422,6 +425,8 @@ def break_positions(text):
             bad.add(i + 1)
         if nxt and (nxt in BREAK_AFTER or nxt in CLOSE):
             bad.add(i + 1)
+    for m in despace.SPELLED.finditer(text):    # never inside a spelling written for the voice ("V L M")
+        bad.update(range(m.start() + 1, m.end()))
     return sorted(b for b in cand - bad if 0 < b < len(text))
 
 
@@ -736,13 +741,17 @@ def build(unit):
     for s in scenes:
         caps += scene_captions(s["id"], s["clean_text"], s["char_start"], s["char_end"])
     caps = settle_captions(caps, total_f / fps)
+    # viewer text: letter-by-letter spellings written for the voice ("P P E") are joined again (despace.py)
+    spoken = {s["id"]: s["clean_text"] for s in scenes}
+    for c, t in zip(caps, despace.mend([c["text"] for c in caps], [c["scene"] for c in caps], spoken)):
+        c["text"] = t
     dump(work / "captions.json", [{k: c[k] for k in ("scene", "start", "end", "text")} for c in caps])
     (work / "captions.srt").write_text(srt(caps), encoding="utf-8")
 
     # ---- transcript
-    lines = [title, ""]
+    lines = [despace.join(title), ""]
     for s in scenes:
-        lines += [s["title"], s["clean_text"], ""]
+        lines += [despace.join(s["title"]), despace.join(s["clean_text"]), ""]
     lines.append(f"片長 {mmss(total_f / fps)}")
     (udir / "TRANSCRIPT.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 

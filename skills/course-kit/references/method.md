@@ -135,7 +135,9 @@ sheet. Then read every cue of the sheet for the use of the frame:
 - text a viewer must read at or above the stated floor (builder-brief.md, "Composition"), smaller only in a recap
   of text already read large; a picture the viewer must inspect at or above its own size floor;
 - no camera push that cuts required text or tiles at the frame edge;
-- no board bare at a cue for more than a few frames (exits and entries overlap).
+- no board bare at a cue for more than a few frames (exits and entries overlap);
+- no outline, board or card left empty for seconds after its cue: its content arrives within a few frames;
+- no card landing over a picture or a table row: it goes on free mat beside it, or the layout makes room.
 
 A cue sheet shows each cue's instant. Where the beat has a camera push the sheet understates the frame's use, so
 ask for a still at the end of the push before ruling. On a tiled sheet, judge position inside each tile.
@@ -180,6 +182,10 @@ caffeinate -i $PY $K/deliver.py u01 all      # render, join, compose, verify
 
 Renders each group with the pinned engine, joins frame-exactly, mixes voice, bed and effects, adds two soft
 subtitle tracks and the chapter line, and runs the pipeline's `verify.py`. Gate: verify passes.
+
+A "one-frame flashes" warning is often the first frame of a fast camera move: `bash $K/check_flash.sh
+u01/renders/u01-final.mp4 <seconds>…` prints the neighbour and across RMSE around each and reads `flash` (frame n
+differs from both neighbours, n-1 ≈ n+1: fix it) or `move` (n-1 vs n+1 as large as the neighbour pairs: no fault).
 
 A newly built unit is finished in this order: chapters made (or made again) first (step 9), then
 `bash $K/finish.sh u01`, which tests the chapters, rebuilds and checks every group, makes the sound again and
