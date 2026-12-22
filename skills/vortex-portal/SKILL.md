@@ -5,8 +5,8 @@ description: Reads and captures the real VORTEX portal (VIVOTEK's cloud surveill
 
 # vortex-portal: the real VORTEX portal through the research browser
 
-If `LOCAL.md` exists beside this file, read it: it holds this machine's hosts, accounts and
-standing decisions (the demo organisation's name, where earlier visits' notes and the manual are
+If `LOCAL.md` exists beside this file, or in `~/.claude/skills/vortex-portal/`, read it: it holds this
+machine's hosts, accounts and standing decisions (the demo organisation's name, where earlier visits' notes and the manual are
 kept).
 
 - Portal: `https://portal.vortexcloud.com/`, your demo organisation, landing page `/group`.

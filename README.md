@@ -144,7 +144,9 @@ studies beside it), are written for one surveillance product (VORTEX) and its re
 as worked examples or drop them.
 
 Skills that need a machine's hosts, accounts or standing decisions read a `LOCAL.md` beside their
-`SKILL.md` when it exists. Write your own there; git ignores it and `sync.sh` never copies or deletes it.
+`SKILL.md`, or beside the installed copy in `~/.claude/skills/<name>/`, when it exists. Keep your notes
+beside the installed copy; `sync.sh` never copies, overwrites or deletes a `LOCAL.md`, and git ignores
+`skills/*/LOCAL.md`.
 
 ## Repository layout
 

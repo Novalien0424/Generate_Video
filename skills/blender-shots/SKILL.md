@@ -9,8 +9,8 @@ Short finished shots (0.4–3.5 s) written as Python, rendered by `blender -b`, 
 beside drawn or generated footage. Free and repeatable: the same script gives the same frames.
 Worked out on an earlier project, a film of seven shots (2026-12-03).
 
-If `LOCAL.md` exists beside this file, read it: it holds this machine's hosts, accounts and
-standing decisions (here: where that earlier project's files are).
+If `LOCAL.md` exists beside this file, or in `~/.claude/skills/blender-shots/`, read it: it holds this
+machine's hosts, accounts and standing decisions (here: where that earlier project's files are).
 
 A grey-box blockout that only steers a video model is a different job: the `higgsfield` skill's
 `references/previs.md`.

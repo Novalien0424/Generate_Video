@@ -5,8 +5,8 @@ description: "Hands a heavy, self-contained task to the Claude API, paid from th
 
 # delegate: heavy work on the Claude API
 
-If `LOCAL.md` exists beside this file, read it: it holds this machine's hosts, accounts and
-standing decisions (here: what the user has decided about delegating).
+If `LOCAL.md` exists beside this file, or in `~/.claude/skills/delegate/`, read it: it holds this
+machine's hosts, accounts and standing decisions (here: what the user has decided about delegating).
 
 Script: `scripts/delegate.py` (run it directly; `uv` builds its environment on first use). Every command has
 `--help`; `run --dry-run` and `batch submit --dry-run` show a request without sending it. Answers go to a file, so

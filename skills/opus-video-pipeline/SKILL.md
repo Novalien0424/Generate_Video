@@ -9,8 +9,8 @@ In Generate_Video, read [the project contract](references/project-contract.md) b
 skills. It owns approval, brief/audio handoffs, providers and pinned versions; conflicting
 installed workflow defaults do not add gates or replace this project's timing.
 
-If `LOCAL.md` exists beside this file, read it: it holds this machine's hosts, accounts and
-standing decisions.
+If `LOCAL.md` exists beside this file, or in `~/.claude/skills/opus-video-pipeline/`, read it: it holds this
+machine's hosts, accounts and standing decisions.
 
 You are the producer. The quality bar is **beautiful, elegant and eye-catching, and fun and
 interesting to watch** (the user's words: "very best high quality and fun/interesting videos").

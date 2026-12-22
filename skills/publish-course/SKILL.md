@@ -5,8 +5,8 @@ description: Use when finished videos (a course, a series, a few films) should g
 
 # publish-course: unlisted YouTube videos behind a password-gated page
 
-If `LOCAL.md` exists beside this file, read it: it holds this machine's hosts, accounts and
-standing decisions.
+If `LOCAL.md` exists beside this file, or in `~/.claude/skills/publish-course/`, read it: it holds this
+machine's hosts, accounts and standing decisions.
 
 Tools: `skills/publish-course/scripts/` in this repository (stdlib Python, system `ssh`, `rsync`,
 `ffmpeg`). `yt.py -h`, `yt.py <command> -h`, `site.py -h` and `deploy.py -h` print the formats.

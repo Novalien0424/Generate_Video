@@ -8,8 +8,8 @@ description: "Makes and edits still images with OpenAI's image models (gpt-image
 Script: `scripts/oai_image.py` (stdlib Python; `--help` on every command; `--dry-run` prints a request without
 sending it). A worked series of 13 pictures (one base scene and its edits) was made this way on 2026-12-09.
 
-If `LOCAL.md` exists beside this file, read it: it holds this machine's hosts, accounts and
-standing decisions.
+If `LOCAL.md` exists beside this file, or in `~/.claude/skills/openai-image/`, read it: it holds this
+machine's hosts, accounts and standing decisions.
 
 ## Authorization
 

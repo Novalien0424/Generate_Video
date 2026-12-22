@@ -6,9 +6,11 @@ Use `skills/sync.sh install` to put the reviewed repo versions on a new Mac. A l
 folder is missing on the source side is skipped with a notice.
 
 Hosts, accounts and standing decisions of one machine do not belong in a skill. Each skill that
-needs them says near its top: read `LOCAL.md` beside this file if it exists. `skills/*/LOCAL.md`
-is ignored by git, and `sync.sh` never copies, overwrites or deletes a `LOCAL.md` in either
-direction, so the installed copy keeps its own.
+needs them says near its top: read `LOCAL.md` beside this file, or in `~/.claude/skills/<name>/`,
+if it exists. The notes normally live beside the installed copy (`~/.claude/skills/<name>/LOCAL.md`),
+not in the repository tree, so the installed copy and the repository stay mirrors of each other.
+`skills/*/LOCAL.md` is ignored by git all the same, and `sync.sh` never copies, overwrites or
+deletes a `LOCAL.md` in either direction.
 
 | skill | what it does |
 |---|---|

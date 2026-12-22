@@ -2,7 +2,7 @@
 
 Re-run `deploy.py survey` when something here looks out of date; it only reads. Names in `code` that
 stand for a setting are the keys of `deploy.json` ([deploy.example.json](../assets/deploy.example.json));
-`LOCAL.md` beside the skill holds this machine's values.
+The skill's `LOCAL.md` holds this machine's values.
 
 ## What is there
 - `host`: a VPS on the tailnet (the one surveyed: Ubuntu 24.04, x86_64, 8 cores, 32 GB). Everything

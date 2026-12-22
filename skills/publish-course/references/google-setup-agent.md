@@ -7,7 +7,7 @@ that has this repository (`git pull` first; run the commands from the repository
 Goal: `yt.py whoami` prints the YouTube channel of **the course channel's Google account**, and the
 two files `client.json` and `token.json` are in `~/.config/publish-course/` on the Mac that holds the
 films (the upload Mac). Nothing is uploaded in this procedure; the uploads run afterwards in Claude
-Code on the upload Mac. `LOCAL.md` beside the skill, if present, names this machine's account and
+Code on the upload Mac. The skill's `LOCAL.md`, if present, names this machine's account and
 upload Mac.
 
 Written 2026-12-07. Google renames console menus often: go by the result each step asks for.

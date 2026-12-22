@@ -11,8 +11,8 @@ Tool: `skills/mac-fleet/scripts/fleet.py` in this repository, not an installed c
 (hosts, check, sh, push, pull, job start/status/tail/wait/stop, usage, upscale, clean, retire-h3).
 There is no per-command help: `fleet.py <command> --help` is read as a host name.
 
-If `LOCAL.md` exists beside this file, read it: it holds this machine's hosts, accounts and
-standing decisions (the fleet table with each Mac's name, address and role).
+If `LOCAL.md` exists beside this file, or in `~/.claude/skills/mac-fleet/`, read it: it holds this
+machine's hosts, accounts and standing decisions (the fleet table with each Mac's name, address and role).
 
 ## The fleet (`fleet.py check` prints the current values)
 Each remote Mac is one short name in `FLEET_HOSTS` (for example `m4`, `m6b`) with
