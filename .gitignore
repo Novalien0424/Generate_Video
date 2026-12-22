@@ -1,39 +1,45 @@
-# Python env (1.4 GB, rebuilt by setup.sh)
+# Films are made in videos/<slug>/ and stay on the machine that made them.
+videos/*
+!videos/README.md
+
+# Secrets: only the template is tracked.
+.env
+.env.*
+!.env.example
+
+# Python and Node environments, caches.
 .venv*/
 __pycache__/
-
-# Per-video bulky outputs; scripts, briefs and storyboards stay tracked
-videos/*/renders/
 node_modules/
 .hyperframes/
-videos/_*/
+snapshots/
+.ruff_cache/
+.playwright-mcp/
+.DS_Store
 
-# work/ holds scratch media, but its small timing/alignment data is what the
-# HyperFrames build reads (cues.json, lyrics.json, transcript.json, fonts.css.txt)
-videos/*/work/*
-!videos/*/work/*.json
-!videos/*/work/*.txt
-!videos/*/work/*.srt
-!videos/*/work/*.ass
-!videos/*/work/voice/
-videos/*/work/voice/*
-!videos/*/work/voice/*.py
-!videos/*/work/voice/*.json
-!videos/*/work/voice/*.prof
+# Local research notes and reports (method worth keeping goes into a skill's references/).
+research_notes/
+reports/
 
-# Blender saves (shot files are rebuilt by blender/shots/*.py), archives
-*.blend1
-videos/*/blender/shots/*.blend
-videos/*/blender/tests/*.blend
-*.zip
+# Pinned upstream skill bundles, restored by skills/codex-harness/setup.py.
+skills/vendor/
 
-# Generated images (passes, guide frames, AI shots, test renders, textures)
+# This machine's hosts, accounts and standing decisions, read by the skills beside them.
+skills/*/LOCAL.md
+
+# Claude Code: personal settings and worktrees.
+.claude/settings.local.json
+.claude/worktrees/
+
+# Transient "this job runs on another Mac" markers (mac-fleet).
+*.fleet
+
+# Media, Blender saves and archives anywhere...
 *.png
 *.jpg
 *.jpeg
 *.webp
-
-# Media files (songs, stems, renders)
+*.gif
 *.wav
 *.mp3
 *.m4a
@@ -43,60 +49,13 @@ videos/*/blender/tests/*.blend
 *.mov
 *.webm
 *.mkv
+*.blend
+*.blend1
+*.zip
+*.tar.gz
 
-# ...except the hand-made inputs a rebuild needs
-!videos/*/hf*/assets/**
-!videos/*/input/site/**
-!videos/*/input/voice/*.m4a
-!videos/*/input/*.jpg
-!videos/y-sin-embargo-mv/input/song.mp3
-!videos/*/restyle/refs_prepped/*.png
-!videos/*/deliverables/character_refs/*.png
-!videos/*/deliverables/character_refs/*.jpg
-
-.DS_Store
-
-# Pinned upstream skill bundles, restored by skills/codex-harness/setup.py
-skills/vendor/
-
-# Secrets (fal key for the render-to-real harness, etc.)
-.env
-.env.*
-!.env.example
-
-# HyperFrames snapshot sheets (regenerable)
-snapshots/
-
-# H3 restyle: run logs are scratch (timings/memory live in restyle/h3/runs/*.json + *_usage.csv);
-# *.fleet = transient "this shot runs on another Mac" hand-off marker
-videos/*/restyle/h3/**/*.log
-videos/*/restyle/h3/runs/*.fleet
-
-# The project's working notes in work/ (PROGRESS.md checklist, song_map.md) are text: keep them tracked
-!videos/*/work/*.md
-videos/*/restyle/h3/runs_memlog*.txt
-
-# cloud-course keeps one sub-project per unit (videos/cloud-course/chNN/…), one level deeper than
-# the rules above reach. Sources (build.py, generated compositions, timing JSON) stay tracked.
-videos/cloud-course/input/source/
-videos/cloud-course/brand/vortex/partner-kit/
-videos/cloud-course/ch*/renders/
-videos/cloud-course/ch*/work/render-logs/
-videos/cloud-course/ch*/work/voice/takes-before-vortex/
-videos/cloud-course/ch*/hf/*/assets/
-videos/cloud-course/shared/kit/assets/
-videos/cloud-course/**/review/scratch/
-# The paid ElevenLabs takes cannot be regenerated identically and every cue frame depends on them
-!videos/cloud-course/ch*/work/voice/takes/*.mp3
-
-# Private VORTEX browser originals, source URLs and operational notes
-videos/**/shared/vortex/captures/
-videos/**/shared/vortex/captures.jsonl
-videos/**/shared/vortex/PORTAL.md
-
-# Portal capture scripts can hold real customer names (the name map)
-videos/**/capture/
-
-# Research working notes (the finished study is in docs/)
-research_notes/
-reports/
+# ...except the small files a skill ships with itself (templates, picture library, test fixtures).
+!skills/*/assets/**
+!skills/*/lib/**
+!skills/*/templates/**
+!skills/**/tests/**
