@@ -13,6 +13,7 @@
 # spend, recorded by el.py in its ledger) are required, every time; the tool never supplies them. It refuses to
 # record while SCRIPT.md still holds the course's open-figure mark (course.json "open_mark").
 # --qa-only skips the recording (takes already made) and needs neither.
+# Stops with a STOP line and a non-zero exit when lint finds an ERROR, or the plan, the takes or the timeline fail.
 # Python: $PY, else course.json "python", else python3 (needs numpy for the timeline).
 set -u
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -52,6 +53,7 @@ fi
 
 if [ $QA_ONLY = 0 ]; then
   "$PY" "$HERE/lint_script.py" --course "$C" "$U" 2>&1 | tail -3
+  [ "${PIPESTATUS[0]}" = 0 ] || { echo "STOP: lint_script.py found an ERROR; nothing recorded"; exit 1; }
   if [ -n "$MARK" ]; then
     n=$(grep -c -- "$MARK" "$UD/SCRIPT.md")
     if [ "$n" -gt 0 ]; then echo "STOP: $n line(s) of SCRIPT.md still hold the open-figure mark $MARK"; exit 1; fi
@@ -63,13 +65,17 @@ if [ $QA_ONLY = 0 ]; then
   fi
   "$PY" "$HERE/voice_batch.py" --course "$C" "$U" > /dev/null 2>&1 || { echo "voice_batch FAILED"; exit 1; }
   python3 "$EL" plan --batch "$V/batch.json" --out "$V/plan.json" 2>&1 | grep -E "total_chars|estimated_usd"
+  rc=${PIPESTATUS[0]}; [ "$rc" = 0 ] || { echo "STOP: el.py plan failed (exit $rc); nothing recorded"; exit 1; }
   if [ -n "$SCENES" ]; then
     python3 "$EL" tts --plan "$V/plan.json" --out-dir "$V/takes" --only "$IDS" --retake --max-usd "$MAX" \
       --authorized-by "$AUTH" 2>&1 | tail -$(( ${#SS[@]} + 5 )) | cut -c1-160
+    rc=${PIPESTATUS[0]}
   else
     python3 "$EL" tts --plan "$V/plan.json" --out-dir "$V/takes" --max-usd "$MAX" --authorized-by "$AUTH" 2>&1 \
       | tail -25 | cut -c1-160
+    rc=${PIPESTATUS[0]}
   fi
+  [ "$rc" = 0 ] || { echo "STOP: el.py tts failed (exit $rc); no voice check, no timeline"; exit "$rc"; }
 fi
 
 "$PY" "$HERE/voice_qa_inputs.py" --course "$C" "$U" > /dev/null 2>&1
@@ -88,4 +94,7 @@ fi
 echo "voice_qa exit $?"
 grep -E "^== |^TEXT|TAIL|FLAT|OVERDONE|RATE|TAGS|not heard|FLAG|flag" "$OUT-report.txt" | cut -c1-200
 # the timeline needs STORYBOARD.md: a new unit gets it after the voice (run timeline.py <unit> then)
-if [ -f "$UD/STORYBOARD.md" ]; then "$PY" "$HERE/timeline.py" --course "$C" "$U" 2>&1 | tail -4 | cut -c1-200; fi
+if [ -f "$UD/STORYBOARD.md" ]; then
+  "$PY" "$HERE/timeline.py" --course "$C" "$U" 2>&1 | tail -4 | cut -c1-200
+  rc=${PIPESTATUS[0]}; [ "$rc" = 0 ] || { echo "STOP: timeline.py failed (exit $rc)"; exit "$rc"; }
+fi

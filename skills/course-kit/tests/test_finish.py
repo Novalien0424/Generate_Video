@@ -1,0 +1,184 @@
+"""Tests for the finish run: the chapter-name fit test (chapters.py fit and --check, measured against the pipeline's
+chapter_timeline.py) and finish.sh's stops and exit status, with a stub interpreter in place of the group builds,
+sound.py and deliver.py, so no engine, render or paid service is reached. Synthetic course from the kit's templates.
+
+    python -m unittest discover -s skills/course-kit/tests -p test_finish.py
+"""
+import json
+import os
+import re
+import stat
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+KIT = HERE.parent
+sys.path.insert(0, str(KIT / "scripts"))
+sys.path.insert(0, str(HERE))
+import coursekit  # noqa: E402
+import synth  # noqa: E402
+import timeline  # noqa: E402
+import chapters  # noqa: E402
+
+PY = sys.executable
+STYLE = chapters.style(coursekit.DEFAULTS)
+TOOL, _ = chapters.bar_tool()
+try:
+    import PIL  # noqa: F401
+    HAVE_PIL = True
+except ImportError:
+    HAVE_PIL = False
+CAN_MEASURE = TOOL is not None and HAVE_PIL and Path(STYLE["font"]).is_file()
+WHY = "needs chapter_timeline.py, Pillow and the course's default chapter font"
+
+
+def run(*args, env=None):
+    e = dict(os.environ)
+    e.pop("COURSE_ROOT", None)
+    e.update(env or {})
+    return subprocess.run(list(args), env=e, capture_output=True, text=True)
+
+
+def film(last_title, last_start=280.0):
+    return [{"title": "Open", "start": 0.0}, {"title": "Sample", "start": 100.0}, {"title": last_title, "start": last_start}]
+
+
+class FitTest(unittest.TestCase):
+    @unittest.skipUnless(CAN_MEASURE, WHY)
+    def test_a_name_that_fits_and_one_that_does_not(self):
+        problems, note = chapters.fit(film("End"), STYLE, 300.0)
+        self.assertEqual((problems, note), ([], None))
+        problems, note = chapters.fit(film("A much longer closing name"), STYLE, 300.0)
+        self.assertIsNone(note)
+        self.assertEqual(len(problems), 1, problems)
+        self.assertIn('"A much longer closing name" needs', problems[0])
+        self.assertIn(f"at {STYLE['min_font_size']} px", problems[0])
+        self.assertIn("shorten the name", problems[0])
+        need, has = map(int, re.search(r"needs (\d+) px at \d+ px, its share of the line has (\d+) px", problems[0]).groups())
+        self.assertGreater(need, has)
+
+    @unittest.skipUnless(CAN_MEASURE and HAVE_PIL, WHY)
+    def test_the_bar_itself_agrees(self):
+        try:
+            import numpy  # noqa: F401
+        except ImportError:
+            self.skipTest("needs numpy")
+        st = {**TOOL.STYLE, **STYLE}
+        frames = 300 * 30
+        TOOL.Bar(film("End"), st, 1920, 1080, 30, frames)                      # fits: no exit
+        with self.assertRaises(SystemExit) as e:
+            TOOL.Bar(film("A much longer closing name"), st, 1920, 1080, 30, frames)
+        self.assertIn("no room", str(e.exception))
+        # the edge: the longest last name that fits by our measure also fits the bar, one more character does not
+        name = "E"
+        while not chapters.fit(film(name + "E"), STYLE, 300.0)[0]:
+            name += "E"
+        TOOL.Bar(film(name), st, 1920, 1080, 30, frames)
+        with self.assertRaises(SystemExit):
+            TOOL.Bar(film(name + "E"), st, 1920, 1080, 30, frames)
+
+    def test_tool_missing_is_a_note_and_a_pass(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            problems, note = chapters.fit(film("A much longer closing name"), STYLE, 300.0,
+                                          tool=Path(tmp) / "chapter_timeline.py")
+        self.assertEqual(problems, [])
+        self.assertIn("not checked", note)
+
+    @unittest.skipUnless(TOOL is not None and HAVE_PIL, "needs chapter_timeline.py and Pillow")
+    def test_font_missing_is_a_note_and_a_pass(self):
+        problems, note = chapters.fit(film("A much longer closing name"), {**STYLE, "font": "/no/such/font.otf"}, 300.0)
+        self.assertEqual(problems, [])
+        self.assertIn("font", note)
+
+
+STUB = r"""#!/bin/bash
+# stands in for the interpreter: records group builds, answers checks, fails deliver.py with $STUB_DELIVER_RC
+case "$1" in
+  */hfgroup.py) echo "$4 $6" >> "$STUB_CALLS"; [ "$4" = check ] && echo "ok: True"; exit 0 ;;
+  */sound.py) exit 0 ;;
+  */deliver.py) echo "deliver: stub"; exit "${STUB_DELIVER_RC:-0}" ;;
+  *) exec "$REAL_PY" "$@" ;;
+esac
+"""
+
+
+class FinishTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        t = Path(self.tmp.name)
+        self.root = synth.make_course(t / "c")
+        synth.takes_for(self.root, "u01", step=0.25)
+        old = (timeline.ROOT, timeline.VOCAB)
+        timeline.ROOT, timeline.VOCAB = self.root, list(coursekit.load(self.root)["captions"]["vocab"])
+        try:
+            timeline.build("u01")
+        finally:
+            timeline.ROOT, timeline.VOCAB = old
+        self.stub = t / "py"
+        self.stub.write_text(STUB)
+        self.stub.chmod(self.stub.stat().st_mode | stat.S_IXUSR)
+        bin_ = t / "bin"                      # a caffeinate that only runs its command, for machines without one
+        bin_.mkdir()
+        (bin_ / "caffeinate").write_text('#!/bin/bash\n[ "$1" = -i ] && shift\nexec "$@"\n')
+        (bin_ / "caffeinate").chmod(0o755)
+        self.calls = t / "calls.txt"
+        self.env = {"PY": str(self.stub), "REAL_PY": PY, "STUB_CALLS": str(self.calls),
+                    "PATH": f"{bin_}{os.pathsep}{os.environ['PATH']}"}
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def finish(self, **env):
+        return run("bash", str(KIT / "scripts/finish.sh"), "u01", "--course", str(self.root), env={**self.env, **env})
+
+    def test_exit_status_is_deliver_py_s(self):
+        r = self.finish(STUB_DELIVER_RC="0")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("deliver: stub", r.stdout)
+        self.assertNotIn("STOP", r.stdout)
+        r = self.finish(STUB_DELIVER_RC="3")
+        self.assertEqual(r.returncode, 3, r.stdout + r.stderr)
+        self.assertRegex(r.stdout, r"STOP: deliver.py failed \(exit 3; see \S*/u01/work/finish.log\)\n$")
+        self.assertIn("STOP: deliver.py failed (exit 3", (self.root / "u01/work/finish.log").read_text())
+
+    def test_chapter_check_runs_first(self):
+        r = self.finish()
+        self.assertIn("chapters: ok", r.stdout)
+        self.assertLess(r.stdout.index("chapters: ok"), r.stdout.index("groups:"))
+        self.assertFalse((self.root / "u01/work/chapters.json").exists())     # --check writes nothing
+
+    @unittest.skipUnless(CAN_MEASURE, WHY)
+    def test_a_name_that_does_not_fit_stops_before_any_build(self):
+        sb = self.root / "u01/STORYBOARD.md"
+        sb.write_text(sb.read_text(encoding="utf-8").replace("等壓線 S02 b1", "這是一個長到放不進章節線的章節名稱，" * 6 + " S02 b1"),
+                      encoding="utf-8")
+        r = run(PY, str(KIT / "scripts/chapters.py"), "--course", str(self.root), "u01")   # refuses to write too
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("nothing written", r.stdout)
+        self.assertFalse((self.root / "u01/work/chapters.json").exists())
+        r = self.finish()
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        last = r.stdout.strip().splitlines()[-1]
+        self.assertTrue(last.startswith("STOP: chapter test failed, nothing built: u01: chapter \""), last)
+        self.assertIn("shorten the name", last)
+        self.assertFalse(self.calls.exists(), "a group was built after the chapter test failed")
+
+    @unittest.skipUnless(CAN_MEASURE, WHY)
+    def test_check_reads_an_existing_chapters_json(self):
+        r = run(PY, str(KIT / "scripts/chapters.py"), "--course", str(self.root), "u01")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        p = self.root / "u01/work/chapters.json"
+        d = json.loads(p.read_text(encoding="utf-8"))
+        d["chapters"][-1]["title"] = "這是一個長到放不進章節線的章節名稱，" * 6
+        p.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+        r = run(PY, str(KIT / "scripts/chapters.py"), "--course", str(self.root), "u01", "--check")
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("work/chapters.json is not what the storyboard gives now", r.stdout)
+        self.assertIn("shorten the name", r.stdout.strip().splitlines()[-1])
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -56,12 +56,14 @@ content: every course keeps its own folder, found by `course.json`, and its own 
    `python $K/hfgroup.py build|check|review|stills u01 A`, one builder per group; a film kit first when groups share
    new elements (builder-brief.md).
 9. Sound: `python $K/sound.py u01`.
-10. Captions and chapters: `python $K/captions_en.py u01`, `python $K/chapters.py u01`.
+10. Captions and chapters: `python $K/captions_en.py u01`, `python $K/chapters.py u01` (refuses a name that does not
+    fit its share of the chapter line: a short last chapter takes a short name; `--check` tests without writing).
 11. Delivery: `caffeinate -i python $K/deliver.py u01 all` (render, join, compose, verify).
 12. Review: `python $K/review_pack.py u01`, judged by a fresh reviewer.
 13. Publish with `publish-course` after the owner's go-ahead; tidy with the pipeline's `tidy.py` when asked.
 
-Revisions: `apply_revision.py`, `voice.sh --scenes`, `fix_tails.py --rev`, `finish.sh` (rebuild, sound, deliver),
+Revisions: `apply_revision.py`, `voice.sh --scenes`, `fix_tails.py --rev`, `finish.sh` (chapter test, rebuild, sound,
+deliver; exits with deliver.py's status),
 `splice_tail.py`, `patch_groups.py`
 (references/revisions.md). One GPU job at a time on a machine: `gpu_run.sh <command>`.
 
