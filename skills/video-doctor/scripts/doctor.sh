@@ -31,6 +31,10 @@ for x in $EXTRAS; do [[ " $ALL " == *" $x "* ]] || { echo "unknown extra: $x (ha
 chosen() { [[ " $EXTRAS " == *" $1 "* ]]; }
 have() { command -v "$1" >/dev/null 2>&1; }
 MAC=0; [[ "$(uname)" == Darwin ]] && MAC=1
+have claude || [[ ! -x "$HOME/.local/bin/claude" ]] || PATH="$PATH:$HOME/.local/bin"   # where its installer puts it
+sys_how() { # <Homebrew command> <Debian packages>: how this system gets a program setup.sh does not bring
+  if [[ $MAC -eq 1 ]]; then echo "$1"; elif have apt-get; then echo "sudo apt install $2"; else echo "your package manager: $2"; fi
+}
 
 fail=0
 row() { # <ok|WARN|FAIL> <tool> <found> <needed for> [how to get it]
@@ -90,25 +94,25 @@ if [[ $PYOK -eq 1 ]]; then
 fi
 
 if have uv; then row ok uv "$(uv --version 2>/dev/null | awk '{print $2}')" "adding packages, delegate"
-else row WARN uv missing "adding packages, delegate" "./setup.sh (or brew install uv)"; fi
+else row WARN uv missing "adding packages, delegate" "./setup.sh"; fi
 if have ffmpeg && have ffprobe; then
   V="$(ffmpeg -version 2>/dev/null | awk 'NR==1 {print $3}')"
   if ffmpeg -hide_banner -encoders 2>/dev/null | grep -c ' libx264 ' >/dev/null; then row ok ffmpeg "$V" "sound, encoding, checks"
-  else row FAIL ffmpeg "$V, no x264" "sound, encoding, checks" "./setup.sh (or brew install ffmpeg)"; fi
+  else row FAIL ffmpeg "$V, no x264" "sound, encoding, checks" "./setup.sh"; fi
   LIBASS=0
   for f in ffmpeg /opt/homebrew/opt/ffmpeg-full/bin/ffmpeg /usr/local/opt/ffmpeg-full/bin/ffmpeg; do
     "$f" -hide_banner -filters 2>/dev/null | grep -c ' subtitles ' >/dev/null && { LIBASS=1; break; }
   done
   if [[ $LIBASS -eq 1 ]]; then row ok "ffmpeg libass" yes "subtitles burned into the picture"
-  else row WARN "ffmpeg libass" no "subtitles burned into the picture" "brew install ffmpeg-full"; fi
-else row FAIL ffmpeg missing "sound, encoding, checks" "./setup.sh (or brew install ffmpeg)"; fi
+  else row WARN "ffmpeg libass" no "subtitles burned into the picture" "$(sys_how "brew install ffmpeg-full" "ffmpeg")"; fi
+else row FAIL ffmpeg missing "sound, encoding, checks" "./setup.sh"; fi
 
 NODE=0
 if have node && have npx; then
   V="$(node -v 2>/dev/null)"; M="${V#v}"; M="${M%%.*}"
   if [[ "$M" =~ ^[0-9]+$ && "$M" -ge 22 ]]; then NODE=1; row ok node "$V" "HyperFrames, the picture engine"
-  else row FAIL node "${V:-broken} (needs 22+)" "HyperFrames, the picture engine" "./setup.sh (or brew install node)"; fi
-else row FAIL node missing "HyperFrames, the picture engine" "./setup.sh (or brew install node)"; fi
+  else row FAIL node "${V:-broken} (needs 22+)" "HyperFrames, the picture engine" "./setup.sh"; fi
+else row FAIL node missing "HyperFrames, the picture engine" "./setup.sh"; fi
 if [[ $NODE -eq 1 ]]; then
   ENGINE_JS=""
   for p in "$(npm config get cache 2>/dev/null)"/_npx/*/node_modules/hyperframes/package.json; do
@@ -143,7 +147,7 @@ for f in NotoSansCJKtc-Bold NotoSansCJKtc-Black NotoSansCJKtc-Medium NotoSansCJK
 if [[ -z "$MISSING" ]]; then row ok "course fonts" "Noto CJK, JetBrains" "course films, Chinese text"
 else row WARN "course fonts" "$(wc -w <<<"$MISSING" | tr -d ' \n') of 5 missing" "course films, Chinese text" "./setup.sh (missing:$MISSING)"; fi
 if font_file Inter-SemiBold; then row ok "font Inter" yes "the chapter line's default face"
-else row WARN "font Inter" missing "the chapter line's default face" "brew install --cask font-inter (or rsms.me/inter)"; fi
+else row WARN "font Inter" missing "the chapter line's default face" "./setup.sh"; fi
 
 if have claude; then row ok "Claude Code" "$(claude --version 2>/dev/null | awk '{print $1}')" "asking for films in plain words"
 else row WARN "Claude Code" missing "asking for films in plain words" "https://code.claude.com/docs/en/setup"; fi
@@ -174,26 +178,30 @@ if chosen speech; then
     V="$("$VIDEO_PYTHON" -c 'import importlib.metadata as m; print(m.version("torch"))' 2>/dev/null)"
     [[ -z "$V" || "$V" == 2.8.* ]] || row FAIL "torch pin" "$V" "WhisperX, which needs 2.8.*" "uv pip install --python .venv-mv/bin/python 'torch==2.8.*' 'torchaudio==2.8.*' 'torchvision==0.23.*'"
     if have uv; then
-      if uv pip check --python "$VIDEO_PYTHON" >/dev/null 2>&1; then row ok "packages agree" yes "WhisperX's torch pin"
+      # setup.sh leaves torchcodec out where it has no build (Linux on arm64); WhisperX works without it.
+      CONFLICTS="$(uv pip check --python "$VIDEO_PYTHON" 2>&1)" || CONFLICTS="$(grep '^The package' <<<"$CONFLICTS" | grep -vE 'requires .torchcodec.*not installed')"
+      if [[ "$CONFLICTS" != *"The package"* ]]; then row ok "packages agree" yes "WhisperX's torch pin"
       else row FAIL "packages agree" no "WhisperX's torch pin" "uv pip check --python $VIDEO_PYTHON shows the conflict"; fi
     fi
   fi
   if have mlx_whisper; then row ok mlx_whisper yes "faster voice QA on the GPU"
   elif [[ $MAC -eq 1 ]]; then row WARN mlx_whisper missing "faster voice QA on the GPU" "uv tool install mlx-whisper"; fi
   if have whisper-cli; then row ok whisper-cpp yes "hyperframes transcribe"
-  else row WARN whisper-cpp missing "hyperframes transcribe" "brew install whisper-cpp"; fi
+  else row WARN whisper-cpp missing "hyperframes transcribe (optional)" "$(sys_how "brew install whisper-cpp" "whisper.cpp")"; fi
 fi
 if chosen manim; then
   head_ "manim: math and science scenes"
   [[ $PYOK -eq 1 ]] && modules FAIL "math and science scenes" "./setup.sh --with manim" manim
   if have latex; then row ok LaTeX yes "formulas (MathTex)"
-  else row WARN LaTeX missing "formulas (MathTex)" "brew install --cask basictex, then install-extras.sh for the packages"; fi
-  C="$(mktemp -d)"
-  if printf 'int main(void){return 0;}' | cc -x c - -o "$C/a" 2>/dev/null; then row ok "C compiler" links "building Manim's pycairo"
-  elif printf 'int main(void){return 0;}' | SDKROOT="$(xcrun --sdk /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk --show-sdk-path 2>/dev/null)" cc -x c - -o "$C/a" 2>/dev/null; then
-    row WARN "C compiler" "Xcode too old" "building Manim's pycairo" "update Xcode, then sudo xcode-select --switch /Applications/Xcode.app (until then: SDKROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk before the install)"
-  else row WARN "C compiler" "cannot link" "building Manim's pycairo" "xcode-select --install"; fi
-  rm -rf "$C"
+  else row WARN LaTeX missing "formulas (MathTex)" "$(sys_how "brew install --cask basictex, then install-extras.sh for the packages" "texlive-latex-extra dvisvgm")"; fi
+  if [[ ! -d "$VIDEO_HOME/.tools/cairo" ]]; then   # ./setup.sh brings the compiled parts; other environments build them
+    C="$(mktemp -d)"
+    if printf 'int main(void){return 0;}' | cc -x c - -o "$C/a" 2>/dev/null; then row ok "C compiler" links "building Manim's pycairo"
+    elif printf 'int main(void){return 0;}' | SDKROOT="$(xcrun --sdk /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk --show-sdk-path 2>/dev/null)" cc -x c - -o "$C/a" 2>/dev/null; then
+      row WARN "C compiler" "Xcode too old" "building Manim's pycairo" "update Xcode, then sudo xcode-select --switch /Applications/Xcode.app (until then: SDKROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk before the install)"
+    else row WARN "C compiler" "cannot link" "building Manim's pycairo" "$(sys_how "xcode-select --install" "build-essential")"; fi
+    rm -rf "$C"
+  fi
 fi
 if chosen music; then
   head_ "music: song analysis and vocal separation"
@@ -216,17 +224,17 @@ if chosen blender; then
   head_ "blender: 3D shots"
   B="$(command -v blender || true)"; [[ -z "$B" && -x /Applications/Blender.app/Contents/MacOS/Blender ]] && B=/Applications/Blender.app/Contents/MacOS/Blender
   if [[ -n "$B" ]]; then row ok Blender yes "$B"
-  else row FAIL Blender missing "3D shots (blender-shots)" "brew install --cask blender (or blender.org/download)"; fi
+  else row FAIL Blender missing "3D shots (blender-shots)" "$(if [[ $MAC -eq 1 ]]; then echo "brew install --cask blender, or"; else echo "sudo snap install blender --classic, or"; fi) https://www.blender.org/download"; fi
 fi
 if chosen upscale; then
   head_ "upscale: enlarging clips and stills"
   if have realesrgan-ncnn-vulkan; then row ok Real-ESRGAN yes "enlarging clips and stills"
-  else row FAIL Real-ESRGAN missing "enlarging clips and stills" "bash skills/video-doctor/scripts/install-extras.sh --no-models (macOS)"; fi
+  else row FAIL Real-ESRGAN missing "enlarging clips and stills" "./setup.sh --with upscale"; fi
 fi
 if chosen publish; then
   head_ "publish: YouTube and your own page"
   if have ssh && have rsync; then row ok "ssh, rsync" yes "sending the page to your server"
-  else row FAIL "ssh, rsync" missing "sending the page to your server" "your system's package manager"; fi
+  else row FAIL "ssh, rsync" missing "sending the page to your server" "$(sys_how "xcode-select --install" "openssh-client rsync")"; fi
   if [[ -f "${PUBLISH_COURSE_CONFIG:-$HOME/.config/publish-course/deploy.json}" ]]; then row ok "server settings" yes "deploy.py"
   else row WARN "server settings" "not written yet" "deploy.py" "copy skills/publish-course/assets/deploy.example.json (publish-course explains it)"; fi
 fi

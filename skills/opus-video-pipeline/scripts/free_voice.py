@@ -80,10 +80,11 @@ def spoken(ch):
 def edge(text, voice, rate=None):
     """(mp3 bytes, [(start, end, word)]) from edge-tts."""
     import edge_tts
+    proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy") or None   # it does not look by itself
 
     async def run():
         audio, words = b"", []
-        talk = edge_tts.Communicate(text, voice, rate=rate or "+0%", boundary="WordBoundary")
+        talk = edge_tts.Communicate(text, voice, rate=rate or "+0%", boundary="WordBoundary", proxy=proxy)
         async for part in talk.stream():
             if part["type"] == "audio":
                 audio += part["data"]

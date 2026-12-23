@@ -18,7 +18,7 @@ SK="$(cd "$HERE/../../opus-video-pipeline/scripts" && pwd)"
 . "$SK/env.sh"
 SAMPLE="$HERE/../sample"
 GSAP="$HERE/../../course-kit/lib/gsap.min.js"
-T="$(mktemp -d "${TMPDIR:-/tmp}/video-smoke.XXXXXX")"
+D="${TMPDIR:-/tmp}"; T="$(mktemp -d "${D%/}/video-smoke.XXXXXX")"
 mkdir -p "$T/work" "$T/film" "$T/logs"
 export HYPERFRAMES_SKIP_SKILLS=1 HYPERFRAMES_NO_TELEMETRY=1 HYPERFRAMES_NO_UPDATE_CHECK=1 PYTHONDONTWRITEBYTECODE=1
 export npm_config_prefer_offline=true
