@@ -61,7 +61,9 @@ bash $K/finish.sh <unit>
 Rebuilds every group against the current timeline (so narration slices and sound events carry the new offsets,
 also in groups whose picture did not change), checks each, makes the sound stems again (`sound.py`: the rebuild
 rewrote the effects files they were made from), then `deliver.py <unit> all`. It stops before any render when a
-group or the sound step fails. Log: `<unit>/work/finish.log`. Then the review pack, the reviewer, and the owner.
+group or the sound step fails. Log: `<unit>/work/finish.log`. Several films: the render
+queue (`finish_queue.sh`, method.md step 10). Then the film check (method.md step 11), the review pack, the reviewer,
+and the owner.
 
 ## 7. Picture-only fixes
 

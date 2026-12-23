@@ -4,11 +4,13 @@
 # accepted: tests the chapters (chapters.py --check: each name fits its share of the line; only when the storyboard
 # has a chapters: line or work/chapters.json exists), rebuilds every group against the current
 # timeline (so each group's narration slice and sound events carry the new film offsets, also in groups whose
-# picture did not change), checks each, makes the bed and effects stems again (sound.py: a rebuild rewrites the
-# sfx-events files the stems were made from, and deliver.py refuses stems older than them), then renders, joins,
-# composes and verifies the film (deliver.py all). Stops before any build when the chapter test fails, before any
-# render when a group fails its build or check or sound.py fails, and exits with deliver.py's own status (a failed
-# delivery prints "STOP: deliver.py failed"). Log: <unit>/work/finish.log. No paid service.
+# picture did not change) in turn, checks them all at the same time (HFGROUP_SLOTS engine calls at once, 6 when
+# unset; each group's output waits in a temp folder and goes into the log in group order), makes the bed and
+# effects stems again (sound.py: a rebuild rewrites the sfx-events files the stems were made from, and deliver.py
+# refuses stems older than them), then renders, joins, composes and verifies the film (deliver.py all). Stops before
+# any build when the chapter test fails, before any render when a group fails its build or check or sound.py fails,
+# and exits with deliver.py's own status (a failed delivery prints "STOP: deliver.py failed"). Log:
+# <unit>/work/finish.log. No paid service.
 # Python: $PY, else course.json "python", else python3.
 set -u
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -27,9 +29,22 @@ fi
 GROUPS_=$("$PY" -c "import json,sys; print(' '.join(g['id'] for g in json.load(open(sys.argv[1]))['groups']))" "$C/$U/work/timeline.json")
 echo "groups: $GROUPS_" | tee -a "$LOG"
 bad=0
+# Builds run in turn (about a second each); the checks mostly wait on the browser, so they run side by side.
+export HFGROUP_SLOTS="${HFGROUP_SLOTS-6}"
+T=$(mktemp -d) || exit 1
+trap 'rm -rf "$T"' EXIT
+# Background checks ignore Ctrl-C: end them, then die of the same signal so that a queue lane stops too.
+trap 'kill $(jobs -p) 2>/dev/null; trap - INT; kill -INT $$' INT
+trap 'kill $(jobs -p) 2>/dev/null; trap - TERM; kill -TERM $$' TERM
+BUILT=""
 for G in $GROUPS_; do
   "$PY" "$HERE/hfgroup.py" --course "$C" build "$U" "$G" >> "$LOG" 2>&1 || { echo "BUILD FAILED $G" | tee -a "$LOG"; bad=1; continue; }
-  out=$("$PY" "$HERE/hfgroup.py" --course "$C" check "$U" "$G" 2>&1); echo "$out" >> "$LOG"
+  BUILT="$BUILT $G"
+done
+for G in $BUILT; do "$PY" "$HERE/hfgroup.py" --course "$C" check "$U" "$G" > "$T/$G.txt" 2>&1 & done
+wait
+for G in $BUILT; do
+  out=$(cat "$T/$G.txt"); echo "$out" >> "$LOG"
   echo "$G: $(echo "$out" | grep -m1 '^ok:') errors=$(echo "$out" | grep -c '\[error\]') warnings=$(echo "$out" | grep -c '\[warning\]')" | tee -a "$LOG"
   echo "$out" | grep -q '^ok: True' || bad=1
 done
