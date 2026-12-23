@@ -4,7 +4,7 @@
     python draft_bed_map.py [--course PATH] u01            print the draft
     python draft_bed_map.py [--course PATH] u01 --write    print it and write work/bed-map.json
     python draft_bed_map.py [--course PATH] u01 --check    exit 1 (one line) when the map is missing or still the
-                                                           template; scaffold.sh runs this before any group
+                                                           template; scaffold.sh then drafts one
 
 The draft is a first pass, not a decision: the director reads it (each change's cue, time and why, against the
 storyboard) before sound.py uses it, and edits it by hand where the film asks for more (drive, an out span). Rules:

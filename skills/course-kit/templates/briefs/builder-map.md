@@ -21,7 +21,7 @@ names the job. One builder per group; builders run in parallel on different grou
 - **Known library limits** to work around: `…`.
 - **Write only** your `hf/<G>/build.py` (and files it generates), `work/sfx-events-<G>.json` and your scratch folder
   `…`. No renders, no commits, no paid service.
-- **Report:** the check result with every warning explained; the review sheets you opened; stills of every scene's
+- **Report:** the check result with every warning explained; the `frame use:` line, each flag fixed or explained; the review sheets you opened; stills of every scene's
   first and last frame and of each board, card and stamp at its settled size; the seam RMSE at each boundary (or
   "hard cut"); the smallest text a viewer must read per scene; the sfx event count and the busiest 2 s window;
   anything in the library or the film kit you had to work around.

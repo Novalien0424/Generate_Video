@@ -431,6 +431,11 @@ def cmd_review(unit, gid):
             p.unlink()
         tmp.rmdir()
     print("review sheets:", sorted(p.name for p in out.glob("review-*.jpg")))
+    try:  # advice only: which stretches leave the lower frame bare (frame_use.py)
+        import frame_use
+        frame_use.report(unit, gid, hf=sys.modules[__name__])
+    except (Exception, SystemExit) as e:
+        print(f"frame use: not measured, {type(e).__name__}: {e}")
 
 
 def frames_of(mp4):

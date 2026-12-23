@@ -68,6 +68,6 @@ Then count: every scene of SCRIPT.md has its section, and every PEAK phrase has 
 The director answers the "For the director" list in `<unit>/work/STORYBOARD-RULINGS.md`, one ruling per item
 (accepted, changed to ..., or refused, with the reason), and fixes the storyboard or sends it back. Where a
 ruling and the writer's notes disagree, the ruling wins; builders read the rulings for their group with the notes.
-After the rulings, `bash $K/scaffold.sh <unit>` rebuilds the timeline, runs the strings check again, stops while
-the bed map is missing (`draft_bed_map.py <unit> --write`), makes the group projects and prints the line per group
+After the rulings, `bash $K/scaffold.sh <unit>` rebuilds the timeline, runs the strings check again, drafts
+the bed map when it is missing (the director reads it), makes the group projects and prints the line per group
 the builder messages need.

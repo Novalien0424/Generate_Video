@@ -1,6 +1,6 @@
 """Tests for the storyboard-to-builders tools: the on-screen strings check (storyboard_strings.py), the tail fades
-from a voice report (fix_tails.py, with a fake ffmpeg so no audio tool is needed) and scaffold.sh (its stop without a
-bed map, then with group folders made beforehand, so the engine is never reached). Synthetic courses from the kit's
+from a voice report (fix_tails.py, with a fake ffmpeg so no audio tool is needed) and scaffold.sh (the bed map
+it drafts, with group folders made beforehand, so the engine is never reached). Synthetic courses from the kit's
 templates; offline.
 
     python -m unittest discover -s skills/course-kit/tests -p test_storyboard_tools.py
@@ -235,22 +235,27 @@ class ScaffoldTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = synth.make_course(Path(tmp) / "c")
             synth.takes_for(root, "u01")
-            # the bed map is still new_unit.py's template: stop before any group project is made
+            bed = root / "u01/work/bed-map.json"
+            bed.write_text("{not json", encoding="utf-8")     # neither template nor map: never overwritten
             r = run("bash", str(KIT / "scripts/scaffold.sh"), "u01", "--course", str(root), env={"PY": PY})
             self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
-            self.assertIn("STOP: u01/work/bed-map.json is still the template", r.stdout)
-            self.assertIn("draft_bed_map.py u01 --write", r.stdout)
+            self.assertIn("STOP: no music map", r.stdout)
+            self.assertEqual(bed.read_text(encoding="utf-8"), "{not json")
             self.assertFalse((root / "u01/hf").exists())
-            (root / "u01/work/bed-map.json").unlink()
-            r = run("bash", str(KIT / "scripts/scaffold.sh"), "u01", "--course", str(root), env={"PY": PY})
-            self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
-            self.assertIn("bed-map.json is missing", r.stdout)
-            self.assertFalse((root / "u01/hf").exists())
-            r = run(PY, str(KIT / "scripts/draft_bed_map.py"), "--course", str(root), "u01", "--write")
-            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             (root / "u01/hf/A").mkdir(parents=True)          # exists: hfgroup.py new (the engine) is not run
+            for before in ("missing", "template"):
+                bed.unlink()
+                if before == "template":
+                    bed.write_text((KIT / "templates/unit/bed-map.json").read_text(encoding="utf-8"), encoding="utf-8")
+                r = run("bash", str(KIT / "scripts/scaffold.sh"), "u01", "--course", str(root), env={"PY": PY})
+                self.assertEqual(r.returncode, 0, before + r.stdout + r.stderr)
+                self.assertIn("wrote u01/work/bed-map.json", r.stdout)
+            own = bed.read_text(encoding="utf-8").replace('"note": "', '"note": "read. ')
+            bed.write_text(own, encoding="utf-8")
             r = run("bash", str(KIT / "scripts/scaffold.sh"), "u01", "--course", str(root), env={"PY": PY})
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertNotIn("wrote u01/work/bed-map.json", r.stdout)   # a map of its own is left alone
+            self.assertEqual(bed.read_text(encoding="utf-8"), own)
             last = r.stdout.strip().splitlines()[-1].split()
             self.assertEqual(last[:3], ["u01", "A", "S01,S02"])
             self.assertTrue(last[3].isdigit() and int(last[3]) > 0, last)

@@ -157,26 +157,32 @@ def hanzi_range(cfg, unit):
     return None
 
 
-def fact_files(course, cfg, unit, extra=()):
-    """(prompt file, [files to attach]) for a fact check of `unit`; raises ValueError on a local-only file or a
-    missing one."""
+def attach_problems(course, cfg, files):
+    """Why any of `files` may not be sent to an API: one line per missing or local-only file (fact_check.local_only)."""
     course = Path(course).resolve()   # a symlinked temp or home folder must not hide a local-only file
-    fc = cfg["fact_check"]
-    brief = (course / fc["brief"]) if fc["brief"] else KIT / "templates/briefs/fact-check.md"
-    files = [course / s for s in fc["sheets"]] + [course / unit / "SCRIPT.md", course / unit / "FACTS.md"]
-    files += [Path(e) if Path(e).is_absolute() else (Path.cwd() / e) for e in extra]
     problems = []
-    for f in [brief] + files:
+    for f in map(Path, files):
         if not f.is_file():
             problems.append(f"missing: {f}")
             continue
         try:
             rel = f.resolve().relative_to(course).as_posix()
         except ValueError:
-            rel = None
-        for pattern in fc["local_only"]:
-            if rel is not None and fnmatch.fnmatchcase(rel, pattern):
-                problems.append(f"local-only by course.json ({pattern}): {rel}")
+            continue
+        problems += [f"local-only by course.json ({p}): {rel}" for p in cfg["fact_check"]["local_only"]
+                     if fnmatch.fnmatchcase(rel, p)]
+    return problems
+
+
+def fact_files(course, cfg, unit, extra=()):
+    """(prompt file, [files to attach]) for a fact check of `unit`; raises ValueError on a local-only file or a
+    missing one."""
+    course = Path(course).resolve()
+    fc = cfg["fact_check"]
+    brief = (course / fc["brief"]) if fc["brief"] else KIT / "templates/briefs/fact-check.md"
+    files = [course / s for s in fc["sheets"]] + [course / unit / "SCRIPT.md", course / unit / "FACTS.md"]
+    files += [Path(e) if Path(e).is_absolute() else (Path.cwd() / e) for e in extra]
+    problems = attach_problems(course, cfg, [brief] + files)
     if problems:
         raise ValueError("\n".join(problems))
     return brief, files
