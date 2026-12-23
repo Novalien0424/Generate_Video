@@ -35,20 +35,26 @@ class DigestError(Exception):
     pass
 
 
-def film(unit, text):
-    """One film's part of the digest."""
+def scenes(unit, text):
+    """(film title, [(scene id, scene title, narration on one line)]) of a SCRIPT.md's text."""
     parts = SCENE_RE.split(text)        # [head, id, title, body, id, title, body, …]
     if len(parts) < 4:
         raise DigestError(f"{unit}/SCRIPT.md has no scene (`## S01 | title`)")
     title = next((ln[2:].strip() for ln in parts[0].splitlines() if ln.startswith("# ")), unit)
-    out = [f"# {unit} | {title}"]
+    out = []
     for sid, name, body in zip(parts[1::3], parts[2::3], parts[3::3]):
         m = re.search(r"^NARRATION:[ \t]*\n?(.*?)(?=^VISUAL:|\Z)", body, re.S | re.M)
         words = " ".join(m.group(1).split()) if m else ""
         if not words:
             raise DigestError(f"{unit} {sid}: no narration")
-        out.append(f"## {unit} {sid} | {name.strip()}\n{words}")
-    return "\n\n".join(out)
+        out.append((sid, name.strip(), words))
+    return title, out
+
+
+def film(unit, text):
+    """One film's part of the digest."""
+    title, found = scenes(unit, text)
+    return "\n\n".join([f"# {unit} | {title}"] + [f"## {unit} {sid} | {name}\n{words}" for sid, name, words in found])
 
 
 def digest(course, units):

@@ -6,7 +6,7 @@ picture code changes only in strings and timing. Commands as in `method.md` (`K=
 ## Contents
 
 1. Start · 2. The proposal · 3. Apply · 4. Re-voice · 5. Rebuild the changed groups · 6. Finish ·
-7. Picture-only fixes · 8. What to keep · 9. Revising a published season in bulk
+7. Picture-only fixes · 8. What to keep · 9. Revising a published season in bulk · 10. Auditing a season
 
 ## 1. Start
 
@@ -127,3 +127,34 @@ Rules that kept this cheap:
   change without a new recording.
 - Check the director's own rules sheet against its sources before it goes to every job: one wrong row number in it
   comes back in every answer.
+
+## 10. Auditing a season
+
+A read-only check of finished films against their sources and against each other. Run it when a season is complete,
+before the next one is written on top of it, and when a source of truth has changed under published films. It needs
+readers with file access; section 9, step 2 is the API job for a season already being rewritten. Measured once: twelve
+readers in parallel, under ten minutes from start to last report.
+
+1. **Script against transcript, by script, before anyone reads.** `$PY $K/script_vs_transcript.py <course> --out
+   $W/transcripts.txt --order $W/order.json` prints SAME or the differences per unit and writes every transcript, in
+   course order, into one bundle for the cross-film readers. Settle each difference first.
+2. **Is the live film the one in the folder?** A film re-voiced or revised after its upload and never rendered or
+   uploaded again leaves the older cut playing, while every working file looks right. For each published unit compare
+   the sha256 of its final file with `sha256` in the publish state file (`<manifest>.state.json`), and check that the
+   final file is newer than its narration. Whatever they say, read the caption files of the built site
+   (`text/<key>.srt`), not the working transcript: they are what viewers get. Live faults and script faults are two
+   lists: the first is mended by a new upload, the second by a revision.
+3. **Readers in parallel.** Fill `templates/briefs/season-audit-readers.md` once for all of them; its head note gives
+   the split: one reader per three to five films, two who read the whole season (one as a viewer, one for the claims
+   about the product), and for a later season one for its plan. Full reports go to files.
+4. **Rule.** The director opens the files behind every MUST before acting on it, and rules on every finding in one
+   sheet: fix (which kind), leave (why), or not a fault.
+5. **Fix, one kind per agent.**
+   - Picture only: one builder per film. The brief says: if a ruling cannot be done cleanly, do not improvise; report
+     with a still.
+   - Re-voice: only where a spoken sentence is wrong (sections 2 to 6).
+   - Records only (stale headers, fact-sheet rows): one agent for all films. It touches no narration, cue or build
+     file, and writes nothing in a unit a builder holds.
+   - A fix that puts a new string on screen gets its row in the unit's FACTS.md.
+6. **Close.** Each re-rendered film gets its film check (method.md, step 11). A published one is not mended until the new
+   file and its captions are uploaded: do step 2 again for it.

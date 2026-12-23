@@ -16,7 +16,8 @@ content: every course keeps its own folder, found by `course.json`, and its own 
   and pictures drawn by code).
 - Starting points: `templates/course/`, `templates/unit/` (a two-scene sample film that passes lint),
   `templates/briefs/` (writer, fact check, storyboard, builder map, reviser, film check; season-revise, season-audit and
-  season-recheck for a whole season), `templates/review-groups.workflow.js` (picture review: reviewer, then refuter).
+  season-recheck for a season revised in bulk; season-audit-readers for a season audit),
+  `templates/review-groups.workflow.js` (picture review: reviewer, then refuter).
 - Other skills it calls: `elevenlabs-v4` (el.py, voice_qa.py), `opus-video-pipeline` (compose.py, verify.py,
   chapter_timeline.py), `delegate` (the API fact check), `publish-course`. Each is looked up beside this
   skill, then in `~/.claude/skills/`.
@@ -30,7 +31,7 @@ content: every course keeps its own folder, found by `course.json`, and its own 
 | [references/library.md](references/library.md) | building a picture group or changing the library: commands, time rule, every component |
 | [references/storyboard-writer.md](references/storyboard-writer.md) | briefing an agent that writes a storyboard in the course folder and runs its checks; the director's rulings |
 | [references/builder-brief.md](references/builder-brief.md) | briefing a group builder (send it with a filled `templates/briefs/builder-map.md`); a film kit shared by groups |
-| [references/revisions.md](references/revisions.md) | correcting a published film: proposal, apply, re-voice, rebuild, splice or patch; revising a whole season in bulk |
+| [references/revisions.md](references/revisions.md) | correcting a published film: proposal, apply, re-voice, rebuild, splice or patch; revising a whole season in bulk; auditing a season against its sources |
 
 ## Order of work (one film)
 
@@ -76,7 +77,8 @@ content: every course keeps its own folder, found by `course.json`, and its own 
 Revisions: `apply_revision.py`, `voice.sh --scenes`, `fix_tails.py --rev`, `finish.sh` (chapter test, rebuild, sound,
 deliver; exits with deliver.py's status),
 `splice_tail.py`, `patch_groups.py`, `despace.py` (spelled letters joined in an older film's captions),
-`narration_digest.py` (every film's narration in one file, and the batch spec of a season's API jobs)
+`narration_digest.py` (every film's narration in one file, and the batch spec of a season's API jobs),
+`script_vs_transcript.py` (is every script what its film says; first step of a season audit)
 (references/revisions.md). One GPU job at a time on a machine: `gpu_run.sh <command>`.
 
 ## Rules the tools keep
