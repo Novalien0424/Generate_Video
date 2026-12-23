@@ -9,6 +9,10 @@
 #   HYPERFRAMES_PYTHON  the same interpreter, under the name the HyperFrames CLI reads
 #   VIDEO_ENGINE        the pinned engine, hyperframes@x.y.z (read from the course template, so there is one pin)
 #   PATH                gains .tools/bin, where ./setup.sh puts only what the computer did not have
+#   HYPERFRAMES_FFMPEG_PATH, _FFPROBE_PATH, _BROWSER_PATH   only when those programs are the ones in .tools/bin: the
+#                       engine does not run programs it finds inside the project unless they are named to it
+#   NODE_USE_ENV_PROXY  only when HTTPS_PROXY is set
+#   AUDIO_SEPARATOR_MODEL_DIR   only when audio-separator is the one in .tools/bin
 
 _video_repo_above() { # <folder>: the clone at or above it
   local d
@@ -40,4 +44,17 @@ case ":$PATH:" in
   *":$VIDEO_HOME/.tools/bin:"*) ;;
   *) [[ -d "$VIDEO_HOME/.tools/bin" ]] && PATH="$VIDEO_HOME/.tools/bin:$PATH" ;;
 esac
+if [[ -x "$VIDEO_HOME/.tools/bin/ffmpeg" && -x "$VIDEO_HOME/.tools/bin/ffprobe" ]]; then
+  export HYPERFRAMES_FFMPEG_PATH="${HYPERFRAMES_FFMPEG_PATH:-$VIDEO_HOME/.tools/bin/ffmpeg}"
+  export HYPERFRAMES_FFPROBE_PATH="${HYPERFRAMES_FFPROBE_PATH:-$VIDEO_HOME/.tools/bin/ffprobe}"
+fi
+if [[ -x "$VIDEO_HOME/.tools/bin/render-browser" ]]; then   # Linux
+  export HYPERFRAMES_BROWSER_PATH="${HYPERFRAMES_BROWSER_PATH:-$VIDEO_HOME/.tools/bin/render-browser}"
+fi
+if [[ -x "$VIDEO_HOME/.tools/bin/audio-separator" ]]; then   # its own default is a folder in /tmp; this one has to exist
+  export AUDIO_SEPARATOR_MODEL_DIR="${AUDIO_SEPARATOR_MODEL_DIR:-$HOME/.cache/audio-separator-models}"
+  mkdir -p "$AUDIO_SEPARATOR_MODEL_DIR" 2>/dev/null || true
+fi
+# Node reads a proxy from the environment only when told to (the engine fetching its browser).
+[[ -z "${HTTPS_PROXY:-${https_proxy:-}}" ]] || export NODE_USE_ENV_PROXY="${NODE_USE_ENV_PROXY:-1}"
 export VIDEO_HOME VIDEO_PYTHON HYPERFRAMES_PYTHON VIDEO_ENGINE PATH

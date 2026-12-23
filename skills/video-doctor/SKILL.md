@@ -13,8 +13,9 @@ From the repository root; read every FAIL and WARN line, each carries its fix:
 bash skills/video-doctor/scripts/doctor.sh --all [--smoke]     # every extra
 ```
 
-`./setup.sh [--with speech,manim,…]` installs what is missing without admin rights and can be run again safely
-(tiers, voices, mirrors, more fixes: [references/setup.md](references/setup.md)). In the commands below `$VIDEO_HOME` is
+`./setup.sh [--with speech,manim,…]` installs what is missing without admin rights and can be run again safely;
+`--update` follows a `git pull`; the full output is in `.tools/logs/setup.log` (extras, exit codes, proxies and mirrors,
+platforms, more fixes: [references/setup.md](references/setup.md)). In the commands below `$VIDEO_HOME` is
 the repository. Run these repository copies, not older ones installed under `~/.claude/skills`.
 
 ## Fixes
