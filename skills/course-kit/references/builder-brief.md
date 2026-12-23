@@ -82,6 +82,12 @@ through the script or as `HYPERFRAMES_SKIP_SKILLS=1 npx -y <engine> …`).
 - Use the frame. A stretch where everything sits in one band and half the frame is empty for more than about two
   seconds is a fault; so is one small slip alone in an empty frame. When one thing is the subject of a beat, it is
   large and near the middle (a lone sentence slip at 56–60 px, not 40).
+- `hfgroup.py review` ends with a `frame use:` line, measured on your cue frames. `top-heavy` = for 4 s or more
+  nothing is drawn below y = 700; `light-low` = something is, but under 8 % of the drawn content sits in the bottom
+  third (a lone tag over bare mat); `small` = everything fits in a box under a quarter of the usable area (y 70–900).
+  It names the beats, group frames and the box the content fills. Fix a flag before you hand over (enlarge or lower the
+  subject, bring the next object in earlier), or say in your report why that stretch is right. `ok` is not a pass on
+  composition: it sees cue frames only, not one-sided or badly balanced ones.
 - The check does not see composition, and groups tend to come back top-heavy: cards and plates in the top half
   with bare mat under them for many seconds. In any stretch longer than about 3 s the content is centred
   vertically (roughly y 150 to 930) and uses the width; the lower third is never bare while the top is crowded.

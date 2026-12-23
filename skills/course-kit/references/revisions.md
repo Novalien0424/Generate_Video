@@ -6,7 +6,7 @@ picture code changes only in strings and timing. Commands as in `method.md` (`K=
 ## Contents
 
 1. Start · 2. The proposal · 3. Apply · 4. Re-voice · 5. Rebuild the changed groups · 6. Finish ·
-7. Picture-only fixes · 8. What to keep
+7. Picture-only fixes · 8. What to keep · 9. Revising a published season in bulk
 
 ## 1. Start
 
@@ -85,3 +85,40 @@ already published elsewhere is replaced there.
 
 The revision folder (REVISION.md, `before/`, QA reports) stays with the unit as its record. The kept old film goes
 when the owner has accepted the new one and cleanup was requested.
+
+## 9. Revising a published season in bulk
+
+When films are added or re-ordered, or a fact sheet moves under many films at once. The API steps go through the
+`delegate` skill, from files alone; `D=<delegate>/scripts/delegate.py`, `B=<kit>/templates/briefs`, `W=` a dated
+folder under the course's `work/`. Keep in `W` the rules sheet (new order with each film's topic, settled wording)
+and `order.json` (the unit names in that order). `<rev>` is one revision folder name for every film.
+
+1. **Propose, one job per film.** `$PY $K/narration_digest.py --out $W --order $W/order.json --brief
+   $B/season-revise.md --label revise --only u01,u02 --shared $W/RULES.md [--notes $W/notes.json]` writes the
+   digest and `revise-spec.json`; `$D batch submit $W/revise-spec.json --dry-run`, then without it. Each answer
+   holds a verdict, findings with sources, the whole replacement narration per changed scene, what was cut and the
+   picture consequence.
+2. **Audit, one job for the season.** Fill `$B/season-audit.md` (the owner's request, the terms) in `W` and send it
+   with the rules, the sheets and every SCRIPT.md (`$D run`): concept order, pointers, contradictions.
+3. **Rule.** The director writes `RULINGS.md`: global rulings, then one line per film (accepted as proposed, or the
+   exact change). A proposer's optional wording is not applied unless a ruling names it.
+4. **Apply.** Agents (model named) take a few films each. Per film: copy SCRIPT.md and FACTS.md to
+   `<unit>/work/<rev>/before/` (never over an earlier copy), change only the named scenes, run the lint, write
+   `<unit>/work/<rev>/CHANGES.md` (before and after per scene), and report scenes to re-voice / strings only / rebuild.
+   Cues the lint no longer finds in a changed scene are listed for step 7, not fixed.
+5. **Rule again.** `RULINGS-2.md` takes what the audit adds and overrides the first sheet where they differ; the same
+   agents apply it, adding to CHANGES.md.
+6. **Check each revised film.** The command of step 1 with `$B/season-recheck.md --label recheck --rev <rev>` and
+   `--shared` naming the rules and both rulings sheets. Run it after the last script edit: the digest it writes
+   carries every film's narration as it now stands, so each pointer between films is verified once, from both sides.
+   The director decides the findings.
+7. **Produce.** Per film: storyboard rows of the changed scenes, `voice.sh --scenes … --rev <rev>`, the timeline, the
+   changed groups, finish (sections 4 to 6).
+
+Rules that kept this cheap:
+
+- A recorded scene changes only for a wrong or misleading statement, never for style.
+- Films point to each other by topic, never by number and never as the previous or next film: the order can then
+  change without a new recording.
+- Check the director's own rules sheet against its sources before it goes to every job: one wrong row number in it
+  comes back in every answer.

@@ -15,7 +15,8 @@ content: every course keeps its own folder, found by `course.json`, and its own 
   `lib/` (the JavaScript and CSS library), `kit/build.py` (the kit sheet: every family of components, sample text
   and pictures drawn by code).
 - Starting points: `templates/course/`, `templates/unit/` (a two-scene sample film that passes lint),
-  `templates/briefs/` (writer, fact check, storyboard, builder map, reviser).
+  `templates/briefs/` (writer, fact check, storyboard, builder map, reviser; season-revise, season-audit and
+  season-recheck for a whole season), `templates/review-groups.workflow.js` (picture review: reviewer, then refuter).
 - Other skills it calls: `elevenlabs-v4` (el.py, voice_qa.py), `opus-video-pipeline` (compose.py, verify.py,
   chapter_timeline.py, tidy.py), `delegate` (the API fact check), `publish-course`. Each is looked up beside this
   skill, then in `~/.claude/skills/`.
@@ -29,7 +30,7 @@ content: every course keeps its own folder, found by `course.json`, and its own 
 | [references/library.md](references/library.md) | building a picture group or changing the library: commands, time rule, every component |
 | [references/storyboard-writer.md](references/storyboard-writer.md) | briefing an agent that writes a storyboard in the course folder and runs its checks; the director's rulings |
 | [references/builder-brief.md](references/builder-brief.md) | briefing a group builder (send it with a filled `templates/briefs/builder-map.md`); a film kit shared by groups |
-| [references/revisions.md](references/revisions.md) | correcting a published film: proposal, apply, re-voice, rebuild, splice or patch |
+| [references/revisions.md](references/revisions.md) | correcting a published film: proposal, apply, re-voice, rebuild, splice or patch; revising a whole season in bulk |
 
 ## Order of work (one film)
 
@@ -51,10 +52,11 @@ content: every course keeps its own folder, found by `course.json`, and its own 
    `python $K/draft_bed_map.py u01 --write` drafts it from storyboard and cues, the director reads and edits it.
    Director's rulings: the director answers the writer's "For the director" list in
    `u01/work/STORYBOARD-RULINGS.md`; a ruling wins over the writer's notes, and builders read both.
-8. Picture groups: `bash $K/scaffold.sh u01` (timeline, strings check, a stop without a bed map, every missing
-   group project, one `<unit> <group> <scenes> <frames>` line per group), then
+8. Picture groups: `bash $K/scaffold.sh u01` (timeline, strings check, a drafted bed map when it is missing, every
+   missing group project, one `<unit> <group> <scenes> <frames>` line per group), then
    `python $K/hfgroup.py build|check|review|stills u01 A`, one builder per group; a film kit first when groups share
-   new elements (builder-brief.md).
+   new elements (builder-brief.md). `review` ends with the frame-use check (`frame_use.py`). Many groups at once are
+   reviewed with `templates/review-groups.workflow.js` (method.md, step 7).
 9. Sound: `python $K/sound.py u01`.
 10. Captions and chapters: `python $K/captions_en.py u01`, `python $K/chapters.py u01` (refuses a name that does not
     fit its share of the chapter line: a short last chapter takes a short name; `--check` tests without writing).
@@ -65,7 +67,8 @@ content: every course keeps its own folder, found by `course.json`, and its own 
 
 Revisions: `apply_revision.py`, `voice.sh --scenes`, `fix_tails.py --rev`, `finish.sh` (chapter test, rebuild, sound,
 deliver; exits with deliver.py's status),
-`splice_tail.py`, `patch_groups.py`, `despace.py` (spelled letters joined in an older film's captions)
+`splice_tail.py`, `patch_groups.py`, `despace.py` (spelled letters joined in an older film's captions),
+`narration_digest.py` (every film's narration in one file, and the batch spec of a season's API jobs)
 (references/revisions.md). One GPU job at a time on a machine: `gpu_run.sh <command>`.
 
 ## Rules the tools keep

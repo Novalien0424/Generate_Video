@@ -6,9 +6,22 @@ soundfile, jieba, Pillow and fontTools.
 
 ## Contents
 
-Roles · 0. A new course · 1. Script and facts · 2. Lint · 3. Fact check · 4. Voice · 5. Timeline ·
-6. Storyboard · 7. Picture groups · 8. Sound · 9. Captions and chapters · 10. Delivery · 11. Review ·
+Order of work for a new film · Roles · 0. A new course · 1. Script and facts · 2. Lint · 3. Fact check · 4. Voice ·
+5. Timeline · 6. Storyboard · 7. Picture groups · 8. Sound · 9. Captions and chapters · 10. Delivery · 11. Review ·
 12. Publish · 13. Tidy · Gates that never move
+
+## Order of work for a new film
+
+1. The measurement or lab run the film rests on, so that the script is written from a record and not around a gap.
+2. The script and facts, then lint; the director reads the whole narration in one go.
+3. Two independent fact checks: one local, by an agent with tools (records, counts, web pages), one on the API from
+   files alone (step 3). The director decides every finding.
+4. Storyboard and voice in parallel: both start from the decided script; the timeline joins them.
+5. `scaffold.sh`: the timeline, a drafted music map (the director reads it before the finish run), the group projects.
+6. Builders: the first group builds the film kit and writes its ready marker, the others wait for the marker (step 7).
+7. The review workflow, the director's rulings, one fix round per group, then the finish run (steps 7 and 10).
+
+The numbered sections below give each step's commands and gate.
 
 ## Roles
 
@@ -94,10 +107,11 @@ The director (or a drafter, brief `templates/briefs/storyboard.md`, or a writer 
 `references/storyboard-writer.md`, then the director) writes `u01/STORYBOARD.md` and `u01/work/bed-map.json`. Run
 lint again (it checks every cue against the narration), `$PY $K/storyboard_strings.py u01` (on-screen strings the
 script does not give) and the timeline. `$PY $K/draft_bed_map.py u01 --write` drafts the bed map from the storyboard
-and cues (title card in, guesses sparse, resolve near the end) for the director to read and edit; `scaffold.sh` stops
-while the map is missing or still the template. The director rules on the writer's "For the director" list in
-`u01/work/STORYBOARD-RULINGS.md`. Gate: the director has read the storyboard against the script scene by scene,
-and both checks end clean.
+and cues (title card in, guesses sparse, resolve near the end) for the director to read and edit; `scaffold.sh`
+drafts it when it is missing or still the template, because the sound step stops the finish run without one. The
+director reads the drafted map, and edits it, before the finish run. The director rules on the writer's "For the
+director" list in `u01/work/STORYBOARD-RULINGS.md`. Gate: the director has read the storyboard against the script
+scene by scene, and both checks end clean.
 
 ## 7. Picture groups
 
@@ -141,6 +155,19 @@ sheet. Then read every cue of the sheet for the use of the frame:
 
 A cue sheet shows each cue's instant. Where the beat has a camera push the sheet understates the frame's use, so
 ask for a still at the end of the push before ruling. On a tiled sheet, judge position inside each tile.
+
+**Reviewing many groups.** `templates/review-groups.workflow.js` (a Workflow script; its `args` are listed at its top)
+starts one reviewer per picture group, which returns structured findings (severity, kind, scene and beat, frames,
+what, evidence, fix), then one refuter per group, which tries to disprove each finding from the stills. The
+director rules on what survives, and may overrule the refuter: "the storyboard asks for exactly this" refutes a
+builder's fault, not a fault of the storyboard itself. An `unverified` finding is open, not refuted.
+
+- Name every agent's model (the script's `model`, default `opus`); an unnamed one inherits the session's.
+- Every agent writes scratch images into its own subfolder: two reviewers sharing one overwrote each other's montages.
+- Read the results from `journal.jsonl` in the run's transcript folder (its `result` lines, joined by `agentId` to the
+  `started` lines that carry the labels); the task output shown in the session is truncated.
+- A fix round never changes a group's frame count: the timeline and the neighbours' seams depend on it. A fix that
+  needs more time is a script or storyboard change.
 
 A builder's report is evidence to check, not a verdict: measure one seam again yourself (`magick compare -metric
 RMSE`), open the stills at full size wherever real footage is shown (faces and plates unreadable at full size),
