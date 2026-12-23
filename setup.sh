@@ -26,7 +26,12 @@ case ":$SHELLOPTS:" in *:posix:*) exec env -u POSIXLY_CORRECT bash "$0" "$@" ;; 
 [[ "${BASH_SOURCE[0]}" == "$0" ]] || { echo "run it, do not source it: ./setup.sh"; return 2; }
 set -uo pipefail
 
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+SELF="${BASH_SOURCE[0]}"   # started through a link: the folder that counts is the one the script is really in
+while [[ -L "$SELF" ]]; do
+  L="$(readlink "$SELF")"
+  case "$L" in /*) SELF="$L" ;; *) SELF="$(dirname "$SELF")/$L" ;; esac
+done
+ROOT="$(cd "$(dirname "$SELF")" && pwd -P)"
 TOOLS="$ROOT/.tools"
 VENV="$ROOT/.venv-mv"
 DOCTOR="$ROOT/skills/video-doctor/scripts/doctor.sh"
@@ -38,6 +43,7 @@ MAMBA_VERSION=2.10.0-1
 UV_PIN=0.14.0; NODE_PIN=24.24.0; FFMPEG_PIN=8.1.2   # conda-forge versions, there for all four platforms (uv: see osx-64)
 CHROME=158.0.8127.88                                # Linux: the version HyperFrames uses, from Google's own bucket
 REMOTION_SKILLS=2d814248b8204fd4ee081ec67a8d334f020a3b88   # remotion-dev/skills has no tags
+REMOTION_SHA=25e2b23c3649893daf341966b338522a0c37d21a61f7da3b228483b43208a78a
 NOTO=https://raw.githubusercontent.com/notofonts/noto-cjk/Sans2.004/Sans/OTF/TraditionalChinese
 JBMONO=https://raw.githubusercontent.com/JetBrains/JetBrainsMono/v2.304/fonts/ttf
 INTER=https://raw.githubusercontent.com/rsms/inter/v3.19/docs/font-files
@@ -80,6 +86,20 @@ note() { printf '       %s\n' "$*"; }
 warn() { printf '  \033[33mWARN\033[0m %s\n' "$*"; }
 bad()  { printf '  \033[31mFAIL\033[0m %s\n' "$*"; }
 refuse() { bad "$1"; shift; for l in "$@"; do note "$l"; done; exit 3; }
+# Before anything else, and above all before anything is removed: is this the repository, whole?
+for f in start.sh requirements/lock.txt skills/course-kit/SKILL.md skills/opus-video-pipeline/scripts/env.sh skills/video-doctor/scripts/doctor.sh; do
+  [[ -f "$ROOT/$f" ]] || refuse "$ROOT is not this repository, or not all of it ($f is missing). Clone or download it again and run ./setup.sh there."
+done
+# The only way a folder of this clone is deleted: it must really be where its name says, inside the clone, and be no link.
+inside() { [[ "$1" == "$ROOT"/?* && ! -L "$1" && "$(cd "$(dirname "$1")" 2>/dev/null && pwd -P)" == "$(dirname "$1")" ]]; }
+remove() { # <path>...
+  local p rc=0
+  for p in "$@"; do
+    [[ -e "$p" || -L "$p" ]] || continue
+    if inside "$p"; then rm -rf "$p" || rc=1; else warn "left alone, it is a link or leads out of this folder: $p"; rc=1; fi
+  done
+  return $rc
+}
 had()  { ok "$*"; HAD+=("$1"); }
 got()  { ok "$*"; GOT+=("$1"); }
 lack() { LACK+=("$1|$2"); }   # <what> <the next command>
@@ -144,32 +164,46 @@ elif [[ $MODE == smoke ]]; then
 fi
 
 # ------------------------------------------------------------------------------------------- --uninstall
-# The first version of this script copied the packs without keeping a list.
-if [[ $DRY -eq 0 && ! -f "$TOOLS/packs" && -f "$ROOT/skills-lock.json" && -d "$TOOLS" ]]; then
-  for d in "$ROOT"/.claude/skills/{hyperframes,remotion-}*; do [[ -d "$d" && ! -L "$d" ]] && basename "$d" >> "$TOOLS/packs"; done
-  rm "$ROOT/skills-lock.json"
+# .tools/packs records each guide this script copied: "<place>|<skill>|<pack> <version>", the place being "project" or the
+# real path of the skills folder it went to. Only what is recorded, and still carries the mark, is ever replaced or removed.
+RECORDS="$(cat "$TOOLS/packs" 2>/dev/null)"
+if [[ ! -f "$TOOLS/packs" && -f "$ROOT/skills-lock.json" && -d "$TOOLS" ]]; then   # the first version left the record to `npx skills`
+  RECORDS="$(awk -F'"' '/^    "/ {name = $2; ref = ""} $2 == "ref" {ref = $4}
+    $2 == "source" && (($4 == "heygen-com/hyperframes" && ref != "") || $4 == "./.tools/src/remotion") {print "project|" name "|first version"}' "$ROOT/skills-lock.json")"
 fi
+recorded() { # <place> <folder>: was this folder put there by this script?
+  local rec; rec="$(awk -F'|' -v at="$1" -v s="$(basename "$2")" '$1 == at && $2 == s {print; exit}' <<<"$RECORDS")"
+  [[ -n "$rec" && -d "$2" && ! -L "$2" ]] && { [[ "$rec" == *"|first version" ]] || grep -qsx "${rec##*|}" "$2/.copied-by-setup"; }
+}
 ours_link() { [[ -L "$1" && "$(readlink "$1")" == */skills/"$(basename "$1")" && "$(cd "$1" 2>/dev/null && pwd -P)" == "$ROOT/skills/$(basename "$1")" ]]; }
 if [[ $MODE == uninstall ]]; then
   step "removing what setup put in $ROOT"
-  say_rm() { if [[ $DRY -eq 1 ]]; then note "would remove $1"; else rm -rf "${ROOT:?}/$1" && ok "removed $1"; fi; }
-  for d in "$ROOT"/.claude/skills/*; do
-    s="$(basename "$d")"
-    if ours_link "$d"; then [[ $DRY -eq 1 ]] || rm "$d"
-    elif [[ -d "$d" ]] && grep -qsx "$s" "$TOOLS/packs"; then [[ $DRY -eq 1 ]] || rm -rf "$d"
-    elif [[ -e "$d" ]]; then note "kept .claude/skills/$s (not put there by setup)"; fi
-  done
-  if [[ $DRY -eq 1 ]]; then note "would remove the skill links in .claude/skills"
-  else ok "removed the skill links in .claude/skills"; rmdir "$ROOT/.claude/skills" 2>/dev/null; fi
+  say_rm() {
+    if ! inside "$ROOT/$1"; then warn "$1 is a link or leads out of this folder: left alone, with what it points to"
+    elif [[ $DRY -eq 1 ]]; then note "would remove $1"; else remove "$ROOT/$1" && ok "removed $1"; fi
+  }
+  if [[ -e "$ROOT/.claude/skills" ]] && ! inside "$ROOT/.claude/skills"; then
+    warn ".claude/skills is a link or leads out of this folder: left alone, with what it points to"
+  else
+    for d in "$ROOT"/.claude/skills/*; do
+      if ours_link "$d"; then [[ $DRY -eq 1 ]] || rm "$d"
+      elif recorded project "$d"; then [[ $DRY -eq 1 ]] || remove "$d"
+      elif [[ -e "$d" || -L "$d" ]]; then note "kept .claude/skills/$(basename "$d") (not put there by setup)"; fi
+    done
+    if [[ $DRY -eq 1 ]]; then note "would remove the skill links and guides in .claude/skills"
+    else ok "removed the skill links and guides in .claude/skills"; rmdir "$ROOT/.claude/skills" 2>/dev/null; fi
+  fi
   if [[ -f "$VENV/.made-by-setup" ]]; then say_rm .venv-mv
   elif [[ -d "$VENV" ]]; then note "kept .venv-mv (not made by setup)"; fi
   FONTS_PUT="$(cat "$TOOLS/fonts" 2>/dev/null)"
-  [[ ! -d "$TOOLS" ]] || say_rm .tools
+  [[ ! -e "$TOOLS" && ! -L "$TOOLS" ]] || say_rm .tools
   echo
   echo "Left alone in this folder: videos/, .env, and everything git tracks."
+  [[ ! -f "$ROOT/skills-lock.json" ]] || note "skills-lock.json, written by \`npx skills\`; delete it if you did not use that yourself"
   echo "Left outside it, because other programs may use them:"
   [[ -z "${FONTS_PUT:-}" ]] || while IFS= read -r f; do note "font: $f"; done <<<"$FONTS_PUT"
   for d in "$HOME"/.claude/skills/*; do ours_link "$d" && note "skill link, now to a folder without tools: $d"; done
+  while IFS='|' read -r at s _; do [[ -z "$s" || "$at" == project || ! -d "$at/$s" ]] || note "guide: $at/$s"; done <<<"$RECORDS"
   note "caches, when nothing else uses them: ~/.cache/hyperframes ~/.hyperframes ~/.npm/_npx ~/.cache/uv ~/.local/share/uv/python"
   exit 0
 fi
@@ -197,7 +231,9 @@ for x in $EXTRAS; do
   if Y="$(impossible "$x")" && [[ -n "$Y" ]]; then CANNOT+=("$x: $Y"); else CAN="$CAN $x"; fi
 done
 EXTRAS="${CAN# }"
-[[ -f "$DOCTOR" && -f "$ROOT/requirements/lock.txt" ]] || refuse "this folder is not complete (skills/ or requirements/ is missing): download or clone the repository again."
+for d in .tools $([[ "$SKILLS" != project ]] || echo .claude .claude/skills); do   # what is written there would land elsewhere
+  [[ ! -L "$ROOT/$d" ]] || refuse "$d is a link to another folder. Take the link away$([[ $d == .tools ]] || echo ", or use --skills none"), then run ./setup.sh again."
+done
 if [[ $DRY -eq 0 ]]; then
   if ! mkdir -p "$TOOLS/logs" 2>/dev/null || ! touch "$TOOLS/.w" 2>/dev/null; then
     refuse "cannot write in $ROOT (a read-only folder or disk). Move the repository into your home folder and run it there."
@@ -231,7 +267,7 @@ if [[ $DRY -eq 0 ]]; then
     mkdir -p "$TOOLS/.lock"   # left by a run that was killed
   fi
   echo $$ > "$TOOLS/.lock/pid"
-  trap 'rm -rf "$TOOLS/.lock"' EXIT
+  trap 'remove "$TOOLS/.lock"' EXIT
   tr ' ' '\n' <<<"$EXTRAS" | sed '/^$/d' > "$TOOLS/extras"
   trap 'echo; echo "Stopped. Run ./setup.sh again: it goes on from here."; exit 130' INT TERM
 fi
@@ -308,7 +344,7 @@ place() { local p; p="$(command -v "$1")"; [[ "$p" == "$TOOLS/"* ]] && echo "thi
 if [[ $DRY -eq 0 && -d "$TOOLS/conda" && ! -f "$TOOLS/conda/.done" ]]; then
   WHOLE=1; for l in uv node ffmpeg; do [[ -L "$TOOLS/bin/$l" && ! -x "$TOOLS/bin/$l" ]] && WHOLE=0; done
   if [[ $WHOLE -eq 1 && -d "$TOOLS/conda/conda-meta" && -n "$(ls "$TOOLS/bin" 2>/dev/null)" ]]; then touch "$TOOLS/conda/.done"
-  else note "an earlier run stopped half-way: its unfinished tools are removed and fetched again"; rm -rf "$TOOLS/conda"; fi
+  else note "an earlier run stopped half-way: its unfinished tools are removed and fetched again"; remove "$TOOLS/conda"; fi
 fi
 load_env
 
@@ -349,7 +385,7 @@ micromamba() { # <log name> <prefix> <spec...>: from conda-forge, in a home of i
   HOME="$TOOLS/mamba/home" MAMBA_ROOT_PREFIX="$TOOLS/mamba" quietly "$log" "$mamba" "$verb" -y --no-rc --platform "$PLATFORM" -p "$prefix" \
     --override-channels -c "$CONDA_BASE/conda-forge" "$@"
   local rc=$?
-  [[ $rc -ne 0 ]] || rm -rf "$TOOLS/mamba"   # what did arrive is kept for the next try
+  [[ $rc -ne 0 ]] || remove "$TOOLS/mamba"   # what did arrive is kept for the next try
   return $rc
 }
 install_tools() {
@@ -391,7 +427,7 @@ SETS=(core); for x in speech manim music kokoro; do chosen "$x" && SETS+=("$x");
 MODS_core="numpy scipy soundfile PIL fontTools jieba yaml edge_tts"
 MODS_speech="whisperx torchaudio librosa"; MODS_manim="manim"; MODS_music="librosa"; MODS_kokoro="kokoro_onnx"
 }
-ours() { [[ -f "$VENV/.made-by-setup" ]]; }
+ours() { [[ -f "$VENV/.made-by-setup" && ! -L "$VENV" ]]; }
 usable() { # does the environment already import what this set needs?
   local mods="MODS_$1"
   # shellcheck disable=SC2086
@@ -402,11 +438,12 @@ add_cairo() { # manim's compiled parts, ready made: no compiler and no Homebrew 
   [[ "$PLATFORM" == linux-aarch64 ]] && names="$names|glcontext|moderngl"   # these come as source only for it
   specs="$(sed -nE "s/^($names)==([0-9.]+).*/\\1=\\2/p" "$ROOT/requirements/lock.txt")"
   if [[ "$(cat "$TOOLS/cairo/.done" 2>/dev/null)" != "$specs" ]]; then
-    rm -rf "$TOOLS/cairo"
+    remove "$TOOLS/cairo"
     # shellcheck disable=SC2086
     micromamba cairo "$TOOLS/cairo" python=3.12 $specs || return 1
     echo "$specs" > "$TOOLS/cairo/.done"
   fi
+  inside "$to" || { warn "$to leads out of this folder"; return 1; }
   while IFS= read -r p; do
     rm -rf "${to:?}/$(basename "$p")"
     # uv recognises a package by a real .dist-info folder; the libraries are found beside the original
@@ -431,7 +468,7 @@ install_set() {
 }
 
 # A run that was killed while it created the environment left this mark.
-if [[ $DRY -eq 0 && -f "$TOOLS/venv-started" ]]; then note "an earlier run stopped while creating it: starting it again"; rm -rf "$VENV" "$TOOLS/venv-started"; fi
+if [[ $DRY -eq 0 && -f "$TOOLS/venv-started" ]]; then note "an earlier run stopped while creating it: starting it again"; remove "$VENV" "$TOOLS/venv-started"; fi
 if [[ -d "$VENV" ]] && ! "$VENV/bin/python" -c '' >/dev/null 2>&1; then
   bad "the Python in .venv-mv does not run, and this script does not replace an environment. Move it away, then set up again:"
   note "mv '$VENV' '$VENV.broken' && ./setup.sh"
@@ -446,7 +483,7 @@ else
   elif online && room 1000 "the Python environment"; then
     touch "$TOOLS/venv-started"
     if quietly venv uv venv --managed-python --python 3.12 "$VENV"; then touch "$VENV/.made-by-setup"; rm "$TOOLS/venv-started"; got "Python 3.12 environment"
-    else rm -rf "$VENV" "$TOOLS/venv-started"; bad "could not create it (uv downloads Python 3.12 from GitHub; UV_PYTHON_INSTALL_MIRROR sets a mirror)"; lack "the Python environment" "./setup.sh"; fi
+    else remove "$VENV" "$TOOLS/venv-started"; bad "could not create it (uv downloads Python 3.12 from GitHub; UV_PYTHON_INSTALL_MIRROR sets a mirror)"; lack "the Python environment" "./setup.sh"; fi
   else lack "the Python environment" "./setup.sh"; fi
   if [[ -d "$VENV" ]]; then
     for s in "${SETS[@]}"; do
@@ -490,7 +527,7 @@ linux_browser() { # Chrome Headless Shell in .tools/browser, with the system lib
   local dir="$TOOLS/browser/$CHROME" run="$TOOLS/bin/render-browser"
   if [[ ! -f "$dir/.done" ]]; then
     fetch "https://storage.googleapis.com/chrome-for-testing-public/$CHROME/$CHROME_OS/chrome-headless-shell-$CHROME_OS.zip" "$TOOLS/browser.zip" "$CHROME_SHA" || return 1
-    rm -rf "$TOOLS/browser"; mkdir -p "$dir"
+    remove "$TOOLS/browser"; mkdir -p "$dir"
     "$VENV/bin/python" -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' "$TOOLS/browser.zip" "$dir" || return 1
     chmod -R u+rwX,go+rX "$dir"; chmod +x "$dir"/*/chrome-headless-shell; rm "$TOOLS/browser.zip"; touch "$dir/.done"
   fi
@@ -504,7 +541,7 @@ SH
   chmod +x "$run"
   browser_runs "$run" && return 0
   note "this Linux lacks libraries the browser needs: they go into .tools/ too (about 60 MB)"
-  rm -rf "$TOOLS/browser-libs"
+  remove "$TOOLS/browser-libs"
   micromamba browser-libs "$TOOLS/browser-libs" glib nss nspr at-spi2-core at-spi2-atk atk-1.0 dbus xorg-libxcomposite \
     xorg-libxdamage xorg-libxfixes xorg-libxrandr libgbm libxkbcommon alsa-lib expat fontconfig || return 1
   browser_runs "$run"
@@ -552,32 +589,43 @@ fi
 step "5/5 skills for Claude Code ($SKILLS)"
 if [[ "$SKILLS" == user ]]; then DEST="$HOME/.claude/skills"; else DEST="$ROOT/.claude/skills"; fi
 pack() { # <pack> <version> <function that prints the folder holding them> <skill>...: copies a third-party pack's skills
-  local name="$1" version="$2" from="$3" s want=() src; shift 3
+  local name="$1" version="$2" from="$3" s want=() theirs="" src place=project; shift 3
+  [[ "$SKILLS" == user ]] && place="$(cd "$DEST" 2>/dev/null && pwd -P)"
   for s in "$@"; do
     if [[ "$SKILLS" == project && -e "$HOME/.claude/skills/$s" ]]; then :   # your own copy goes first in Claude Code
-    elif [[ ! -e "$DEST/$s" ]] || { [[ $UPDATE -eq 1 ]] && grep -qsx "$s" "$TOOLS/packs" && ! grep -qsx "$name $version" "$TOOLS/pack-versions"; }; then want+=("$s"); fi
+    elif [[ ! -e "$DEST/$s" && ! -L "$DEST/$s" ]]; then want+=("$s")
+    elif ! recorded "$place" "$DEST/$s"; then theirs="$theirs $s"
+    elif [[ $UPDATE -eq 1 ]] && ! grep -qxF "$place|$s|$name $version" <<<"$RECORDS"; then want+=("$s"); fi
   done
+  [[ -z "$theirs" ]] || note "left alone, this setup did not put them there:$theirs"
   if [[ ${#want[@]} -eq 0 ]]; then had "$name guides" "(already here)"
   elif [[ $DRY -eq 1 ]]; then note "would copy the $name guides: ${want[*]}"
   elif src="$("$from")" && [[ -d "$src/${want[0]}" ]]; then
-    for s in "${want[@]}"; do rm -rf "${DEST:?}/$s"; cp -R "$src/$s" "$DEST/$s"; grep -qsx "$s" "$TOOLS/packs" || echo "$s" >> "$TOOLS/packs"; done
-    { grep -v "^$name " "$TOOLS/pack-versions" 2>/dev/null; echo "$name $version"; } > "$TOOLS/pack-versions.new"; mv "$TOOLS/pack-versions.new" "$TOOLS/pack-versions"
+    for s in "${want[@]}"; do
+      if [[ -e "$DEST/$s" ]]; then   # recorded, so it is the older copy
+        if [[ "$place" == project ]]; then remove "$DEST/$s" || continue; else rm -rf "${DEST:?}/$s"; fi
+      fi
+      cp -R "$src/$s" "$DEST/$s" && echo "$name $version" > "$DEST/$s/.copied-by-setup" || continue
+      RECORDS="$(awk -F'|' -v at="$place" -v s="$s" '!($1 == at && $2 == s)' <<<"$RECORDS"; echo "$place|$s|$name $version")"
+    done
+    sed '/^$/d' <<<"$RECORDS" > "$TOOLS/packs"
     got "$name guides"
   else warn "the $name guides were not copied"; lack "$name guides" "./setup.sh"; fi
 }
 engine_skills() { local h; h="$(engine_home)" && echo "$h/dist/skills"; }   # they come with the engine
 remotion_skills() {
   local d="$TOOLS/src/remotion"
-  rm -rf "$d"; mkdir -p "$d"
-  { online && get "https://codeload.github.com/remotion-dev/skills/tar.gz/$REMOTION_SKILLS" "$d/pack.tar.gz" && tar xzf "$d/pack.tar.gz" -C "$d"; } >/dev/null || return 1
+  remove "$d"; mkdir -p "$d"
+  { online && fetch "https://codeload.github.com/remotion-dev/skills/tar.gz/$REMOTION_SKILLS" "$d/pack.tar.gz" "$REMOTION_SHA" && tar xzf "$d/pack.tar.gz" -C "$d"; } >/dev/null || return 1
   echo "$d/skills-$REMOTION_SKILLS/skills"
 }
 if [[ "$SKILLS" == none ]]; then note "skipped (--skills none)"
 else
   made=0; kept=""
   [[ $DRY -eq 1 ]] || mkdir -p "$DEST"
+  if [[ "$SKILLS" == user ]]; then OLD="$ROOT/skills"; else OLD=../../skills; fi
   for d in "$DEST"/*; do   # links to skills this version no longer has
-    [[ -L "$d" && ! -e "$d" && "$(readlink "$d")" == ../../skills/* ]] && [[ $DRY -eq 0 ]] && rm "$d"
+    [[ -L "$d" && ! -e "$d" && "$(readlink "$d")" == "$OLD/$(basename "$d")" ]] && [[ $DRY -eq 0 ]] && rm "$d"
   done
   for d in "$ROOT"/skills/*/SKILL.md; do
     s="$(basename "$(dirname "$d")")"
@@ -612,7 +660,7 @@ if chosen upscale; then
     if [[ "$OS" == Darwin ]]; then R=macos; RS=e0ad05580abfeb25f8d8fb55aaf7bedf552c375b5b4d9bd3c8d59764d2cc333a
     else R=ubuntu; RS=e5aa6eb131234b87c0c51f82b89390f5e3e642b7b70f2b9bbe95b6a285a40c96; fi
     if [[ -x "$VENV/bin/python" ]] && online && fetch "$ESRGAN-$R.zip" "$TOOLS/esrgan.zip" "$RS" \
-        && rm -rf "$TOOLS/esrgan" && "$VENV/bin/python" -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' "$TOOLS/esrgan.zip" "$TOOLS/esrgan"; then
+        && remove "$TOOLS/esrgan" && "$VENV/bin/python" -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' "$TOOLS/esrgan.zip" "$TOOLS/esrgan"; then
       rm "$TOOLS/esrgan.zip"; X="$(cd "$TOOLS/esrgan" && find . -type f -name realesrgan-ncnn-vulkan | head -1)"
       chmod +x "$TOOLS/esrgan/$X"
       # shellcheck disable=SC2016

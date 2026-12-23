@@ -210,6 +210,7 @@ They work after a default `./setup.sh`; `./start.sh --run` gives a command the t
 ./start.sh --run .venv-mv/bin/python -m unittest discover -s skills/codex-harness/tests
 ./start.sh --run .venv-mv/bin/python -m unittest discover -s skills/course-kit/tests
 ./start.sh --run .venv-mv/bin/python -m unittest discover -s skills/openai-image/scripts
+./start.sh --run .venv-mv/bin/python -m unittest discover -s skills/video-doctor/tests
 ```
 
 All of them run offline (local mock servers and synthetic media). In `codex-harness` five link checks fail in a clone:

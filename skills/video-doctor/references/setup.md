@@ -201,5 +201,6 @@ your password).
 ## Remove it
 
 `./setup.sh --uninstall` removes `.tools/`, `.venv-mv/` (only one it made) and the skill links and guides it put in this
-clone. It keeps `videos/`, `.env` and skills of your own, and lists what it left outside: the fonts it added, links made by
+clone. It deletes only what it recorded as its own, inside the clone, and follows no link out of it. It keeps `videos/`, `.env` and
+skills of your own, and lists what it left outside: the fonts it added, links made by
 `--skills user`, and the caches of uv, npm and HyperFrames. Add `--dry-run` to look first. Then delete the folder.
