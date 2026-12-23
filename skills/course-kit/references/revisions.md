@@ -62,8 +62,10 @@ Rebuilds every group against the current timeline (so narration slices and sound
 also in groups whose picture did not change), checks each, makes the sound stems again (`sound.py`: the rebuild
 rewrote the effects files they were made from), then `deliver.py <unit> all`. It stops before any render when a
 group or the sound step fails. Log: `<unit>/work/finish.log`. Several films: the render
-queue (`finish_queue.sh`, method.md step 10). Then the film check (method.md step 11), the review pack, the reviewer,
-and the owner.
+queue (`finish_queue.sh`, method.md step 10). After a fix, hand the unit back to the queue by removing its claim
+(`rmdir work/finish-claims/<unit>`), and start a lane again if the queue has already ended: a lane that finds nothing to
+claim exits. Then the film check (method.md step 11; after a fix, its confirm pass), the review pack, the reviewer, and
+the owner.
 
 ## 7. Picture-only fixes
 
@@ -86,7 +88,8 @@ already published elsewhere is replaced there.
 ## 8. What to keep
 
 The revision folder (REVISION.md, `before/`, QA reports) stays with the unit as its record. The kept old film goes
-when the owner has accepted the new one and cleanup was requested.
+when the owner has accepted the new one and cleanup was requested; `tidy_units.py` (method.md step 13) then frees the
+intermediates.
 
 ## 9. Revising a published season in bulk
 

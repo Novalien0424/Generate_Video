@@ -111,7 +111,8 @@ treats it as protection.
 - A second season in one language is a second track with its own `key`; `track_switch` and
   `caption_label` make the page say seasons. Keep a live course's first key (`zh` stays `zh`): the
   state file is keyed by episode key, so a rename uploads season 1 again.
-- After a template edit run `tests/test_site.py`, then look at 320, 390, 844x390 and 1440 px.
+- After a template edit run `tests/test_site.py`, then look at 320, 390, 844x390 and 1440 px (headless
+  Chrome cannot show 320 or 390 by window size: "Phone widths" in lessons-from-runs.md).
 
 The JSON example, the page's behaviour and the level-name and blurb keys:
 [manifest-and-page.md](references/manifest-and-page.md). Key formats: `yt.py -h`, `site.py -h`.
@@ -162,7 +163,8 @@ A new channel also has its own daily upload limit, which the API quota does not 
 upload of the day was refused with `uploadLimitExceeded` (2026-12-07), and phone verification at
 youtube.com/verify did not lift it the same day. `sync` notes the refusal in `quota.json`
 (`uploadsExhausted`) and refuses locally until midnight Pacific, so plan a 24-film course over
-three days, or build and push the page with what is up (without `--strict`) and again after each run.
+three days, or build and push the page with what is up (`--only-current`, without `--strict`) and again
+after each run ([lessons-from-runs.md](references/lessons-from-runs.md), "Uploads that take several days").
 
 ## Lessons from real runs
 - Offline tests, no network: `python3 skills/publish-course/tests/test_yt.py`, `test_site.py`,

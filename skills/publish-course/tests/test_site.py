@@ -3,11 +3,13 @@
 Run: python3 skills/publish-course/tests/test_site.py   (set TMPDIR to keep the scratch elsewhere)
 """
 import base64
+import hashlib
 import importlib.util
 import json
 import os
 import re
 import shutil
+import socket
 import subprocess
 import sys
 import tempfile
@@ -862,7 +864,56 @@ class SiteTest(unittest.TestCase):
         self.build_ok(out)
         self.assertEqual(self.page(out), (HERE / "golden" / "plain.html").read_text(encoding="utf-8"))
 
+    # ---------------------------------------------------------------- --only-current
+
+    def test_only_current_hides_uploads_of_an_older_film(self):
+        sha = [hashlib.sha256(f.read_bytes()).hexdigest() for f in self.films]
+        state = self.root / "days.state.json"
+        state.write_text(json.dumps({"episodes": {
+            "zh-01": {"videoId": "abc123XYZ_-", "sha256": sha[0]},
+            "zh-02": {"videoId": "def456uvw-_", "sha256": "0" * 64},      # the film moved on
+            "en-01": {"videoId": "ghi789RST__"}}}), encoding="utf-8")     # no checksum; en-02 has no upload
+        before = state.read_bytes()
+        out = self.out("site-current")
+        r = self.build_ok(out, "--state", state, "--only-current")
+        ids = {e["key"]: e["videoId"] for t in self.data(out)["tracks"] for e in t["episodes"]}
+        self.assertEqual(ids, {"zh-01": "abc123XYZ_-", "zh-02": None, "en-01": None, "en-02": None})
+        self.assertIn("zh-02 is shown as coming soon, the film has changed since its upload", r.stdout)
+        self.assertIn("en-01 is shown as coming soon, its upload has no recorded checksum", r.stdout)
+        self.assertNotIn("def456uvw-_", self.page(out))
+        self.assertEqual(state.read_bytes(), before)
+        self.assertEqual(run("check", out).returncode, 0)
+        r = run("build", self.manifest, "--out", self.out("site-current-2"), "--state", state, "--only-current", "--strict")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("no video id yet (--strict): zh-02, en-01, en-02", r.stderr)
+        # an episode kept from an earlier build shows its old video on purpose
+        plain, kept = self.out("site-current-3"), self.out("site-current-4")
+        self.build_ok(plain, "--state", state)
+        self.build_ok(kept, "--state", state, "--only-current", "--keep-from", plain, "--keep", "zh-02")
+        self.assertEqual(self.data(kept)["tracks"][0]["episodes"][1]["videoId"], "def456uvw-_")
+
     # ---------------------------------------------------------------- serve
+
+    def test_serve_refuses_a_port_that_answers(self):
+        out = self.out("site-port")
+        self.build_ok(out, "--no-posters")
+        tried = 0
+        for family, host in ((socket.AF_INET, "127.0.0.1"), (socket.AF_INET, ""), (socket.AF_INET6, "::1")):
+            with self.subTest(host=host), socket.socket(family) as other:
+                try:
+                    other.bind((host, 0))
+                except OSError:
+                    continue                                             # no IPv6 here
+                other.listen()
+                tried += 1
+                port = other.getsockname()[1]
+                r = subprocess.run([sys.executable, str(SCRIPT), "serve", str(out), "--port", str(port)],
+                                   capture_output=True, text=True, timeout=20)
+                self.assertEqual(r.returncode, 1, r.stdout)
+                self.assertIn(f"port {port} ", r.stderr)
+                self.assertIn("pick another with --port", r.stderr)
+        self.assertGreaterEqual(tried, 2)
+        self.assertIsNone(psite.port_in_use(port))                       # free again
 
     def test_serve_password_gate(self):
         out = self.out("site-j")

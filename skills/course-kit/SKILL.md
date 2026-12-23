@@ -18,7 +18,7 @@ content: every course keeps its own folder, found by `course.json`, and its own 
   `templates/briefs/` (writer, fact check, storyboard, builder map, reviser, film check; season-revise, season-audit and
   season-recheck for a whole season), `templates/review-groups.workflow.js` (picture review: reviewer, then refuter).
 - Other skills it calls: `elevenlabs-v4` (el.py, voice_qa.py), `opus-video-pipeline` (compose.py, verify.py,
-  chapter_timeline.py, tidy.py), `delegate` (the API fact check), `publish-course`. Each is looked up beside this
+  chapter_timeline.py), `delegate` (the API fact check), `publish-course`. Each is looked up beside this
   skill, then in `~/.claude/skills/`.
 
 ## Read when
@@ -70,7 +70,8 @@ content: every course keeps its own folder, found by `course.json`, and its own 
     `bash $K/finish_queue.sh <list>` (method.md, step 10).
 12. Review: a film check by a fresh reviewer after each finished film (`templates/briefs/film-check.md`);
     `python $K/review_pack.py u01` for the full review.
-13. Publish with `publish-course` after the owner's go-ahead; tidy with the pipeline's `tidy.py` when asked.
+13. Publish with `publish-course` after the owner's go-ahead; when asked, tidy with
+    `python $K/tidy_units.py <course> u01…|--all-finished` (lists; `--apply` removes what `finish.sh` makes again).
 
 Revisions: `apply_revision.py`, `voice.sh --scenes`, `fix_tails.py --rev`, `finish.sh` (chapter test, rebuild, sound,
 deliver; exits with deliver.py's status),
