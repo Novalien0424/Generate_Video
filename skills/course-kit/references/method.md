@@ -274,6 +274,8 @@ $PY $K/review_pack.py u01
 An independent reviewer (fresh, not the director) judges the stills pack, the strips and the timing against the
 brief and the storyboard. The director decides the findings; a fix goes back to the step it belongs to.
 
+**The season audit**, once all films of a season are finished: revisions.md, section 10.
+
 ## 12. Publish
 
 The `publish-course` skill uploads the final file and its caption tracks and builds the course page. Only after the
