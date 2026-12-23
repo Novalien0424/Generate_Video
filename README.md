@@ -179,7 +179,8 @@ They work after a default `./setup.sh`; `./start.sh --run` gives a command the t
 ./start.sh --run .venv-mv/bin/python -m unittest discover -s skills/openai-image/scripts
 ```
 
-All of them run offline (local mock servers and synthetic media).
+All of them run offline (local mock servers and synthetic media). In `codex-harness` five link checks fail in a clone:
+they point at the maintainer's own notes, which are not in this repository.
 
 ## What stays out of git
 
