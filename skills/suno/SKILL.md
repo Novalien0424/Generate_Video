@@ -32,6 +32,10 @@ each description states its own cost and limits.
 | Publish, organise | `audio-settings` (visibility, remixing), `playlists-*`, `workspaces-*`, `audio-like` | free; publish only when asked |
 | Pictures and video | `image-create`, `video-create`, `video-assemble`, `visuals-*`, `sequence-*` | visuals credits (a separate balance) |
 
+Without a Suno account the film goes on with free music: the pipeline's synthesized bed
+(`opus-video-pipeline/references/audio.md`), course-kit's `sound.py`, or a song file from the user. Only a new song
+with vocals of this quality has no free equivalent here.
+
 ## Spending
 
 Reading is always fine. Before a call that spends credits or a download, say what it will use. Go

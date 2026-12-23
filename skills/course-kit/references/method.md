@@ -83,6 +83,10 @@ never dump the whole file into the session.
 bash $K/voice.sh u01 --max-usd 3 --authorized-by "<the requester's words approving this spend>"
 ```
 
+This is the paid route. With `voice.provider` "free" in course.json (or no voice named and no key on the computer) the
+same script takes a free voice, needs neither option, writes the same take files and skips the voice check: listen
+once instead. `--free-voice` moves a course to it on purpose.
+
 Runs lint, refuses while an open mark is left, writes the batch (`voice_batch.py`), plans and records the takes
 (`skills/elevenlabs-v4/scripts/el.py`), then the voice check (`voice_qa_inputs.py` + `voice_qa.py`) and, when a
 storyboard exists, the timeline. The ceiling and the authorization come from the requester every time; the kit

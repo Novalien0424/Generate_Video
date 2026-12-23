@@ -7,9 +7,11 @@
 # template it drafts one (draft_bed_map.py <unit> --write): the director reads the draft before the finish run, which
 # stops without a map. Stops before any group project when the timeline or the draft fails. Exit 1 when the strings
 # check printed anything or a scaffold failed. Log of hfgroup.py: <unit>/work/scaffold.log.
-# Python: $PY, else course.json "python", else python3. No render, no paid service.
+# Python: $PY, else course.json "python", else the repository's .venv-mv (env.sh), else python3. No render, no paid
+# service.
 set -u
 HERE="$(cd "$(dirname "$0")" && pwd)"
+E="$HERE/../../opus-video-pipeline/scripts/env.sh"; [ -f "$E" ] && . "$E"   # VIDEO_PYTHON, .tools/bin on PATH
 usage() { sed -n '2p' "$0" | sed 's/^# //'; exit 2; }
 [ $# -ge 1 ] || usage
 U="$1"; shift
@@ -23,7 +25,7 @@ while [ $# -gt 0 ]; do
 done
 CK() { python3 "$HERE/coursekit.py" "$@" ${COURSE:+--course "$COURSE"}; }
 C=$(CK root) || exit 1
-CPY=$(CK get python); PY=${PY:-${CPY:-python3}}
+CPY=$(CK get python); PY=${PY:-${CPY:-${VIDEO_PYTHON:-python3}}}
 [ -f "$C/$U/STORYBOARD.md" ] || { echo "STOP: $C/$U/STORYBOARD.md not found"; exit 1; }
 LOG="$C/$U/work/scaffold.log"; mkdir -p "$(dirname "$LOG")"; : > "$LOG"
 

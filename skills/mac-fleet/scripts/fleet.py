@@ -19,7 +19,8 @@ other line of that file is read into memory, and nothing secret is printed.
   fleet.py clean HOST [--scratch]         remove finished job files (+ ~/fleet/work when idle with --scratch)
   fleet.py retire-h3 HOST|local         remove a retired ComfyUI-H3 install and its weights (local video generation was
                                           retired 2026-10-15); refuses while ComfyUI is running
-Env file: $FLEET_ENV, else $VIDEO_ENV, else $VIDEO_HOME/.env, else ~/Projects/Generate_Video/.env.
+Env file: $FLEET_ENV, else $VIDEO_ENV, else $VIDEO_HOME/.env, else the .env of the repository this file is in,
+else ~/Projects/Generate_Video/.env.
 """
 import json
 import os
@@ -29,8 +30,11 @@ import sys
 from pathlib import Path
 
 HOME = Path.home()
+REPO = Path(__file__).resolve().parents[3]   # the repository, unless this is an installed copy
+if not ((REPO / ".env").is_file() and (REPO / "skills").is_dir()):
+    REPO = HOME / "Projects/Generate_Video"
 ENV = Path(os.environ.get("FLEET_ENV") or os.environ.get("VIDEO_ENV")
-           or Path(os.environ.get("VIDEO_HOME") or HOME / "Projects/Generate_Video") / ".env").expanduser()
+           or Path(os.environ.get("VIDEO_HOME") or REPO) / ".env").expanduser()
 STATE = HOME / ".cache/mac-fleet/hosts.json"
 
 

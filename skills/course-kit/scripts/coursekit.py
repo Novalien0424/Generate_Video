@@ -5,17 +5,25 @@ Standard library only (the shell tools call it with any python3).
     python3 coursekit.py root [--course PATH]           print the course folder
     python3 coursekit.py get voice.model_id [--course PATH]   print one setting (JSON for lists and objects)
     python3 coursekit.py skill elevenlabs-v4 scripts/el.py   print the path of another skill's file
+    python3 coursekit.py voice-route         paid, free or no-key: how voice.sh will record this course (below)
+    python3 coursekit.py set-voice free|elevenlabs [ENGINE:VOICE]   write that choice into course.json
     python3 coursekit.py fact-files <unit> [extra …] [--course PATH]
                                                         the files a fact check attaches, one per line; refuses a
                                                         file that course.json marks as local-only
 
 The course is found in one way only: `--course PATH`, else the environment variable COURSE_ROOT, else the
 nearest parent of the current folder that holds a course.json.
+
+Voice route: a course that names ElevenLabs (voice.voice_id, or voice.provider "elevenlabs") is recorded with it, and
+is no-key when the key is missing: a series never changes its voice by itself. voice.provider "free" is the free route
+(opus-video-pipeline free_voice.py). A course that names nothing is free only when there is no key.
 """
 import copy
 import fnmatch
 import json
 import os
+import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -27,6 +35,8 @@ DEFAULTS = {
     "title": "",
     "language": "zh-Hant-TW",
     "voice": {
+        "provider": "",                 # "elevenlabs" or "free"; empty: ElevenLabs when a voice_id or a key is there
+        "free_voice": "",               # the free narrator, ENGINE:VOICE (voice.sh writes the one it first used)
         "voice_id": "",                 # the course's narrator (ElevenLabs voice id); voice_batch.py refuses an empty one
         "model_id": "eleven_v4",
         "language_code": "zh",
@@ -135,6 +145,49 @@ def skill_file(skill, rel):
     return KIT.parent / skill / rel   # the caller reports it missing
 
 
+def has_elevenlabs_key():
+    """Whether el.py would find a key (environment, .env, Keychain); the key itself is never read here."""
+    el = skill_file("elevenlabs-v4", "scripts/el.py")
+    if not el.is_file():
+        return False
+    r = subprocess.run([sys.executable, str(el), "has-key"], capture_output=True, text=True)
+    if r.returncode not in (0, 1):
+        sys.exit(f"the ElevenLabs key cannot be read: {r.stderr.strip()[-300:]}")
+    return r.returncode == 0
+
+
+def voice_route(cfg):
+    """"paid", "free" or "no-key" (the course names ElevenLabs and there is no key)."""
+    v = cfg["voice"]
+    if v["provider"] not in ("", "free", "elevenlabs"):
+        sys.exit(f"course.json voice.provider is {v['provider']!r}: use \"free\" or \"elevenlabs\"")
+    if v["provider"] == "free":
+        return "free"
+    if has_elevenlabs_key():
+        return "paid"
+    return "no-key" if v["provider"] or v["voice_id"] else "free"
+
+
+def set_voice(course, **values):
+    """Write string settings into course.json "voice", leaving the rest of the file as it is written."""
+    path = Path(course) / MARKER
+    text = path.read_text(encoding="utf-8")
+    for key, value in values.items():
+        line = f'"{key}": {json.dumps(value, ensure_ascii=False)}'
+        block = re.search(r'"voice"\s*:\s*\{[^{}]*\}', text)
+        if not block:   # a course.json without a voice object
+            comma = "," if json.loads(text) else ""
+            text = re.sub(r"\{", lambda m: '{\n "voice": {' + line + "}" + comma, text, count=1)
+            continue
+        old = re.sub(rf'"{key}"\s*:\s*"[^"]*"', lambda m: line, block.group(0))
+        if old == block.group(0) and line not in old:
+            empty = re.fullmatch(r'"voice"\s*:\s*\{\s*\}', old)
+            old = re.sub(r"\{\s*", lambda m: m.group(0) + line + ("" if empty else ", "), old, count=1)
+        text = text[:block.start()] + old + text[block.end():]
+    json.loads(text)
+    path.write_text(text, encoding="utf-8")
+
+
 def font_path(cfg, face):
     """The font file for a face key of course.json "fonts" (bold, black, medium, mono), or a path as given."""
     fonts = cfg["fonts"]
@@ -204,6 +257,10 @@ def main(argv):
         for k in args[1].split("."):
             v = v[k]
         print(json.dumps(v, ensure_ascii=False) if isinstance(v, (dict, list)) else v)
+    elif cmd == "voice-route":
+        print(voice_route(load(course)))
+    elif cmd == "set-voice" and len(args) in (2, 3) and args[1] in ("free", "elevenlabs"):
+        set_voice(course, provider=args[1], **({"free_voice": args[2]} if len(args) == 3 else {}))
     elif cmd == "fact-files" and len(args) >= 2:
         try:
             brief, files = fact_files(course, load(course), args[1], args[2:])

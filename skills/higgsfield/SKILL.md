@@ -12,6 +12,8 @@ One account, many image and video models, paid in credits. The server is registe
 as `higgsfield` (`https://mcp.higgsfield.ai/mcp`, browser sign-in, no API key). Its tools are
 deferred: load schemas with ToolSearch (`select:mcp__higgsfield__<name>`) and trust the schema over
 this page. Models, limits and prices change: read them live before planning.
+Without an account there is no free equivalent of generated video: say so and make the shot in code
+(HyperFrames, Manim, `blender-shots`); the rest of the film does not wait for it.
 
 **Terms used on every page.** *Take*: one generation. *Shot*: one camera setup between cuts; a
 take can hold several. *Reference*: a file attached to a take. *Sheet*: a character's model sheet.

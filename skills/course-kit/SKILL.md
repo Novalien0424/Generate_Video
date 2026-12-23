@@ -41,9 +41,12 @@ content: every course keeps its own folder, found by `course.json`, and its own 
 2. New film: `python $K/new_unit.py u01 --title "…"`; a writer fills SCRIPT.md and FACTS.md
    (`templates/briefs/writer.md`).
 3. Lint: `python $K/lint_script.py u01` (no ERROR before anything else).
-4. Fact check by API: `bash $K/fact_check.sh u01 --dry`, then without `--dry`; decide every finding.
-5. Voice (paid): `bash $K/voice.sh u01 --max-usd N --authorized-by "…"`; the ceiling and the requester's words come
-   from the requester each time. It refuses while an open-figure mark is left. Tail fades the voice check proposes:
+4. Fact check by API: `bash $K/fact_check.sh u01 --dry`, then without `--dry`; decide every finding. With no API key it
+   writes a checklist instead: run it with a fresh sub-agent; the script is not checked until then.
+5. Voice. A course that names ElevenLabs (paid): `bash $K/voice.sh u01 --max-usd N --authorized-by "…"`; the ceiling and the requester's words come
+   from the requester each time. A missing key stops it; never pass `--free-voice` to get past that without the user's
+   word, because it changes the whole course's narrator. A course on a free voice (`voice.provider` "free", which
+   `new_course.py` sets when there is no key): `bash $K/voice.sh u01`. Both refuse while an open-figure mark is left. Tail fades the voice check proposes:
    `python $K/fix_tails.py u01 [--rev NAME] [--dry-run]`.
 6. Timeline: `python $K/timeline.py u01` (after the storyboard exists; voice.sh runs it when it can).
 7. Storyboard: STORYBOARD.md and work/bed-map.json (`templates/briefs/storyboard.md`, or

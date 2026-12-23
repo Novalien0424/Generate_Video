@@ -29,6 +29,18 @@ import chapters  # noqa: E402
 import apply_revision  # noqa: E402
 
 PY = sys.executable
+FAKE_EDGE = '''
+import re, subprocess
+class Communicate:
+    def __init__(self, text, voice, **kw):
+        self.words = re.findall(r"[A-Za-z0-9]+|[\\u4e00-\\u9fff]{1,2}", text)
+    async def stream(self):
+        n = len(self.words)
+        yield {"type": "audio", "data": subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i",
+               f"sine=duration={0.5 * n + 0.5}", "-f", "mp3", "-"], capture_output=True, check=True).stdout}
+        for k, w in enumerate(self.words):
+            yield {"type": "WordBoundary", "offset": int((0.1 + 0.5 * k) * 1e7), "duration": int(0.45e7), "text": w}
+'''
 
 
 def run(*args, cwd=None, env=None):
@@ -188,16 +200,121 @@ class CourseTest(unittest.TestCase):
         self.assertEqual((b["voice_id"], b["voice_settings"]["stability"], len(b["segments"])), ("VOICE", 0.4, 2))
         self.assertEqual(meta["u01-S02"]["title"], "等壓線")
 
+    KEY = {"PY": PY, "ELEVENLABS_API_KEY": "test-key-never-sent"}
+
+    def no_key(self, **more):
+        """An environment without any key: an empty .env, and no Keychain on the PATH."""
+        bin_ = self.root / "work/bin"
+        bin_.mkdir(parents=True, exist_ok=True)
+        (bin_ / "security").write_text("#!/bin/sh\nexit 44\n")
+        (bin_ / "security").chmod(0o755)
+        (self.root / "work/empty.env").write_text("")
+        (self.root / "work/empty.env").chmod(0o600)
+        return {"PY": PY, "ELEVENLABS_API_KEY": "", "VIDEO_ENV": str(self.root / "work/empty.env"),
+                "PATH": f"{bin_}:{os.environ['PATH']}", **more}
+
+    def repo_env(self):   # the kit's own repository may hold a real .env, which el.py would find
+        return next((d / ".env" for d in KIT.parents if (d / ".env").is_file()), None)
+
+    def fake_edge(self):
+        """A stand-in edge_tts module: half a second of tone a word, with its word times; no network."""
+        d = self.root / "work/fake"
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "edge_tts.py").write_text(FAKE_EDGE, encoding="utf-8")
+        return str(d)
+
+    def set_voice(self, **values):
+        coursekit.set_voice(self.root, **values)
+        return json.loads((self.root / "course.json").read_text(encoding="utf-8"))["voice"]
+
+    def test_voice_route(self):
+        real, state = coursekit.has_elevenlabs_key, {}
+        coursekit.has_elevenlabs_key = lambda: state["key"]
+        try:
+            for key, voice, want in ((True, {}, "paid"), (True, {"voice_id": "V"}, "paid"), (True, {"provider": "free"}, "free"),
+                                     (False, {}, "free"), (False, {"voice_id": "V"}, "no-key"),
+                                     (False, {"provider": "elevenlabs"}, "no-key"),
+                                     (False, {"provider": "free", "voice_id": "V"}, "free")):
+                state["key"] = key
+                self.assertEqual(coursekit.voice_route(coursekit.merge(coursekit.DEFAULTS, {"voice": voice})), want, (key, voice))
+        finally:
+            coursekit.has_elevenlabs_key = real
+
+    def test_set_voice_keeps_the_rest_of_the_file(self):
+        before = (self.root / "course.json").read_text(encoding="utf-8")
+        self.set_voice(provider="free")
+        v = self.set_voice(provider="free", free_voice="edge-tts:zh-TW-HsiaoChenNeural")
+        self.assertEqual((v["provider"], v["free_voice"]), ("free", "edge-tts:zh-TW-HsiaoChenNeural"))
+        after = (self.root / "course.json").read_text(encoding="utf-8")
+        self.assertEqual(sum(a != b for a, b in zip(before.splitlines(), after.splitlines())), 1)
+        for text in ('{"title": "x"}', '{"voice": {}}', '{}'):
+            (self.root / "course.json").write_text(text)
+            self.assertEqual(self.set_voice(provider="free"), {"provider": "free"})
+
+    def test_new_course_asks_for_the_free_voice_only_without_a_key(self):
+        if self.repo_env():
+            self.skipTest("this repository has an .env of its own")
+        for env, provider in ((self.KEY, None), (self.no_key(), "free")):
+            root = self.root / f"work/new-{provider}"
+            r = run(PY, str(KIT / "scripts/new_course.py"), str(root), env=env)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertEqual(json.loads((root / "course.json").read_text())["voice"].get("provider"), provider)
+            self.assertEqual("ELEVENLABS_API_KEY" in r.stdout, provider == "free")
+
+    def test_voice_sh_stops_when_the_named_paid_voice_has_no_key(self):
+        if self.repo_env():
+            self.skipTest("this repository has an .env of its own")
+        self.set_voice(voice_id="VOICE")
+        r = run("bash", str(KIT / "scripts/voice.sh"), "u01", "--course", str(self.root), "--max-usd", "1",
+                "--authorized-by", "test", env=self.no_key(PYTHONPATH=self.fake_edge()))
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("ELEVENLABS_API_KEY is missing", r.stdout)
+        self.assertIn("--free-voice", r.stdout)
+        self.assertFalse((self.root / "u01/work/voice/takes").exists())
+
+    def test_voice_sh_free_voice_reaches_the_timeline(self):
+        self.set_voice(voice_id="VOICE")
+        cmd = ["bash", str(KIT / "scripts/voice.sh"), "u01", "--course", str(self.root)]
+        env = self.no_key(PYTHONPATH=self.fake_edge())
+        r = run(*cmd, "--free-voice", env=env)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("edge-tts:zh-TW-HsiaoChenNeural, free", r.stdout)
+        v = json.loads((self.root / "course.json").read_text(encoding="utf-8"))["voice"]
+        self.assertEqual((v["provider"], v["free_voice"]), ("free", "edge-tts:zh-TW-HsiaoChenNeural"))
+        self.assertTrue((self.root / "u01/work/captions.json").is_file())
+        take = json.loads((self.root / "u01/work/voice/takes/u01-S01.json").read_text(encoding="utf-8"))
+        self.assertEqual("".join(c["char"] for c in take["clean_timing"]), take["clean_text"])
+        r = run(*cmd, env=env)                                         # the course is on the free voice now; same text
+        self.assertEqual((r.returncode, r.stdout.count("kept, its text")), (0, 2), r.stdout + r.stderr)
+        (self.root / "u01/work/voice/takes/u01-S01.json").write_text("{}")   # a take of the paid service
+        r = run(*cmd, env=env)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("not a free one", r.stdout)
+
+    def test_fact_check_without_a_credential_leaves_a_checklist(self):
+        for code, want in ((7, 0), (1, 1)):
+            stub = self.root / "work/delegate.py"
+            stub.write_text(f"#!/bin/sh\nexit {code}\n")
+            stub.chmod(0o755)
+            kit = self.root / f"work/kits{code}/course-kit"
+            shutil.copytree(KIT, kit, ignore=shutil.ignore_patterns("node_modules", "__pycache__", "tests"))
+            (kit.parent / "delegate/scripts").mkdir(parents=True)
+            shutil.copy(stub, kit.parent / "delegate/scripts/delegate.py")
+            r = run("bash", str(kit / "scripts/fact_check.sh"), "u01", "--out", f"c{code}", "--course", str(self.root))
+            self.assertEqual(r.returncode, want, r.stdout + r.stderr)
+            self.assertEqual("NOT CHECKED YET" in r.stdout, code == 7)
+            self.assertEqual(len(list(self.root.rglob(f"c{code}.todo.md"))), 1 if code == 7 else 0)
+
     def test_voice_sh_refuses_without_ceiling_and_authorization(self):
         for extra in ([], ["--max-usd", "1"], ["--authorized-by", "yes"]):
-            r = run("bash", str(KIT / "scripts/voice.sh"), "u01", "--course", str(self.root), *extra)
+            r = run("bash", str(KIT / "scripts/voice.sh"), "u01", "--course", str(self.root), *extra, env=self.KEY)
             self.assertEqual(r.returncode, 2, r.stdout)
             self.assertIn("required", r.stdout)
 
     def test_voice_sh_refuses_an_open_mark(self):
         self.edit("u01/SCRIPT.md", "線越密，風越大。下次", "線越密，風越大。【待實測：風速】下次")
         r = run("bash", str(KIT / "scripts/voice.sh"), "u01", "--course", str(self.root), "--max-usd", "0",
-                "--authorized-by", "test: must refuse", env={"PY": PY})
+                "--authorized-by", "test: must refuse", env=self.KEY)
         self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
         self.assertIn("open-figure mark", r.stdout)
         self.assertFalse((self.root / "u01/work/voice/plan.json").exists())

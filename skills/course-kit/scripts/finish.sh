@@ -11,15 +11,16 @@
 # any build when the chapter test fails, before any render when a group fails its build or check or sound.py fails,
 # and exits with deliver.py's own status (a failed delivery prints "STOP: deliver.py failed"). Log:
 # <unit>/work/finish.log. No paid service.
-# Python: $PY, else course.json "python", else python3.
+# Python: $PY, else course.json "python", else the repository's .venv-mv (env.sh), else python3.
 set -u
 HERE="$(cd "$(dirname "$0")" && pwd)"
+E="$HERE/../../opus-video-pipeline/scripts/env.sh"; [ -f "$E" ] && . "$E"   # VIDEO_PYTHON, .tools/bin on PATH
 [ $# -ge 1 ] || { sed -n '2p' "$0" | sed 's/^# //'; exit 2; }
 U="$1"; shift
 COURSE=""; [ "${1:-}" = "--course" ] && COURSE="${2:-}"
 CK() { python3 "$HERE/coursekit.py" "$@" ${COURSE:+--course "$COURSE"}; }
 C=$(CK root) || exit 1
-CPY=$(CK get python); PY=${PY:-${CPY:-python3}}
+CPY=$(CK get python); PY=${PY:-${CPY:-${VIDEO_PYTHON:-python3}}}
 LOG="$C/$U/work/finish.log"; mkdir -p "$(dirname "$LOG")"; : > "$LOG"
 if grep -q '^chapters:' "$C/$U/STORYBOARD.md" 2>/dev/null || [ -f "$C/$U/work/chapters.json" ]; then
   out=$("$PY" "$HERE/chapters.py" --course "$C" "$U" --check 2>&1); rc=$?; echo "$out" >> "$LOG"

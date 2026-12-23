@@ -10,11 +10,14 @@
 Every paid call appends one line to the ledger (default ~/.local/share/openai-image/ledger.jsonl, or
 $OPENAI_IMAGE_LEDGER) with model, size, quality, usage tokens and the US$ estimate from the token prices below.
 --dry-run prints the request without sending it. The key is read from $OPENAI_API_KEY, else from the project's
-.env (owner-only, parsed as text, never sourced; $VIDEO_ENV, else $VIDEO_HOME/.env, else
-~/Projects/Generate_Video/.env), else from the
+.env (owner-only, parsed as text, never sourced; $VIDEO_ENV, else $VIDEO_HOME/.env, else the
+.env of the repository this file is in, else ~/Projects/Generate_Video/.env), else from the
 macOS Keychain (service OPENAI_API_KEY). It is never printed.
+Without a key, gen, edit and batch write a striped stand-in picture of the asked size and a note beside it
+(<name>.placeholder.txt, with the prompt), so the rest of the film can go on; they never write over a real picture.
+Draw the picture in code instead, supply a file, or run the same command once a key is there.
 """
-import argparse, base64, datetime, json, os, pathlib, re, subprocess, sys, time, urllib.error, urllib.request
+import argparse, base64, datetime, json, os, pathlib, re, struct, subprocess, sys, time, urllib.error, urllib.request, zlib
 
 API = "https://api.openai.com/v1"
 DEFAULT_MODEL = "gpt-image-2.6-sunburst"
@@ -23,11 +26,14 @@ PRICE = {"out_image": 30e-6, "in_image": 8e-6, "in_text": 5e-6, "out_text": 30e-
 LEDGER = pathlib.Path(os.environ.get("OPENAI_IMAGE_LEDGER", pathlib.Path.home() / ".local/share/openai-image/ledger.jsonl"))
 
 
-def key():
+def find_key():
+    """The key, or "" when there is none."""
     k = os.environ.get("OPENAI_API_KEY")
     if k:
         return k
-    home = os.environ.get("VIDEO_HOME") or pathlib.Path.home() / "Projects/Generate_Video"
+    here = pathlib.Path(__file__).resolve().parents[3]   # the repository, unless this is an installed copy
+    home = os.environ.get("VIDEO_HOME") or (
+        here if (here / ".env").is_file() and (here / "skills").is_dir() else pathlib.Path.home() / "Projects/Generate_Video")
     env = pathlib.Path(os.environ.get("VIDEO_ENV") or pathlib.Path(home) / ".env").expanduser()
     if env.is_file():
         if env.stat().st_mode & 0o077:
@@ -39,7 +45,40 @@ def key():
     r = subprocess.run(["security", "find-generic-password", "-s", "OPENAI_API_KEY", "-w"], capture_output=True, text=True)
     if r.returncode == 0 and r.stdout.strip():
         return r.stdout.strip()
-    sys.exit("OPENAI_API_KEY not found (environment, .env, Keychain)")
+    return ""
+
+
+def key():
+    return find_key() or sys.exit("OPENAI_API_KEY not found (environment, .env, Keychain)")
+
+
+def note_of(out):
+    out = pathlib.Path(out)
+    return out.with_name(out.name + ".placeholder.txt")
+
+
+def placeholder(a, prompt, out):
+    """A striped picture of the asked size, with a note: no key, nothing sent, nothing paid."""
+    out = pathlib.Path(out)
+    size = re.fullmatch(r"(\d+)x(\d+)", a.size)
+    w, h = (int(x) for x in size.groups()) if size else (1024, 1024)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    for k in range(a.n):
+        p = out if a.n == 1 else out.with_name(f"{out.stem}-{k + 1}{out.suffix}")
+        if p.exists() and not note_of(p).exists():
+            sys.exit(f"OPENAI_API_KEY not found, and {p} is already a picture: nothing written")
+        band = [b"".join(b"\x5a\x62\x6e" if ((x + y) // 48) % 2 else b"\x46\x4d\x58" for x in range(w)) for y in range(96)]
+        rows = zlib.compress(b"".join(b"\0" + band[y % 96] for y in range(h)), 6)
+        chunk = lambda t, d: struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d))
+        png = (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0))
+               + chunk(b"IDAT", rows) + chunk(b"IEND", b""))
+        if p.suffix.lower() in (".jpg", ".jpeg", ".webp"):
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "png_pipe", "-i", "-", str(p)], input=png, check=True)
+        else:
+            p.write_bytes(png)
+        note_of(p).write_text(f"Stand-in picture: there was no OPENAI_API_KEY. The picture asked for:\n\n{prompt}\n", encoding="utf-8")
+        print(f"{p}: STAND-IN picture, not the real one (no OPENAI_API_KEY; nothing sent). Draw it in code or supply a file; "
+              "for the paid picture put the key in .env and run this again")
 
 
 def request(method, path, body=None):
@@ -116,9 +155,13 @@ def run(kind, a, prompt, out, images=(), mask=None):
     if a.dry_run:
         show = {k: (v if k not in ("images", "mask") else f"<{len(images)} image(s)>") for k, v in b.items()}
         print(json.dumps(show, ensure_ascii=False, indent=1)); return None
+    if not find_key():
+        return placeholder(a, prompt, out)
     t = time.time()
     res = request("POST", "/images/generations" if kind == "gen" else "/images/edits", b)
     paths = save(res, out, a.n)
+    for p in paths:
+        note_of(p).unlink(missing_ok=True)
     row = log(kind, a, prompt, res, paths, round(time.time() - t, 1), images)
     print(f"{', '.join(paths)}  {row['seconds']} s  US${row['usd_estimate']}  tokens out {row['usage'].get('output_tokens')}")
     return row
@@ -145,7 +188,7 @@ def batch(a):
         if a.only and sid not in a.only:
             continue
         out = folder / f"{sid}.png"
-        if out.exists():
+        if out.exists() and not note_of(out).exists():
             print(f"{sid}: exists, kept"); continue
         if sid == base_id:
             row = run("gen", a, spec["base_prompt"], out)
@@ -153,6 +196,8 @@ def batch(a):
             base = folder / f"{base_id}.png"
             if not base.exists() and not a.dry_run:
                 sys.exit(f"make the base first: {base}")
+            if note_of(base).exists() and find_key():
+                sys.exit(f"{base} is a stand-in: run the batch for {base_id} first")
             row = run("edit", a, spec["edit_prefix"] + " " + text, out, images=[base] + [spec_p.parent / r for r in spec.get("extra_refs", [])])
         total += row["usd_estimate"] if row else 0
     print(f"batch US$ {round(total, 3)}")

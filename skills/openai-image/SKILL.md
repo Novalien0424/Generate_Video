@@ -21,6 +21,9 @@ instruction naming the service (AGENTS.md).
 
 Key: `OPENAI_API_KEY` in the repo's owner-only `.env` (or the environment, or the Keychain service of that name).
 The script reads it itself: do not print it, pass it in a sub-agent's brief or copy it into any other file.
+Without a key the script writes a striped stand-in of the asked size and `<name>.placeholder.txt` beside it, and says
+so. Tell the user, then draw the picture in code or ask for a file; no stand-in may stay in a delivered film. Run the
+same command once there is a key: stand-ins are replaced, real pictures are kept.
 
 ## Models and defaults (checked against the key's model list and OpenAI's docs, 2026-12-09; `oai_image.py models` lists what the key can use now)
 

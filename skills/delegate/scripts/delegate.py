@@ -80,6 +80,9 @@ DEFAULT_SYSTEM = (
 )
 
 
+NO_CREDENTIAL = 7   # exit code: nothing was sent because there is no key or sign-in
+
+
 def die(message, code=2):
     print(f"delegate: {message}", file=sys.stderr)
     sys.exit(code)
@@ -116,7 +119,7 @@ def make_client(cfg):
     try:
         return anthropic.Anthropic(), "the SDK's own lookup (an `ant auth login` sign-in or ANTHROPIC_API_KEY)"
     except anthropic.AnthropicError as exc:
-        die(f"no credential: put the key after DELEGATE_API_KEY= in {ENV_FILE} ({exc})")
+        die(f"no credential: put the key after DELEGATE_API_KEY= in {ENV_FILE} ({exc})", NO_CREDENTIAL)
 
 
 def version_of(model_id, prefix):
@@ -623,7 +626,7 @@ def main():
         if "authentication method" not in str(exc):
             raise
         die(f"no credential found: put the key after DELEGATE_API_KEY= in {ENV_FILE} "
-            f"(open -e {ENV_FILE}), then run `delegate.py check --ping`.", 1)
+            f"(open -e {ENV_FILE}), then run `delegate.py check --ping`.", NO_CREDENTIAL)
 
 
 if __name__ == "__main__":

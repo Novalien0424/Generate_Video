@@ -4,6 +4,7 @@ seconds) and a course made from the kit's templates. Offline; nothing here calls
     python synth.py takes <course> <unit> [step]     # a take for every scene of <unit>/SCRIPT.md
 """
 import json
+import os
 import re
 import subprocess
 import sys
@@ -54,7 +55,8 @@ def takes_for(course, unit, step=0.25):
 def make_course(folder, unit="u01", title="測試課程"):
     """A course from the kit's templates with one unit, through the kit's own scripts."""
     py = sys.executable
-    subprocess.run([py, str(SCRIPTS / "new_course.py"), str(folder), "--title", title], check=True, capture_output=True)
+    subprocess.run([py, str(SCRIPTS / "new_course.py"), str(folder), "--title", title], check=True, capture_output=True,
+                   env={**os.environ, "ELEVENLABS_API_KEY": "test-key-never-sent"})   # course.json as the template, on any computer
     subprocess.run([py, str(SCRIPTS / "new_unit.py"), "--course", str(folder), unit], check=True, capture_output=True)
     return Path(folder)
 

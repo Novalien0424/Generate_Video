@@ -13,6 +13,8 @@ Outputs (in --work):
   narration_text.txt    sentences tagged [S01]… — feed to align_lyrics.py for word-level timing
 
 Voice backends (demo tier is free; a paid final voice goes through cmd — references/audio.md):
+  free       no key needed: edge-tts, else the best offline voice here (free_voice.py), with word times where the
+             service gives them. The default on a computer without macOS `say`
   say        macOS built-in, offline. zh-TW: Meijia; en: Samantha (install Enhanced voices in
              System Settings → Accessibility → Spoken Content for better quality)
   edge-tts   pip install edge-tts. Free, online (Microsoft Edge read-aloud). Best zh-TW voices:
@@ -36,6 +38,9 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import free_voice  # noqa: E402
 
 CJK = re.compile(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uac00-\ud7af]")
 SENT_END = re.compile(r"(?<=[。！？!?；;])\s*|(?<=[.])\s+(?=[A-Z0-9\"“(])")
@@ -113,6 +118,14 @@ def to_wav(src: Path, dst: Path) -> None:
                    check=True)
 
 
+def free_choice(lang: str, voice: str | None) -> tuple[str, str]:
+    """(engine, voice) for --engine free; one voice for every scene."""
+    try:
+        return free_voice.choose(lang, voice if voice and ":" in voice else f"edge-tts:{voice}" if voice else None)
+    except free_voice.VoiceError as exc:
+        sys.exit(f"[narrate] {exc}")
+
+
 def synth(engine: str, text: str, voice: str, rate: str | None, out_wav: Path, tmp: Path, cmd_template: str | None) -> None:
     tf = tmp / "text.txt"
     tf.write_text(text, encoding="utf-8")
@@ -182,7 +195,8 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--script", required=True, type=Path, help="approved SCRIPT.md")
     ap.add_argument("--work", required=True, type=Path)
-    ap.add_argument("--engine", choices=["say", "edge-tts", "cmd"], default="say")
+    ap.add_argument("--engine", choices=["say", "edge-tts", "free", "cmd"],
+                    default="say" if shutil.which("say") else "free")
     ap.add_argument("--voice", help="voice id (default per engine and language)")
     ap.add_argument("--rate", help="say: words/min (e.g. 185); edge-tts: e.g. +5%%")
     ap.add_argument("--lang", help="force language (zh-TW, en, ja…); default auto-detect per script")
@@ -209,6 +223,14 @@ def main() -> None:
     for b in ("ffmpeg", "ffprobe"):
         if shutil.which(b) is None:
             sys.exit(f"[narrate] missing {b}")
+    if args.engine == "say" and not args.voice:   # a Mac may lack the usual voice of a language
+        for L, name in DEFAULT_VOICE["say"].items():
+            DEFAULT_VOICE["say"][L] = name if free_voice.say_voice(L, name) else free_voice.say_voice(L) or name
+    free = None
+    if args.engine == "free":
+        free = free_choice(args.lang or {"zh": "zh-TW"}.get(lang, lang), args.voice)
+        args.voice = args.voice or free[1]
+        print(f"[narrate] free voice: {free[0]}:{free[1]}")
     voice = args.voice or DEFAULT_VOICE.get(args.engine, {}).get(lang, "")
     if args.voice is None and len({s["lang"] for s in scenes}) > 1 and args.engine != "cmd":
         print("[narrate] mixed languages: each scene uses its language's default voice (pass --voice to force one)")
@@ -222,6 +244,16 @@ def main() -> None:
                 continue
             v = args.voice or DEFAULT_VOICE.get(args.engine, {}).get(s["lang"], voice)
             print(f"[narrate] {s['id']} [{s['lang']}] ({args.engine}:{v or 'custom'}) …")
+            times = vo / f"{s['id']}.times.json"
+            times.unlink(missing_ok=True)
+            if free:
+                try:
+                    timing, source = free_voice.voice_text(s["text"], *free, args.lang or s["lang"], tmp / "free.mp3", args.rate)
+                except free_voice.VoiceError as exc:
+                    sys.exit(f"[narrate] {s['id']}: {exc}")
+                to_wav(tmp / "free.mp3", wav)
+                times.write_text(json.dumps({"timing_source": source, "clean_timing": timing}, ensure_ascii=False), encoding="utf-8")
+                continue
             synth(args.engine, s["text"], v, args.rate, wav, tmp, args.cmd_template)
 
         # assemble narration.wav with exact silences
@@ -256,6 +288,19 @@ def main() -> None:
         ws = [weight(x) for x in sents]
         a, dur, acc = s["audio_start"], s["speech_sec"], 0.0
         lines.append(f"[{s['id']}]")
+        measured = args.work / "vo" / f"{s['id']}.times.json"   # --engine free: captions start on the spoken word
+        if measured.is_file():
+            chars = json.loads(measured.read_text(encoding="utf-8"))["clean_timing"]
+            spelled, at = "".join(c["char"] for c in chars), 0
+            if spelled == s["text"]:
+                for x in sents:
+                    at = spelled.index(x, at) if x in spelled[at:] else at
+                    span = chars[at:at + len(x)]
+                    at += len(x)
+                    caps.append({"scene": s["id"], "text": x, "start": round(a + span[0]["start"], 3),
+                                 "end": round(min(a + span[-1]["end"], a + dur), 3)})
+                    lines.append(x)
+                continue
         for x, w in zip(sents, ws):
             st = a + dur * acc / sum(ws); acc += w
             caps.append({"scene": s["id"], "text": x, "start": round(st, 3), "end": round(a + dur * acc / sum(ws), 3)})
@@ -268,6 +313,9 @@ def main() -> None:
                                                       for i, c in enumerate(caps, 1)), encoding="utf-8")
     (args.work / "narration_text.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
+    if free:
+        used = sorted({json.loads(p.read_text(encoding="utf-8"))["timing_source"] for p in vo.glob("*.times.json")})
+        print(f"[narrate] caption times: {'; '.join(used)}")
     print(f"[narrate] narration.wav {total:.2f}s ({total / 60:.1f} min), {len(timing)} scenes, {len(caps)} captions")
     for s in timing:
         print(f"   {s['id']:<6} span {s['span_start']:7.2f}–{s['span_end']:7.2f}  speech {s['speech_sec']:5.1f}s  {s['title'][:30]}")

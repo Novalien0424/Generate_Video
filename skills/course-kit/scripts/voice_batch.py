@@ -1,6 +1,6 @@
 """Build the ElevenLabs batch for one unit from its SCRIPT.md (EMOTION baseline + PEAK lines).
 
-Usage: python voice_batch.py [--course PATH] <unit> [stability]
+Usage: python voice_batch.py [--course PATH] [--free] <unit> [stability]
        -> <unit>/work/voice/batch.json, segments-meta.json
 Voice, model, language code, output format and voice settings come from course.json "voice"; a stability given
 on the command line overrides the course's. Tags follow skills/elevenlabs-v4: every segment opens with its
@@ -48,13 +48,20 @@ def batch_for(cfg, segs, stability=None):
 
 def main(argv):
     course, args = coursekit.pop_course(argv)
-    if not args or args[0].startswith("-"):
+    if not args or (args[0].startswith("-") and args[0] != "--free"):
+        sys.exit(__doc__)
+    free = "--free" in args   # the batch of a free voice: no voice id, and the words without their tags
+    args = [a for a in args if a != "--free"]
+    if not args:
         sys.exit(__doc__)
     root = coursekit.find_course(course)
     cfg = coursekit.load(root)
     unit = args[0]
     segs, meta = segments(unit, (root / unit / "SCRIPT.md").read_text(encoding="utf-8"))
-    batch = batch_for(cfg, segs, args[1] if len(args) > 1 else None)
+    if free:
+        batch = {"provider": "free", "segments": [{**s, "clean_text": meta[s["id"]]["clean"]} for s in segs]}
+    else:
+        batch = batch_for(cfg, segs, args[1] if len(args) > 1 else None)
     out = root / unit / "work" / "voice"
     out.mkdir(parents=True, exist_ok=True)
     (out / "batch.json").write_text(json.dumps(batch, ensure_ascii=False, indent=1), encoding="utf-8")

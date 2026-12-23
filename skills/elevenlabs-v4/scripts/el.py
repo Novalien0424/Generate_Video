@@ -112,7 +112,19 @@ def load_key(env_file: str | None) -> str:
                                capture_output=True, text=True, check=False)
         if found.returncode == 0 and not placeholder(found.stdout):
             return found.stdout.strip()
-    raise SystemExit(f"No {KEY_NAME}: export it, add it to an owner-only .env, or store it in the Keychain")
+    raise SystemExit(f"No {KEY_NAME}: export it, add it to an owner-only .env, or store it in the Keychain. "
+                     "Without one, opus-video-pipeline's free_voice.py makes the same files with a free voice "
+                     "(`free_voice.py takes --batch …`)")
+
+
+def cmd_has_key(args) -> None:
+    try:
+        load_key(args.env_file)
+    except SystemExit as exc:
+        if str(exc).startswith(f"No {KEY_NAME}"):
+            raise SystemExit(1) from None
+        print(exc, file=sys.stderr)   # e.g. an .env that is not owner-only: not the same as no key
+        raise SystemExit(2) from None
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -646,6 +658,7 @@ def main() -> None:
     p.add_argument("--env-file", help="owner-only .env holding ELEVENLABS_API_KEY")
     sub = p.add_subparsers(dest="cmd", required=True)
 
+    sub.add_parser("has-key", help="free, offline: exit 0 when a key is configured, 1 when none is, 2 when it cannot be read")
     sub.add_parser("check", help="free: key present, subscription quota, eleven_v4 availability")
 
     v = sub.add_parser("voices", help="free: search the Voice Library (or --mine)")
@@ -716,7 +729,7 @@ def main() -> None:
                                "600; 0 = fail at once). Other errors are never retried")
 
     args = p.parse_args()
-    {"check": cmd_check, "voices": cmd_voices, "add-voice": cmd_add_voice, "previews": cmd_previews,
+    {"has-key": cmd_has_key, "check": cmd_check, "voices": cmd_voices, "add-voice": cmd_add_voice, "previews": cmd_previews,
      "plan": cmd_plan, "tts": cmd_tts, "captions": cmd_captions, "history": cmd_history, "resolve": cmd_resolve,
      "sfx": cmd_sfx,
      "music": cmd_music, "forced-align": cmd_forced_align}[args.cmd](args)
