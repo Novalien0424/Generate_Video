@@ -1,12 +1,14 @@
 """Tests for the finish run: the chapter-name fit test (chapters.py fit and --check, measured against the pipeline's
-chapter_timeline.py) and finish.sh's stops and exit status, with a stub interpreter in place of the group builds,
-sound.py and deliver.py, so no engine, render or paid service is reached. Synthetic course from the kit's templates.
+chapter_timeline.py), finish.sh's stops, parallel group checks and exit status, with a stub interpreter in place of
+the group builds, sound.py and deliver.py, and finish_queue.sh's lanes with a stub finish.sh, so no engine, render or
+paid service is reached. Synthetic course from the kit's templates.
 
     python -m unittest discover -s skills/course-kit/tests -p test_finish.py
 """
 import json
 import os
 import re
+import shutil
 import stat
 import subprocess
 import sys
@@ -38,6 +40,7 @@ WHY = "needs chapter_timeline.py, Pillow and the course's default chapter font"
 def run(*args, env=None):
     e = dict(os.environ)
     e.pop("COURSE_ROOT", None)
+    e.pop("HFGROUP_SLOTS", None)
     e.update(env or {})
     return subprocess.run(list(args), env=e, capture_output=True, text=True)
 
@@ -97,7 +100,17 @@ class FitTest(unittest.TestCase):
 STUB = r"""#!/bin/bash
 # stands in for the interpreter: records group builds, answers checks, fails deliver.py with $STUB_DELIVER_RC
 case "$1" in
-  */hfgroup.py) echo "$4 $6" >> "$STUB_CALLS"; [ "$4" = check ] && echo "ok: True"; exit 0 ;;
+  */hfgroup.py)
+    echo "$4 $6 slots=${HFGROUP_SLOTS-unset}" >> "$STUB_CALLS"
+    [ "$4" = check ] || exit 0
+    # with $STUB_TOGETHER, a check passes only once that many checks have started
+    for _ in $(seq 100); do
+      [ "$(grep -c '^check ' "$STUB_CALLS")" -ge "${STUB_TOGETHER:-1}" ] && break
+      sleep 0.1
+    done
+    [ "$(grep -c '^check ' "$STUB_CALLS")" -ge "${STUB_TOGETHER:-1}" ] || { echo "ok: False (alone)"; exit 1; }
+    [ "$6" = "${STUB_BAD:-}" ] && { echo "[error] stub"; echo "ok: False"; exit 1; }
+    echo "ok: True"; exit 0 ;;
   */sound.py) exit 0 ;;
   */deliver.py) echo "deliver: stub"; exit "${STUB_DELIVER_RC:-0}" ;;
   *) exec "$REAL_PY" "$@" ;;
@@ -144,6 +157,32 @@ class FinishTest(unittest.TestCase):
         self.assertRegex(r.stdout, r"STOP: deliver.py failed \(exit 3; see \S*/u01/work/finish.log\)\n$")
         self.assertIn("STOP: deliver.py failed (exit 3", (self.root / "u01/work/finish.log").read_text())
 
+    def three_groups(self):
+        p = self.root / "u01/work/timeline.json"
+        d = json.loads(p.read_text(encoding="utf-8"))
+        d["groups"] = [{**d["groups"][0], "id": g} for g in "ABC"]
+        p.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+
+    def test_groups_build_in_turn_then_check_together(self):
+        self.three_groups()
+        r = self.finish(STUB_TOGETHER="3")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        calls = self.calls.read_text().splitlines()
+        self.assertEqual(calls[:3], [f"build {g} slots=6" for g in "ABC"])
+        self.assertEqual(sorted(calls[3:]), [f"check {g} slots=6" for g in "ABC"])
+        lines = [x for x in r.stdout.splitlines() if re.match(r"[ABC]: ", x)]
+        self.assertEqual(lines, [f"{g}: ok: True errors=0 warnings=0" for g in "ABC"])
+
+    def test_one_failed_check_stops_before_the_render(self):
+        self.three_groups()
+        r = self.finish(STUB_BAD="B", HFGROUP_SLOTS="2")
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("B: ok: False errors=1 warnings=0", r.stdout)
+        self.assertIn("C: ok: True", r.stdout)
+        self.assertIn("STOP: a group failed its build or check; nothing rendered", r.stdout)
+        self.assertNotIn("deliver: stub", r.stdout)
+        self.assertIn("check A slots=2", self.calls.read_text())      # a caller's own number stays
+
     def test_chapter_check_runs_first(self):
         r = self.finish()
         self.assertIn("chapters: ok", r.stdout)
@@ -178,6 +217,78 @@ class FinishTest(unittest.TestCase):
         self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
         self.assertIn("work/chapters.json is not what the storyboard gives now", r.stdout)
         self.assertIn("shorten the name", r.stdout.strip().splitlines()[-1])
+
+
+STUB_FINISH = r"""#!/bin/bash
+# stands in for finish.sh <unit> --course PATH: u02 fails without a new final file
+echo "$1" >> "$STUB_CALLS"
+[ "$1" = u01 ] && [ -n "${STUB_APPEND:-}" ] && echo "$STUB_APPEND" >> "$STUB_LIST"
+sleep 0.3
+mkdir -p "$3/$1/work" "$3/$1/renders"
+printf '[verify] PASS a\n[verify] PASS b\n[verify] WARN c\n' > "$3/$1/work/finish.log"
+[ "$1" = u02 ] && { echo '[verify] FAIL d' >> "$3/$1/work/finish.log"; exit 1; }
+touch "$3/$1/renders/$1-final.mp4"
+"""
+
+
+class QueueTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        t = Path(self.tmp.name)
+        scripts = t / "kit/scripts"           # the queue calls the finish.sh beside it: here a stub
+        scripts.mkdir(parents=True)
+        for name in ("finish_queue.sh", "coursekit.py"):
+            shutil.copy(KIT / "scripts" / name, scripts / name)
+        (scripts / "finish.sh").write_text(STUB_FINISH)
+        self.queue = scripts / "finish_queue.sh"
+        self.root = t / "c"
+        for u in ("u01", "u02", "u03", "u04"):
+            (self.root / u / "renders").mkdir(parents=True)
+        (self.root / "course.json").write_text("{}")
+        old = self.root / "u02/renders/u02-final.mp4"          # an earlier film is not a new one
+        old.touch()
+        os.utime(old, (1, 1))
+        self.list = t / "list.txt"
+        self.list.write_text("# a note\nu01\n\nu02\nu03")     # no newline at the end
+        self.calls = t / "calls.txt"
+        self.status = self.root / "work/finish-status.txt"
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def lane(self, **env):
+        e = {**os.environ, "STUB_CALLS": str(self.calls), "STUB_LIST": str(self.list), "FINISH_MIN_FREE_GB": "0", **env}
+        e.pop("COURSE_ROOT", None)
+        return subprocess.Popen(["bash", str(self.queue), str(self.list), "--course", str(self.root)], env=e,
+                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+
+    def test_two_lanes_run_each_unit_once(self):
+        lanes = [self.lane(), self.lane()]
+        outs = [p.communicate(timeout=60)[0] for p in lanes]
+        self.assertEqual([p.returncode for p in lanes], [0, 0], outs)
+        self.assertEqual(sorted(self.calls.read_text().split()), ["u01", "u02", "u03"])
+        t = r"\d\d:\d\d-\d\d:\d\d"
+        lines = sorted(self.status.read_text().splitlines())
+        self.assertEqual(len(lines), 3, lines)
+        self.assertRegex(lines[0], rf"^u01 final exit=0 {t} pass=2 warn=1 fail=0$")
+        self.assertRegex(lines[1], rf"^u02 NO-NEW-FINAL exit=1 {t} pass=2 warn=1 fail=1$")
+        self.assertRegex(lines[2], rf"^u03 final exit=0 {t} pass=2 warn=1 fail=0$")
+
+    def test_appended_line_and_released_claim(self):
+        self.list.write_text("u01\n")
+        out = self.lane(STUB_APPEND="u04").communicate(timeout=60)[0]
+        self.assertEqual(self.calls.read_text().split(), ["u01", "u04"], out)
+        (self.root / "work/finish-claims/u04").rmdir()
+        self.lane().communicate(timeout=60)
+        self.assertEqual(self.calls.read_text().split(), ["u01", "u04", "u04"])
+
+    def test_low_disk_stops_before_a_claim(self):
+        p = self.lane(FINISH_MIN_FREE_GB="99999999")
+        out = p.communicate(timeout=60)[0]
+        self.assertEqual(p.returncode, 3, out)
+        self.assertIn("STOP: only", out)
+        self.assertFalse(self.calls.exists())
+        self.assertEqual(list((self.root / "work/finish-claims").iterdir()), [])
 
 
 if __name__ == "__main__":

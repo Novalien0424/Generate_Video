@@ -8,7 +8,7 @@ soundfile, jieba, Pillow and fontTools.
 
 Order of work for a new film · Roles · 0. A new course · 1. Script and facts · 2. Lint · 3. Fact check · 4. Voice ·
 5. Timeline · 6. Storyboard · 7. Picture groups · 8. Sound · 9. Captions and chapters · 10. Delivery · 11. Review ·
-12. Publish · 13. Tidy · Gates that never move
+12. Publish · 13. Tidy and close the session · Gates that never move
 
 ## Order of work for a new film
 
@@ -179,8 +179,8 @@ string, the size and the place. Log each verdict with the clock time (`date`, no
 folder.
 
 When the last group of a film is accepted, tell its builders the group is closed (the finish run rebuilds from
-`build.py`, so an edit after acceptance reaches the film unseen), then start the finish run. Finish runs go one at
-a time: start the next one from a waiter that watches for the previous run's exit line in its log.
+`build.py`, so an edit after acceptance reaches the film unseen), then start the finish run, or add the unit to the
+render queue's list (step 10).
 
 A finish run stops before rendering when one group's check warns, and in a queue that stop is found hours later.
 Two habits keep it from happening: after any change to a shared part (the film's kit, the picture library), rebuild
@@ -223,15 +223,39 @@ differs from both neighbours, n-1 ≈ n+1: fix it) or `move` (n-1 vs n+1 as larg
 A newly built unit is finished in this order: chapters made (or made again) first (step 9), then
 `bash $K/finish.sh u01`, which tests the chapters, rebuilds and checks every group, makes the sound again and
 delivers; it stops before any build when a chapter name does not fit, before any render unless every group's
-check passes, and exits with deliver.py's own status, so a queued chain of finishes stops at a failed one. Running beside many group builds on one machine, give the
-finish its own engine lane so it never waits behind them, and run one finish at a time: the delivery render
-itself does not wait for a slot.
+check passes, and exits with deliver.py's own status. The groups are built in turn and checked all at once (six
+engine calls at a time unless `HFGROUP_SLOTS` says otherwise). Running beside many group builds on one machine, give
+the finish its own engine slot so it never waits behind them and adds one browser, not six; the delivery render itself
+does not wait for a slot.
 
 ```
 HFGROUP_SLOTS=1 HFGROUP_SLOT_DIR=~/.cache/course-kit/finish-lane bash $K/finish.sh u01
 ```
 
+**Finishing many films.** Write the units in a list, one a line, and start the queue twice (two lanes, each its own
+background job); lines may be appended while it runs.
+
+```
+caffeinate -i bash $K/finish_queue.sh work/finish-list.txt       # one lane; the same command again is the second
+```
+
+Each unit is claimed by one lane (`work/finish-claims/<unit>`; remove the folder to run it again) and gets one line in
+`work/finish-status.txt`: whether a new final file exists, exit code, times, verify counts. A failed unit does not stop
+the lane, so read that file. A lane stops when the disk has less than `FINISH_MIN_FREE_GB` (4) free. Two lanes are
+enough: the video tool renders one project at a time, so one film is checked while the other renders, and more lanes
+only help the checks. Measured on one Apple-silicon Mac (2026-12-23): fourteen finish runs started at once starved one
+another for 40 minutes; two lanes finished about one 8-minute film every 9 to 11 minutes.
+
 ## 11. Review
+
+**The film check**, after each finished film, while the queue works on the next: a fresh reviewer with
+`templates/briefs/film-check.md` reads the verify lines, looks at held pictures of 4.5 s and more, compares one frame
+at rest per changed scene (for a new film, one per beat) from the final file with the storyboard, measures loudness and
+silence, and confirms that the poster second shows the title card complete. Verdict in under 100 words: OK, OK WITH
+NOTES or FIX. In a revised film, a flaw in a beat unchanged from the published film is a note for the next revision,
+not a stop.
+
+**The full review:**
 
 ```
 $PY $K/review_pack.py u01
@@ -245,10 +269,19 @@ brief and the storyboard. The director decides the findings; a fix goes back to 
 The `publish-course` skill uploads the final file and its caption tracks and builds the course page. Only after the
 owner's go-ahead for that film.
 
-## 13. Tidy
+## 13. Tidy and close the session
 
 `skills/opus-video-pipeline/scripts/tidy.py <unit>` (dry run, then `--apply`) when cleanup was requested; editable
 sources (scripts, storyboards, build.py files, records) stay.
+
+Before saying that nothing is running, list the session's own child shells, not only render processes: wait loops that
+picture agents started outlive the agents. From a shell the session starts, its parent is the session:
+
+```
+ps -axo pid,ppid,etime,command | awk -v p=$PPID '$2 == p' | cut -c1-200
+```
+
+Read what each one waits for, and stop only those this session started and no longer needs.
 
 ## Gates that never move
 

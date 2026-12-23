@@ -37,3 +37,9 @@ teaches one; replace a line when a later run settles it.
   page then lists them (`chapterRenderer` entries in its source) a few minutes after processing.
   Set it before the film uploads: `sync` never changes a video that is already up, so a description
   edited later needs a new upload or a hand edit in Studio.
+- Re-ordering a course (2026-12-23): the state file is keyed by episode position (`<track>-<nn>`), so after new
+  numbers in the manifest each key's record belongs to another film. Before `sync`: back up the manifest and the
+  state file, move each recorded entry whole to its film's new key, and assert that the set of video ids is the same
+  as before; then `plan` should list only films that are new or really changed. Without the move every moved film
+  uploads again under the wrong key, and `retire` would later delete the wrong videos. Build the page again only when
+  every key holds its own film's upload.

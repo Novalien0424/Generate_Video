@@ -15,7 +15,7 @@ content: every course keeps its own folder, found by `course.json`, and its own 
   `lib/` (the JavaScript and CSS library), `kit/build.py` (the kit sheet: every family of components, sample text
   and pictures drawn by code).
 - Starting points: `templates/course/`, `templates/unit/` (a two-scene sample film that passes lint),
-  `templates/briefs/` (writer, fact check, storyboard, builder map, reviser; season-revise, season-audit and
+  `templates/briefs/` (writer, fact check, storyboard, builder map, reviser, film check; season-revise, season-audit and
   season-recheck for a whole season), `templates/review-groups.workflow.js` (picture review: reviewer, then refuter).
 - Other skills it calls: `elevenlabs-v4` (el.py, voice_qa.py), `opus-video-pipeline` (compose.py, verify.py,
   chapter_timeline.py, tidy.py), `delegate` (the API fact check), `publish-course`. Each is looked up beside this
@@ -61,8 +61,10 @@ content: every course keeps its own folder, found by `course.json`, and its own 
 10. Captions and chapters: `python $K/captions_en.py u01`, `python $K/chapters.py u01` (refuses a name that does not
     fit its share of the chapter line: a short last chapter takes a short name; `--check` tests without writing).
 11. Delivery: `caffeinate -i python $K/deliver.py u01 all` (render, join, compose, verify); a flash warning is
-    tested with `bash $K/check_flash.sh <film> <seconds>…` (`flash` or a camera `move`).
-12. Review: `python $K/review_pack.py u01`, judged by a fresh reviewer.
+    tested with `bash $K/check_flash.sh <film> <seconds>…` (`flash` or a camera `move`). Many films: two lanes of
+    `bash $K/finish_queue.sh <list>` (method.md, step 10).
+12. Review: a film check by a fresh reviewer after each finished film (`templates/briefs/film-check.md`);
+    `python $K/review_pack.py u01` for the full review.
 13. Publish with `publish-course` after the owner's go-ahead; tidy with the pipeline's `tidy.py` when asked.
 
 Revisions: `apply_revision.py`, `voice.sh --scenes`, `fix_tails.py --rev`, `finish.sh` (chapter test, rebuild, sound,
