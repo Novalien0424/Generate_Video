@@ -1,0 +1,3 @@
+# The offline tests (elevenlabs-v4/tests uses pytest; the others run under unittest; codex-harness/tests reads video with av)
+pytest
+av

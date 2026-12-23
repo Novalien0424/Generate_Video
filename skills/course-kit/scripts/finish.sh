@@ -1,5 +1,5 @@
 #!/bin/bash
-# finish.sh <unit> [--course PATH]
+# finish.sh <unit> [--course PATH] [--allow-stand-ins]
 # After every group of a new film (chapters made first), or every changed group of a revised film, is built and
 # accepted: tests the chapters (chapters.py --check: each name fits its share of the line; only when the storyboard
 # has a chapters: line or work/chapters.json exists), rebuilds every group against the current
@@ -10,16 +10,25 @@
 # refuses stems older than them), then renders, joins, composes and verifies the film (deliver.py all). Stops before
 # any build when the chapter test fails, before any render when a group fails its build or check or sound.py fails,
 # and exits with deliver.py's own status (a failed delivery prints "STOP: deliver.py failed"). Log:
-# <unit>/work/finish.log. No paid service.
-# Python: $PY, else course.json "python", else python3.
+# <unit>/work/finish.log. No paid service. A unit whose fact check is still an unanswered checklist gets a
+# NOT FACT-CHECKED line at the end (the status stays deliver.py's). --allow-stand-ins goes to deliver.py.
+# Python: $PY, else course.json "python", else the repository's .venv-mv (env.sh), else python3.
 set -u
 HERE="$(cd "$(dirname "$0")" && pwd)"
+E="$HERE/../../opus-video-pipeline/scripts/env.sh"; [ -f "$E" ] && . "$E"   # VIDEO_PYTHON, .tools/bin on PATH
 [ $# -ge 1 ] || { sed -n '2p' "$0" | sed 's/^# //'; exit 2; }
 U="$1"; shift
-COURSE=""; [ "${1:-}" = "--course" ] && COURSE="${2:-}"
+COURSE=""; ALLOW=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --course) COURSE="${2:-}"; shift; [ $# -eq 0 ] || shift ;;
+    --allow-stand-ins) ALLOW=(--allow-stand-ins); shift ;;
+    *) shift ;;
+  esac
+done
 CK() { python3 "$HERE/coursekit.py" "$@" ${COURSE:+--course "$COURSE"}; }
 C=$(CK root) || exit 1
-CPY=$(CK get python); PY=${PY:-${CPY:-python3}}
+CPY=$(CK get python); PY=${PY:-${CPY:-${VIDEO_PYTHON:-python3}}}
 LOG="$C/$U/work/finish.log"; mkdir -p "$(dirname "$LOG")"; : > "$LOG"
 if grep -q '^chapters:' "$C/$U/STORYBOARD.md" 2>/dev/null || [ -f "$C/$U/work/chapters.json" ]; then
   out=$("$PY" "$HERE/chapters.py" --course "$C" "$U" --check 2>&1); rc=$?; echo "$out" >> "$LOG"
@@ -53,7 +62,8 @@ done
 "$PY" "$HERE/sound.py" --course "$C" "$U" >> "$LOG" 2>&1 \
   || { echo "STOP: sound.py failed (see $LOG); nothing rendered" | tee -a "$LOG"; exit 1; }
 echo "sound: bed.wav and sfx.wav made again" | tee -a "$LOG"
-caffeinate -i "$PY" "$HERE/deliver.py" --course "$C" "$U" all 2>&1 | tee -a "$LOG" | tail -40
+caffeinate -i "$PY" "$HERE/deliver.py" --course "$C" "$U" all ${ALLOW[@]+"${ALLOW[@]}"} 2>&1 | tee -a "$LOG" | tail -40
 rc=${PIPESTATUS[0]}
 [ "$rc" = 0 ] || echo "STOP: deliver.py failed (exit $rc; see $LOG)" | tee -a "$LOG"
+CK open-checks "$U" | while IFS= read -r f; do echo "NOT FACT-CHECKED: $U ($f is a checklist without its report)" | tee -a "$LOG"; done
 exit "$rc"

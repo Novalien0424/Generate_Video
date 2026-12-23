@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # opus-video-pipeline setup — run from the root of this repository (where you'll make videos).
+# New to this repository? ./setup.sh at its root is the short way; this is the full set, all at once.
 #
 #   bash skills/opus-video-pipeline/scripts/setup.sh [--engine hyperframes|remotion|both]
 #        [--lyrics] [--stems] [--tts] [--manim] [--global]

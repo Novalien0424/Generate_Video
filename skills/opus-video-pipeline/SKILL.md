@@ -51,8 +51,10 @@ subscription. The spend rules in AGENTS.md and [references/cost-policy.md](refer
 hold for the whole session: code-rendered visuals, paid audio only in an approved final, every
 provider called explicitly (never through key auto-detection). When an engine skill offers a
 sign-in or a hosted provider, choose offline/local. Stay interactive (no `claude -p` loops).
-If `.venv-mv/` or engine skills are missing: `bash SKILL_DIR/scripts/setup.sh --engine hyperframes --tts`
-(+ `--manim` for math, `--lyrics` for word timing, `--engine both` for Remotion).
+If the toolchain is missing: `./setup.sh` in the repository root (`--with manim,speech,remotion` for math, word timing,
+React scenes; `--check` only looks). No API key is needed for any film: `narrate.py --engine free` picks a free voice.
+A step whose paid tool has no key takes its free route and says so (`skills/video-doctor/references/setup.md` in the repository). Where the
+brief names a paid voice and its key is missing, stop and tell the user; never replace the narrator.
 
 ## Stage 1 — Brief (human checkpoint)
 
@@ -102,7 +104,7 @@ for the length estimate. Present script + facts; wait for approval. Never narrat
 A script that rests on a product fact sheet or a lab's figures also passes the fact-check gate in
 references/explainer.md before it is recorded.
 
-**E2 Voice.** Demo voice first: `narrate.py --script $P/SCRIPT.md --work $P/work --engine say|edge-tts|cmd [--voice …]`
+**E2 Voice.** Demo voice first: `narrate.py --script $P/SCRIPT.md --work $P/work --engine say|edge-tts|free|cmd [--voice …]`
 → `narration.wav`, `scenes.json` (each scene's `span_start`/`span_sec`), `captions.srt/json`.
 Pronunciation fixes: edit the scene text (spell numbers and terms as spoken) and re-run with `--scene <id>`.
 

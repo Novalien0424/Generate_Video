@@ -1,0 +1,7 @@
+# ./setup.sh --with speech: word timing (align_lyrics.py) and voice checks (elevenlabs-v4 voice_qa.py).
+# torch and torchaudio stay on 2.8.*: WhisperX pins them. Anything that wants a newer torch gets its own
+# environment. Brings faster-whisper. No wheels for Intel Macs.
+whisperx
+torch==2.8.*
+torchaudio==2.8.*
+librosa

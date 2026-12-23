@@ -354,7 +354,8 @@ class Auth:
             try:
                 tok = json.loads(self.path.read_text(encoding="utf-8"))
             except FileNotFoundError:
-                raise Stop(EXIT_AUTH, "Not signed in: run `yt.py auth` first.") from None
+                raise Stop(EXIT_AUTH, "Not signed in: run `yt.py auth` first. (Uploading has no other route here; the finished films are "
+                                      "unaffected and can be uploaded by hand in YouTube Studio.)") from None
             except (ValueError, OSError):
                 raise Stop(EXIT_AUTH, f"{self.path} is unreadable: run `yt.py auth` again.") from None
             for key in ("access_token", "refresh_token", "client_secret"):

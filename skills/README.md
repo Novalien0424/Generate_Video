@@ -2,7 +2,8 @@
 
 The skills built for this workspace, originally backed up from `~/.claude/skills/`.
 Review differences before using `skills/sync.sh pull`; it can overwrite newer repo changes.
-Use `skills/sync.sh install` to put the reviewed repo versions on a new Mac. A listed skill whose
+On a fresh clone `./setup.sh` in the repository root links these skills for Claude Code ([setup in detail](video-doctor/references/setup.md));
+the rest of this file is for maintaining them. Use `skills/sync.sh install` to put the reviewed repo versions on a new Mac. A listed skill whose
 folder is missing on the source side is skipped with a notice.
 
 Hosts, accounts and standing decisions of one machine do not belong in a skill. Each skill that

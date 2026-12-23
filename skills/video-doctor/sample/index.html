@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sample film</title>
+  <script src="gsap.min.js"></script>
+  <style>
+    body { margin: 0; background: #12322f; color: #fff6e0; font-family: sans-serif; }
+    #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+    h1 { position: absolute; left: 90px; top: 90px; margin: 0; font-size: 68px; line-height: 1.1; }
+    #two { color: #ffb000; }
+    .bar { position: absolute; bottom: 250px; width: 34px; height: 220px; margin-left: -17px; background: #3f8f84;
+           border-radius: 17px; transform-origin: 50% 50%; }
+    #line { position: absolute; left: 90px; bottom: 80px; width: 1100px; height: 6px; background: #ffb000;
+            transform-origin: 0 50%; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="sample" data-start="0" data-duration="__DURATION__" data-width="1280" data-height="720">
+    <h1 id="one">The voice sets the clock.</h1>
+    <h1 id="two">Code draws the picture.</h1>
+    <div id="bars"></div>
+    <div id="line"></div>
+  </div>
+  <script>
+    // Every position is a function of time, so the film renders the same way each run.
+    const D = __DURATION__, CUT = __BOUNDARY__, N = 22;
+    const bars = document.getElementById("bars");
+    for (let i = 0; i < N; i++) {
+      const b = document.createElement("div");
+      b.className = "bar";
+      b.style.left = 107 + i * (1066 / (N - 1)) + "px";
+      bars.appendChild(b);
+    }
+    const tl = gsap.timeline({ paused: true });
+    document.querySelectorAll(".bar").forEach((b, i) => {
+      const steps = Math.ceil(D / 0.4);
+      for (let k = 0; k < steps; k++) {
+        const h = 0.18 + 0.8 * Math.abs(Math.sin(i * 0.9 + k * 1.7) * Math.cos(i * 0.31 - k));
+        tl.to(b, { scaleY: h, duration: 0.4, ease: "sine.inOut" }, k * 0.4);
+      }
+      tl.to(b, { backgroundColor: "#ffb000", duration: 0.5 }, CUT + i * 0.03);
+    });
+    tl.fromTo("#one", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 0.1);
+    tl.to("#one", { opacity: 0, duration: 0.3 }, CUT - 0.3);
+    tl.fromTo("#two", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, CUT);
+    tl.fromTo("#line", { scaleX: 0 }, { scaleX: 1, duration: D, ease: "none" }, 0);
+    window.__timelines = window.__timelines || {};
+    window.__timelines.sample = tl;
+  </script>
+</body>
+</html>

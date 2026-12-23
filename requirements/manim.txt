@@ -1,0 +1,3 @@
+# ./setup.sh --with manim: math and science scenes. Its pycairo is built on macOS and Linux, so it needs a C
+# compiler, cairo, pango and pkg-config first; formulas also need LaTeX.
+manim==0.22.1

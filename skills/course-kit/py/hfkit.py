@@ -331,6 +331,7 @@ class Project:
     def photos(self, ids, src_dir=None, width=None, quality=90):
         """Pictures (<photos folder>/<id>.png|jpg, course.json media.photos_dir, or src_dir) as
         assets/photos/<id>.jpg (`width` px wide when given; detector boxes stay in source px either way).
+        A stand-in (openai-image without a key) keeps its note beside the copy, so deliver.py knows it.
         Returns {id: "assets/photos/<id>.jpg"}."""
         from PIL import Image
         if src_dir is None and PHOTOS is None:
@@ -344,11 +345,17 @@ class Project:
             if s is None:
                 raise FileNotFoundError(f"{src_dir}/{pid}.png")
             dst = d / (f"{pid}-w{width}.jpg" if width else f"{pid}.jpg")
-            if not dst.exists() or dst.stat().st_mtime < s.stat().st_mtime:
+            stand_in, note = coursekit.stand_in_note(s), dst.with_name(dst.name + ".placeholder.txt")
+            if not dst.exists() or dst.stat().st_mtime < s.stat().st_mtime \
+                    or bool(stand_in) != bool(coursekit.stand_in_note(dst)):   # also a real picture older than the stand-in
                 im = Image.open(s).convert("RGB")
                 if width and im.width != width:
                     im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
                 im.save(dst, quality=quality)
+                note.unlink(missing_ok=True)
+                if stand_in:
+                    note.write_text(f"Stand-in picture: a copy of {s}, which waits for the real one.\n"
+                                    f"sha256: {coursekit.file_sha(dst)}\n", encoding="utf-8")
             out[pid] = f"assets/photos/{dst.name}"
         return out
 

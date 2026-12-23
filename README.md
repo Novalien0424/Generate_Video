@@ -11,59 +11,63 @@ each film is made in `videos/<slug>/`, which git ignores, and keys stay in your 
 Codex users: the Codex side has its own entry points in `.agents/`, `.codex/` and `skills/codex-harness/`
 (see [AGENTS.md](AGENTS.md) and [skills/README.md](skills/README.md#codex)).
 
-## What you need
+## Start
 
-- macOS on Apple Silicon: the harness is written for it and tested only there (the scripts use
-  `caffeinate`, the macOS Keychain, `say` and `~/Library/Fonts`).
-- [Claude Code](https://code.claude.com), on a subscription plan.
-- Homebrew, and through it: `uv` (for Python 3.12), Node 22 or newer, `ffmpeg` (`ffmpeg-full` for
-  burned subtitles), BasicTeX for Manim formulas (`brew install --cask basictex`).
-- The fonts Noto Sans CJK TC, Inter and JetBrains Mono (`install-extras.sh` installs them).
-- Chrome. HyperFrames itself is not installed globally: the scripts call `npx hyperframes@<version>`,
-  which fetches the pinned version on first use.
-- The other tools the doctor checks (whisper-cpp, the zh-TW `say` voice Meijia, a working C toolchain).
-  Run `/video-doctor` to see what is missing.
+You need a Mac (Apple Silicon is what it is tested on) and [Claude Code](https://code.claude.com). No API key, no
+Homebrew, no admin password.
 
-## Set up
+```bash
+git clone https://github.com/Novalien0424/Generate_Video.git && cd Generate_Video
+./setup.sh            # installs what is missing, inside this folder
+./setup.sh --smoke    # makes a ten-second sample film, to prove it
+./start.sh            # opens Claude Code here
+```
 
-Run everything from the repository root.
+Then ask for a film in plain words: `make a one-minute explainer about why the sky is blue`. Claude Code shows you the
+script before anything is made; the finished film lands in `videos/<name>/`.
 
-1. Clone:
-   ```bash
-   git clone <this repository> Generate_Video && cd Generate_Video
-   brew install uv node ffmpeg && brew install --cask basictex
-   ```
-   If you clone somewhere other than `~/Projects/Generate_Video`, add `export VIDEO_HOME=<the clone>`
-   to `~/.zprofile`: the installed skills run from `~/.claude/skills` and find the repository through it.
-2. Python environment and engine skill packs:
-   ```bash
-   bash skills/opus-video-pipeline/scripts/setup.sh --engine both --tts --manim --global
-   ```
-   This creates `.venv-mv` (Python 3.12), installs `requirements.txt` (torch and torchaudio stay on
-   2.8.* because WhisperX pins them), adds `kokoro-onnx` and Manim, and runs the third-party packs'
-   own installers (the HyperFrames and Remotion skills, through `npx skills add`); `setup.sh --help`
-   lists its flags. Add `--stems` for `audio-separator`, which gets its own uv tool environment
-   because it needs a newer torch.
-3. System tools, fonts and models, in your own Terminal (it asks for your password once):
-   ```bash
-   bash skills/video-doctor/scripts/install-extras.sh            # --help for options; --no-models skips ~25 GB
-   ```
-   It needs step 2's venv and BasicTeX. It also adds `ffmpeg-full` to your PATH in `~/.zprofile` and sets
-   `HYPERFRAMES_PYTHON` in `~/.claude/settings.json` (a backup is kept).
-4. This repository's own skills into `~/.claude/skills`:
-   ```bash
-   zsh skills/sync.sh install
-   ```
-5. Keys: `cp .env.example .env && chmod 600 .env`, then fill in only what you will use. Every name is
-   commented with what reads it and whether it costs money.
-6. The Claude API key for `delegate` (fact checks by API) does not go in `.env`: put
-   `DELEGATE_API_KEY=...` in `~/.config/delegate/env` and `chmod 600` it. Never set `ANTHROPIC_API_KEY`
-   in the shell that starts Claude Code; Claude Code would bill that key instead of your plan.
-7. Start Claude Code with paid keys stripped from its environment, then check the toolchain:
-   ```bash
-   bash skills/opus-video-pipeline/scripts/safe-claude.sh
-   ```
-   In the session, run `/status` (it should show your subscription) and `/video-doctor`.
+The first run fetches about 600 MB, less when you already have uv, Node or FFmpeg. `./setup.sh --check`
+shows what is there, what is missing and how to get it. Linux should work but is not tested end to end; on Windows use WSL2.
+
+## What you get
+
+**It works with no keys.** The default set makes whole narrated films: free voices, pictures drawn by code, captions,
+sound, checks.
+
+| Set | For | Install |
+|---|---|---|
+| default | narrated explainers and course films | `./setup.sh` |
+| `speech` | word timing from recordings, measured voice checks | `./setup.sh --with speech` (1 GB or more) |
+| `manim` | math and science scenes | `./setup.sh --with manim` |
+| `music` | music and lyric videos from your own song | `./setup.sh --with music` |
+| `kokoro`, `remotion`, `blender`, `upscale`, `publish` | offline voices, React scenes, 3D shots, enlarging, your own page | `./setup.sh --with NAME` |
+
+What a key adds. Copy the template (`cp .env.example .env && chmod 600 .env`) and fill in only what you want; without
+the key the step takes the free route and says so:
+
+| Key or sign-in | Adds | Without it |
+|---|---|---|
+| `ELEVENLABS_API_KEY` | a studio-grade narrator | a free voice |
+| `OPENAI_API_KEY` | photoreal still images | pictures drawn by code; a marked stand-in where one was asked for, which stops delivery |
+| `DELEGATE_API_KEY` (in `~/.config/delegate/env`, not `.env`) | independent fact checks on the Claude API | a checklist your own session works through; nothing is recorded until its report is there |
+| Suno sign-in | songs | synthesized music, or your own file |
+| `FAL_KEY`, Higgsfield sign-in | generated video | no free equivalent; the rest of the film is unaffected |
+| YouTube sign-in | uploads by script | upload by hand |
+
+A key is never permission to spend: every paid step is asked for by name and quoted first. A film that names a paid
+voice stops when the key is missing; it does not change its narrator.
+
+## If something fails
+
+| You see | Do |
+|---|---|
+| anything missing or broken | `./setup.sh --check`, then the command on the line; `./setup.sh` can be run again safely |
+| downloads crawl or stop | run it again; mirrors: [setup in detail](skills/video-doctor/references/setup.md#slow-networks-and-mirrors) |
+| `command not found` for `npx` or `ffmpeg` | start with `./start.sh`, not `claude` |
+| a render waits | another one is running; it takes its turn |
+| `.env must be owner-only` | `chmod 600 .env` |
+
+More, with Codex, updating the skills and removing everything: [setup in detail](skills/video-doctor/references/setup.md).
 
 ## Make a course film
 
@@ -77,8 +81,8 @@ script also has `--help`). In Claude Code you can simply ask for a course or a u
 | Start | course and unit folders from the templates | `skills/course-kit/scripts/new_course.py`, `new_unit.py` |
 | Script and facts | the main session writes `SCRIPT.md` and `FACTS.md`, every claim with its source | `opus-video-pipeline`, `speak-human-tw` for zh-TW |
 | Lint | the script checked against the course's writing rules | `lint_script.py --course videos/<slug> <unit>` |
-| Fact check | an independent check of the script against the fact sheet, by API | `fact_check.sh` (uses `delegate`), then `apply_revision.py` |
-| Voice | narration takes (local voice for demos, ElevenLabs for an approved final) | `voice_batch.py`, `voice.sh` (`elevenlabs-v4`) |
+| Fact check | an independent check of the script against the fact sheet, by API or by your own session | `fact_check.sh` (uses `delegate`), then `apply_revision.py` |
+| Voice | narration takes (a free voice, or ElevenLabs for an approved final) | `voice_batch.py`, `voice.sh` (`elevenlabs-v4`) |
 | Voice check | each take measured against its text | `voice_qa_inputs.py`, then `elevenlabs-v4`'s `voice_qa.py` |
 | Timeline | scene spans from the recorded voice | `timeline.py` |
 | Storyboard | the main session writes `STORYBOARD.md` with its animation map | `opus-video-pipeline` |
@@ -152,25 +156,31 @@ beside the installed copy; `sync.sh` never copies, overwrites or deletes a `LOCA
 .agents/ .codex/ Codex entry points and configuration
 skills/          the skills (see above), skills/sync.sh, skills/check_skills.py
 videos/          your films, one folder each (ignored by git except its README)
-requirements.txt the Python 3.12 environment .venv-mv
+setup.sh start.sh    install, check, sample film; open Claude Code
+requirements/    the Python packages of each set and their lock
 .env.example     names of the keys and settings, with what uses each
 CLAUDE.md AGENTS.md CHEATSHEET.md
 ```
 
 ## Checks
 
+They work after a default `./setup.sh`; `./start.sh --run` gives a command the tools it installed.
+
 ```bash
-.venv-mv/bin/python skills/check_skills.py                                  # frontmatter, length, links
-.venv-mv/bin/python -m unittest discover -s skills/opus-video-pipeline/scripts/tests
-.venv-mv/bin/python -m unittest discover -s skills/publish-course/tests
-.venv-mv/bin/python -m unittest discover -s skills/render-to-real/scripts/tests
-.venv-mv/bin/python -m unittest discover -s skills/vortex-portal/scripts/tests
-.venv-mv/bin/python -m pytest skills/elevenlabs-v4/tests
-.venv-mv/bin/python -m unittest discover -s skills/codex-harness/tests
-.venv-mv/bin/python -m unittest discover -s skills/course-kit/tests
+./start.sh --run uv pip install --python .venv-mv/bin/python -r requirements/dev.txt -c requirements/lock.txt   # once
+./start.sh --run .venv-mv/bin/python skills/check_skills.py                                  # frontmatter, length, links
+./start.sh --run .venv-mv/bin/python -m unittest discover -s skills/opus-video-pipeline/scripts/tests
+./start.sh --run .venv-mv/bin/python -m unittest discover -s skills/publish-course/tests
+./start.sh --run .venv-mv/bin/python -m unittest discover -s skills/render-to-real/scripts/tests
+./start.sh --run .venv-mv/bin/python -m unittest discover -s skills/vortex-portal/scripts/tests
+./start.sh --run .venv-mv/bin/python -m pytest skills/elevenlabs-v4/tests
+./start.sh --run .venv-mv/bin/python -m unittest discover -s skills/codex-harness/tests
+./start.sh --run .venv-mv/bin/python -m unittest discover -s skills/course-kit/tests
+./start.sh --run .venv-mv/bin/python -m unittest discover -s skills/openai-image/scripts
 ```
 
-All of them run offline (local mock servers and synthetic media).
+All of them run offline (local mock servers and synthetic media). In `codex-harness` five link checks fail in a clone:
+they point at the maintainer's own notes, which are not in this repository.
 
 ## What stays out of git
 

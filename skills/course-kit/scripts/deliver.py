@@ -4,7 +4,10 @@
     python deliver.py [--course PATH] u01 join             # segments in film order → renders/raw.mp4
     python deliver.py [--course PATH] u01 compose          # voice + bed + sfx + soft subs → renders/<unit>-final.mp4
     python deliver.py [--course PATH] u01 verify           # verify.py (size, fps, sync, loudness, contact sheet)
-    python deliver.py [--course PATH] u01 all
+    python deliver.py [--course PATH] u01 all [--allow-stand-ins]
+
+all and compose stop when a picture of the film is still a stand-in (openai-image without a key), and list each one.
+--allow-stand-ins delivers on purpose: the list is printed at the end and written to renders/<unit>-delivery.txt.
 
 compose, verify and the chapter line use the repository's skills/opus-video-pipeline/scripts (compose.py,
 verify.py, chapter_timeline.py), found beside this kit or in ~/.claude/skills. Caption track languages and titles,
@@ -46,6 +49,7 @@ PIPE = coursekit.skill_file("opus-video-pipeline", "scripts")
 PIN = CFG["engine"]
 FPS = 30
 COMPOSE_EXTRA = []
+ALLOW_STAND_INS = False
 ENV = dict(os.environ, HYPERFRAMES_SKIP_SKILLS="1", HYPERFRAMES_NO_TELEMETRY="1", HF_SEGMENTED_CAPTURE="true")
 # The delivery renders' own encoder settings (SEI of renders/groups/*.mp4 from hyperframes@0.9.41: libx264 core
 # 165, preset medium, crf 15, no B-frames, ref 2, aq-mode 3), so a cut part carries the same SPS/PPS bytes and can be
@@ -276,7 +280,51 @@ def sound_inputs(unit):
     return faults
 
 
+def stand_ins(unit):
+    """The film's pictures that are still stand-ins: copies hfkit's photos() marked, and files with the bytes of a marked
+    stand-in anywhere in the course (a picture copied by hand)."""
+    known = set()
+    for d, dirs, files in os.walk(COURSE):
+        dirs[:] = [x for x in dirs if x not in ("hf", "renders", "node_modules", ".git")]
+        known |= {coursekit.file_sha(p) for f in files if f.endswith(".placeholder.txt")
+                  for p in [Path(d) / f[:-len(".placeholder.txt")]] if coursekit.stand_in_note(p)}
+    photos = CFG["media"]["photos_dir"]
+    if photos:   # may lie outside the course
+        known |= {coursekit.file_sha(p) for n in (COURSE / Path(photos).expanduser()).rglob("*.placeholder.txt")
+                  for p in [n.with_name(n.name[:-len(".placeholder.txt")])] if coursekit.stand_in_note(p)}
+    found = []
+    for g in group_frames(timeline(unit)):
+        for p in sorted((COURSE / unit / "hf" / g / "assets").rglob("*")):
+            if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp") and p.is_file() \
+                    and (coursekit.stand_in_note(p) or (known and coursekit.file_sha(p) in known)):
+                found.append(str(p.relative_to(COURSE)))
+    return found
+
+
+def stand_ins_stop(unit):
+    found = [] if ALLOW_STAND_INS else stand_ins(unit)
+    if found:
+        print(f"deliver: STOPPED, {len(found)} picture(s) of the film are still stand-ins:")
+        for f in found:
+            print("  " + f)
+        print("Put the real pictures in and build their groups again, or deliver on purpose with --allow-stand-ins")
+    return bool(found)
+
+
+def delivery_note(unit):
+    """After a delivery: name the stand-ins it was allowed to hold, on the screen and in renders/<unit>-delivery.txt."""
+    note, found = COURSE / unit / "renders" / f"{unit}-delivery.txt", stand_ins(unit)
+    if not found:
+        note.unlink(missing_ok=True)
+        return
+    text = f"{unit}-final.mp4 holds {len(found)} stand-in picture(s), allowed with --allow-stand-ins:\n" + "".join(f"  {f}\n" for f in found)
+    note.write_text(time.strftime("%Y-%m-%d %H:%M ") + text, encoding="utf-8")
+    print("deliver: " + text, end="")
+
+
 def compose(unit):
+    if stand_ins_stop(unit):
+        return False
     w = COURSE / unit / "work"
     rd = COURSE / unit / "renders"
     out = rd / f"{unit}-final.mp4"
@@ -366,8 +414,10 @@ def verify(unit):
 
 
 def main(argv):
-    global COURSE, CFG, PIN
+    global COURSE, CFG, PIN, ALLOW_STAND_INS
     course, rest = coursekit.pop_course(argv[1:])
+    ALLOW_STAND_INS = "--allow-stand-ins" in rest
+    rest = [a for a in rest if a != "--allow-stand-ins"]
     argv = argv[:1] + rest
     if len(argv) < 3:
         sys.exit(__doc__)
@@ -389,9 +439,11 @@ def main(argv):
     elif c == "verify":
         ok = verify(unit)
     elif c == "all":
-        ok = render(unit, []) and join(unit) and compose(unit) and verify(unit)
+        ok = not stand_ins_stop(unit) and render(unit, []) and join(unit) and compose(unit) and verify(unit)
     else:
         sys.exit(__doc__)
+    if ok and c in ("compose", "all"):
+        delivery_note(unit)
     sys.exit(0 if ok else 1)
 
 

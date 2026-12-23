@@ -145,7 +145,8 @@ is another model's draft, written without your context. The summary line and exi
 | 4 | Cut off at `--max-tokens`, or a batch item failed | The partial text was kept; raise the ceiling or split the task |
 | 5 | Batch still running | Collect later or with `--wait` |
 | 6 | Monthly cap reached | Ask the user |
-| 1 | API error | The message says which: credential, model id, rate limit, credits, network |
+| 7 | No credential here, nothing sent | Do the job in a sub-agent of the session, by a named model; tell the user how to add the key |
+| 1 | API error | The message says which: refused credential, model id, rate limit, credits, network |
 | 2 | Bad arguments, an existing `--out` (use `--force` on purpose), a file it will not send | Fix the call |
 
 Spend is logged to `~/.config/delegate/ledger.jsonl` (tokens, estimate, label, folder; no prompt or answer text).

@@ -157,6 +157,16 @@ class FinishTest(unittest.TestCase):
         self.assertRegex(r.stdout, r"STOP: deliver.py failed \(exit 3; see \S*/u01/work/finish.log\)\n$")
         self.assertIn("STOP: deliver.py failed (exit 3", (self.root / "u01/work/finish.log").read_text())
 
+    def test_an_open_fact_check_is_named_at_the_end(self):
+        self.assertNotIn("NOT FACT-CHECKED", self.finish().stdout)
+        d = self.root / "work/checks"
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "c.todo.md").write_text("# Fact check of u01: still to do\n")
+        r = self.finish()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("NOT FACT-CHECKED: u01", r.stdout.splitlines()[-1])
+        self.assertEqual(self.finish(STUB_DELIVER_RC="3").returncode, 3)
+
     def three_groups(self):
         p = self.root / "u01/work/timeline.json"
         d = json.loads(p.read_text(encoding="utf-8"))

@@ -101,7 +101,8 @@ def fal_key(service="fal-api-key", env_file=None):
             return _valid(r.stdout.strip())
     where = f"paste it after FAL_KEY= in {Path(env_file).expanduser()}, " if env_file else ""
     raise Stop(f"No fal key: {where}store it in the Keychain (service '{service}') or export FAL_KEY; "
-               f"see references/credentials.md")
+               f"see references/credentials.md. (No free tool here does this step; the render you started from is unaffected "
+               "and the film can be finished with it.)")
 
 
 def _valid(key):

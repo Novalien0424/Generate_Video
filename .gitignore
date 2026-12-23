@@ -65,3 +65,8 @@ CLAUDE.local.md
 # ...and never the caches inside them.
 __pycache__/
 *.pyc
+
+# What ./setup.sh puts here: tools the computer did not have, and the links Claude Code reads the skills through.
+.tools/
+.claude/skills/
+skills-lock.json

@@ -28,6 +28,9 @@ for a in "$@"; do
   esac
 done
 
+E="$(cd "$(dirname "$0")" && pwd)/../../opus-video-pipeline/scripts/env.sh"
+# shellcheck source=../../opus-video-pipeline/scripts/env.sh
+[[ -f "$E" ]] && . "$E"   # VIDEO_HOME: the clone this file is in
 VIDEO_HOME="${VIDEO_HOME:-$HOME/Projects/Generate_Video}"
 VENV_BIN="$VIDEO_HOME/.venv-mv/bin"
 PY="$VENV_BIN/python"
