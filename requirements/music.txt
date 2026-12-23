@@ -1,0 +1,3 @@
+# ./setup.sh --with music: beat and section analysis (analyze_music.py, beat_bias.py).
+# setup.sh also installs audio-separator, as a uv tool of its own because it needs a newer torch than WhisperX.
+librosa

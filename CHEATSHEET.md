@@ -13,7 +13,8 @@ bash skills/opus-video-pipeline/scripts/safe-claude.sh --with-audio-keys   # fin
 ```
 
 Then type `/status` and check it shows your subscription, not an API key. If anything looks broken,
-run `/video-doctor` (add `--smoke` for a test render).
+run `/video-doctor` (add `--smoke` for a test render). On a fresh clone, `./setup.sh` then `./start.sh` does all of this;
+no API key is needed.
 
 ## What you can make
 

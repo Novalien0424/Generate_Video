@@ -1,0 +1,12 @@
+# The default install: enough for a narrated explainer with code-drawn pictures (./setup.sh).
+numpy
+scipy
+soundfile
+# Contact sheets, chapter lines, font subsetting, Chinese word breaks in captions
+pillow
+fonttools
+jieba
+# skills/check_skills.py
+pyyaml
+# Free online voices for demos (macOS `say` needs nothing)
+edge-tts

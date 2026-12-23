@@ -5,27 +5,28 @@ description: Health check for the local video toolchain behind opus-video-pipeli
 
 # Video doctor
 
-Run the check and read every FAIL/WARN line:
+From the repository root; read every FAIL and WARN line, each carries its fix:
 
 ```bash
-VIDEO_HOME="${VIDEO_HOME:-$HOME/Projects/Generate_Video}"        # set once; the fixes below use it
-bash "$VIDEO_HOME/skills/video-doctor/scripts/doctor.sh"           # checks only (~30 s)
-bash "$VIDEO_HOME/skills/video-doctor/scripts/doctor.sh" --smoke   # + 2-scene say→manim→compose→verify render
+./setup.sh --check       # the default set and the extras asked for: tool, version, what needs it, how to get it
+./setup.sh --smoke       # makes a ten-second sample film, offline, with every API key removed
+bash skills/video-doctor/scripts/doctor.sh --all [--smoke]     # every extra
 ```
 
-Shell state does not carry between tool calls: repeat the first line in each call. Run these repository
-copies, not the older ones installed under `~/.claude/skills`.
+`./setup.sh [--with speech,manim,…]` installs what is missing without admin rights and can be run again safely
+(tiers, voices, mirrors, more fixes: [references/setup.md](references/setup.md)). In the commands below `$VIDEO_HOME` is
+the repository. Run these repository copies, not older ones installed under `~/.claude/skills`.
 
 ## Fixes
 
 | Symptom | Fix |
 |---|---|
-| Python package import FAIL | `cd $VIDEO_HOME && bash $VIDEO_HOME/skills/opus-video-pipeline/scripts/setup.sh --engine both --tts --manim --lyrics --stems --global` (safe to re-run) |
+| Tool, package, engine or skill missing | `./setup.sh` (add `--with NAME` for an extra) |
+| Python package import FAIL in the maintainer's full environment | `cd $VIDEO_HOME && bash $VIDEO_HOME/skills/opus-video-pipeline/scripts/setup.sh --engine both --tts --manim --lyrics --stems --global` (safe to re-run) |
 | only `kokoro_onnx` import FAIL | `uv pip install --python $VIDEO_HOME/.venv-mv/bin/python kokoro-onnx` (additive; leaves torch alone). `setup.sh --tts` installs it on fresh setups |
 | `ld: tapi error … unknown architecture` during a native build | Xcode is older than macOS: the user updates Xcode and runs `sudo xcode-select --switch /Applications/Xcode.app`; stopgap: prefix the install with the `SDKROOT=…` the doctor prints in its WARN line |
 | venv conflicts (`uv pip check` fails, torchaudio won't load) | WhisperX needs torch/torchaudio 2.8.*: `uv pip install --python $VIDEO_HOME/.venv-mv/bin/python "torch==2.8.*" "torchaudio==2.8.*" "torchvision==0.23.*"`; put tools that need newer torch in their own env |
-| venv missing | `uv venv --python 3.12 .venv-mv` first; Python 3.13+ lacks wheels for torch/whisperx/manim deps |
-| Skill missing | same setup command; it reinstalls HyperFrames and Remotion skills into `~/.claude/skills` |
+| venv missing | `./setup.sh`; Python 3.13+ lacks wheels for torch/whisperx/manim deps |
 | hyperframes doctor issues | `HYPERFRAMES_PYTHON=$VIDEO_HOME/.venv-mv/bin/python npx hyperframes doctor` and follow its hints; choose local/offline options only. `whisper-cpp` missing → `brew install whisper-cpp`. `Docker running` ✗ only matters for Docker renders; Docker here is OrbStack: `open -a OrbStack` |
 | cost guard FAIL | an Anthropic API key or routing variable is set; relaunch Claude Code with `bash $VIDEO_HOME/skills/opus-video-pipeline/scripts/safe-claude.sh` (add `--with-audio-keys` only for a final-audio session) |
 | LaTeX packages / libass / whisper-cpp / OCR / local AI tools (parakeet-mlx, upscaler) missing | the user runs `brew install --cask basictex` (if `/Library/TeX/texbin/tlmgr` is absent), then `bash $VIDEO_HOME/skills/video-doctor/scripts/install-extras.sh` (needs their password; `--help` for options). Neither prompts reliably inside a `!` command: have them use a separate Terminal |

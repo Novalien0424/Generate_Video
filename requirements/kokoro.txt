@@ -1,0 +1,2 @@
+# ./setup.sh --with kokoro: offline neural voices through `hyperframes tts` (the model downloads on first use).
+kokoro-onnx
