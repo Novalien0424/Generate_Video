@@ -13,8 +13,30 @@ teaches one; replace a line when a later run settles it.
   the player through the page.
 - Seen in that run: the first `playlistItems.insert` right after `playlists.insert` answered 409 `alreadyExists`
   although the playlist was empty; the next `sync` added the item. Run `sync` again before looking further.
-- `site.py serve` on a port another program holds shows that program's page: read the page title (or let the
-  system pick a free port) before judging screenshots.
+- Preview port (2026-12-24): on a busy machine another local app answered on the chosen port, and the screenshots
+  showed that app. `site.py serve` now exits 1 when anything answers on the port at 127.0.0.1 or ::1. Before any
+  other local server, check `lsof -nP -iTCP:N -sTCP:LISTEN` (no output: free); after the start, confirm the page's
+  title (`curl -s http://127.0.0.1:N/ | grep -o '<title>[^<]*'`) before judging a screenshot.
+- Phone widths (2026-12-24): headless Chrome lays a page out at 500 px or wider, so `--window-size=320,844` gives a
+  cropped wider layout that looks like a broken page. Screenshot a wrapper with two iframes instead, with the preview
+  running without `--password`, and delete the wrapper before `push`, which copies the whole folder:
+
+  ```
+  cat > site/phones.html <<'HTML'
+  <!doctype html><style>body{margin:0;display:flex;gap:20px;background:#888}iframe{border:0;height:844px}</style>
+  <iframe src="index.html" width="320"></iframe>
+  <iframe src="index.html" width="390"></iframe>
+  HTML
+  "$CHROME" --headless=new --hide-scrollbars --window-size=730,844 --virtual-time-budget=4000 \
+    --screenshot=phones.png http://127.0.0.1:N/phones.html
+  rm site/phones.html
+  ```
+- Uploads that take several days (the channel's daily limit): each day, after `sync`, build from the full manifest
+  with `site.py build M --out site --only-current` (no `--strict`), then push. An episode without an upload, or whose
+  recorded checksum is not the manifest's film of now, is shown as coming soon, so the page never plays an older
+  version. `deploy.py verify` reports "every episode has a video id" as failing until the last day, which is expected;
+  leave out its `--state` until then, because the state file still lists the older uploads the page hides. An
+  upload taken over with `adopt` may have no checksum and then stays hidden: the build's log names it.
 - Captions for a film that carries its own subtitle tracks: extract them from the delivered file
   (`ffmpeg -i film.mp4 -map 0:s:0 zh.srt -map 0:s:1 en.srt`); they are then the film's by construction.
 - A film that opens cold has its title card later: set `poster_at` to that moment and look at all posters on one

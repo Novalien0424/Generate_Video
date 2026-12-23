@@ -2,7 +2,7 @@
 """publish-course site: one static folder that plays a course's unlisted YouTube videos. Stdlib only;
 needs ffmpeg and ffprobe on PATH.
 
-  site.py build MANIFEST --out DIR [--state F] [--strict] [--no-posters]
+  site.py build MANIFEST --out DIR [--state F] [--strict] [--no-posters] [--only-current]
                 [--keep-from OLD_SITE --keep KEY[,KEY…]]
       DIR/index.html (assets/template.html with the course data inlined), DIR/posters/<key>.jpg
       (1280 px wide, JPEG q 3, from `poster_at` seconds: episode, else track, else 3.0; one file for the
@@ -23,12 +23,17 @@ needs ffmpeg and ffprobe on PATH.
       are not read (they may be missing). Number and titles still come from the manifest, the video
       id from the state. Refused before anything is written when a key is not in the manifest or
       not in OLD_SITE's data, OLD_SITE has no readable data, or a file its data names is missing.
+      --only-current: an episode keeps its video id only when the checksum recorded with the upload is
+      the one of the manifest's film now; every other episode is shown as coming soon and the log says
+      why. For a course whose uploads take several days: the page never plays an older version. The
+      state file is only read. Episodes named by --keep are left as they are.
   site.py check DIR
       The data parses and has the agreed shape, every poster and text file it names exists, the page
       asks no host but www.youtube.com (the player at /embed/, after a click, and links to /watch),
       no http://, no local path, CSP hashes match. Exit 1 with the list.
   site.py serve DIR [--port 8765] [--password X]
       Local preview on 127.0.0.1; with --password, HTTP Basic sign-in (any user name) like the server.
+      Exit 1 when anything on this computer already answers on that port.
 
 Manifest: {"slug", "track_switch"?, "tracks": [{"key", "label", "lang", "course_title", "tagline"?,
 "episode_label" ("第{n}集"), "poster_at"?, "caption_label"?, "subtitles"?, "episodes": [{"n", "title", "video", "captions"?,
@@ -75,6 +80,7 @@ import http.server
 import json
 import os
 import re
+import socket
 import subprocess
 import sys
 from pathlib import Path
@@ -636,6 +642,38 @@ def plan_kept(course, keys, old, problems, notes):
     return plans
 
 
+def drop_old_uploads(course, state_file, kept, notes):
+    """--only-current: take the video id from every episode whose upload is not provably its film of now."""
+    records = load_json(state_file, "state file")["episodes"] if state_file.exists() else {}
+    for e in (e for t in course["tracks"] for e in t["episodes"]):
+        if not e["videoId"] or e["key"] in kept:
+            continue
+        known = records[e["key"]].get("sha256")
+        if not known:
+            why = "its upload has no recorded checksum"
+        elif not e["video"]:
+            why = "the manifest names no film to compare"
+        elif file_sha256(e["video"]) != known:
+            why = "the film has changed since its upload"
+        else:
+            continue
+        e["videoId"] = None
+        notes.append(f"--only-current: {e['key']} is shown as coming soon, {why}")
+
+
+def file_sha256(path):
+    digest = hashlib.sha256()
+    try:
+        with open(path, "rb") as f:
+            while piece := f.read(1 << 20):
+                digest.update(piece)
+    except OSError as e:
+        if e.errno == errno.EDEADLK:
+            raise deadlock(path)
+        raise BuildError(f"cannot read {path}: {e.strerror or e}")
+    return digest.hexdigest()
+
+
 def copy_kept(src, dest):
     """Copy a kept file from the earlier build; nothing to do when that build is this folder."""
     if dest.exists() and os.path.samefile(src, dest):
@@ -645,7 +683,8 @@ def copy_kept(src, dest):
         dest.write_bytes(data)
 
 
-def build(manifest, out, state=None, strict=False, posters=True, log=print, keep_from=None, keep=None):
+def build(manifest, out, state=None, strict=False, posters=True, log=print, keep_from=None, keep=None,
+          only_current=False):
     manifest = Path(manifest).expanduser().resolve()
     state_file = Path(state).expanduser().resolve() if state else state_path_for(manifest)
     keys = keep_keys(keep)
@@ -658,6 +697,8 @@ def build(manifest, out, state=None, strict=False, posters=True, log=print, keep
     old = Path(keep_from).expanduser().resolve() if keep_from else None
     course, problems, notes = read_inputs(manifest, state_file, set(keys))
     kept = plan_kept(course, keys, old, problems, notes) if keys else {}
+    if only_current:
+        drop_old_uploads(course, state_file, keys, notes)
     eps = [e for t in course["tracks"] for e in t["episodes"]]
     if strict:
         no_id = [e["key"] for e in eps if not e["videoId"]]
@@ -977,6 +1018,21 @@ def check(directory):
 
 # ---------------------------------------------------------------- serve
 
+def port_in_use(port):
+    """The address on which another program answers on this port, or None. Binding does not tell: on macOS
+    127.0.0.1:N can be bound while another program holds *:N or [::1]:N, and a browser sent to
+    localhost:N then shows that program."""
+    for host in ("127.0.0.1", "::1"):
+        try:
+            socket.create_connection((host, port), timeout=1).close()
+            return host
+        except socket.timeout:
+            return host                      # listening, too busy to accept
+        except OSError:
+            pass
+    return None
+
+
 def make_server(directory, port=8765, password=None, host="127.0.0.1"):
     root = str(Path(directory).expanduser().resolve())
     base = http.server.SimpleHTTPRequestHandler
@@ -1031,6 +1087,8 @@ def main(argv=None):
     b.add_argument("--state")
     b.add_argument("--strict", action="store_true", help="fail while any episode has no video id")
     b.add_argument("--no-posters", action="store_true", help="take no new posters (existing ones are kept)")
+    b.add_argument("--only-current", action="store_true",
+                   help="show an episode as coming soon unless its upload's checksum is the film's of now")
     b.add_argument("--keep-from", metavar="OLD_SITE", help="an earlier build of this page that --keep takes episodes from")
     b.add_argument("--keep", action="append", metavar="KEY[,KEY…]",
                    help="episodes shown as OLD_SITE shows them (length, poster, text); local files not read")
@@ -1043,7 +1101,8 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.cmd == "build":
         try:
-            build(a.manifest, a.out, a.state, a.strict, not a.no_posters, keep_from=a.keep_from, keep=a.keep)
+            build(a.manifest, a.out, a.state, a.strict, not a.no_posters, keep_from=a.keep_from, keep=a.keep,
+                  only_current=a.only_current)
         except BuildError as e:
             print("error: " + str(e).replace("\n", "\nerror: "), file=sys.stderr)
             return 1
@@ -1060,6 +1119,11 @@ def main(argv=None):
     d = Path(a.dir).expanduser().resolve()
     if not (d / "index.html").is_file():
         print(f"error: {d} has no index.html", file=sys.stderr)
+        return 1
+    taken = port_in_use(a.port) if a.port else None
+    if taken:
+        print(f"error: another program already answers on {taken} port {a.port} "
+              f"(lsof -nP -iTCP:{a.port} -sTCP:LISTEN names it); pick another with --port", file=sys.stderr)
         return 1
     try:
         srv = make_server(d, a.port, a.password)

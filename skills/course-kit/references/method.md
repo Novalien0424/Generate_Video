@@ -258,9 +258,12 @@ another for 40 minutes; two lanes finished about one 8-minute film every 9 to 11
 **The film check**, after each finished film, while the queue works on the next: a fresh reviewer with
 `templates/briefs/film-check.md` reads the verify lines, looks at held pictures of 4.5 s and more, compares one frame
 at rest per changed scene (for a new film, one per beat) from the final file with the storyboard, measures loudness and
-silence, and confirms that the poster second shows the title card complete. Verdict in under 100 words: OK, OK WITH
-NOTES or FIX. In a revised film, a flaw in a beat unchanged from the published film is a note for the next revision,
-not a stop.
+silence, and confirms that the poster second shows the title card complete. It also looks where a frame at rest shows
+nothing wrong: a required label through its picture's entrances and exits, a claim's qualifier wherever the claim
+stands, chapter names, camera moves, moving markers. Name the course's labels and qualifiers in the brief. Verdict in
+under 100 words: OK, OK WITH NOTES or FIX. In a revised film, a flaw in a beat unchanged from the published film is a note for the next revision,
+not a stop. A film rendered again after a FIX gets a confirm pass, on the fixed frames only and from the new file,
+before it is called done.
 
 **The full review:**
 
@@ -278,8 +281,17 @@ owner's go-ahead for that film.
 
 ## 13. Tidy and close the session
 
-`skills/opus-video-pipeline/scripts/tidy.py <unit>` (dry run, then `--apply`) when cleanup was requested; editable
-sources (scripts, storyboards, build.py files, records) stay.
+When cleanup was requested and the owner has accepted the films:
+
+```
+$PY $K/tidy_units.py <course> u01 u02            # or --all-finished; lists files and sizes, then again with --apply
+```
+
+It removes only what the next finish run makes again by itself: the sound stems, the mix, the joined picture and the
+group renders. The final film, captions, narration, takes, sources, timeline, review sheets and stills stay. It skips a
+unit without a final film or that could not be rebuilt, and refuses while a finish run or queue works in the course.
+The next fix of a tidied film renders every group again, so do not tidy a film whose film check is still open. (The
+pipeline's `tidy.py` is for a single-film project and does not know a course's layout.)
 
 Before saying that nothing is running, list the session's own child shells, not only render processes: wait loops that
 picture agents started outlive the agents. From a shell the session starts, its parent is the session:
