@@ -42,7 +42,8 @@ content: every course keeps its own folder, found by `course.json`, and its own 
    (`templates/briefs/writer.md`).
 3. Lint: `python $K/lint_script.py u01` (no ERROR before anything else).
 4. Fact check by API: `bash $K/fact_check.sh u01 --dry`, then without `--dry`; decide every finding. With no API key it
-   writes a checklist instead: run it with a fresh sub-agent; the script is not checked until then.
+   writes a checklist and exits 7: work through it with a fresh sub-agent and write the report it names. Until then
+   `voice.sh` records nothing; `--unchecked` is the user's decision, never yours.
 5. Voice. A course that names ElevenLabs (paid): `bash $K/voice.sh u01 --max-usd N --authorized-by "…"`; the ceiling and the requester's words come
    from the requester each time. A missing key stops it; never pass `--free-voice` to get past that without the user's
    word, because it changes the whole course's narrator. A course on a free voice (`voice.provider` "free", which
@@ -63,7 +64,8 @@ content: every course keeps its own folder, found by `course.json`, and its own 
 9. Sound: `python $K/sound.py u01`.
 10. Captions and chapters: `python $K/captions_en.py u01`, `python $K/chapters.py u01` (refuses a name that does not
     fit its share of the chapter line: a short last chapter takes a short name; `--check` tests without writing).
-11. Delivery: `caffeinate -i python $K/deliver.py u01 all` (render, join, compose, verify); a flash warning is
+11. Delivery: `caffeinate -i python $K/deliver.py u01 all` (render, join, compose, verify; it stops while a stand-in
+    picture is left: `--allow-stand-ins` only on the user's word); a flash warning is
     tested with `bash $K/check_flash.sh <film> <seconds>…` (`flash` or a camera `move`). Many films: two lanes of
     `bash $K/finish_queue.sh <list>` (method.md, step 10).
 12. Review: a film check by a fresh reviewer after each finished film (`templates/briefs/film-check.md`);

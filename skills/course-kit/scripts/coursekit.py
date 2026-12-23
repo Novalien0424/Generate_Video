@@ -7,6 +7,7 @@ Standard library only (the shell tools call it with any python3).
     python3 coursekit.py skill elevenlabs-v4 scripts/el.py   print the path of another skill's file
     python3 coursekit.py voice-route         paid, free or no-key: how voice.sh will record this course (below)
     python3 coursekit.py set-voice free|elevenlabs [ENGINE:VOICE]   write that choice into course.json
+    python3 coursekit.py open-checks UNIT    the unit's fact checks that were set up but not done (one path a line)
     python3 coursekit.py fact-files <unit> [extra …] [--course PATH]
                                                         the files a fact check attaches, one per line; refuses a
                                                         file that course.json marks as local-only
@@ -20,6 +21,7 @@ is no-key when the key is missing: a series never changes its voice by itself. v
 """
 import copy
 import fnmatch
+import hashlib
 import json
 import os
 import re
@@ -241,6 +243,34 @@ def fact_files(course, cfg, unit, extra=()):
     return brief, files
 
 
+def open_checks(course, cfg, unit):
+    """The checklists fact_check.sh left for `unit` (no API credential) whose report is not there yet: <NAME>.todo.md
+    without a non-empty <NAME>.md at least as new. Empty when nothing is owed."""
+    out = []
+    for todo in sorted((Path(course) / cfg["fact_check"]["out_dir"]).glob("*.todo.md")):
+        if todo.read_text(encoding="utf-8").split("\n", 1)[0] != f"# Fact check of {unit}: still to do":
+            continue
+        report = todo.with_name(todo.name[:-len(".todo.md")] + ".md")
+        if not (report.is_file() and report.stat().st_size and report.stat().st_mtime >= todo.stat().st_mtime):
+            out.append(todo)
+    return out
+
+
+def stand_in_note(pic):
+    """The note of a stand-in picture (openai-image without a key: <file>.placeholder.txt), or None. The note holds the
+    stand-in's sha256, so a real picture put in its place is not a stand-in."""
+    pic = Path(pic)
+    note = pic.with_name(pic.name + ".placeholder.txt")
+    if not (pic.is_file() and note.is_file()):
+        return None
+    m = re.search(r"^sha256: ([0-9a-f]{64})$", note.read_text(encoding="utf-8"), re.M)
+    return note if m and m.group(1) == file_sha(pic) else None
+
+
+def file_sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
 def main(argv):
     course_arg, args = pop_course(argv)
     if not args:
@@ -257,6 +287,9 @@ def main(argv):
         for k in args[1].split("."):
             v = v[k]
         print(json.dumps(v, ensure_ascii=False) if isinstance(v, (dict, list)) else v)
+    elif cmd == "open-checks" and len(args) == 2:
+        for p in open_checks(course, load(course), args[1]):
+            print(p)
     elif cmd == "voice-route":
         print(voice_route(load(course)))
     elif cmd == "set-voice" and len(args) in (2, 3) and args[1] in ("free", "elevenlabs"):

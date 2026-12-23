@@ -289,10 +289,61 @@ class CourseTest(unittest.TestCase):
         (self.root / "u01/work/voice/takes/u01-S01.json").write_text("{}")   # a take of the paid service
         r = run(*cmd, env=env)
         self.assertNotEqual(r.returncode, 0)
-        self.assertIn("not a free one", r.stdout)
+        self.assertIn("not from a free voice", r.stdout)
+
+    def test_free_voice_leaves_paid_takes_and_their_batch_alone(self):
+        self.set_voice(voice_id="VOICE")
+        v = self.root / "u01/work/voice"
+        synth.takes_for(self.root, "u01", step=0.25)
+        (v / "takes/ledger.json").write_text("{}")
+        (v / "batch.json").write_text("the paid batch")
+        before = {p: p.read_bytes() for p in sorted(self.root.rglob("*")) if p.is_file() and "work/bin" not in str(p)}
+        cmd = ["bash", str(KIT / "scripts/voice.sh"), "u01", "--course", str(self.root), "--free-voice"]
+        env = self.no_key(PYTHONPATH=self.fake_edge())
+        r = run(*cmd, env=env)
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("--set-paid-takes-aside", r.stdout)
+        self.assertEqual({p: p.read_bytes() for p in before}, before)
+        r = run(*cmd, "--set-paid-takes-aside", env=env)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        kept, = v.glob("paid-*")
+        for name in ("takes/u01-S01.mp3", "takes/u01-S01.json", "takes/ledger.json", "batch.json"):
+            self.assertEqual((kept / name).read_bytes(), before[v / name], name)
+        self.assertFalse((v / "takes/ledger.json").exists())
+        self.assertEqual(json.loads((v / "takes/u01-S01.json").read_text(encoding="utf-8"))["provider"], "free")
+
+    def open_check(self, unit="u01"):
+        d = self.root / "work/checks"
+        d.mkdir(parents=True, exist_ok=True)
+        todo = d / f"{unit}-check-x.todo.md"
+        todo.write_text(f"# Fact check of {unit}: still to do\n", encoding="utf-8")
+        return todo
+
+    def test_nothing_is_recorded_while_the_fact_check_is_open(self):
+        self.open_check("u011")                                         # another unit's: no matter
+        self.assertEqual(coursekit.open_checks(self.root, self.cfg, "u01"), [])
+        todo = self.open_check()
+        voice = ["bash", str(KIT / "scripts/voice.sh"), "u01", "--course", str(self.root)]
+        batch = [PY, str(KIT / "scripts/voice_batch.py"), "--course", str(self.root), "--free", "u01"]
+        free = self.no_key(PYTHONPATH=self.fake_edge())
+        for cmd, env in ((voice + ["--free-voice"], free), (voice + ["--max-usd", "0", "--authorized-by", "test"], self.KEY), (batch, free)):
+            r = run(*cmd, env=env)
+            self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+            self.assertIn("--unchecked", r.stdout + r.stderr)
+            self.assertIn(todo.name, r.stdout + r.stderr)
+            self.assertFalse((self.root / "u01/work/voice").exists())
+        r = run(*voice, "--free-voice", "--unchecked", env=free)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn(todo.name, (self.root / "u01/work/voice/voice.log").read_text(encoding="utf-8"))
+        report = todo.with_name("u01-check-x.md")
+        report.write_text("all found\n", encoding="utf-8")
+        self.assertEqual(run(*batch, env=free).returncode, 0)
+        os.utime(report, (1, 1))                                       # the report of an earlier check
+        self.assertEqual(coursekit.open_checks(self.root, self.cfg, "u01"), [todo])
 
     def test_fact_check_without_a_credential_leaves_a_checklist(self):
-        for code, want in ((7, 0), (1, 1)):
+        old = self.open_check()
+        for code, want in ((1, 1), (7, 7), (0, 0)):
             stub = self.root / "work/delegate.py"
             stub.write_text(f"#!/bin/sh\nexit {code}\n")
             stub.chmod(0o755)
@@ -303,7 +354,9 @@ class CourseTest(unittest.TestCase):
             r = run("bash", str(kit / "scripts/fact_check.sh"), "u01", "--out", f"c{code}", "--course", str(self.root))
             self.assertEqual(r.returncode, want, r.stdout + r.stderr)
             self.assertEqual("NOT CHECKED YET" in r.stdout, code == 7)
-            self.assertEqual(len(list(self.root.rglob(f"c{code}.todo.md"))), 1 if code == 7 else 0)
+            self.assertEqual(old.exists(), code == 1)                   # answered or replaced by the later run
+            self.assertEqual([p.name for p in coursekit.open_checks(self.root, self.cfg, "u01")],
+                             {1: [old.name], 7: ["c7.todo.md"], 0: []}[code])
 
     def test_voice_sh_refuses_without_ceiling_and_authorization(self):
         for extra in ([], ["--max-usd", "1"], ["--authorized-by", "yes"]):

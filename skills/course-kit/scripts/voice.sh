@@ -1,12 +1,17 @@
 #!/bin/bash
-# voice.sh <unit> --max-usd N --authorized-by "TEXT" [--scenes S03,S10] [--rev NAME] [--course PATH]
-# voice.sh <unit> [--free-voice[=ENGINE:VOICE]] [--scenes S03,S10] [--rev NAME] [--course PATH]
+# voice.sh <unit> --max-usd N --authorized-by "TEXT" [--scenes S03,S10] [--rev NAME] [--unchecked] [--course PATH]
+# voice.sh <unit> [--free-voice[=ENGINE:VOICE]] [--scenes S03,S10] [--rev NAME] [--unchecked] [--set-paid-takes-aside] [--course PATH]
 # voice.sh <unit> --qa-only [--scenes S03,S10] [--rev NAME] [--course PATH]
 #
 # Which voice (coursekit.py voice-route): a course that names ElevenLabs is recorded with it, and stops when the key is
 # missing. A course whose voice.provider is "free", or that names no voice on a computer without a key, gets a free
 # voice (opus-video-pipeline free_voice.py: edge-tts, else an offline voice), with no ceiling and no authorization to
 # give; the voice used is written to course.json so later units keep it. --free-voice switches the course to it.
+# A unit that already has ElevenLabs takes is not touched by the free voice, unless --set-paid-takes-aside is given
+# too: the takes, their ledger, batch and plan then move to <unit>/work/voice/paid-<time>/ and nothing is lost.
+#
+# Records nothing, free or paid, while the unit's fact check is a checklist without its report (fact_check.sh, exit 7).
+# --unchecked records it all the same, on purpose; work/voice/voice.log keeps that.
 #
 # The paid narration of one unit, and the checks around it: lint, open-figure check, voice batch, plan, ElevenLabs
 # takes (skills/elevenlabs-v4/scripts/el.py tts), voice check (voice_qa.py), timeline. The first recording and the
@@ -28,7 +33,7 @@ usage() { sed -n '2,4p' "$0" | sed 's/^# //'; exit 2; }
 [ $# -ge 1 ] || usage
 U=$1; shift
 case "$U" in -*) usage ;; esac
-MAX=""; AUTH=""; SCENES=""; REV="rev-$(date +%F)"; COURSE=""; QA_ONLY=0; FREE=0; FREE_VOICE=""
+MAX=""; AUTH=""; SCENES=""; REV="rev-$(date +%F)"; COURSE=""; QA_ONLY=0; FREE=0; FREE_VOICE=""; UNCHECKED=0; ASIDE=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --max-usd) MAX=${2:-}; shift 2 ;;
@@ -37,6 +42,8 @@ while [ $# -gt 0 ]; do
     --rev) REV=${2:-}; shift 2 ;;
     --course) COURSE=${2:-}; shift 2 ;;
     --qa-only) QA_ONLY=1; shift ;;
+    --unchecked) UNCHECKED=1; shift ;;
+    --set-paid-takes-aside) ASIDE=1; shift ;;
     --free-voice) FREE=1; shift ;;
     --free-voice=*) FREE=1; FREE_VOICE=${1#*=}; shift ;;
     *) echo "voice.sh: unknown argument $1"; usage ;;
@@ -73,6 +80,31 @@ if [ $QA_ONLY = 0 ]; then
     n=$(grep -c -- "$MARK" "$UD/SCRIPT.md")
     if [ "$n" -gt 0 ]; then echo "STOP: $n line(s) of SCRIPT.md still hold the open-figure mark $MARK"; exit 1; fi
   fi
+  TODO=$(CK open-checks "$U") || exit 1
+  if [ -n "$TODO" ] && [ $UNCHECKED = 0 ]; then
+    echo "STOP: $U is not fact-checked: $(head -1 <<< "$TODO") is a checklist without its report; nothing recorded. Work through it and write the report it names, or record unchecked on purpose with --unchecked"; exit 1
+  fi
+  [ -z "$TODO" ] || echo "NOT FACT-CHECKED: recording all the same (--unchecked; noted in work/voice/voice.log)"
+  if [ "$ROUTE" = free ]; then
+    FV=$(CK skill opus-video-pipeline scripts/free_voice.py)
+    [ -f "$FV" ] || { echo "STOP: $FV not found (the opus-video-pipeline skill)"; exit 1; }
+    WANT=${FREE_VOICE:-$(CK get voice.free_voice)}
+    PAID=0
+    for f in "$V/takes/$U"-S*.mp3; do
+      [ -f "$f" ] && ! grep -qs '"provider": "free"' "${f%.mp3}.json" && PAID=$((PAID + 1))
+    done
+    if [ $PAID -gt 0 ]; then
+      if [ $ASIDE = 0 ]; then
+        echo "STOP: $U already has $PAID take(s) that are not from a free voice; no file was changed. To record it again with a free voice, add --set-paid-takes-aside (they are moved to work/voice/paid-<time>/ and kept)"; exit 1
+      fi
+      [ -z "$SCENES" ] || { echo "STOP: leave --scenes out: every scene of $U needs the new voice; no file was changed"; exit 1; }
+      "$PY" "$FV" choose --lang "$(CK get language)" ${WANT:+--voice "$WANT"} > /dev/null || { echo "STOP: no free voice can speak now; no file was changed"; exit 1; }
+      KEEP="$V/paid-$(date +%F-%H%M%S)"
+      mkdir "$KEEP" && mv "$V/takes" "$KEEP/" || { echo "STOP: could not set the takes aside"; exit 1; }   # with their ledger.json
+      for f in batch.json plan.json; do [ ! -f "$V/$f" ] || mv "$V/$f" "$KEEP/"; done
+      echo "the earlier takes are kept in ${KEEP#$C/}"
+    fi
+  fi
   if [ "$ROUTE" = paid ] && [ -n "$SCENES" ] && grep -qs '"provider": "free"' "$V/takes/$U"-S*.json; then
     echo "STOP: this unit was recorded with a free voice; record all of it with ElevenLabs (leave --scenes out)"; exit 1
   fi
@@ -82,12 +114,10 @@ if [ $QA_ONLY = 0 ]; then
     for s in "${SS[@]}"; do cp -n "$V/takes/$U-$s.mp3" "$V/takes/$U-$s.json" "$B/takes/" 2>/dev/null; done
   fi
   FLAGS=(); [ "$ROUTE" = free ] && FLAGS=(--free)
+  [ $UNCHECKED = 0 ] || FLAGS+=(--unchecked)
   "$PY" "$HERE/voice_batch.py" --course "$C" ${FLAGS[@]+"${FLAGS[@]}"} "$U" > /dev/null 2>&1 || { echo "voice_batch FAILED"; exit 1; }
 fi
 if [ $QA_ONLY = 0 ] && [ "$ROUTE" = free ]; then
-  FV=$(CK skill opus-video-pipeline scripts/free_voice.py)
-  [ -f "$FV" ] || { echo "STOP: $FV not found (the opus-video-pipeline skill)"; exit 1; }
-  WANT=${FREE_VOICE:-$(CK get voice.free_voice)}
   LOG="$V/free-voice.log"
   "$PY" "$FV" takes --batch "$V/batch.json" --out-dir "$V/takes" --lang "$(CK get language)" \
     ${WANT:+--voice "$WANT"} ${IDS:+--only "$IDS"} 2>&1 | tee "$LOG" | cut -c1-300

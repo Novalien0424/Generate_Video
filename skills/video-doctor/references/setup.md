@@ -23,7 +23,11 @@ It ends with a table of what you have. `./setup.sh --check` prints that table at
 its exit code is 1 only when something your chosen set cannot work without is missing. `--dry-run` says what an
 install would do. `./setup.sh --smoke` makes a ten-second sample film: voice, timing, picture, mix, checks.
 
-Outside the clone it writes only the fonts and the usual caches of uv, npm and HyperFrames. It does not touch your
+What it fetches is pinned: exact versions of uv, Node, FFmpeg, micromamba and HyperFrames, a lock file for Python, a
+commit for the Remotion guides.
+
+Outside the clone it writes only the fonts and the usual folders of the tools it runs: uv (`~/.local/share/uv`,
+`~/.cache/uv`), npm (`~/.npm`) and HyperFrames (`~/.hyperframes`, `~/.cache/hyperframes`). It does not touch your
 shell profile, so start work with `./start.sh`, which puts the tools on `PATH` for that session.
 `./start.sh --run COMMAND` runs one command the same way.
 
@@ -96,6 +100,8 @@ macOS `say`, then Kokoro; other languages: Kokoro, then `say`). One voice is cho
 - To ElevenLabs: put `ELEVENLABS_API_KEY` in `.env`, fill in `voice_id`, run
   `coursekit.py set-voice elevenlabs`, and record each unit again.
 - To a free voice on purpose: `voice.sh u01 --free-voice`, or `--free-voice=edge-tts:zh-TW-YunJheNeural`.
+- A unit that already has ElevenLabs takes is left alone; `--set-paid-takes-aside` moves them to
+  `work/voice/paid-<time>/` first.
 - The free voice a course first used is written to `free_voice`, and later units keep it. When it cannot be reached,
   recording stops.
 
@@ -110,8 +116,8 @@ spread over the sentence by length. The run prints which one was used.
 | Step | Paid tool and its key | Without it |
 |---|---|---|
 | Narration | ElevenLabs, `ELEVENLABS_API_KEY` | a free voice, as above |
-| Still images | OpenAI, `OPENAI_API_KEY` | a striped stand-in with a note beside it; draw the picture in code or supply a file |
-| Fact check | Claude API, `DELEGATE_API_KEY` in `~/.config/delegate/env` | a checklist (`<name>.todo.md`) for a fresh sub-agent of your own session |
+| Still images | OpenAI, `OPENAI_API_KEY` | a striped stand-in with a note beside it; draw the picture in code or put your own file in its place (it is never overwritten). `deliver.py` stops while one is left; `--allow-stand-ins` delivers on purpose |
+| Fact check | Claude API, `DELEGATE_API_KEY` in `~/.config/delegate/env` | a checklist (`<name>.todo.md`) for a fresh sub-agent of your own session, and exit code 7. The unit is not recorded until the report is written; `voice.sh --unchecked` records on purpose |
 | Music | Suno, browser sign-in | the bed and effects `sound.py` and the pipeline synthesize, or a file of yours |
 | Generated video | fal (`FAL_KEY`), Higgsfield (sign-in) | nothing equivalent: keep the picture made by code |
 | Upload | your YouTube sign-in | nothing automatic: upload the finished file by hand in YouTube Studio |
@@ -126,7 +132,7 @@ Run `./setup.sh --check` first: every WARN and FAIL line carries its fix. Logs o
 | `git` asks for the command line tools | accept, or run `xcode-select --install`; or download the repository as a ZIP |
 | `node … is too old` | nothing: `setup.sh` puts a newer one in `.tools/` and leaves yours |
 | `command not found: npx` or `ffmpeg` in a session | start it with `./start.sh`, not `claude` |
-| `python environment broken` | move `.venv-mv` away, run `./setup.sh` |
+| `python environment broken` | its Python does not run (moved, or removed by a cleanup): `mv .venv-mv .venv-mv.broken && ./setup.sh`, then delete the old folder |
 | WhisperX or torchaudio does not load, `uv pip check` complains | something upgraded torch: `uv pip install --python .venv-mv/bin/python "torch==2.8.*" "torchaudio==2.8.*"`. Tools that want a newer torch get their own environment (`uv tool install`) |
 | `ld: tapi error … unknown architecture` while Manim installs | Xcode is older than macOS: update it, then `sudo xcode-select --switch /Applications/Xcode.app` |
 | a render waits and says another one is running | the engine renders one film at a time per user; it takes its turn |

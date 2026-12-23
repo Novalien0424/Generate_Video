@@ -20,6 +20,7 @@ hand-written file (a two-scene film about reading a weather map).
     SCRIPT.md  FACTS.md  STORYBOARD.md  captions.en.txt
     TRANSCRIPT.txt  TRANSCRIPT.en.txt                             written by timeline.py / captions_en.py
     work/voice/batch.json  segments-meta.json  takes/            voice_batch.py, the paid voice step
+    work/voice/voice.log  paid-<time>/                            voice_batch.py --unchecked; takes set aside by voice.sh
     work/voice/qa-inputs.json  qa-report.txt                      voice_qa_inputs.py, voice_qa.py
     work/voice/takes/<take>.pre-fade.mp3                          fix_tails.py (the take before its tail fade)
     work/STORYBOARD-NOTES.md  STORYBOARD-RULINGS.md               storyboard writer, director
@@ -28,6 +29,7 @@ hand-written file (a two-scene film about reading a weather map).
     work/bed-map.json  sfx-events-<G>.json  bed.wav  sfx.wav  sound-report.json   director, builders, sound.py
     hf/<G>/                                                       one HyperFrames project per group
     hf/filmkit.py  FILMKIT.md  FILMKIT.ready                      the film kit (optional; builder-brief.md)
+    renders/<unit>-delivery.txt                                   deliver.py, only when stand-in pictures were allowed
     renders/groups/<G>.mp4  raw.mp4  <unit>-final.mp4  qa/        deliver.py, review_pack.py
 ```
 

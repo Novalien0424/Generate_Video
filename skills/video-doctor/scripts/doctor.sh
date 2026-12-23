@@ -75,7 +75,9 @@ printf '\n \033[1m%-4s  %-22s %-20s %s\033[0m\n' "" tool found "needed for"
 
 # ---------------------------------------------------------------- the default set
 PYOK=0
-if [[ -x "$VIDEO_HOME/.venv-mv/bin/python" || "$VIDEO_PYTHON" != python3 ]]; then
+if [[ -d "$VIDEO_HOME/.venv-mv" ]] && ! "$VIDEO_HOME/.venv-mv/bin/python" -c '' >/dev/null 2>&1; then
+  row FAIL "python environment" broken "every script (its Python does not run)" "mv '$VIDEO_HOME/.venv-mv' '$VIDEO_HOME/.venv-mv.broken' && ./setup.sh"
+elif [[ -x "$VIDEO_HOME/.venv-mv/bin/python" || "$VIDEO_PYTHON" != python3 ]]; then
   V="$("$VIDEO_PYTHON" -c 'import platform; print(platform.python_version())' 2>/dev/null)"
   case "$V" in
     3.12.*) PYOK=1; row ok "python environment" "$V" "every script ($VIDEO_PYTHON)" ;;

@@ -17,7 +17,7 @@ You need a Mac (Apple Silicon is what it is tested on) and [Claude Code](https:/
 Homebrew, no admin password.
 
 ```bash
-git clone <this repository> Generate_Video && cd Generate_Video
+git clone https://github.com/Novalien0424/Generate_Video.git && cd Generate_Video
 ./setup.sh            # installs what is missing, inside this folder
 ./setup.sh --smoke    # makes a ten-second sample film, to prove it
 ./start.sh            # opens Claude Code here
@@ -48,8 +48,8 @@ the key the step takes the free route and says so:
 | Key or sign-in | Adds | Without it |
 |---|---|---|
 | `ELEVENLABS_API_KEY` | a studio-grade narrator | a free voice |
-| `OPENAI_API_KEY` | photoreal still images | pictures drawn by code; a marked stand-in where one was asked for |
-| `DELEGATE_API_KEY` (in `~/.config/delegate/env`, not `.env`) | independent fact checks on the Claude API | a checklist your own session runs |
+| `OPENAI_API_KEY` | photoreal still images | pictures drawn by code; a marked stand-in where one was asked for, which stops delivery |
+| `DELEGATE_API_KEY` (in `~/.config/delegate/env`, not `.env`) | independent fact checks on the Claude API | a checklist your own session works through; nothing is recorded until its report is there |
 | Suno sign-in | songs | synthesized music, or your own file |
 | `FAL_KEY`, Higgsfield sign-in | generated video | no free equivalent; the rest of the film is unaffected |
 | YouTube sign-in | uploads by script | upload by hand |
@@ -164,17 +164,19 @@ CLAUDE.md AGENTS.md CHEATSHEET.md
 
 ## Checks
 
+They work after a default `./setup.sh`; `./start.sh --run` gives a command the tools it installed.
+
 ```bash
-uv pip install --python .venv-mv/bin/python -r requirements/dev.txt         # once: pytest
-.venv-mv/bin/python skills/check_skills.py                                  # frontmatter, length, links
-.venv-mv/bin/python -m unittest discover -s skills/opus-video-pipeline/scripts/tests
-.venv-mv/bin/python -m unittest discover -s skills/publish-course/tests
-.venv-mv/bin/python -m unittest discover -s skills/render-to-real/scripts/tests
-.venv-mv/bin/python -m unittest discover -s skills/vortex-portal/scripts/tests
-.venv-mv/bin/python -m pytest skills/elevenlabs-v4/tests
-.venv-mv/bin/python -m unittest discover -s skills/codex-harness/tests
-.venv-mv/bin/python -m unittest discover -s skills/course-kit/tests
-.venv-mv/bin/python -m unittest discover -s skills/openai-image/scripts
+./start.sh --run uv pip install --python .venv-mv/bin/python -r requirements/dev.txt -c requirements/lock.txt   # once
+./start.sh --run .venv-mv/bin/python skills/check_skills.py                                  # frontmatter, length, links
+./start.sh --run .venv-mv/bin/python -m unittest discover -s skills/opus-video-pipeline/scripts/tests
+./start.sh --run .venv-mv/bin/python -m unittest discover -s skills/publish-course/tests
+./start.sh --run .venv-mv/bin/python -m unittest discover -s skills/render-to-real/scripts/tests
+./start.sh --run .venv-mv/bin/python -m unittest discover -s skills/vortex-portal/scripts/tests
+./start.sh --run .venv-mv/bin/python -m pytest skills/elevenlabs-v4/tests
+./start.sh --run .venv-mv/bin/python -m unittest discover -s skills/codex-harness/tests
+./start.sh --run .venv-mv/bin/python -m unittest discover -s skills/course-kit/tests
+./start.sh --run .venv-mv/bin/python -m unittest discover -s skills/openai-image/scripts
 ```
 
 All of them run offline (local mock servers and synthetic media).

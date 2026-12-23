@@ -14,10 +14,11 @@ $OPENAI_IMAGE_LEDGER) with model, size, quality, usage tokens and the US$ estima
 .env of the repository this file is in, else ~/Projects/Generate_Video/.env), else from the
 macOS Keychain (service OPENAI_API_KEY). It is never printed.
 Without a key, gen, edit and batch write a striped stand-in picture of the asked size and a note beside it
-(<name>.placeholder.txt, with the prompt), so the rest of the film can go on; they never write over a real picture.
+(<name>.placeholder.txt, with the prompt), so the rest of the film can go on. The note holds the stand-in's sha256: a
+file that no longer matches it is your own picture, and is never written over, with or without a key.
 Draw the picture in code instead, supply a file, or run the same command once a key is there.
 """
-import argparse, base64, datetime, json, os, pathlib, re, struct, subprocess, sys, time, urllib.error, urllib.request, zlib
+import argparse, base64, datetime, hashlib, json, os, pathlib, re, struct, subprocess, sys, time, urllib.error, urllib.request, zlib
 
 API = "https://api.openai.com/v1"
 DEFAULT_MODEL = "gpt-image-2.6-sunburst"
@@ -57,16 +58,27 @@ def note_of(out):
     return out.with_name(out.name + ".placeholder.txt")
 
 
+def is_stand_in(p):
+    """True while the file is still the stand-in its note describes."""
+    p = pathlib.Path(p)
+    m = note_of(p).exists() and re.search(r"^sha256: ([0-9a-f]{64})$", note_of(p).read_text(encoding="utf-8"), re.M)
+    return bool(m and p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest() == m.group(1))
+
+
+def targets(a, out):
+    out = pathlib.Path(out)
+    return [out] if a.n == 1 else [out.with_name(f"{out.stem}-{k + 1}{out.suffix}") for k in range(a.n)]
+
+
 def placeholder(a, prompt, out):
     """A striped picture of the asked size, with a note: no key, nothing sent, nothing paid."""
     out = pathlib.Path(out)
     size = re.fullmatch(r"(\d+)x(\d+)", a.size)
     w, h = (int(x) for x in size.groups()) if size else (1024, 1024)
     out.parent.mkdir(parents=True, exist_ok=True)
-    for k in range(a.n):
-        p = out if a.n == 1 else out.with_name(f"{out.stem}-{k + 1}{out.suffix}")
-        if p.exists() and not note_of(p).exists():
-            sys.exit(f"OPENAI_API_KEY not found, and {p} is already a picture: nothing written")
+    for p in targets(a, out):
+        if p.exists() and not is_stand_in(p):
+            print(f"{p}: kept, it is a real picture (no OPENAI_API_KEY; nothing sent)"); continue
         band = [b"".join(b"\x5a\x62\x6e" if ((x + y) // 48) % 2 else b"\x46\x4d\x58" for x in range(w)) for y in range(96)]
         rows = zlib.compress(b"".join(b"\0" + band[y % 96] for y in range(h)), 6)
         chunk = lambda t, d: struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d))
@@ -76,7 +88,8 @@ def placeholder(a, prompt, out):
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "png_pipe", "-i", "-", str(p)], input=png, check=True)
         else:
             p.write_bytes(png)
-        note_of(p).write_text(f"Stand-in picture: there was no OPENAI_API_KEY. The picture asked for:\n\n{prompt}\n", encoding="utf-8")
+        note_of(p).write_text(f"Stand-in picture: there was no OPENAI_API_KEY. The picture asked for:\n\n{prompt}\n\n"
+                              f"sha256: {hashlib.sha256(p.read_bytes()).hexdigest()}\n", encoding="utf-8")
         print(f"{p}: STAND-IN picture, not the real one (no OPENAI_API_KEY; nothing sent). Draw it in code or supply a file; "
               "for the paid picture put the key in .env and run this again")
 
@@ -157,6 +170,10 @@ def run(kind, a, prompt, out, images=(), mask=None):
         print(json.dumps(show, ensure_ascii=False, indent=1)); return None
     if not find_key():
         return placeholder(a, prompt, out)
+    own = [p for p in targets(a, out) if p.exists() and note_of(p).exists() and not is_stand_in(p)]
+    if own:   # somebody replaced the stand-in with a picture of their own: do not pay for one over it
+        print(f"{own[0]}: kept, it took the place of a stand-in; nothing sent. To have it made here, delete {note_of(own[0])} first")
+        return None
     t = time.time()
     res = request("POST", "/images/generations" if kind == "gen" else "/images/edits", b)
     paths = save(res, out, a.n)
@@ -188,7 +205,7 @@ def batch(a):
         if a.only and sid not in a.only:
             continue
         out = folder / f"{sid}.png"
-        if out.exists() and not note_of(out).exists():
+        if out.exists() and not is_stand_in(out):
             print(f"{sid}: exists, kept"); continue
         if sid == base_id:
             row = run("gen", a, spec["base_prompt"], out)
@@ -196,7 +213,7 @@ def batch(a):
             base = folder / f"{base_id}.png"
             if not base.exists() and not a.dry_run:
                 sys.exit(f"make the base first: {base}")
-            if note_of(base).exists() and find_key():
+            if is_stand_in(base) and find_key():
                 sys.exit(f"{base} is a stand-in: run the batch for {base_id} first")
             row = run("edit", a, spec["edit_prefix"] + " " + text, out, images=[base] + [spec_p.parent / r for r in spec.get("extra_refs", [])])
         total += row["usd_estimate"] if row else 0

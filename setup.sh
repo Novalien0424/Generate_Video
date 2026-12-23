@@ -25,7 +25,9 @@ ALL_EXTRAS="speech manim music kokoro remotion blender upscale publish"
 
 # Pins. The engine's pin lives in the course template (env.sh reads it); the Python pins in requirements/lock.txt.
 MAMBA_VERSION=2.10.0-1
+UV_PIN=0.14.0; NODE_PIN=24.24.0; FFMPEG_PIN=8.1.2   # conda-forge versions, there for all four platforms (uv: see osx-64)
 SKILLS_CLI=skills@1.12.2
+REMOTION_SKILLS=2d814248b8204fd4ee081ec67a8d334f020a3b88   # remotion-dev/skills has no tags
 NOTO=https://raw.githubusercontent.com/notofonts/noto-cjk/Sans2.004/Sans/OTF/TraditionalChinese
 JBMONO=https://raw.githubusercontent.com/JetBrains/JetBrainsMono/v2.304/fonts/ttf
 FONTS="NotoSansCJKtc-Bold.otf|$NOTO|3ee160e5015106e3ec1a394301df54fa9bbbf8a251519984aec5c0abc50840c0
@@ -83,7 +85,8 @@ OS="$(uname -s)"; ARCH="$(uname -m)"
 [[ "$OS" == Darwin && "$(sysctl -n hw.optional.arm64 2>/dev/null)" == 1 ]] && ARCH=arm64   # also under Rosetta
 case "$OS-$ARCH" in
   Darwin-arm64)              PLATFORM=osx-arm64;     MAMBA_SHA=9288bb5412a65b1f71ee0651292750fe53c91bd49561707a5d4d164d6afdeb6f ;;
-  Darwin-x86_64)             PLATFORM=osx-64;        MAMBA_SHA=535116f6c9ef426f43ca9500615954951fc6f0664f98d43f0d20bc02d6ee8acf ;;
+  Darwin-x86_64)             PLATFORM=osx-64;        UV_PIN=0.13.17   # conda-forge stopped there for Intel Macs
+                             MAMBA_SHA=535116f6c9ef426f43ca9500615954951fc6f0664f98d43f0d20bc02d6ee8acf ;;
   Linux-x86_64)              PLATFORM=linux-64;      MAMBA_SHA=ac4e93e4e20c41525042e7c789efc6a3a615a954dfed52afebe83ddafe4199ad ;;
   Linux-aarch64|Linux-arm64) PLATFORM=linux-aarch64; MAMBA_SHA=e36cb66243374ea21d98a635e5ed697f270e0b0d4007972512bab2a10bad2174 ;;
   MINGW*|MSYS*|CYGWIN*) die "Windows itself is not supported. Install WSL2 (run 'wsl --install' in PowerShell), open Ubuntu, clone the repository there and run ./setup.sh again." ;;
@@ -126,11 +129,11 @@ load_env
 step "1/5 tools: uv, Node 22+, FFmpeg"
 NEED=(); LINKS=()
 if have uv; then ok "uv $(uv --version 2>/dev/null | awk '{print $2}') ($(command -v uv))"
-else NEED+=("uv=0.14"); LINKS+=(uv); note "uv: missing"; fi
+else NEED+=("uv=$UV_PIN"); LINKS+=(uv); note "uv: missing"; fi
 if node_ok; then ok "node $(node -v) ($(command -v node))"
-else NEED+=("nodejs=24"); LINKS+=(node npm npx); note "node: $(have node && echo "$(node -v 2>/dev/null) is too old, 22 or newer is needed" || echo missing)"; fi
+else NEED+=("nodejs=$NODE_PIN"); LINKS+=(node npm npx); note "node: $(have node && echo "$(node -v 2>/dev/null) is too old, 22 or newer is needed" || echo missing)"; fi
 if ffmpeg_ok; then ok "ffmpeg $(ffmpeg -version | awk 'NR==1 {print $3}') ($(command -v ffmpeg))"
-else NEED+=("ffmpeg=8"); LINKS+=(ffmpeg ffprobe); note "ffmpeg: $(have ffmpeg && echo "the one here has no x264 encoder or no ffprobe" || echo missing)"; fi
+else NEED+=("ffmpeg=$FFMPEG_PIN"); LINKS+=(ffmpeg ffprobe); note "ffmpeg: $(have ffmpeg && echo "the one here has no x264 encoder or no ffprobe" || echo missing)"; fi
 
 install_tools() { # what is missing, from conda-forge, into .tools/conda; only the named programs are linked into .tools/bin
   local base="${CONDA_CHANNEL_ALIAS:-https://conda.anaconda.org}" mamba="$TOOLS/micromamba" verb=create l
@@ -141,9 +144,11 @@ install_tools() { # what is missing, from conda-forge, into .tools/conda; only t
     rm -f "$TOOLS/micromamba.tar.bz2"
   fi
   [[ -d "$TOOLS/conda/conda-meta" ]] && verb=install
-  MAMBA_ROOT_PREFIX="$TOOLS/mamba" quietly tools "$mamba" "$verb" -y --no-rc --platform "$PLATFORM" -p "$TOOLS/conda" \
+  # its own home, so it leaves no ~/.conda and ~/.mamba behind
+  mkdir -p "$TOOLS/mamba/home"
+  HOME="$TOOLS/mamba/home" MAMBA_ROOT_PREFIX="$TOOLS/mamba" quietly tools "$mamba" "$verb" -y --no-rc --platform "$PLATFORM" -p "$TOOLS/conda" \
     --override-channels -c "${base%/}/conda-forge" "${NEED[@]}" || return 1
-  rm -rf "$TOOLS/mamba/pkgs"
+  rm -rf "$TOOLS/mamba/pkgs" "$TOOLS/mamba/home"
   for l in "${LINKS[@]}"; do ln -sf "../conda/bin/$l" "$TOOLS/bin/$l"; done
 }
 if [[ ${#NEED[@]} -gt 0 ]]; then
@@ -186,7 +191,10 @@ install_set() {
   local lock=(); [[ -f "$VENV/.made-by-setup" ]] && lock=(-c "$ROOT/requirements/lock.txt")
   quietly "python-$1" uv pip install --python "$VENV/bin/python" -r "$ROOT/requirements/$1.txt" ${lock[@]+"${lock[@]}"}
 }
-if [[ $DRY -eq 1 ]]; then
+if [[ -d "$VENV" ]] && ! "$VENV/bin/python" -c '' >/dev/null 2>&1; then
+  bad "the Python in .venv-mv does not run, and this script does not replace an environment. Move it away, then set up again:"
+  note "mv '$VENV' '$VENV.broken' && ./setup.sh"
+elif [[ $DRY -eq 1 ]]; then
   [[ -d "$VENV" ]] && note "keeps the environment that is there" || note "would create .venv-mv"
   for s in "${SETS[@]}"; do usable "$s" && ok "packages: $s" || note "would install requirements/$s.txt"; done
 elif ! have uv; then bad "skipped: uv is missing"
@@ -247,16 +255,22 @@ fi
 
 # ------------------------------------------------------------------------------------------- skills
 step "5/5 skills for Claude Code ($SKILLS)"
-engine_pack() { # <name> <repository> <skill>...: a third-party pack, copied (not linked), left alone when present
-  local name="$1" repo="$2" s want=() scope=-p; shift 2
+fetch_commit() { # <repository> <commit> <folder>: exactly that commit
+  rm -rf "$3"; git init -q "$3" && git -C "$3" fetch -q --depth 1 "https://github.com/$1" "$2" && git -C "$3" checkout -q FETCH_HEAD
+}
+engine_pack() { # <name> <repository, #tag or @commit> <skill>...: a third-party pack, copied (not linked), left alone when present
+  local name="$1" repo="$2" from="$2" s want=() scope=-p; shift 2
   [[ "$SKILLS" == user ]] && scope=-g
+  [[ "$repo" == *@* ]] && from="$TOOLS/src/$name"
   for s in "$@"; do
     [[ -e "$ROOT/.claude/skills/$s" || -e "$HOME/.claude/skills/$s" ]] || want+=(--skill "$s")
   done
   if [[ ${#want[@]} -eq 0 ]]; then ok "$name skills (already here)"
   elif [[ $DRY -eq 1 ]]; then note "would copy from $repo: ${want[*]//--skill/}"
   elif ! have npx; then bad "$name skills skipped: Node is missing"
-  elif (cd "$ROOT" && quietly "skills-$name" npx -y "$SKILLS_CLI" add "$repo" "${want[@]}" -a claude-code --copy $scope -y --full-depth); then
+  elif [[ "$repo" == *@* ]] && ! quietly "skills-$name" fetch_commit "${repo%@*}" "${repo#*@}" "$TOOLS/src/$name"; then
+    warn "$name skills not copied (needs git and the network); run ./setup.sh again later"
+  elif (cd "$ROOT" && quietly "skills-$name" npx -y "$SKILLS_CLI" add "$from" "${want[@]}" -a claude-code --copy $scope -y --full-depth); then
     ok "$name skills, from $repo"
   else warn "$name skills not copied (needs git and the network); run ./setup.sh again later"; fi
 }
@@ -277,7 +291,7 @@ else
   else ok "$made skills linked in ${DEST/#$HOME/~} (git pull updates them)"; fi
   [[ -z "$kept" ]] || note "left alone, you already have your own:$kept"
   engine_pack hyperframes "heygen-com/hyperframes#v${VIDEO_ENGINE#*@}" hyperframes hyperframes-cli hyperframes-registry
-  if chosen remotion; then engine_pack remotion remotion-dev/skills remotion-best-practices remotion-create remotion-markup remotion-render; fi
+  if chosen remotion; then engine_pack remotion "remotion-dev/skills@$REMOTION_SKILLS" remotion-best-practices remotion-create remotion-markup remotion-render; fi
 fi
 
 # ------------------------------------------------------------------------------------------- extras outside Python

@@ -40,9 +40,22 @@ class NoKeyTest(unittest.TestCase):
     def test_never_over_a_real_picture(self):
         pic = self.dir / "a.png"
         pic.write_bytes(b"real")
-        with self.assertRaises(SystemExit):
-            self.cli("gen", "--prompt", "x", "--out", pic)
+        self.assertIn("kept", self.cli("gen", "--prompt", "x", "--out", pic))
         self.assertEqual(pic.read_bytes(), b"real")
+
+    def test_a_picture_put_in_the_place_of_a_stand_in_is_kept(self):
+        spec = self.dir / "spec.json"
+        spec.write_text(json.dumps({"base_id": "b", "base_prompt": "room", "edit_prefix": "", "size": "64x64", "scenes": {"b": ""}}))
+        single = ("gen", "--prompt", "x", "--size", "64x64", "--out", self.dir / "a.png")
+        for cmd, pic in ((single, self.dir / "a.png"), (("batch", spec), self.dir / "out/b.png")):
+            self.cli(*cmd)
+            self.assertTrue(oai.is_stand_in(pic))
+            self.assertIn("STAND-IN", self.cli(*cmd))                    # a stand-in may be made again
+            pic.write_bytes(b"my own picture")
+            for key in ("", "test"):
+                with mock.patch.object(oai, "request", side_effect=AssertionError("a paid call")):
+                    self.assertIn("kept", self.cli(*cmd, key=key))
+                self.assertEqual(pic.read_bytes(), b"my own picture")
 
     def test_a_batch_replaces_its_stand_ins_once_there_is_a_key(self):
         spec = self.dir / "spec.json"

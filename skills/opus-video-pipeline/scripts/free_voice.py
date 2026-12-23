@@ -321,7 +321,7 @@ def cmd_takes(a):
         p = out / f"{s['id']}.json"
         old[s["id"]] = json.loads(p.read_text(encoding="utf-8")) if p.is_file() else None
         if (old[s["id"]] or (out / f"{s['id']}.mp3").exists()) and (old[s["id"]] or {}).get("provider") != "free":
-            raise VoiceError(f"{s['id']} already has a take that is not a free one; nothing was changed. "
+            raise VoiceError(f"{s['id']} already has a take that is not a free one; no take was changed. "
                              f"Move {out} away first to voice this film again for free")
     engine, voice = choose(a.lang, a.voice)
     announce(engine, voice)
