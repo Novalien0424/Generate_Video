@@ -210,6 +210,11 @@ no renders, no skills update, sign-in, cloud render or paid API.
 
 ## Report
 
+The group is done only when `check` prints `ok: True`: the film's render stops on `ok: False`, and some warnings
+make it false with 0 errors (`rotation_pivot_drift` is one: an element that still carries a rotation while the board
+under it moves away). Fix the cause, or, where the check is wrong for a reason you can state, opt the element out
+(`Desk.allow(el, "allow-orbit")`) and report it. A warning that leaves `ok: True` may be explained and left.
+
 `check` result with every warning explained; the review sheets you opened; stills of every scene's first and last
 frame and of each board, card and stamp at its settled size; the seam RMSE at each boundary (or "hard cut"); the
 smallest text a viewer must read per scene; the sfx
