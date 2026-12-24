@@ -227,6 +227,13 @@ A "one-frame flashes" warning is often the first frame of a fast camera move: `b
 u01/renders/u01-final.mp4 <seconds>…` prints the neighbour and across RMSE around each and reads `flash` (frame n
 differs from both neighbours, n-1 ≈ n+1: fix it) or `move` (n-1 vs n+1 as large as the neighbour pairs: no fault).
 
+The verify scan does not see a small element that goes dark for a frame or two (a word under a highlight band, a
+marker in a terminal): the frame barely changes. Where a film lights words in a quick run, step through one such
+run frame by frame in the finished render (`ffmpeg -i <film> -vf "select='between(n,A,B)',tile=3x2" -frames:v 1 out.jpg`).
+Two causes met so far: a workaround in a `build.py` that outlived the library fix it worked around (after a library
+change, grep every build for workarounds of the changed function and delete them), and two lights closer together
+than the highlight's own run-in and run-out (keep a terminal's `light` calls at least 7 frames apart).
+
 A newly built unit is finished in this order: chapters made (or made again) first (step 9), then
 `bash $K/finish.sh u01`, which tests the chapters, rebuilds and checks every group, makes the sound again and
 delivers; it stops before any build when a chapter name does not fit, before any render unless every group's

@@ -197,6 +197,8 @@ at every group boundary. So, when the storyboard has new elements that more than
   the kit lacks and you need in more than one place goes in your `build.py` and your report; a kit function that is
   wrong for your scene is worked around in your group and reported (the function, what it does wrong, your
   workaround), never edited. The director sends the report to the kit's author, so every group gets the fix.
+  Mark a workaround in the code with the word `workaround` and the function's name, so it can be found and removed
+  when the function is fixed: a workaround left in after the fix can itself become the fault.
 
 ## Boundaries
 
