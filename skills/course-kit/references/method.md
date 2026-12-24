@@ -264,6 +264,9 @@ subtitle tracks and the chapter line, and runs the pipeline's `verify.py`. Gate:
 A "one-frame flashes" warning is often the first frame of a fast camera move: `bash $K/check_flash.sh
 u01/renders/u01-final.mp4 <seconds>…` prints the neighbour and across RMSE around each and reads `flash` (frame n
 differs from both neighbours, n-1 ≈ n+1: fix it) or `move` (n-1 vs n+1 as large as the neighbour pairs: no fault).
+Open the sheet it writes all the same: one warning was a plate set down from oversize whose last digit was off
+the frame for four frames, which reads as `move`. The scan does not flag every such landing, so look at the
+first frame of each oversize arrival that is wide or sits in a slot.
 
 The verify scan does not see a small element that goes dark for a frame or two (a word under a highlight band, a
 marker in a terminal): the frame barely changes. Where a film lights words in a quick run, step through one such
