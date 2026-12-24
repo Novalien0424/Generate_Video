@@ -95,6 +95,11 @@ Runs lint, refuses while an open mark is left, writes the batch (`voice_batch.py
 storyboard exists, the timeline. The ceiling and the authorization come from the requester every time; the kit
 holds no default. Gate: the director listens to every take the QA report flags and to every PEAK.
 
+Read the report's heard differences as a listener would, not only as recognition noise. Most are digit forms
+or harmless homophones (它／他). One that makes a different sentence which also sounds true is a fault of the
+script, since the film has no burned captions: 「適用時」 was heard as 「試用時」 in a product sentence. Reword it so
+the ear cannot take the other word (「適用的情況下」), record that scene again and note the change in `FACTS.md`.
+
 A take with a stray sound after its last word gets a `fix:` line (a tail fade) in the report.
 `$PY $K/fix_tails.py u01 --dry-run` lists them, without `--dry-run` applies them (the take as recorded stays as
 `<take>.pre-fade.mp3`; safe to run twice); run the timeline again afterwards.
