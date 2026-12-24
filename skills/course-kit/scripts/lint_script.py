@@ -45,6 +45,8 @@ def lint(root, cfg, unit, out=print):
             out(f"WARN  {unit} {sid}: number + 行 (say 筆): {hit}")
         for hit in set(re.findall(r"[一-鿿][,;:?!]|[,;:?!][一-鿿]", nar)):
             out(f"WARN  {unit} {sid}: half-width punctuation: {hit}")
+        for hit in set(re.findall(rf"[{NUM}半幾] ?([KMGT]B)(?![A-Za-z])", nar)):
+            out(f"WARN  {unit} {sid}: unit letters unspaced, the voice can read them as a Chinese word (write {' '.join(hit)}): {hit}")
         for hit in set(re.findall(r"\d[\d,.]*%?", nar)):
             out(f"WARN  {unit} {sid}: digits in narration (write as read aloud): {hit}")
     rng = coursekit.hanzi_range(cfg, unit)
