@@ -100,6 +100,13 @@ or harmless homophones (它／他). One that makes a different sentence which al
 script, since the film has no burned captions: 「適用時」 was heard as 「試用時」 in a product sentence. Reword it so
 the ear cannot take the other word (「適用的情況下」), record that scene again and note the change in `FACTS.md`.
 
+The same goes for a character with two readings. The voice chooses one, and the wrong one is another real word:
+「重量」 meant as "measure again" (chóng liáng) can come out as "weight" (zhòngliàng), and 「別人量的呢」 was read with
+量 in the falling tone. Measuring pitch or asking the recogniser does not settle which was said. Write the sentence
+so only one reading is possible (「重新量」, 「量出來的」) before the first recording, and where the report hears such a
+character as another one (量 → 亮), reword and record again instead of taking the same text a second time. An
+on-screen string may keep the short form; cue it by beat, not by matching the voice's words.
+
 A take with a stray sound after its last word gets a `fix:` line (a tail fade) in the report.
 `$PY $K/fix_tails.py u01 --dry-run` lists them, without `--dry-run` applies them (the take as recorded stays as
 `<take>.pre-fade.mp3`; safe to run twice); run the timeline again afterwards.
@@ -199,6 +206,12 @@ Two habits keep it from happening: after any change to a shared part (the film's
 and check every group that uses the part, not only the one the change was made for; and while the lane renders one
 film, build and check every group of the films waiting behind it (`hfgroup.py build` then `check`, group by group),
 so a failing group is mended before its turn.
+
+Where groups copy a part from the group that owns it (the owner's `hf/A/tags.js` read into each user's `assets/` at
+build time), `$PY $K/shared_copies.py u01` before the unit is queued: it lists every copy that differs from its
+owner's file and every group whose check is older than its own sources. A user that finds a fault in a shared part
+reports it with a small case and marks its workaround; the director sends the case to the owner, and after the
+owner's fix every user drops its workaround, rebuilds and checks again.
 
 ## 8. Sound
 
