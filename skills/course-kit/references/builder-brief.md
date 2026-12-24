@@ -54,6 +54,10 @@ through the script or as `HYPERFRAMES_SKIP_SKILLS=1 npx -y <engine> …`).
   y = 900 (the caption band) or under the source tag.
 - Arrivals come from an edge, from oversize, by print or by drop (the handle's `in`); never a fade from nothing or
   a scale from zero, no hinges, no 3D flips.
+- An arrival from oversize is largest on its first frame, and the check does not look there. For a wide plate
+  near a frame edge, or an answer that nearly fills its slot, take a still of that first frame: every character
+  sits inside the frame and inside its container. If not, pass a smaller `scale` (or ask the file's owner for
+  one); do not clip it.
 - No still picture longer than 2.5 s outside a declared hold (`hold=True`): fill a wait with motion that belongs
   to the idea (the cursor alone does not count).
 - Sound events: `G.sfx(...)` for every visible event, then `G.write_sfx()` writes
