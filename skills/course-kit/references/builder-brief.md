@@ -208,6 +208,10 @@ SCRIPT / TREATMENT, the notes or rulings, the film kit (unless you are its build
 `build` or `sync` on another group. A library defect: work around it in your build.py and report it. No commits,
 no renders, no skills update, sign-in, cloud render or paid API.
 
+Several builders work at the same time. Keep every helper you write (a stills loop, a measuring script) inside your
+own group folder, never in a shared scratch folder: one builder's `st.sh` there was replaced by another's and wrote
+stills of the wrong group into a neighbour's `stills/`. Judge a layout only from stills you took after your last build.
+
 ## Report
 
 The group is done only when `check` prints `ok: True`: the film's render stops on `ok: False`, and some warnings
