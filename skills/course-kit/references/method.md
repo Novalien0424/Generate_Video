@@ -87,6 +87,12 @@ read, 2026-12-25):
 - **Who judged.** A label or list a lab agent made by looking at pictures is an AI assistant's, on screen and in the
   record, never "by hand" or "one person". The lab brief says so, so that the record does not start the error.
 - **Sums drawn on screen close.** Piles that open out of a total add back up to it, or a pile is missing.
+  The same for a product: factors printed beside a total (`762 次 × 16 毫秒` beside `12.4 秒`) carry enough digits
+  that a viewer who multiplies reaches the total shown. A chart from the lab may print rounder labels than the
+  record; the film takes its factors from the record.
+- **Whose rule, whose total.** A wait, a share or a per-task figure is named for what it belongs to (the
+  experiment's rule, one kind of work, one stage's loss), or it is heard as every system's, the whole night's or
+  the whole result.
 - **A confirm pass after the fixes**, by the same checker, on the script as it stands: a fix made for length or
   for the ear can change the meaning (a verb that covered one measurement now covers two). Only its "clear to
   record" opens the voice step.
