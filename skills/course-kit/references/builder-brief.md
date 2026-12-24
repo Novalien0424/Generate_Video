@@ -212,6 +212,11 @@ Several builders work at the same time. Keep every helper you write (a stills lo
 own group folder, never in a shared scratch folder: one builder's `st.sh` there was replaced by another's and wrote
 stills of the wrong group into a neighbour's `stills/`. Judge a layout only from stills you took after your last build.
 
+When the launch message or a later one asks for a hold (a timing run needs a quiet machine until a stated time),
+start no build, check or stills before that time, and do not leave one chained behind a wait in the background:
+a chained build started inside a hold and voided the timings it ran beside. Read and write code meanwhile, and run
+one build or check at a time afterwards.
+
 ## Report
 
 The group is done only when `check` prints `ok: True`: the film's render stops on `ok: False`, and some warnings
