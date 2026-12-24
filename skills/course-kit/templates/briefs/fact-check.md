@@ -22,7 +22,9 @@ You have no tools here: no code, no pictures, no web. Everything you may rely on
 2. Go through the narration sentence by sentence and the VISUAL lines string by string. For each statement about
    the subject: which row supports it; does it say more than the row does. For each figure: is it in the attached
    record with the same meaning (out of what, at which setting, on which sample), and is the sentence around it a
-   fair reading of the record, including what the record says it does not show. For each general claim: is it true
+   fair reading of the record, including what the record says it does not show. Where the words name how a
+   figure was reached, is that the calculation the record describes; do two figures that stand together come
+   from the same sample; do piles shown opening out of a total add back up to it. For each general claim: is it true
    as far as you know, and is it said more strongly than a careful expert would say it.
 3. Listen to it as the viewer: what will they believe after this sentence, and is that belief true? A sentence
    can be supported word by word and still leave a false picture.

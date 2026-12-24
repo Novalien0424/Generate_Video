@@ -77,6 +77,20 @@ For the local checks: search for a product word or acronym case-sensitively and 
 Read a large lab record by key, printing only the few keys a scene cites (`python3 -c` with `json`, or `jq`);
 never dump the whole file into the session.
 
+What a checker with tools is asked for beyond matching figures (each found in real scripts that had passed a
+read, 2026-12-25):
+- **The words name the calculation that ran.** Where a sentence or a code card says how a figure was reached
+  ("take these out", "swapped"), read the lab's code or recount from its rows: a record's own label can be looser
+  than its test, and a viewer can redo the sum from the numbers on screen and get another answer.
+- **Two figures that stand together come from one sample.** A count over 57 questions beside an average over 67,
+  or a count over all items after a sentence about a subset, is a finding even when both numbers are right.
+- **Who judged.** A label or list a lab agent made by looking at pictures is an AI assistant's, on screen and in the
+  record, never "by hand" or "one person". The lab brief says so, so that the record does not start the error.
+- **Sums drawn on screen close.** Piles that open out of a total add back up to it, or a pile is missing.
+- **A confirm pass after the fixes**, by the same checker, on the script as it stands: a fix made for length or
+  for the ear can change the meaning (a verb that covered one measurement now covers two). Only its "clear to
+  record" opens the voice step.
+
 ## 4. Voice
 
 ```
