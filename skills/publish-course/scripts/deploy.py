@@ -12,7 +12,8 @@
 
 verify counts the episodes of every track on the page (a course with several tracks, languages or
 seasons of one language, also gets the count per track), checks the gate on a poster, a transcript
-and a subtitle transcript, and with --state compares the page's ids with all the recorded ones.
+and a subtitle transcript, and with --state compares the page's ids with all the recorded ones
+(leaving out an id recorded for an episode the page lists without a film, "noFilm").
 
 Settings: ~/.config/publish-course/deploy.json, mode 600 (override with $PUBLISH_COURSE_CONFIG).
 Every value comes from this file; there are no built-in hosts. Start from
@@ -394,6 +395,9 @@ def cmd_verify(args):
         # several tracks (languages or seasons, which may share a language): the count per track
         per = "; ".join(f"{t.get('key')} {sum(1 for e in t.get('episodes', []) if e.get('videoId'))} of "
                         f"{len(t.get('episodes', []))}" for t in tracks) if len(tracks) > 1 else ""
+        bare = sum(1 for e in eps if e.get("noFilm"))
+        if bare:
+            per += ("; " if per else "") + f"{bare} listed without a film"
         want(f"every episode has a video id ({len(ids)} of {len(eps)})", bool(eps) and len(ids) == len(eps), per)
         # a subtitle language's transcript (text/<key>.<lang>.txt), when the page has one
         sub = next((s.get("transcript") for e in eps for s in (e.get("subtitles") or {}).values()
@@ -407,8 +411,13 @@ def cmd_verify(args):
         if "--state" in args:
             with open(args[args.index("--state") + 1], encoding="utf-8") as f:
                 st = json.load(f)
-            exp = sorted(v["videoId"] for v in st.get("episodes", {}).values() if v.get("videoId"))
-            want("page ids equal the upload record", sorted(ids) == exp, f"{len(ids)} on page, {len(exp)} recorded")
+            # an episode listed without a film keeps an older film's id in the state, never on the page
+            no_film = {e.get("key") for e in eps if e.get("noFilm")}
+            rec = {k: v["videoId"] for k, v in st.get("episodes", {}).items() if v.get("videoId")}
+            exp = sorted(v for k, v in rec.items() if k not in no_film)
+            old = len(rec) - len(exp)
+            want("page ids equal the upload record", sorted(ids) == exp, f"{len(ids)} on page, {len(exp)} recorded"
+                 + (f"; {old} more recorded for episodes listed without a film" if old else ""))
     if not local:
         base = url[:-len(slug) - 1] if url.endswith(f"/{slug}/") else None
         live = os.path.basename(live_release(cfg, slug)) if cfg.get("host") else ""

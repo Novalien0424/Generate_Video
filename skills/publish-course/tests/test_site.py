@@ -688,6 +688,158 @@ class SiteTest(unittest.TestCase):
         self.assertEqual(v["track"], "zh")               # a language asked for by address wins
         self.assertEqual(self.visit(out, hash="#en-01")["track"], "en")
 
+    # ---------------------------------------------------------------- a season listed before all its films exist
+
+    def listed_manifest(self):
+        """Season 2 of the seasons course: five films in two parts; 2, 4 and 5 have no film yet, and the
+        state still records an older film for 2. Season 1 uses none of the new keys."""
+        m = self.seasons_manifest()
+        s2 = m["tracks"][1]
+        film = s2["episodes"][0]
+        s2["episodes"] = [
+            {**film, "summary": " 第一支的一句話。 ",
+             "subtitles": {"en": {**film["subtitles"]["en"], "summary": "Film one in a line."}}},
+            {"n": 2, "title": "影片標題 2", "summary": "第二支的一句話。", "transcript": "/nowhere/gone_secret.txt",
+             "subtitles": {"en": {"title": "Film title 2", "captions": "/nowhere/gone_secret.srt"}}},
+            {**film, "n": 3, "title": "影片標題 3"},
+            {"n": 4, "title": "影片標題 4"}, {"n": 5, "title": "影片標題 5"}]
+        s2["parts"] = [{"from": 1, "title": "甲部", "subtitles": {"en": {"title": "Part one"}}},
+                       {"from": 4, "title": "乙部"}]
+        return m
+
+    def build_listed(self, name, *extra, m=None, code=0):
+        out, man = self.out(name), self.root / f"{name}.json"
+        self.write_manifest(m or self.listed_manifest(), man)
+        state = self.root / "listed.state.json"
+        state.write_text(json.dumps({"episodes": {
+            "s1-01": {"videoId": "s1aaaaaaa01"}, "s1-02": {"videoId": "s1aaaaaaa02"},
+            "s2-01": {"videoId": "s2bbbbbbb01"}, "s2-02": {"videoId": "OLDfilm_002"},
+            "s2-03": {"videoId": "s2bbbbbbb03"}}}), encoding="utf-8")
+        r = run("build", man, "--out", out, "--state", state, *extra)
+        self.assertEqual(r.returncode, code, r.stderr)
+        return out, r
+
+    def test_an_episode_without_a_film(self):
+        out = self.out("site-l1")
+        (out / "posters").mkdir(parents=True)                    # its older film's poster, from an earlier build
+        (out / "posters" / "s2-02.jpg").write_bytes(b"old")
+        man = self.root / "site-l1.json"
+        self.write_manifest(self.listed_manifest(), man)
+        built, r = self.build_listed("site-l0")
+        r = run("build", man, "--out", out, "--state", self.root / "listed.state.json")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("removed 1 stale file: posters/s2-02.jpg", r.stdout)
+        self.assertIn("listed without a film: s2-02, s2-04, s2-05", r.stdout)
+        note = ("note: no film in the manifest, so shown as coming soon and the video id the state records "
+                "is left off the page: s2-02")
+        self.assertIn(note, r.stdout.splitlines())
+        eps = {e["key"]: e for e in self.data(out)["tracks"][1]["episodes"]}
+        self.assertEqual(eps["s2-02"], {
+            "key": "s2-02", "n": 2, "title": "影片標題 2", "seconds": None, "videoId": None, "poster": None,
+            "transcript": None, "captions": None, "noFilm": True, "summary": "第二支的一句話。",
+            "subtitles": {"en": {"title": "Film title 2", "transcript": None, "captions": None}}})
+        self.assertNotIn("noFilm", eps["s2-01"])
+        self.assertEqual(run("check", out).returncode, 0)
+        # the recorded id stays off the page in every mode; the state file is not written
+        before = (self.root / "listed.state.json").read_bytes()
+        shas = json.loads(before)
+        shas["episodes"]["s2-02"]["sha256"] = "0" * 64
+        only = self.root / "listed-sha.state.json"
+        only.write_text(json.dumps(shas), encoding="utf-8")
+        out2 = self.out("site-l2")
+        r = run("build", man, "--out", out2, "--state", only, "--only-current")
+        self.assertIn(note, r.stdout.splitlines())
+        self.assertNotIn("--only-current: s2-02", r.stdout)
+        for page in (self.page(out), self.page(out2), self.page(built)):
+            self.assertNotIn("OLDfilm_002", page)
+        self.assertEqual((self.root / "listed.state.json").read_bytes(), before)
+        # --keep and --strict refuse it
+        r = self.build_listed("site-l3", "--keep-from", built, "--keep", "s2-01,s2-02", code=1)[1]
+        self.assertIn('--keep s2-02: the manifest lists it without a film (no "video")', r.stderr)
+        self.assertNotIn("--keep s2-01", r.stderr)
+        r = self.build_listed("site-l3", "--strict", code=1)[1]
+        self.assertIn("(--strict): s2-02, s2-04, s2-05", r.stderr)
+        # a kept episode with a film keeps the manifest's summary
+        out = self.build_listed("site-l4", "--keep-from", built, "--keep", "s2-01")[0]
+        e = self.data(out)["tracks"][1]["episodes"][0]
+        self.assertEqual((e["summary"], e["subtitles"]["en"]["summary"]), ("第一支的一句話。", "Film one in a line."))
+
+    @unittest.skipUnless(shutil.which("node"), "node runs the page script")
+    def test_listed_page_in_a_browser_stand_in(self):
+        out, _ = self.build_listed("site-l5")
+        self.assertNotIn("%%", self.page(out))
+        v = self.visit(out, hash="#s2-02")
+        self.assertEqual(v["meta"], "5 集 · 已上線 2 集，共 0 分鐘")
+        self.assertEqual(v["rows"], [["第 1 部分 · 3 集", "甲部"], "s2-01", "s2-02", "s2-03",
+                                     ["第 2 部分 · 2 集", "乙部"], "s2-04", "s2-05"])
+        self.assertEqual((v["current"], v["slate"], v["summary"], v["links"]),
+                         ("s2-02", "第2集：影片標題 2，即將上線", "第二支的一句話。", []))
+        self.assertEqual(v["tiles"][1], {"tag": "BUTTON", "soon": True, "name": "第2集：影片標題 2，即將上線",
+                                         "slate": "02影片標題 2", "img": False, "chip": "即將上線", "sum": "第二支的一句話。"})
+        self.assertEqual((v["tiles"][0]["slate"], v["tiles"][0]["img"], v["tiles"][0]["chip"]), (None, True, "0:04"))
+        # next and previous go from one playable film to the next, over the headings and the others
+        self.assertEqual(self.visit(out, hash="#s2-02", actions=[{"press": "next"}])["current"], "s2-03")
+        self.assertEqual(self.visit(out, hash="#s2-02", actions=[{"press": "prev"}])["current"], "s2-01")
+        self.assertEqual(self.visit(out, hash="#s2-03", actions=[{"press": "next"}])["current"], "s2-03")
+        self.assertEqual(self.visit(out, hash="#s2-05", actions=[{"press": "prev"}])["current"], "s2-03")
+        # opening a coming-soon tile while a film plays shows its card and no player
+        v = self.visit(out, hash="#s2-01", actions=[{"play": True}, {"card": "s2-04"}])
+        self.assertEqual((v["current"], v["iframe"], v["slate"], v["summary"]), ("s2-04", None, "第4集：影片標題 4，即將上線", None))
+        # the subtitle language: its titles, summaries and part names, the track's own where it has none
+        v = self.visit(out, hash="#s2-01", actions=[{"cc": "en"}])
+        self.assertEqual((v["meta"], v["summary"]), ("5 episodes · 2 online, 0 min", "Film one in a line."))
+        self.assertEqual([r for r in v["rows"] if isinstance(r, list)],
+                         [["Part 1 · 3 episodes", "Part one"], ["Part 2 · 2 episodes", "乙部"]])
+        v = self.visit(out, hash="#s2-02", actions=[{"cc": "en"}])
+        self.assertEqual((v["slate"], v["summary"]), ("Episode 2: Film title 2, Coming soon", "第二支的一句話。"))
+        # season 1, on the same page, has none of it
+        v = self.visit(out)
+        self.assertEqual((v["track"], v["meta"], v["rows"], v["summary"]), ("s1", "2 集 · 共 0 分鐘", ["s1-01", "s1-02"], None))
+        # nothing online yet, and one film only
+        m = self.listed_manifest()
+        for e in m["tracks"][1]["episodes"]:
+            e.pop("video", None)
+        v = self.visit(self.build_listed("site-l6", m=m)[0], hash="#s2-01")
+        self.assertEqual((v["meta"], v["current"]), ("5 集 · 即將上線", "s2-01"))
+        m["tracks"][1].update(episodes=m["tracks"][1]["episodes"][:1], parts=[{"from": 1, "title": "甲部"}])
+        v = self.visit(self.build_listed("site-l7", m=m)[0], hash="#s2-01", actions=[{"cc": "en"}])
+        self.assertEqual((v["meta"], v["rows"][0]), ("1 episode · coming soon", ["Part 1 · 1 episode", "甲部"]))
+
+    def test_parts_and_summaries_errors_and_check(self):
+        m = self.listed_manifest()
+        s2 = m["tracks"][1]
+        s2["parts"] = [{"from": 3, "title": "丙"}, {"from": 1, "title": "甲"}, {"from": 9, "title": "壬"},
+                       {"from": 4, "title": " "}, {"from": 5, "title": "戊", "subtitles": {"ja": {"title": "x"}, "en": {}}}, "x"]
+        s2["episodes"][0]["summary"] = 3
+        s2["episodes"][1]["subtitles"]["en"]["summary"] = ""
+        m["tracks"][0]["parts"] = {"from": 1}
+        r = self.build_listed("site-l8", m=m, code=1)[1]
+        for text in ('track s1: parts must be a list such as [{"from": 1, "title": "…"}]',
+                     "track s2: parts[1]: from 1 must come after the part before it",
+                     "track s2: parts[2]: from must be the number of one of the track's episodes (got 9)",
+                     "track s2: parts[3]: title must be text",
+                     "track s2: parts[4]: subtitles 'ja' is not in track s2's subtitles (en)",
+                     "track s2: parts[4]: subtitles en title must be text", "track s2: parts[5]: not an object",
+                     "s2-01: summary must be text", "s2-02: subtitles en summary must be text"):
+            self.assertIn("error: " + text, r.stderr.splitlines())
+        out, _ = self.build_listed("site-l9")
+        page = self.page(out)
+        data = json.loads(DATA_TAG.search(page).group(1))
+        eps = data["tracks"][1]["episodes"]
+        eps[1]["videoId"] = "OLDfilm_002"
+        eps[3]["noFilm"] = 1
+        eps[0]["summary"] = ""
+        eps[0]["subtitles"]["en"]["summary"] = 1
+        data["tracks"][1]["parts"] = [{"from": 4, "title": "乙"}, {"from": 1, "title": "甲"}, {"from": 5}]
+        (out / "index.html").write_text(DATA_TAG.sub(lambda mo: mo.group(0).replace(mo.group(1), psite.payload(data)), page),
+                                        encoding="utf-8")
+        r = run("check", out)
+        self.assertEqual(r.returncode, 1)
+        for text in ("s2-02: listed without a film but has videoId", "s2-04: noFilm is not true", "s2-01: summary is not text",
+                     "s2-01: subtitles en: summary is not text", "track s2: a part has no title",
+                     "track s2: part '甲' does not start at an episode after the part before it"):
+            self.assertIn("  - data: " + text, r.stderr.splitlines())
+
     # ---------------------------------------------------------------- --keep-from: an old video stays on the page
 
     def remade_manifest(self):

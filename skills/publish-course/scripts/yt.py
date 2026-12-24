@@ -766,7 +766,7 @@ class Episode:
     title: str
     yt_title: str
     description: str
-    video: Path
+    video: Path | None              # None: listed in the manifest before its film exists
     captions: Path | None
     transcript: Path | None
     subs: list[Subtitle] = field(default_factory=list)
@@ -828,11 +828,15 @@ class Course:
             spot = f"{where}.episodes[{ei}]"
             if not isinstance(e, dict) or not isinstance(e.get("n"), int) or e["n"] < 1:
                 raise Stop(EXIT_USAGE, f"{spot}: \"n\" must be a positive integer")
-            if not isinstance(e.get("title"), str) or not isinstance(e.get("video"), str):
-                raise Stop(EXIT_USAGE, f"{spot}: \"title\" and \"video\" must be strings")
+            if not isinstance(e.get("title"), str) or not isinstance(e.get("video") or "", str):
+                raise Stop(EXIT_USAGE, f"{spot}: \"title\" and \"video\" must be strings (leave "
+                                       "\"video\" out while there is no film)")
             ekey = f"{key}-{e['n']:02d}"
             if any(x.key == ekey for x in self.by_track[key]):
                 raise Stop(EXIT_USAGE, f"{spot}: episode {ekey} appears twice")
+            if not e.get("video"):          # nothing to upload; its text is checked when it has a film
+                self.by_track[key].append(Episode(ekey, t, e["n"], e["title"], "", "", None, None, None))
+                continue
             label = self._fill(t["episode_label"], {"n": e["n"], "course": t["course_title"]},
                                f"{ekey} episode_label")
             fields = {"course": t["course_title"], "label": label, "title": e["title"], "n": e["n"]}
@@ -1006,10 +1010,12 @@ class State:
 
 
 def assess(e: Episode, rec: dict, hashes: Hashes) -> tuple[str, dict]:
-    """(action, info): up, upload, resume, changed, missing or unreadable.
+    """(action, info): up, upload, resume, changed, missing, unreadable or no film.
 
     Files already up are only stat'ed (opening a Drive file can download all of it); a file
     that is going to be uploaded is opened once so an unreadable one is caught early."""
+    if e.video is None:
+        return "no film", {}
     try:
         size, mtime = file_stat(e.video)
     except FileNotFoundError:
@@ -1059,6 +1065,12 @@ def _decide(e: Episode, rec: dict, hashes: Hashes, info: dict) -> str:
 ROW_LABEL = {"upload": "upload", "resume": "resume upload", "changed": "file changed"}
 
 
+def no_film_note(rec: dict) -> str:
+    """What the record of an episode without a film holds: an older film's video, left as it is."""
+    return f"no film yet; the recorded video {rec['videoId']} stays as it is" if rec.get("videoId") \
+        else "no film yet"
+
+
 def row(key: str, what: str, size: str = "", detail: str = "") -> str:
     return f"  {key:<8} {what:<14} {size:>10}  {detail}".rstrip()
 
@@ -1082,13 +1094,13 @@ def cmd_plan(args) -> int:
     ledger = Ledger(args.uploads_per_day, args.units_per_day)
     say(f"{course.slug}: {len(selected)} episode(s), privacy {course.privacy}; "
         f"state {course.state_path}")
-    has_video = {e.key: bool(state.get(e.key).get("videoId")) for e in course.episodes}
+    has_video = {e.key: bool(e.video and state.get(e.key).get("videoId")) for e in course.episodes}
     fresh: set[str] = set()
     steps: list[tuple[str, int, int]] = []
     missing, unreadable_keys, next_day, upload_bytes = [], [], [], 0
     day = ledger.today()
     uploads_left = 0 if day.get("uploadsExhausted") else max(0, ledger.max_uploads - day["uploads"])
-    if not state.data["channel"].get("id"):
+    if not state.data["channel"].get("id") and any(e.video for e in selected):
         steps.append(("channel lookup", 0, 1))
     for e in selected:
         rec = state.get(e.key)
@@ -1100,6 +1112,8 @@ def cmd_plan(args) -> int:
         elif action == "unreadable":
             unreadable_keys.append(e.key)
             say(row(e.key, "cannot read", "", info["error"]))
+        elif action == "no film":
+            say(row(e.key, "skipped", "", no_film_note(rec)))
         elif action == "up":
             say(row(e.key, "already up", "", rec["videoId"] + pending(e, rec, args)))
         elif args.limit is not None and len(fresh) >= args.limit:
@@ -1122,6 +1136,8 @@ def cmd_plan(args) -> int:
         for t in course.tracks:
             todo = []
             for e in course.by_track[t["key"]]:
+                if e.video is None:         # does not hold up the episodes after it
+                    continue
                 if not has_video[e.key]:
                     break
                 if e.key in keys and (e.key in fresh or not state.get(e.key).get("playlistItemId")):
@@ -1228,6 +1244,7 @@ class Sync:
         self.items = self.captions_added = 0
         self.missing: list[str] = []
         self.limited: list[str] = []
+        self.no_film: list[str] = []
         self.retry_later: list[str] = []
         self.failed: list[str] = []
         self.notes: list[str] = []
@@ -1262,7 +1279,7 @@ class Sync:
         return self.report()
 
     def ensure_channel(self) -> None:
-        if self.state.data["channel"].get("id"):
+        if self.state.data["channel"].get("id") or not any(e.video for e in self.selected):
             return
         item = self.yt.channel("snippet,status")
         if item is None:
@@ -1283,6 +1300,8 @@ class Sync:
                 warn(f"{e.key}: file missing, skipped: {e.video}")
             elif action == "unreadable":
                 raise Stop(EXIT_USAGE, info["error"])
+            elif action == "no film":
+                self.no_film.append(e.key)
             elif action == "up":
                 if info.get("touched"):
                     self.state.rec(e.key)["mtime"] = info["mtime"]
@@ -1378,10 +1397,12 @@ class Sync:
             eps = self.course.by_track[t["key"]]
             todo, waiting = [], None
             for i, e in enumerate(eps):
+                if e.video is None:         # does not hold up the episodes after it
+                    continue
                 rec = self.state.get(e.key)
                 if not rec.get("videoId"):
                     waiting = e.key
-                    later = [x.key for x in eps[i + 1:] if x.key in keys
+                    later = [x.key for x in eps[i + 1:] if x.key in keys and x.video
                              and self.state.get(x.key).get("videoId")
                              and not self.state.get(x.key).get("playlistItemId")]
                     if later:
@@ -1506,6 +1527,8 @@ class Sync:
             say("Nothing new was needed.")
         if self.limited:
             say(f"--limit reached; for a later run: {', '.join(self.limited)}")
+        if self.no_film:
+            say(f"No film yet, skipped: {', '.join(self.no_film)}")
         for note in self.notes:
             say(f"note: {note}")
         if self.retry_later:
@@ -1540,7 +1563,7 @@ def cmd_sync(args) -> int:
 def cmd_status(args) -> int:
     course = load_course(args, allow_public=True)
     state = State(course.state_path)
-    ids = {e.key: state.get(e.key).get("videoId") for e in course.episodes}
+    ids = {e.key: state.get(e.key).get("videoId") for e in course.episodes if e.video}
     wanted = [v for v in ids.values() if v]
     if not wanted:
         say("Nothing uploaded yet.")
@@ -1549,6 +1572,9 @@ def cmd_status(args) -> int:
     found = yt.videos(wanted, "status,processingDetails,contentDetails,snippet")
     bad = 0
     for e in course.episodes:
+        if e.video is None:
+            say(f"  {e.key:<8} {no_film_note(state.get(e.key))}")
+            continue
         vid = ids[e.key]
         if not vid:
             say(f"  {e.key:<8} not uploaded")
@@ -1827,10 +1853,13 @@ def cmd_adopt(args) -> int:
     say(f"{len(details)} upload(s) on {channel['snippet']['title']}; matching by file name:")
     # two episodes whose films share a name (ep01.mp4 in each season's folder) cannot be told apart
     names: dict[str, int] = {}
-    for e in course.episodes:
+    for e in (e for e in course.episodes if e.video):
         names[nfc(e.video.name)] = names.get(nfc(e.video.name), 0) + 1
     matches = []
     for e in course.episodes:
+        if e.video is None:
+            say(f"  {e.key:<8} {no_film_note(state.get(e.key))}")
+            continue
         if state.get(e.key).get("videoId"):
             continue
         found = by_name.get(nfc(e.video.name), [])
@@ -2044,6 +2073,12 @@ manifest (JSON; keys not listed here are ignored):
      "tracks": [{"key": "s1", "label": "第一季", "caption_label": "中文", "lang": "zh-TW", ...},
                 {"key": "s2", "label": "第二季", "caption_label": "中文", "lang": "zh-TW", ...}]}
   adopt does not match a film whose file name another episode's film shares.
+
+  an episode listed before its film exists (optional): leave out its "video". plan says "no film
+  yet"; sync, status, adopt and recaption skip it, and the episodes after it still go into the
+  playlist. A video the state records for it (an older film) is left as it is; when the episode
+  gets its film, sync uploads it as the new version and lists the old video as replaced. The keys
+  "parts" (track) and "summary" (episode) are for the page: see site.py -h.
 
 exit codes: 0 done; 1 something to look at; 2 bad manifest, arguments or unreadable file;
 3 canary stop (YouTube restricted the upload's privacy); 4 daily quota reached, resume after

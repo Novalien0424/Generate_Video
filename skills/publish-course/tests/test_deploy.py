@@ -46,7 +46,7 @@ class VerifyTest(unittest.TestCase):
             "password": PASSWORD}}}), encoding="utf-8")
         os.chmod(self.config, 0o600)
 
-    def page(self, ids):
+    def page(self, ids, no_film=()):
         tracks = []
         for key, label in (("s1", "第一季"), ("s2", "第二季")):
             eps = [episode(f"{key}-0{n}", n, ids.get(f"{key}-0{n}")) for n in (1, 2)]
@@ -56,6 +56,9 @@ class VerifyTest(unittest.TestCase):
                                           "tagline": None, "episode_label": "Episode {n}"}],
                            "episodes": eps})
             for e in eps:
+                if e["key"] in no_film:
+                    e.update(noFilm=True, seconds=None, poster=None, transcript=None, subtitles={})
+                    continue
                 (self.site / e["poster"]).write_bytes(b"\xff\xd8poster")
                 (self.site / e["transcript"]).write_text("逐字稿", encoding="utf-8")
                 (self.site / e["subtitles"]["en"]["transcript"]).write_text("text", encoding="utf-8")
@@ -82,6 +85,23 @@ class VerifyTest(unittest.TestCase):
             self.assertIn(f"ok    {kind} file: 401 without, 200 with the password  (401/200)", r.stdout)
         self.assertIn("verify: all passed", r.stdout)
         self.assertNotIn(PASSWORD, r.stdout + r.stderr)
+
+    def test_an_episode_without_a_film_may_keep_an_older_id_in_the_state(self):
+        ids = {"s1-01": "s1aaaaaaa01", "s1-02": "s1aaaaaaa02", "s2-01": "s2bbbbbbb01"}
+        self.page(ids, no_film=("s2-02",))
+        state = self.root / "course.state.json"
+        state.write_text(json.dumps({"episodes": {k: {"videoId": v} for k, v in
+                                                  {**ids, "s2-02": "OLDfilm_002"}.items()}}), encoding="utf-8")
+        r = self.verify("--state", state)
+        self.assertIn("ok    page ids equal the upload record  (3 on page, 3 recorded; "
+                      "1 more recorded for episodes listed without a film)", r.stdout)
+        # still reported as having no video, with the reason
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("FAIL  every episode has a video id (3 of 4)  (s1 2 of 2; s2 1 of 2; 1 listed without a film)", r.stdout)
+        self.assertIn("verify: 1 failed", r.stdout)
+        # an id missing for any other reason is still a mismatch
+        self.page({k: v for k, v in ids.items() if k != "s1-02"}, no_film=("s2-02",))
+        self.assertIn("FAIL  page ids equal the upload record  (2 on page, 3 recorded", self.verify("--state", state).stdout)
 
     def test_a_season_with_a_missing_id_fails(self):
         self.page({"s1-01": "s1aaaaaaa01", "s1-02": "s1aaaaaaa02", "s2-01": "s2bbbbbbb01"})
