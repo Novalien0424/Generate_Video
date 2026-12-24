@@ -91,6 +91,27 @@ button.card:active{transform:none;box-shadow:none}
 .card.soon .thumb img{filter:grayscale(1);opacity:.45}
 .card.soon .ttl{color:var(--muted)}
 .card.soon .num{color:var(--muted)}
+%%IF:LISTED%%
+/* an episode without a film: its number and title set as a title card where the poster would be */
+.slate{position:absolute;inset:0;container-type:inline-size;background:var(--hair);color:var(--ink)}
+.slate-in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:6.5cqw}
+.slate-n{color:var(--muted);font-size:max(18px,8cqw);line-height:1;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.slate-t{display:none;max-width:22em;font-size:max(17px,4.4cqw);line-height:1.3;font-weight:700;text-wrap:balance;overflow-wrap:break-word;line-break:strict}
+@container (min-width:220px){.slate-t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}}
+.thumb .slate-in{justify-content:flex-start}
+.thumb .slate-t{-webkit-line-clamp:2}
+.slate-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.slate .soon-badge{position:static;transform:none;padding:max(4px,.8cqw) max(10px,1.6cqw);border-width:2px;font-size:clamp(14px,1.9cqw,17px);line-height:1.4}
+.card.soon[aria-current="true"]{border-color:var(--signal)}
+.card.soon[aria-current="true"] .num{color:var(--ink)}
+.now-title.has-sum{margin-bottom:8px}
+.now-sum{margin:0 0 18px;max-width:62ch;color:var(--muted);font-size:clamp(16px,1.3vw,18px);line-height:1.55;line-break:strict;text-wrap:pretty}
+.sum{display:none}
+.episodes>.part{display:block;grid-column:1/-1;padding:14px 2px 0}
+.episodes>.part:first-child{padding-top:0}
+.part h3{margin:0;font-size:17px;line-height:1.35;font-weight:700;text-wrap:balance;overflow-wrap:break-word;line-break:strict}
+.part p{margin:0 0 2px;color:var(--muted);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+%%END:LISTED%%
 
 .foot{margin-top:40px;padding-top:16px;border-top:1px solid var(--hair);color:var(--muted);font-size:13px}
 .foot p{margin:0}
@@ -131,6 +152,10 @@ button.card:active{transform:none;box-shadow:none}
   .episodes{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
   .card{grid-template-columns:minmax(0,1fr);gap:10px;padding:8px 8px 12px}
   .info{padding:0 4px}
+%%IF:LISTED%%
+  .card{align-content:start}
+  .sum{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:4px;color:var(--muted);font-size:14px;line-height:1.45;line-break:strict}
+%%END:LISTED%%
 }
 @media (min-width:1000px){
   .layout{grid-template-columns:minmax(0,1100px) clamp(300px,27vw,400px);justify-content:center;align-items:stretch;gap:32px}
@@ -169,6 +194,9 @@ button.card:active{transform:none;box-shadow:none}
       <div class="now" id="now" hidden>
         <p class="now-label" id="now-label"></p>
         <h2 class="now-title" id="now-title"></h2>
+%%IF:LISTED%%
+        <p class="now-sum" id="now-sum" hidden></p>
+%%END:LISTED%%
         <div class="actions">
           <div class="group">
             <button type="button" class="btn" id="prev"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg><span data-s="prev"></span></button>
@@ -236,6 +264,17 @@ button.card:active{transform:none;box-shadow:none}
   const byKey = (q) => q != null && TRACKS.some((t) => String(t.key).toLowerCase() === String(q).toLowerCase().replace(/_/g, '-'));
   const ownLang = (t) => String(((t && TRACKS.find((x) => x.key === t.key)) || t || {}).lang || '').toLowerCase();
 %%END:NAMED%%
+%%IF:LISTED%%
+  /* a season listed before all its films exist: how many are online, and the names of its parts */
+  UI.zh.metaSoon = '{count} 集 · 已上線 {online} 集，共 {min} 分鐘';
+  UI.zh.metaNone = '{count} 集 · 即將上線';
+  UI.zh.part = '第 {i} 部分 · {count} 集';
+  UI.en.metaSoon = '{count} episodes · {online} online, {min} min';
+  UI.en.metaNone = '{count} episodes · coming soon';
+  UI.en.metaNone1 = '1 episode · coming soon';
+  UI.en.part = 'Part {i} · {count} episodes';
+  UI.en.part1 = 'Part {i} · 1 episode';
+%%END:LISTED%%
   const ICON = {
     play: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.6v12.8a1 1 0 0 0 1.53.85l10.2-6.4a1 1 0 0 0 0-1.7L9.53 4.75A1 1 0 0 0 8 5.6z"/></svg>',
     tick: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.8 8.4l2.7 2.7 5.7-6"/></svg>'
@@ -286,10 +325,36 @@ button.card:active{transform:none;box-shadow:none}
     img.decoding = 'async';
     return img;
   }
+%%IF:LISTED%%
+  function slate(t, ep, badge) {
+    const box = el('span', 'slate'), inner = el('span', 'slate-in'), top = el('span', 'slate-top');
+    box.setAttribute('role', 'img');
+    box.setAttribute('aria-label', label(t, ep) + S().sep + ep.title + (badge ? S().comma + badge : ''));
+    top.append(el('span', 'slate-n', pad2(ep.n)));
+    if (badge) top.append(el('span', 'soon-badge', badge));
+    inner.append(top, el('span', 'slate-t', ep.title));
+    box.append(inner);
+    return box;
+  }
+  /* {first episode's key: {i, title, count}}: the headings the list shows */
+  function partsOf(t) {
+    const heads = {}, list = Array.isArray(t.parts) ? t.parts : [];
+    let cur = null;
+    for (const ep of t.episodes) {
+      const i = list.findIndex((p) => p && p.from === ep.n);
+      if (i >= 0) cur = heads[ep.key] = { i: i + 1, title: list[i].title, count: 0 };
+      if (cur) cur.count += 1;
+    }
+    return heads;
+  }
+%%END:LISTED%%
   function cardName(t, ep) {
     const s = S(), bits = [label(t, ep) + s.sep + ep.title];
     if (ep.seconds) bits.push(words(ep.seconds));
     if (isStarted(ep)) bits.push(s.started);
+%%IF:LISTED%%
+    if (!ready(ep)) bits.push(s.soon);
+%%END:LISTED%%
     return bits.join(s.comma);
   }
 
@@ -341,6 +406,12 @@ button.card:active{transform:none;box-shadow:none}
     $('tagline').hidden = !t.tagline;
     const total = t.episodes.reduce((a, e) => a + (e.seconds || 0), 0), count = t.episodes.length;
     $('meta').textContent = fill(count === 1 && s.meta1 ? s.meta1 : s.meta, { count, min: Math.round(total / 60) });
+%%IF:LISTED%%
+    if (t.episodes.some((e) => e.noFilm)) {
+      const on = t.episodes.filter(ready), min = Math.round(on.reduce((a, e) => a + (e.seconds || 0), 0) / 60);
+      $('meta').textContent = fill(on.length ? s.metaSoon : (count === 1 && s.metaNone1) || s.metaNone, { count, online: on.length, min });
+    }
+%%END:LISTED%%
     for (const n of document.querySelectorAll('[data-s]')) n.textContent = s[n.dataset.s];
 %%SUBS%%
     for (const b of $('switch').querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.key === t.key));
@@ -378,22 +449,44 @@ button.card:active{transform:none;box-shadow:none}
     const t = state.track, s = S(), ol = $('episodes');
     ol.textContent = '';
     if (!t.episodes.length) { ol.append(el('li', 'none', s.empty)); return; }
+%%IF:LISTED%%
+    const heads = partsOf(t);
+%%END:LISTED%%
     for (const ep of t.episodes) {
+%%IF:LISTED%%
+      const head = heads[ep.key];
+      if (head) {
+        const row = el('li', 'part');
+        row.append(el('p', null, fill(head.count === 1 && s.part1 ? s.part1 : s.part, head)), el('h3', null, head.title));
+        ol.append(row);
+      }
+      /* a coming-soon episode opens too: its title card and summary are worth reading */
+      const ok = ready(ep), li = el('li'), card = el('button', ok ? 'card' : 'card soon');
+      card.dataset.key = ep.key;
+      {
+%%ELSE:LISTED%%
       const ok = ready(ep), li = el('li'), card = el(ok ? 'button' : 'div', ok ? 'card' : 'card soon');
       card.dataset.key = ep.key;
       if (ok) {
+%%END:LISTED%%
         card.type = 'button';
         card.setAttribute('aria-label', cardName(t, ep));
         card.addEventListener('click', () => go(ep, false));
       }
       const thumb = el('span', 'thumb');
       if (ep.poster) { const img = poster(t, ep); img.loading = 'lazy'; thumb.append(img); }
+%%IF:LISTED%%
+      if (ep.noFilm) thumb.append(slate(t, ep));
+%%END:LISTED%%
       if (!ok) thumb.append(el('span', 'chip', s.soon));
       else if (ep.seconds) thumb.append(el('span', 'chip', clock(ep.seconds)));
       const row = el('span', 'num-row'), info = el('span', 'info');
       row.append(el('span', 'num', pad2(ep.n)));
       if (isStarted(ep)) row.append(tick());
       info.append(row, el('span', 'ttl', ep.title));
+%%IF:LISTED%%
+      if (ep.summary) info.append(el('span', 'sum', ep.summary));
+%%END:LISTED%%
       card.append(thumb, info);
       li.append(card);
       ol.append(li);
@@ -416,7 +509,13 @@ button.card:active{transform:none;box-shadow:none}
     if (!wide.matches) return;
     const sc = $('scroller'), c = sc.querySelector('.card[aria-current="true"]');
     if (!c) return;
+%%IF:LISTED%%
+    /* the heading of a part comes into view with its first episode */
+    const up = c.parentElement.previousElementSibling, lead = up && up.classList.contains('part') ? up : c;
+    const top = lead.offsetTop, bottom = c.offsetTop + c.offsetHeight;
+%%ELSE:LISTED%%
     const top = c.offsetTop, bottom = top + c.offsetHeight;
+%%END:LISTED%%
     if (first) {
       /* open on a card edge: the one before the current card lines up with the player's top */
       const before = c.parentElement.previousElementSibling;
@@ -433,6 +532,9 @@ button.card:active{transform:none;box-shadow:none}
     if (!ep) { p.append(el('p', 'empty', s.empty)); return; }
     if (ready(ep) && autoplay) { play(false); return; }
     if (ep.poster) p.append(poster(t, ep));
+%%IF:LISTED%%
+    if (ep.noFilm) { p.append(slate(t, ep, s.soon)); return; }
+%%END:LISTED%%
     if (ready(ep)) {
       const b = el('button', 'play');
       b.type = 'button';
@@ -476,6 +578,11 @@ button.card:active{transform:none;box-shadow:none}
     if (!ep) return;
     $('now-label').textContent = label(t, ep) + (ep.seconds ? ' · ' + fill(s.length, { min: mins(ep.seconds) }) : '');
     $('now-title').textContent = ep.title;
+%%IF:LISTED%%
+    $('now-title').className = ep.summary ? 'now-title has-sum' : 'now-title';
+    $('now-sum').textContent = ep.summary || '';
+    $('now-sum').hidden = !ep.summary;
+%%END:LISTED%%
     const i = t.episodes.indexOf(ep);
     nav.prev = t.episodes.slice(0, i).reverse().find(ready) || null;
     nav.next = t.episodes.slice(i + 1).find(ready) || null;
@@ -554,6 +661,15 @@ button.card:active{transform:none;box-shadow:none}
           return Object.assign({}, ep, { title: x.title || ep.title, transcript: x.transcript || null, captions: x.captions || null });
         })
       });
+%%IF:LISTED%%
+      for (const e of VIEWS[k].episodes) {
+        const x = (e.subtitles && e.subtitles[code]) || {};
+        if (x.summary) e.summary = x.summary;
+      }
+      if (Array.isArray(base.parts)) {
+        VIEWS[k].parts = base.parts.map((p) => Object.assign({}, p, (p.subtitles && p.subtitles[code]) || {}));
+      }
+%%END:LISTED%%
     }
     return VIEWS[k];
   }

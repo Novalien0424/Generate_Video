@@ -689,6 +689,89 @@ class TestSeasons(Base):
         self.assertNotIn(shared, json.dumps(st))
 
 
+class TestNoFilm(Base):
+    """Episodes listed in the manifest before their film exists (no "video" key)."""
+
+    def listed(self) -> Path:
+        """Five episodes; 2, 4 and 5 have no film yet. 2 even names captions that do not exist."""
+        manifest = self.one_track(n=3)
+        data = json.loads(manifest.read_text(encoding="utf-8"))
+        track = data["tracks"][0]
+        track["parts"] = [{"from": 1, "title": "Part one"}]
+        track["episodes"][1] = {"n": 2, "title": "Film title 2 " + "x" * 120, "summary": "One line.",
+                                "captions": "/nowhere/gone.srt", "subtitles": {"en": {"captions": "/nowhere/en.srt"}}}
+        track["episodes"] += [{"n": 4, "title": "Film title 4"}, {"n": 5, "title": "Film title 5", "video": ""}]
+        manifest.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        return manifest
+
+    def test_every_command_skips_it(self):
+        manifest = self.listed()
+        self.write_token()
+        plan = self.run_yt("plan", str(manifest))
+        self.assertEqual(plan.stderr, "")
+        self.assertRegex(plan.stdout, r"zh-02 +skipped +no film yet\n")
+        self.assertIn("2 upload(s)", plan.stdout)
+        self.assertIn("2 playlist item(s), 2 caption track(s)", plan.stdout)
+        self.assertEqual(self.mock.log, [])
+        sync = self.run_yt("sync", str(manifest), "--yes")
+        self.assertIn("No film yet, skipped: zh-02, zh-04, zh-05", sync.stdout)
+        st = self.state(manifest)
+        self.assertEqual(sorted(st["episodes"]), ["zh-01", "zh-03"])
+        (playlist,) = self.mock.playlists.values()               # 3 does not wait for 2
+        self.assertEqual([v for _, v in playlist["items"]], [st["episodes"][k]["videoId"] for k in ("zh-01", "zh-03")])
+        self.assertIn("Nothing to do.", self.run_yt("plan", str(manifest)).stdout)
+        calls = len(self.mock.log)
+        self.run_yt("sync", str(manifest), "--yes")
+        self.assertEqual(len(self.mock.log), calls)
+        self.assertRegex(self.run_yt("status", str(manifest)).stdout, r"zh-04 +no film yet\n")
+        self.assertRegex(self.run_yt("adopt", str(manifest)).stdout, r"zh-05 +no film yet\n")
+        self.run_yt("recaption", str(manifest))
+        self.assertEqual(self.state(manifest), st)
+
+    def test_a_course_with_no_film_at_all_calls_nothing(self):
+        manifest = self.manifest([self.track("zh", "zh-TW", [{"n": 1, "title": "Film title 1"}])])
+        self.assertIn("Nothing to do.", self.run_yt("plan", str(manifest)).stdout)
+        self.run_yt("sync", str(manifest), "--yes")              # not even signed in
+        self.assertIn("Nothing uploaded yet.", self.run_yt("status", str(manifest)).stdout)
+        self.assertEqual(self.mock.log, [])
+
+    def test_the_record_of_an_older_film_stays_until_the_new_film_comes(self):
+        manifest = self.one_track(n=3)
+        self.write_token()
+        self.run_yt("sync", str(manifest), "--yes", "--no-captions", "--no-playlists")
+        full = manifest.read_text(encoding="utf-8")
+        before = self.state(manifest)
+        old = before["episodes"]["zh-02"]
+        data = json.loads(full)
+        del data["tracks"][0]["episodes"][1]["video"]
+        manifest.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        plan = self.run_yt("plan", str(manifest)).stdout
+        self.assertIn(f"no film yet; the recorded video {old['videoId']} stays as it is", plan)
+        self.assertIn("2 playlist item(s), 2 caption track(s)", plan)
+        self.run_yt("sync", str(manifest), "--yes")
+        self.assertEqual(self.state(manifest)["episodes"]["zh-02"], old)
+        (playlist,) = self.mock.playlists.values()
+        self.assertNotIn(old["videoId"], [v for _, v in playlist["items"]])
+        self.assertNotIn(old["videoId"], [c["snippet"]["videoId"] for c in self.mock.captions.values()])
+        self.assertIn(f"no film yet; the recorded video {old['videoId']}", self.run_yt("status", str(manifest)).stdout)
+        self.run_yt("recaption", str(manifest), "--only", "zh-02", "--yes")
+        self.assertIn("nothing to remove", self.run_yt("retire", str(manifest)).stdout)
+        self.assertEqual(self.state(manifest)["episodes"]["zh-02"], old)
+        # its film comes: a new version, and the old video is the one retire lists
+        data = json.loads(full)
+        data["tracks"][0]["episodes"][1]["video"] = str(self.make_file("new.mp4", 500_000, 77))
+        manifest.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        self.run_yt("sync", str(manifest), "--yes")
+        rec = self.state(manifest)["episodes"]["zh-02"]
+        self.assertEqual([p["videoId"] for p in rec["previous"]], [old["videoId"]])
+        self.assertEqual([v for _, v in playlist["items"]][1], rec["videoId"])
+        # and retire still works on it if the film is taken out of the manifest again
+        data = json.loads(full)
+        del data["tracks"][0]["episodes"][1]["video"]
+        manifest.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        self.assertIn(old["videoId"], self.run_yt("retire", str(manifest)).stdout)
+
+
 class TestRetire(Base):
     """`retire` deletes only what the state file lists as replaced, and only with --yes."""
 

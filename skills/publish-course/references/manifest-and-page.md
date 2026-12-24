@@ -3,6 +3,9 @@
 Key formats are in `yt.py -h` and `site.py -h`; this file holds what they do not: when to use
 which shape, how the page behaves, and what to look at after a template edit.
 
+Contents: One film, several caption languages · Seasons: tracks that are not languages · Listing a
+season before all its films exist · Phones
+
 ## One film, several caption languages
 When every language watches the same film (one voice, captions in each language), keep one track
 and give it `"subtitles"` instead of a second track: one upload per episode, one playlist, and a
@@ -63,6 +66,37 @@ or `deploy.py verify` is keyed by language. Two keys make the page say seasons, 
   English page words, give `"track_label"` and `"blurb"` in the track's `"subtitles"` entry. The
   track `label` is not used in YouTube titles (`{label}` there is the episode label), so renaming
   it edits no video. A manifest without these keys builds the page it built before.
+
+## Listing a season before all its films exist
+Three optional keys, together or one at a time. A manifest with none of them builds the page it
+built before, byte for byte (the template's `%%IF:LISTED%%` sections go).
+
+```json
+{"key": "s2", "…": "the usual track fields", "subtitles": [{"lang": "en", "label": "English"}],
+ "parts": [{"from": 1, "title": "第一個主題", "subtitles": {"en": {"title": "The first theme"}}},
+           {"from": 7, "title": "第二個主題", "subtitles": {"en": {"title": "The second theme"}}}],
+ "episodes": [
+  {"n": 1, "title": "…", "video": "ep01.mp4", "summary": "一句話簡介。",
+   "subtitles": {"en": {"title": "…", "summary": "One line about it."}}},
+  {"n": 2, "title": "…", "summary": "一句話簡介。", "subtitles": {"en": {"title": "…"}}}]}
+```
+- **No film yet**: leave out `"video"` (episode 2 above). The page lists the episode in its place
+  as coming soon, with a title card it draws itself; captions, transcript and `poster_at` given
+  for it are not read. The season's line reads "17 集 · 已上線 8 集，共 62 分鐘" / "17 episodes ·
+  8 online, 62 min" (minutes of the films online). `yt.py` skips the episode, and the ones after it
+  still go into the playlist.
+- An older film's record in the state stays there: its id is not put on the page (the build log
+  names it), and when the new film arrives `sync` lists the old video as replaced. `deploy.py
+  verify --state` does not expect that id. `--keep` refuses such an episode, and so does
+  `build --strict`; `verify` counts it under "every episode has a video id" (a FAIL that says how
+  many are listed without a film) until its film is up.
+- **Parts**: `from` is an episode number of the track, in list order. The heading shows the part's
+  number and how many episodes it holds, up to the next part; the title needs no "Part 1" of its own.
+- **Summary**: one line, under the title of the selected episode. The tiles show it (two lines at
+  most) only in the two-column list, 560 to 999 px; the narrower tiles have no room for it.
+- A language missing from `subtitles` falls back to the track's own title, summary or part title.
+- On a page with any of these keys a coming-soon tile can be opened (to read its summary);
+  previous and next still go from one playable film to the next.
 
 ## Phones
 The page is one template for every width: under 560 px one column with the switches on top and

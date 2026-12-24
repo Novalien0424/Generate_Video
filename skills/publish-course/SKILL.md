@@ -111,6 +111,8 @@ treats it as protection.
 - A second season in one language is a second track with its own `key`; `track_switch` and
   `caption_label` make the page say seasons. Keep a live course's first key (`zh` stays `zh`): the
   state file is keyed by episode key, so a rename uploads season 1 again.
+- A season can be listed before its films exist (an episode without `"video"`), in `"parts"`, with a
+  `"summary"` per episode: manifest-and-page.md, "Listing a season before all its films exist".
 - After a template edit run `tests/test_site.py`, then look at 320, 390, 844x390 and 1440 px (headless
   Chrome cannot show 320 or 390 by window size: "Phone widths" in lessons-from-runs.md).
 

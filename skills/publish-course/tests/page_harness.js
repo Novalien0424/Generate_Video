@@ -3,7 +3,8 @@
 //
 //   node page_harness.js DIR/index.html '{"search": "?lang=zh-TW", "hash": "#s2-01",
 //        "storage": {"lang": "s2"}, "languages": ["zh-TW"],
-//        "actions": [{"track": "s2"}, {"cc": "en"}, {"hash": "s1-02"}, {"play": true}]}'
+//        "actions": [{"track": "s2"}, {"cc": "en"}, {"hash": "s1-02"}, {"play": true},
+//                    {"card": "s1-03"}, {"press": "next"}]}'
 //
 // storage keys are given without the page's "course:<slug>:" prefix.
 'use strict';
@@ -152,6 +153,8 @@ for (const a of sc.actions || []) {
   if (a.track !== undefined) $('switch').querySelectorAll('button').find((b) => b.dataset.key === a.track).click();
   else if (a.cc !== undefined) $('cc').querySelectorAll('button').find((b) => b.dataset.cc === a.cc).click();
   else if (a.hash !== undefined) { location.hash = '#' + a.hash; for (const f of winListeners.hashchange || []) f({}); }
+  else if (a.card) $('episodes').querySelector('[data-key="' + a.card + '"]').click();
+  else if (a.press) $(a.press).click();
   else if (a.play) $('player').querySelector('.play').click();
 }
 
@@ -180,6 +183,19 @@ process.stdout.write(JSON.stringify({
   cards: $('episodes').querySelectorAll('.card').map((c) => c.dataset.key),
   current: current ? current.dataset.key : null,
   nowTitle: $('now-title').textContent,
+  meta: $('meta').textContent,
+  summary: $('now-sum') && !$('now-sum').hidden ? $('now-sum').textContent : null,
+  // the list as shown: a part's heading as [line, title], an episode as its key
+  rows: $('episodes').children.map((li) => (li.classList.contains('part') ? li.children.map((c) => c.textContent)
+    : (li.querySelector('.card') || { dataset: {} }).dataset.key || null)),
+  tiles: $('episodes').querySelectorAll('.card').map((c) => ({
+    tag: c.tagName, soon: c.classList.contains('soon'), name: c.getAttribute('aria-label'),
+    slate: (c.querySelector('.slate') || { textContent: null }).textContent,
+    img: !!c.querySelector('img'), chip: (c.querySelector('.chip') || { textContent: null }).textContent,
+    sum: (c.querySelector('.sum') || { textContent: null }).textContent
+  })),
+  slate: ($('player').querySelector('.slate') || { getAttribute: () => null }).getAttribute('aria-label'),
+  links: ['transcript', 'youtube'].filter((k) => !$(k).hidden),
   empty: none ? none.textContent : ($('player').querySelector('.empty') || { textContent: null }).textContent,
   hash: location.hash,
   iframe: iframe ? iframe.src : null,

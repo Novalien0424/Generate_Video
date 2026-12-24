@@ -36,8 +36,8 @@ needs ffmpeg and ffprobe on PATH.
       Exit 1 when anything on this computer already answers on that port.
 
 Manifest: {"slug", "track_switch"?, "tracks": [{"key", "label", "lang", "course_title", "tagline"?,
-"episode_label" ("第{n}集"), "poster_at"?, "caption_label"?, "subtitles"?, "episodes": [{"n", "title", "video", "captions"?,
-"transcript"?, "poster_at"?, "subtitles"?}]}]}; relative paths are read from the manifest's folder;
+"episode_label" ("第{n}集"), "poster_at"?, "caption_label"?, "subtitles"?, "parts"?, "episodes": [{"n", "title", "video"?,
+"captions"?, "transcript"?, "poster_at"?, "summary"?, "subtitles"?}]}]}; relative paths are read from the manifest's folder;
 unknown keys are ignored.
 Subtitles (optional; one film with captions in more languages): a track's "subtitles" is
 [{"lang", "label", "course_title"?, "tagline"?, "episode_label"?}] (caption_name is yt.py's), an
@@ -69,6 +69,20 @@ under its "label" in the track switch, always visible (a phone has no hover, so 
 would hide it there); the track's "tagline" is the button's tooltip. A subtitle language may give
 its own "track_label" and "blurb" in the track's "subtitles" entry; the buttons then read in the
 caption language. The page data carries these keys only when the manifest gives them.
+A season listed before all its films exist (optional; example in
+references/manifest-and-page.md, "Listing a season before all its films exist"):
+  no film yet: an episode without "video" is listed in its place as coming soon, with a title card
+      drawn by the page instead of a poster and no length, transcript or caption files (those keys
+      are not read). The season's line then counts the films listed and the ones online. An id the
+      state still records for it (an older film) is never put on the page; the log says so. --strict
+      refuses such an episode, and so does --keep.
+  "parts" (track): [{"from": 1, "title": "…", "subtitles"?: {lang: {"title"}}}]: a heading before
+      the episode numbered "from", with the part's number and how many episodes it holds (up to the
+      next part, in list order).
+  "summary" (episode, and in its "subtitles" entry per language): one line under the title of the
+      episode shown, and in the list where the tiles have room for it.
+  With any of them the coming-soon tiles can be opened too. Page data, only where given: "noFilm":
+  true and "summary" on an episode, "summary" in its subtitles, "parts" on a track.
 """
 import argparse
 import base64
@@ -210,7 +224,7 @@ def read_inputs(manifest, state_file, frozen=()):
 
     slug = m.get("slug") if isinstance(m.get("slug"), str) and m.get("slug") else "course"
     switch = read_track_switch(m, problems) if "track_switch" in m else None
-    tracks, seen_tracks, seen = [], set(), set()
+    tracks, seen_tracks, seen, hidden = [], set(), set(), []
     for ti, t in enumerate(m["tracks"]):
         if not isinstance(t, dict):
             problems.append(f"track {ti + 1}: not an object")
@@ -265,14 +279,21 @@ def read_inputs(manifest, state_file, frozen=()):
                 problems.append(f"{key}: title is required")
                 title = ""
             at = as_seconds(e.get("poster_at"), key, problems)
-            fsrc = no_src if key in frozen else src
+            no_film = e.get("video") in (None, "")
+            fsrc = no_src if key in frozen or no_film else src
             out_eps.append({
                 "key": key, "n": n, "title": title.strip(),
                 "video": fsrc(e, "video", key), "captions": fsrc(e, "captions", key),
                 "transcript": fsrc(e, "transcript", key),
                 "poster_at": at if at is not None else (t_at if t_at is not None else DEFAULT_POSTER_AT),
-                "videoId": ids.get(key),
+                "videoId": None if no_film else ids.get(key),
             })
+            if no_film:
+                out_eps[-1]["noFilm"] = True
+                if key in ids:
+                    hidden.append(key)
+            if "summary" in e:
+                out_eps[-1]["summary"] = text_or_problem(e["summary"], f"{key}: summary", problems)
             if subs is not None or "subtitles" in e:
                 out_eps[-1]["subtitles"] = read_episode_subtitles(e, key, tk, sub_langs, fsrc, problems)
         track = {"key": tk, "label": (t.get("label") or "").strip(), "lang": lang.strip(),
@@ -280,6 +301,8 @@ def read_inputs(manifest, state_file, frozen=()):
                  "episode_label": label, "episodes": out_eps}
         if subs is not None:
             track["subtitles"] = subs
+        if "parts" in t:
+            track["parts"] = read_parts(t["parts"], tk, [e["n"] for e in out_eps], sub_langs, problems)
         if blurb is not None:
             track["blurb"] = blurb.strip()
         if cc_label is not None:
@@ -290,6 +313,9 @@ def read_inputs(manifest, state_file, frozen=()):
     extra = sorted(set(ids) - seen)
     if extra:
         notes.append("state has ids for episodes not in the manifest: " + ", ".join(extra))
+    if hidden:
+        notes.append("no film in the manifest, so shown as coming soon and the video id the state records "
+                     "is left off the page: " + ", ".join(hidden))
     by_lang = {}
     for t in tracks:
         by_lang.setdefault(t["lang"].lower(), []).append(t["key"])
@@ -305,6 +331,51 @@ def read_inputs(manifest, state_file, frozen=()):
 
 SWITCH_UI = ("zh", "en")   # the page's own words exist in these languages
 SWITCH_TEXTS = ("track_label", "blurb")   # a subtitle language's own words for its track's switch button
+
+
+def text_or_problem(v, where, problems):
+    if isinstance(v, str) and v.strip():
+        return v.strip()
+    problems.append(f"{where} must be text")
+    return ""
+
+
+def read_parts(raw, tk, numbers, langs, problems):
+    """Track "parts": [{"from", "title", "subtitles"?: {lang: {"title"}}}], in the order of the
+    episode list; `numbers` are the track's episode numbers in that order."""
+    if not isinstance(raw, list) or not raw:
+        problems.append(f'track {tk}: parts must be a list such as [{{"from": 1, "title": "…"}}]')
+        return []
+    out, last = [], -1
+    for i, p in enumerate(raw):
+        where = f"track {tk}: parts[{i}]"
+        if not isinstance(p, dict):
+            problems.append(f"{where}: not an object")
+            continue
+        n = p.get("from")
+        if isinstance(n, bool) or not isinstance(n, int) or n not in numbers:
+            problems.append(f"{where}: from must be the number of one of the track's episodes (got {n!r})")
+            continue
+        if numbers.index(n) <= last:
+            problems.append(f"{where}: from {n} must come after the part before it")
+            continue
+        last = numbers.index(n)
+        part = {"from": n, "title": text_or_problem(p.get("title"), f"{where}: title", problems)}
+        if "subtitles" in p:
+            subs = p["subtitles"]
+            if not isinstance(subs, dict):
+                problems.append(f"{where}: subtitles must be an object keyed by language")
+                subs = {}
+            part["subtitles"] = {}
+            for lang, sub in subs.items():
+                if lang not in langs:
+                    problems.append(f"{where}: subtitles {lang!r} is not in track {tk}'s subtitles "
+                                    f"({', '.join(langs) or 'none'})")
+                    continue
+                title = sub.get("title") if isinstance(sub, dict) else None
+                part["subtitles"][lang] = {"title": text_or_problem(title, f"{where}: subtitles {lang} title", problems)}
+        out.append(part)
+    return out
 
 
 def read_track_switch(m, problems):
@@ -375,7 +446,7 @@ def read_subtitles(t, tk, track_lang, problems):
 
 
 def read_episode_subtitles(e, key, tk, langs, src, problems):
-    """Episode "subtitles": {lang: {"title"?, "captions"?, "transcript"?}} for the track's languages;
+    """Episode "subtitles": {lang: {"title"?, "captions"?, "transcript"?, "summary"?}} for the track's languages;
     a language the episode lacks is left out."""
     raw = e.get("subtitles", {})
     if not isinstance(raw, dict):
@@ -396,6 +467,8 @@ def read_episode_subtitles(e, key, tk, langs, src, problems):
         out[lang] = {"title": title.strip() if isinstance(title, str) and title.strip() else None,
                      "captions": src(s, "captions", f"{key} {lang}"),
                      "transcript": src(s, "transcript", f"{key} {lang}")}
+        if "summary" in s:
+            out[lang]["summary"] = text_or_problem(s["summary"], f"{key}: subtitles {lang} summary", problems)
     return {lang: out[lang] for lang in langs if lang in out}
 
 
@@ -499,7 +572,8 @@ def sections(template, subs, flags=()):
     inside a %%SUBS%% section (they are resolved first). NAMED: the manifest gives track_switch or
     a track's caption_label; without them the page is the one built before those keys existed.
     BLURB: a track gives "blurb", or a subtitle language gives "track_label" or "blurb"; the track
-    switch's buttons then have two lines and a tooltip."""
+    switch's buttons then have two lines and a tooltip. LISTED: an episode has no film or gives a
+    "summary", or a track gives "parts". One flag's section may not sit inside another's."""
     template = FLAG_RE.sub(lambda mo: mo.group(2) if mo.group(1) in flags else (mo.group(3) or ""), template)
     return SECTION_RE.sub(lambda mo: mo.group(1) if subs else (mo.group(2) or ""), template)
 
@@ -508,7 +582,20 @@ def page_flags(data):
     named = "track_switch" in data or any("caption_label" in t for t in data["tracks"])
     blurb = any("blurb" in t or any(f in s for s in t.get("subtitles") or [] for f in SWITCH_TEXTS)
                 for t in data["tracks"])
-    return (("NAMED",) if named else ()) + (("BLURB",) if blurb else ())
+    listed = any("parts" in t or any("noFilm" in e or "summary" in e or any("summary" in s for s in
+                                     (e.get("subtitles") or {}).values()) for e in t["episodes"])
+                 for t in data["tracks"])
+    return (("NAMED",) if named else ()) + (("BLURB",) if blurb else ()) + (("LISTED",) if listed else ())
+
+
+def put_listed(entry, e):
+    """The optional keys of an episode as read from the manifest, on its page data entry."""
+    for f in ("noFilm", "summary"):
+        if f in e:
+            entry[f] = e[f]
+    for lang, s in entry.get("subtitles", {}).items():
+        if "summary" in e["subtitles"].get(lang, {}):
+            s["summary"] = e["subtitles"][lang]["summary"]
 
 
 def render(data, template):
@@ -586,6 +673,10 @@ def plan_kept(course, keys, old, problems, notes):
     for key in keys:
         if key not in by_key:
             problems.append(f"--keep {key}: not an episode of the manifest")
+            continue
+        if "noFilm" in by_key[key][1]:
+            problems.append(f"--keep {key}: the manifest lists it without a film (no \"video\"); "
+                            "it is shown as coming soon")
             continue
         o = old_eps.get(key)
         if o is None:
@@ -739,6 +830,7 @@ def build(manifest, out, state=None, strict=False, posters=True, log=print, keep
                               "transcript": k["transcript"], "captions": k["captions"]})
                 if "subtitles" in e:
                     t_eps[-1]["subtitles"] = k["subtitles"]
+                put_listed(t_eps[-1], e)
                 continue
             poster = out / "posters" / f"{key}.jpg"
             if e["video"]:
@@ -749,11 +841,12 @@ def build(manifest, out, state=None, strict=False, posters=True, log=print, keep
                     make_poster(e["video"], poster, e["poster_at"], seconds)
                     made += 1
                     record[key] = want
-            if poster.is_file():
+            has_poster = poster.is_file() and "noFilm" not in e
+            if has_poster:
                 keep["posters"].add(poster.name)
                 if key not in record and key in old_record:
                     record[key] = old_record[key]
-            rel = {"poster": f"posters/{key}.jpg" if poster.is_file() else None, "transcript": None, "captions": None}
+            rel = {"poster": f"posters/{key}.jpg" if has_poster else None, "transcript": None, "captions": None}
             for field, ext, bom in (("transcript", "txt", True), ("captions", "srt", False)):
                 if e[field]:
                     sources.append(e[field])
@@ -776,6 +869,7 @@ def build(manifest, out, state=None, strict=False, posters=True, log=print, keep
                             keep["text"].add(name)
                             subs[lang][field] = f"text/{name}"
                 t_eps[-1]["subtitles"] = subs
+            put_listed(t_eps[-1], e)
         track = {"key": t["key"], "label": t["label"], "lang": t["lang"],
                  "course_title": t["course_title"], "tagline": t["tagline"],
                  "episode_label": t["episode_label"], "episodes": t_eps}
@@ -785,6 +879,8 @@ def build(manifest, out, state=None, strict=False, posters=True, log=print, keep
             track["caption_label"] = t["caption_label"]
         if "blurb" in t:
             track["blurb"] = t["blurb"]
+        if "parts" in t:
+            track["parts"] = t["parts"]
         data["tracks"].append(track)
     page = render(data, template)
     leaked = leaks(page, sources)
@@ -809,8 +905,10 @@ def build(manifest, out, state=None, strict=False, posters=True, log=print, keep
         n = len(t["episodes"])
         mins = round(sum(e["seconds"] or 0 for e in t["episodes"]) / 60)
         missing = [e["key"] for e in t["episodes"] if not e["videoId"]]
+        no_film = [e["key"] for e in t["episodes"] if "noFilm" in e]
         log(f"{t['key']} ({t['label']}): {n} episode{'s' if n != 1 else ''}, {mins} min, "
-            f"{len(missing)} without a video id" + (f" ({', '.join(missing)})" if missing else ""))
+            f"{len(missing)} without a video id" + (f" ({', '.join(missing)})" if missing else "")
+            + (f"; listed without a film: {', '.join(no_film)}" if no_film else ""))
         for s in t.get("subtitles", []):
             have = sum(1 for e in t["episodes"] if s["lang"] in e.get("subtitles", {}))
             log(f"  subtitles {s['lang']} ({s['label']}): {have} of {n} episode{'s' if n != 1 else ''}")
@@ -852,6 +950,28 @@ SUB_FIELDS = {"lang": str, "label": str, "course_title": (str, type(None)), "tag
               "episode_label": str}
 EP_SUB_FIELDS = {"title": (str, type(None)), "transcript": (str, type(None)), "captions": (str, type(None))}
 # optional: the course's "track_switch" ({"zh"?, "en"?}) and a track's "caption_label"
+# optional: a track's "parts" list; an episode's "noFilm" (true) and "summary", also in its subtitles
+
+
+def check_parts(t, problems):
+    """Shape of a track's optional parts: each starts at an episode of the track, in list order."""
+    name, last = t.get("key", "?"), -1
+    numbers = [e.get("n") for e in t.get("episodes") or [] if isinstance(e, dict)]
+    if not isinstance(t["parts"], list):
+        problems.append(f"data: track {name}: parts is not a list")
+        return
+    for p in t["parts"]:
+        if not isinstance(p, dict) or not isinstance(p.get("title"), str) or not p["title"]:
+            problems.append(f"data: track {name}: a part has no title")
+            continue
+        if p.get("from") not in numbers or numbers.index(p["from"]) <= last:
+            problems.append(f"data: track {name}: part {p['title']!r} does not start at an episode after the part before it")
+            continue
+        last = numbers.index(p["from"])
+        subs = p.get("subtitles", {})
+        if not isinstance(subs, dict) or not all(isinstance(s, dict) and isinstance(s.get("title"), str) and s["title"]
+                                                 for s in subs.values()):
+            problems.append(f"data: track {name}: part {p['title']!r}: subtitles is not {{lang: {{\"title\"}}}}")
 
 
 def check_subtitles(t, problems):
@@ -894,6 +1014,8 @@ def check_subtitles(t, problems):
             for f, ty in EP_SUB_FIELDS.items():
                 if f not in s or not isinstance(s[f], ty):
                     problems.append(f"data: {key}: subtitles {lang}: {f} missing or wrong type")
+            if "summary" in s and (not isinstance(s["summary"], str) or not s["summary"]):
+                problems.append(f"data: {key}: subtitles {lang}: summary is not text")
             entries.append((f"{key} {lang}", s))
     return entries
 
@@ -921,6 +1043,8 @@ def check_shape(data, problems):
             problems.append(f"data: track {t.get('key', ti + 1)}: caption_label is not text")
         if "blurb" in t and (not isinstance(t["blurb"], str) or not t["blurb"]):
             problems.append(f"data: track {t.get('key', ti + 1)}: blurb is not text")
+        if "parts" in t:
+            check_parts(t, problems)
         for e in t.get("episodes") or []:
             if not isinstance(e, dict):
                 problems.append(f"data: track {t.get('key')}: an episode is not an object")
@@ -933,6 +1057,13 @@ def check_shape(data, problems):
                 problems.append(f"data: {e['key']}: key does not match track {t['key']} and n {e['n']}")
             if e.get("videoId") is not None and not ID_RE.match(str(e["videoId"])):
                 problems.append(f"data: {e.get('key')}: videoId {e['videoId']!r} is not an 11-character id")
+            if "summary" in e and (not isinstance(e["summary"], str) or not e["summary"]):
+                problems.append(f"data: {e.get('key')}: summary is not text")
+            if "noFilm" in e:
+                has = [f for f in ("seconds", "videoId", "poster", "transcript", "captions") if e.get(f) is not None]
+                if e["noFilm"] is not True or has:
+                    problems.append(f"data: {e.get('key')}: noFilm is not true"
+                                    if not has else f"data: {e.get('key')}: listed without a film but has {', '.join(has)}")
             eps.append(e)
         # subtitle files are checked like an episode's own: {"key": "zh-01 en", "transcript", "captions"}
         eps += [{"key": where, "transcript": s.get("transcript"), "captions": s.get("captions")}
@@ -1085,7 +1216,7 @@ def main(argv=None):
     b.add_argument("manifest")
     b.add_argument("--out", required=True)
     b.add_argument("--state")
-    b.add_argument("--strict", action="store_true", help="fail while any episode has no video id")
+    b.add_argument("--strict", action="store_true", help="fail while any episode has no video id or no film")
     b.add_argument("--no-posters", action="store_true", help="take no new posters (existing ones are kept)")
     b.add_argument("--only-current", action="store_true",
                    help="show an episode as coming soon unless its upload's checksum is the film's of now")
