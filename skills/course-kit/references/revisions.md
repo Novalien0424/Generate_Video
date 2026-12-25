@@ -6,7 +6,8 @@ picture code changes only in strings and timing. Commands as in `method.md` (`K=
 ## Contents
 
 1. Start · 2. The proposal · 3. Apply · 4. Re-voice · 5. Rebuild the changed groups · 6. Finish ·
-7. Picture-only fixes · 8. What to keep · 9. Revising a published season in bulk · 10. Auditing a season
+7. Picture-only fixes · 8. What to keep · 9. Revising a published season in bulk · 10. Auditing a season ·
+11. A wrong fact that many films show
 
 ## 1. Start
 
@@ -158,3 +159,28 @@ readers in parallel, under ten minutes from start to last report.
    - A fix that puts a new string on screen gets its row in the unit's FACTS.md.
 6. **Close.** Each re-rendered film gets its film check (method.md, step 11). A published one is not mended until the new
    file and its captions are uploaded: do step 2 again for it.
+
+## 11. A wrong fact that many films show
+
+When the owner corrects a fact about the product (a service it does not use, what a component is for), the words are
+the small part. Learned on a correction that touched two spoken scenes and fourteen films:
+
+- **Find every place first, then quote the scope.** Search all scripts, storyboards, fact sheets, `build.py` files and
+  the shared library for the term and its neighbours, in both languages. A card or board that many films reuse carries
+  the fact into each of them: every such film is a picture-only fix (section 7 or a rebuild of that one group).
+- **Ask the owner only what the files cannot settle** (remove the item or keep it greyed; keep a concept with a new
+  role), and write the answer into the revision's `CHANGES.md` in their words. The reviewer judges against that text.
+- **The picture can repeat the claim the words no longer make.** Check what the changed scene shows, not only its
+  strings: figures drawn like the product, arrows into the corrected service, a sign left over another object.
+- **Groups that are not rebuilt keep their old sound events.** When a re-voiced scene changes length and a later group
+  is only stream-copied, its effects file still holds the old film seconds: move them by each scene's start shift, or
+  rebuild the group. After every assembly `sound-report.json` → `sfx.retime.outside_own_scene` must be empty; run the
+  same test on the delivered film too, since an earlier revision may have left effects early or late.
+- **A group's narration slice (`hf/<G>/assets/narration.wav`) is needed by every delivery render of that group.** Delete
+  it only after the group's last render, and never put one group in two render queues: the second run removes the
+  finished render before it starts.
+- **Compare with the delivered render, not with memory.** Keep each replaced group render in the revision's `before/`;
+  a still span, a flash or a dark band in the new render is a finding only when the delivered one does not have it.
+  Snapshots of a group whose page holds an `<audio>` tag can show artefacts the render does not: judge the render.
+- **Review the re-made film, then the fix.** One independent reviewer per changed film reads the final file against
+  `CHANGES.md`; after a fix the same reviewer takes a second look at that stretch in the new final.

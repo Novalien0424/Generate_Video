@@ -65,3 +65,18 @@ teaches one; replace a line when a later run settles it.
   as before; then `plan` should list only films that are new or really changed. Without the move every moved film
   uploads again under the wrong key, and `retire` would later delete the wrong videos. Build the page again only when
   every key holds its own film's upload.
+- Quota gone, work still owed (2026-12-25): caption tracks and the removal of replaced videos were finished
+  in YouTube Studio through the research browser, with no API units, on the user's word for that route.
+  Captions: the video's `/translations` page, "Edit" on the video-language row, then "Upload file" (in an
+  empty editor it is a list entry; where automatic captions fill the editor it is under the three-dot
+  menu), "With timing", publish. The browser tool takes over a native file chooser, so set the file on
+  `input#captions-file-loader` directly; the "Upload" button outside the editor closes without loading
+  anything. The browser is on another Mac and cannot fetch from this one: pass each file inside the call
+  (gzip + base64, unpacked in the page) and compare its sha256 there before use; a Sonnet sub-agent can stage
+  the files in `localStorage` so the bytes stay out of the main session. Check a loaded file in the editor
+  (first line, a late line, list height per cue) before publishing, and the result on the watch page
+  (`captionTracks`: language, `kind` absent for a manual track). A track added this way has no name, so
+  `find_caption` will not match it: record a placeholder `captionId` in the state file, or the next `sync`
+  adds a second track. Deleting: one video at a time from its own `/edit` page (three-dot menu, delete,
+  tick, confirm) after checking id, link, title and the upload date in the dialog; afterwards the old ids
+  answer 404 on oEmbed, and a later `yt.py retire` clears the hidden playlist entries and the records.

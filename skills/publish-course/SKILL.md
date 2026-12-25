@@ -168,6 +168,14 @@ youtube.com/verify did not lift it the same day. `sync` notes the refusal in `qu
 three days, or build and push the page with what is up (`--only-current`, without `--strict`) and again
 after each run ([lessons-from-runs.md](references/lessons-from-runs.md), "Uploads that take several days").
 
+The quota belongs to the Cloud project, so every Mac and every course that publishes through it shares
+the same 10,000 units, and `quota.json` counts only the calls of the Mac it is on. `quotaExceeded`
+while the plan shows the day mostly unused means another job is spending it (2026-12-24 and 12-25: a
+second course, published from another Mac to the same channel, used about 9,000 units in the minutes
+after the reset). The console shows what was really spent: APIs & Services, YouTube Data API v3,
+"Metrics" (requests per method) and "Quotas & System Limits". Say which job goes first when two are
+waiting for the same reset, and let a detached follow-up retry for a week, not for two days.
+
 ## Lessons from real runs
 - Offline tests, no network: `python3 skills/publish-course/tests/test_yt.py`, `test_site.py`,
   `test_deploy.py`. Run them after any change to a tool or the template.
