@@ -80,3 +80,8 @@ teaches one; replace a line when a later run settles it.
   adds a second track. Deleting: one video at a time from its own `/edit` page (three-dot menu, delete,
   tick, confirm) after checking id, link, title and the upload date in the dialog; afterwards the old ids
   answer 404 on oEmbed, and a later `yt.py retire` clears the hidden playlist entries and the records.
+- The same evening on a second course (2026-12-25): twelve films were uploaded, captioned and recorded, 48 replaced
+  videos deleted and both playlists tidied in Studio, with the browser on the Mac that held the files (paths, no bytes
+  in the call). That method, its library and the recorder for the state file: `references/studio-route.md`. Its
+  recorder writes the placeholder `captionId` the entry above asks for, and its playlist step removes the hidden
+  entries without waiting for `retire`.

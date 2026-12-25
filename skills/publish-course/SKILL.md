@@ -176,9 +176,12 @@ after the reset). The console shows what was really spent: APIs & Services, YouT
 "Metrics" (requests per method) and "Quotas & System Limits". Say which job goes first when two are
 waiting for the same reset, and let a detached follow-up retry for a week, not for two days.
 
+The day's units are gone and the films cannot wait, or the user asks for Studio: upload, caption and
+delete through YouTube Studio in a signed-in browser, [studio-route.md](references/studio-route.md).
+
 ## Lessons from real runs
 - Offline tests, no network: `python3 skills/publish-course/tests/test_yt.py`, `test_site.py`,
-  `test_deploy.py`. Run them after any change to a tool or the template.
+  `test_deploy.py`, `test_studio_record.py`. Run them after any change to a tool or the template.
 - Something odd in a run (a 409 on a new playlist, `caddy validate` failing once, a wrong page on
   the preview port, "Error 153" from an embed address):
   [lessons-from-runs.md](references/lessons-from-runs.md).
