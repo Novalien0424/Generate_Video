@@ -343,6 +343,20 @@ unit without a final film or that could not be rebuilt, and refuses while a fini
 The next fix of a tidied film renders every group again, so do not tidy a film whose film check is still open. (The
 pipeline's `tidy.py` is for a single-film project and does not know a course's layout.)
 
+**Shelving** gives back more, once the whole course is finished, accepted and published and the owner wants the space:
+
+```
+$PY $K/shelve_units.py <course> --all-finished --protect-manifest <publish manifest>   # lists; then again with --apply
+```
+
+A shelved unit keeps the final film with its compose.json, every file in the unit's root and `work/`, with the narration
+as a FLAC that decodes to the same samples. The picture projects (`hf/`), every other file in `renders/` (QA sheets and
+kept old films too), the sound stems and the render logs go, and that cannot be undone. Any path the JSON manifest names
+is protected: the run refuses rather than remove one. A later fix starts with
+`shelve_units.py <course> u01 --restore-narration --apply` (the revision and finish tools read `work/narration.wav`).
+A picture fix then means building the part again from the storyboard, a full finish run needs every group built again,
+and the sound bed is synthesized again.
+
 Before saying that nothing is running, list the session's own child shells, not only render processes: wait loops that
 picture agents started outlive the agents. From a shell the session starts, its parent is the session:
 
