@@ -169,6 +169,11 @@ new elements that more than one group shows, the builder of group A writes the f
 Gate per group: the check passes with every warning explained, and the director has looked at the review sheets
 at phone width.
 
+`check` also fails on swallowed code: a `//` comment in the middle of a line with a call after it. The scene code sits
+inside Python strings, where a note is easily added in front of the rest of a line, and the script stays valid without
+the call, so the engine passes it (a fix round lost a camera push this way). Each hit is printed as `file:line: text`;
+put the comment on its own line or at the end.
+
 **Many groups at once.** Build in two stages per film: the kit builder writes the kit (a function for every
 picture that crosses a group boundary, the notes, proof stills, the ready marker) and builds group A; the other
 groups start only when the marker exists, briefed from the standing brief, a short builder map and the kit's
@@ -261,6 +266,26 @@ caffeinate -i $PY $K/deliver.py u01 all      # render, join, compose, verify
 Renders each group with the pinned engine, joins frame-exactly, mixes voice, bed and effects, adds two soft
 subtitle tracks and the chapter line, and runs the pipeline's `verify.py`. Gate: verify passes.
 
+Scan the group renders before the film is assembled, because a fault found then costs one group's render:
+
+```
+caffeinate -i $PY $K/deliver.py u01 render [A B]   # the delivery renders alone
+$PY $K/render_scan.py u01 [A B]                    # exit 1 on a still span, a flat run or a missing render
+```
+
+It lists every span of 2.5 s or more (`--min`) in which nothing moves, by scene and beat, and every run of frames of
+one flat colour (a scene that is not shown). Fix the group that fails, build and check it, and render and scan that
+group alone; make the sound again (step 8) before `deliver.py u01 all`, which keeps the renders that are up to date.
+Fill a still span with motion that belongs to the line being spoken (the part it names moves, lights or is written),
+not with decoration: a drifting background passes the scan and tells the viewer nothing. Title and end cards are
+listed too; whether one may stand still is the director's ruling.
+
+Motion that covers a few pixels (a switch that flips, a small tag that swings) does not break a still span, either for
+the scan or for a viewer across a room: move something large enough to be noticed.
+
+`stills` and the review sheets come from the engine's snapshot, which draws some 3D turns flat or a few pixels off
+where the render draws them right. Judge a turn on the render, or on a short draft clip, before calling it a fault.
+
 A "one-frame flashes" warning is often the first frame of a fast camera move: `bash $K/check_flash.sh
 u01/renders/u01-final.mp4 <seconds>…` prints the neighbour and across RMSE around each and reads `flash` (frame n
 differs from both neighbours, n-1 ≈ n+1: fix it) or `move` (n-1 vs n+1 as large as the neighbour pairs: no fault).
@@ -281,7 +306,8 @@ delivers; it stops before any build when a chapter name does not fit, before any
 check passes, and exits with deliver.py's own status. The groups are built in turn and checked all at once (six
 engine calls at a time unless `HFGROUP_SLOTS` says otherwise). Running beside many group builds on one machine, give
 the finish its own engine slot so it never waits behind them and adds one browser, not six; the delivery render itself
-does not wait for a slot.
+does not wait for a slot. `finish.sh` renders and joins in one run, so there the render scan comes after it, on the group
+renders it leaves.
 
 ```
 HFGROUP_SLOTS=1 HFGROUP_SLOT_DIR=~/.cache/course-kit/finish-lane bash $K/finish.sh u01
@@ -300,6 +326,11 @@ the lane, so read that file. A lane stops when the disk has less than `FINISH_MI
 enough: the video tool renders one project at a time, so one film is checked while the other renders, and more lanes
 only help the checks. Measured on one Apple-silicon Mac (2026-12-23): fourteen finish runs started at once starved one
 another for 40 minutes; two lanes finished about one 8-minute film every 9 to 11 minutes.
+
+**Rendering after a fix round.** Several render lanes may be queued at once only when the helper that starts them waits
+for a free slot (`deliver.py render` does not wait by itself). Start each lane as its own background command, so that
+the end of each is reported. A fix round over four films queued twenty groups, two at a time, for about three hours, so
+rule on fixes with the queue in mind: a group rendered again for one weak point costs about a quarter of an hour.
 
 ## 11. Review
 
@@ -321,6 +352,27 @@ $PY $K/review_pack.py u01
 
 An independent reviewer (fresh, not the director) judges the stills pack, the strips and the timing against the
 brief and the storyboard. The director decides the findings; a fix goes back to the step it belongs to.
+
+`templates/review-film.workflow.js` runs this review with three agents, against the course's own review brief (`args`
+at its top). One reviewer does the whole brief and scores. A second, beside it, does not score: it checks only what
+may never be wrong, over the whole film at one frame a second, and says which checks it only sampled. It is there
+because a reviewer who weighs everything passes over single marks: in four films it found faults the scoring reviewer
+had not, among them a mark of the made-up example left on a scene about the real product, and a statement that
+outlived its source line by five seconds. A refuter then tries to disprove every finding from the film and the
+binding texts.
+
+The director rules on every finding in writing, in `RULINGS.md` beside the review: fix (with the exact change), stays
+or refused, each with its reason. The refuter's verdict is evidence for that ruling, as in step 7. When an axis scores
+under the brief's pass line, fix what the reviewer names for it, and have it scored again in the confirmation round.
+
+**The fix round.** `templates/fix-film.workflow.js` gives each picture group's rulings, word for word, to one fixer, and
+then to a checker that takes its own stills and trusts nothing in the report; where the check fails there is one more
+pass. The check asks two things: is each fault gone on screen, and did the fix damage anything else. It earned its
+place with a fix reported as done that was only half done.
+
+After any change to a shared part, look at that part in every film that uses it, including the films that override it.
+A kit change made for one film moved a heading in another, which had hidden the very part the change made room for,
+and a passing check does not show that.
 
 **The season audit**, once all films of a season are finished: revisions.md, section 10.
 

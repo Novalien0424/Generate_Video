@@ -427,6 +427,11 @@ def break_positions(text):
             bad.add(i + 1)
     for m in despace.SPELLED.finditer(text):    # never inside a spelling written for the voice ("V L M")
         bad.update(range(m.start() + 1, m.end()))
+    for name in VOCAB:                          # nor inside one of the course's own words: a name of several
+        at = text.find(name) if name else -1    # words ("Eagle Eye Networks") has spaces jieba breaks at
+        while at >= 0:
+            bad.update(range(at + 1, at + len(name)))
+            at = text.find(name, at + 1)
     return sorted(b for b in cand - bad if 0 < b < len(text))
 
 
