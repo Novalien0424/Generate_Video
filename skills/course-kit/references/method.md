@@ -332,6 +332,13 @@ for a free slot (`deliver.py render` does not wait by itself). Start each lane a
 the end of each is reported. A fix round over four films queued twenty groups, two at a time, for about three hours, so
 rule on fixes with the queue in mind: a group rendered again for one weak point costs about a quarter of an hour.
 
+Assemble the films one after another in one background command, or let each command take a lock folder first (`mkdir`
+succeeds for only one of them). Never wait with `pgrep -f <script name>`: it matches full command lines, and the
+waiting shell's own command line holds that name. Three background commands each rendered their groups and then waited
+for a free turn with `while pgrep -f '<assemble script>'; do sleep 20; done`. They saw one another and waited for good,
+long after the one assembly that had not waited was finished. When a job that should take minutes has reported nothing,
+look with `ps` for the real program it waits for before waiting longer: it may not exist at all.
+
 ## 11. Review
 
 **The film check**, after each finished film, while the queue works on the next: a fresh reviewer with
@@ -370,6 +377,27 @@ then to a checker that takes its own stills and trusts nothing in the report; wh
 pass. The check asks two things: is each fault gone on screen, and did the fix damage anything else. It earned its
 place with a fix reported as done that was only half done.
 
+**The confirmation round.** `templates/confirm-film.workflow.js` runs once the fixed groups are rendered and the film is
+assembled again. Where review rounds are capped at two, the second one does both jobs: it confirms the fixes and scores
+the film afresh. A confirmer checks every ruled fix in the new film, looks for damage in the groups rendered again and steps
+through every join. Beside it, a reviewer who has not seen the film reads the rulings but not the earlier review, and
+scores every axis. A refuter then takes the new findings.
+
+A pass in round 1 is not the last word. In four films every ruled fix was confirmed, and yet the fresh reviewer found
+faults the first round had passed. In two of the films it scored one axis under the pass line after round 1 had passed
+or nearly passed it. Expect a second, smaller fix pass, and leave time for it.
+
+That second pass has no review round after it, so the director closes it. Rule on every finding: the refuter's verdict is
+evidence, and the director may side with the reviewer against it. Send each fix through `fix-film.workflow.js`, so that
+an independent checker confirms it on its own stills. Then look at each fixed moment in the new group render, on frames
+taken by index, and at the joins of the changed groups. The report to the owner says plainly that the axis was not scored
+again after that pass.
+
+A fixer may solve a composition point with a look the treatment forbids: one used a soft gradient rim where the
+treatment allows only flat fills, and the checker passed it. The fix template now has both read TREATMENT.md. Where a
+ruling invites such a shortcut (a light, a wash, a highlight), name the rule at stake in the ruling, and look at the
+stills of every fix yourself.
+
 After any change to a shared part, look at that part in every film that uses it, including the films that override it.
 A kit change made for one film moved a heading in another, which had hidden the very part the change made room for,
 and a passing check does not show that.
@@ -394,6 +422,12 @@ group renders. The final film, captions, narration, takes, sources, timeline, re
 unit without a final film or that could not be rebuilt, and refuses while a finish run or queue works in the course.
 The next fix of a tidied film renders every group again, so do not tidy a film whose film check is still open. (The
 pipeline's `tidy.py` is for a single-film project and does not know a course's layout.)
+
+Two things the tool leaves grow with every review round, and can go once a film is delivered: the builders' and
+checkers' stills in the picture projects (`hfgroup.py stills` makes them again), and the pictures in
+`renders/qa/review<n>/` that no paper of that round names. Keep every paper and every picture a paper names: they are
+the evidence for the rulings. In four films with two rounds each that was about 1 GB, and the agents' scratch folders
+held nine times as much, so empty the session's scratch folder too.
 
 **Shelving** gives back more, once the whole course is finished, accepted and published and the owner wants the space:
 

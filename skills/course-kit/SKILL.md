@@ -18,7 +18,8 @@ content: every course keeps its own folder, found by `course.json`, and its own 
   `templates/briefs/` (writer, fact check, storyboard, builder map, reviser, film check; season-revise, season-audit and
   season-recheck for a season revised in bulk; season-audit-readers for a season audit),
   `templates/review-groups.workflow.js` (picture review: reviewer, then refuter), `templates/review-film.workflow.js`
-  (a finished film: two reviewers, then a refuter), `templates/fix-film.workflow.js` (the fix round: fixer, then checker).
+  (a finished film: two reviewers, then a refuter), `templates/fix-film.workflow.js` (the fix round: fixer, then checker),
+  `templates/confirm-film.workflow.js` (after the fixes: confirmer and fresh scorer, then refuter).
 - Other skills it calls: `elevenlabs-v4` (el.py, voice_qa.py), `opus-video-pipeline` (compose.py, verify.py,
   chapter_timeline.py), `delegate` (the API fact check), `publish-course`. Each is looked up beside this
   skill, then in `~/.claude/skills/`.
@@ -74,7 +75,8 @@ content: every course keeps its own folder, found by `course.json`, and its own 
     `bash $K/finish_queue.sh <list>` (method.md, step 10).
 12. Review: a film check by a fresh reviewer after each finished film (`templates/briefs/film-check.md`);
     `python $K/review_pack.py u01` for the full review, or `templates/review-film.workflow.js`, then the director's
-    written rulings and `templates/fix-film.workflow.js` (method.md, section 11).
+    written rulings, `templates/fix-film.workflow.js` and, on the new final file,
+    `templates/confirm-film.workflow.js` (method.md, section 11).
 13. Publish with `publish-course` after the owner's go-ahead; when asked, tidy with
     `python $K/tidy_units.py <course> u01…|--all-finished` (lists; `--apply` removes what `finish.sh` makes again).
     A course that is finished, accepted and published is shelved with `python $K/shelve_units.py <course> u01…|--all-finished

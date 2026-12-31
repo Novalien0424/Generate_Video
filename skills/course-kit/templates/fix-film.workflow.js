@@ -77,7 +77,7 @@ const CHECK = {
 
 const common = (it) => `Course folder: ${course} (paths below are relative to it). The subject is picture group ${it.group} of unit ${unit}, a finished, narrated zh-TW teaching film whose picture is drawn by code; the group's project is ${unit}/hf/${it.group}/. Group ${it.group} starts at ${it.start} s of the film: the times in the review are film time, so take that off for group time, and multiply by the timeline's frame rate for a frame.
 
-Read first: the storyboard rows of the beats named below in ${unit}/STORYBOARD.md; ${unit}/work/STORYBOARD-RULINGS.md when present (a ruling wins over the storyboard, a later one over an earlier one); ${unit}/work/checks/group-${it.group}-fixes.md when present (what earlier rounds did). The review's notes and frames are under ${unit}/renders/qa/review${round}/.
+Read first: TREATMENT.md (the look, and what it forbids); the storyboard rows of the beats named below in ${unit}/STORYBOARD.md; ${unit}/work/STORYBOARD-RULINGS.md when present (a ruling wins over the storyboard, a later one over an earlier one); ${unit}/work/checks/group-${it.group}-fixes.md when present (what earlier rounds did). The review's notes and frames are under ${unit}/renders/qa/review${round}/.
 
 Stills: \`${HF} stills ${unit} ${it.group} <frame,frame,…>\` writes ${unit}/hf/${it.group}/stills/${it.group}-f<frame, 4 digits>.png from the built project. The delivered render is ${unit}/renders/groups/${it.group}.mp4 (when it is gone, the same moment of ${unit}/renders/${unit}-final.mp4); take its frames with ffmpeg at the same width before comparing. A still can draw a 3D turn flat or a few pixels off where the render does not: do not call that a fault or a regression, say that the turn is to be judged on the render.
 
@@ -93,6 +93,7 @@ Rules that matter most here:
 - No new string on screen unless a ruling above gives it word for word.
 - A comment in the scene code goes on its own line: a // in the middle of a line removes the code after it.
 - Change no shared file (the kit, the course's shared parts, the unit's hf/filmkit.py, another group's project) unless a ruling above names that file. When a fix cannot be made in the group's own code, leave it, and report it as not done with the reason.
+- A fix uses only what the treatment allows: no fill, edge, shadow or effect it rules out, even where one would solve the point more easily.
 - The zones the treatment keeps clear stay clear, and text a viewer must read stays at or above its floor (${args.kit}/references/builder-brief.md, "Composition").
 
 Steps:
@@ -114,7 +115,7 @@ First, for every finding id: is the fault gone ON SCREEN, on stills you took you
 1. The group's frame count equals the one ${unit}/work/timeline.json gives it.
 2. \`${HF} check ${unit} ${it.group}\` ends ok.
 3. In each scene of the group, three moments the fixes did not aim at match the same frames of the delivered render; name every difference.
-4. Around each changed moment, a still every 0.2 s for 2 s: something covered, cut by the frame edge or standing in a zone kept clear, a string no ruling gave, a jump.
+4. Around each changed moment, a still every 0.2 s for 2 s: something covered, cut by the frame edge or standing in a zone kept clear, a string no ruling gave, a jump, a fill, edge or effect the treatment does not allow.
 5. When a shared file was changed, by the report or by its date: search the whole course for every other group and film that uses the changed part, also those that override it, and list each in other_users with what to look at there.
 Return a verdict for every finding id, the regressions (an empty list when none), other_users (an empty list when no shared file changed) and ok_to_render: false when a finding is not fixed or only partly, when you cannot tell, or when there is a regression a viewer would see.`
 
