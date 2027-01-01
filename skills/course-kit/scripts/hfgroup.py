@@ -4,7 +4,8 @@ Run with a Python that has fontTools, Pillow and numpy (the course's "python" in
     python hfgroup.py [--course PATH] new    u01 B   # scaffold u01/hf/B (pinned init, local GSAP, build.py)
     python hfgroup.py [--course PATH] build  u01 B   # run u01/hf/B/build.py, then sync
     python hfgroup.py [--course PATH] sync   u01 B   # the kit's lib → assets/desk, narration slice, fonts + metrics
-    python hfgroup.py [--course PATH] check  u01 B   # pinned check --strict --at-transitions --frame-check --caption-zone
+    python hfgroup.py [--course PATH] check  u01 B   # pinned check --strict --at-transitions --frame-check --caption-zone,
+                                                     # and the scan for code behind a mid-line `//` (swallowed_code)
     python hfgroup.py [--course PATH] review u01 B   # snapshot --review + every cue frame → u01/hf/B/review/
     python hfgroup.py [--course PATH] stills u01 B 0,120,300   # group frames → u01/hf/B/stills/ (1280 w, no render needed)
     python hfgroup.py [--course PATH] stills u01 B 0,120 --render   # the same frames from the draft render
@@ -302,8 +303,34 @@ def cmd_build(unit, gid):
 
 
 # ---------------------------------------------------------------- check / review / stills / render
+# a `//` with something before it on the line; not the `//` of a URL, of a quoted '//', of an escape or of `///`
+MID_LINE_COMMENT = re.compile(r"\S.*?(?<![:\"'\\/])//(?!/)(.*)$")
+CALL = re.compile(r"[A-Za-z_$][\w$.]*\([^()]*(\([^()]*\)[^()]*)*\)\s*;")
+
+
+def swallows(line):
+    """True when a `//` comment in the middle of the line has a call ending in `;` behind it: that call never runs."""
+    m = MID_LINE_COMMENT.search(line)
+    return bool(m and CALL.search(m.group(1)))
+
+
+def swallowed_code(folder):
+    """[(file, line number, line)] in a group's hand-written sources: every *.py of the folder (build.py and the scene
+    files a builder splits off, such as s07.py), the *.js beside them and src/*.js (not the generated compositions,
+    not the copies in assets/)."""
+    folder = Path(folder)
+    files = [*sorted(folder.glob("*.py")), *sorted(folder.glob("*.js")), *sorted((folder / "src").glob("*.js"))]
+    return [(f, n, line.strip()) for f in files if f.is_file()
+            for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1) if swallows(line)]
+
+
 def cmd_check(unit, gid, extra=()):
+    """The engine's check plus the swallowed-code scan, which the engine cannot do: the code is valid without the call.
+    Returns the engine's status, or 1 when only the scan found something."""
     proj = proj_of(unit, gid)
+    hits = swallowed_code(KIT / "kit" if unit == "kit" else proj)
+    for f, n, line in hits:   # before the engine runs, so that they show also when its report cannot be read
+        print(f"{rel(f)}:{n}: {line[:200]}", flush=True)
     (proj / "review").mkdir(exist_ok=True)
     r = hf(["check", ".", "--strict", "--at-transitions", "--frame-check", "--caption-zone", BAND, "--json"] + list(extra), cwd=proj, capture=True)
     out = proj / "review/check.json"
@@ -315,7 +342,9 @@ def cmd_check(unit, gid, extra=()):
         sys.exit(r.returncode or 1)
     summarize(j)
     print(f"exit {r.returncode}; report {rel(out)}")
-    return r.returncode
+    if hits:   # finish.sh looks for this line
+        print(f"[error] swallowed code: {len(hits)} line(s) listed above the report; put the comment on its own line")
+    return r.returncode or (1 if hits else 0)
 
 
 def findings(o):

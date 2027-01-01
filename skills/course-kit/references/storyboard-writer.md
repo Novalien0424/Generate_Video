@@ -38,6 +38,12 @@ chapters, names, sound, what cannot be shown). Two more for a writer with file a
 `<unit>/STORYBOARD.md` and `<unit>/work/STORYBOARD-NOTES.md` (never SCRIPT.md, FACTS.md, the takes or another
 unit), and record, re-record or edit no audio and call no paid service.
 
+**A line that must stay beside a statement** (a source line, a mark such as "our inference", the frame of a what-if) is
+named in every beat row where the statement stands, with the beat it leaves on: a builder draws what the row says, and
+a line named once is dropped too early or left up too long. It arrives with its statement, not a second later, and it
+is pinned to the screen and not to the scene, so that a camera push cannot carry it out of the frame. Three of four
+films broke this and were caught only in review.
+
 ## Checks that must end clean
 
 1. `python3 $K/storyboard_strings.py <unit>`: prints every `code` string that neither the script nor the kit

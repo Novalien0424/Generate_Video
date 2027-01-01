@@ -110,7 +110,9 @@ case "$1" in
     done
     [ "$(grep -c '^check ' "$STUB_CALLS")" -ge "${STUB_TOGETHER:-1}" ] || { echo "ok: False (alone)"; exit 1; }
     [ "$6" = "${STUB_BAD:-}" ] && { echo "[error] stub"; echo "ok: False"; exit 1; }
-    echo "ok: True"; exit 0 ;;
+    echo "ok: True"
+    [ "$6" = "${STUB_SWALLOWED:-}" ] && { echo "[error] swallowed code: 1 line(s)"; exit 1; }
+    exit 0 ;;
   */sound.py) exit 0 ;;
   */deliver.py) echo "deliver: stub"; exit "${STUB_DELIVER_RC:-0}" ;;
   *) exec "$REAL_PY" "$@" ;;
@@ -192,6 +194,13 @@ class FinishTest(unittest.TestCase):
         self.assertIn("STOP: a group failed its build or check; nothing rendered", r.stdout)
         self.assertNotIn("deliver: stub", r.stdout)
         self.assertIn("check A slots=2", self.calls.read_text())      # a caller's own number stays
+
+    def test_swallowed_code_stops_a_check_the_engine_passes(self):
+        self.three_groups()
+        r = self.finish(STUB_SWALLOWED="B")
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("B: ok: True errors=1 warnings=0\n[error] swallowed code", r.stdout)
+        self.assertNotIn("deliver: stub", r.stdout)
 
     def test_chapter_check_runs_first(self):
         r = self.finish()

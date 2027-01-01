@@ -56,6 +56,7 @@ for G in $BUILT; do
   out=$(cat "$T/$G.txt"); echo "$out" >> "$LOG"
   echo "$G: $(echo "$out" | grep -m1 '^ok:') errors=$(echo "$out" | grep -c '\[error\]') warnings=$(echo "$out" | grep -c '\[warning\]')" | tee -a "$LOG"
   echo "$out" | grep -q '^ok: True' || bad=1
+  echo "$out" | grep '^\[error\] swallowed code' && bad=1   # the engine's ok does not cover it
 done
 [ $bad = 0 ] || { echo "STOP: a group failed its build or check; nothing rendered" | tee -a "$LOG"; exit 1; }
 # The stems are made for one set of events files: the rebuild above rewrote them, so make the stems again.

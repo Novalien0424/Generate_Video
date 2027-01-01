@@ -17,7 +17,9 @@ content: every course keeps its own folder, found by `course.json`, and its own 
 - Starting points: `templates/course/`, `templates/unit/` (a two-scene sample film that passes lint),
   `templates/briefs/` (writer, fact check, storyboard, builder map, reviser, film check; season-revise, season-audit and
   season-recheck for a season revised in bulk; season-audit-readers for a season audit),
-  `templates/review-groups.workflow.js` (picture review: reviewer, then refuter).
+  `templates/review-groups.workflow.js` (picture review: reviewer, then refuter), `templates/review-film.workflow.js`
+  (a finished film: two reviewers, then a refuter), `templates/fix-film.workflow.js` (the fix round: fixer, then checker),
+  `templates/confirm-film.workflow.js` (after the fixes: confirmer and fresh scorer, then refuter).
 - Other skills it calls: `elevenlabs-v4` (el.py, voice_qa.py), `opus-video-pipeline` (compose.py, verify.py,
   chapter_timeline.py), `delegate` (the API fact check), `publish-course`. Each is looked up beside this
   skill, then in `~/.claude/skills/`.
@@ -59,18 +61,22 @@ content: every course keeps its own folder, found by `course.json`, and its own 
    `u01/work/STORYBOARD-RULINGS.md`; a ruling wins over the writer's notes, and builders read both.
 8. Picture groups: `bash $K/scaffold.sh u01` (timeline, strings check, a drafted bed map when it is missing, every
    missing group project, one `<unit> <group> <scenes> <frames>` line per group), then
-   `python $K/hfgroup.py build|check|review|stills u01 A`, one builder per group; a film kit first when groups share
+   `python $K/hfgroup.py build|check|review|stills u01 A`, one builder per group (`check` also fails on a call hidden
+   behind a mid-line `//`); a film kit first when groups share
    new elements (builder-brief.md). `review` ends with the frame-use check (`frame_use.py`). Many groups at once are
    reviewed with `templates/review-groups.workflow.js` (method.md, step 7).
 9. Sound: `python $K/sound.py u01`.
 10. Captions and chapters: `python $K/captions_en.py u01`, `python $K/chapters.py u01` (refuses a name that does not
     fit its share of the chapter line: a short last chapter takes a short name; `--check` tests without writing).
 11. Delivery: `caffeinate -i python $K/deliver.py u01 all` (render, join, compose, verify; it stops while a stand-in
-    picture is left: `--allow-stand-ins` only on the user's word); a flash warning is
+    picture is left: `--allow-stand-ins` only on the user's word); for a new or rebuilt group run `deliver.py u01 render`
+    first, then `python $K/render_scan.py u01` (still spans and flat frames, by scene and beat); a flash warning is
     tested with `bash $K/check_flash.sh <film> <seconds>…` (`flash` or a camera `move`). Many films: two lanes of
     `bash $K/finish_queue.sh <list>` (method.md, step 10).
 12. Review: a film check by a fresh reviewer after each finished film (`templates/briefs/film-check.md`);
-    `python $K/review_pack.py u01` for the full review.
+    `python $K/review_pack.py u01` for the full review, or `templates/review-film.workflow.js`, then the director's
+    written rulings, `templates/fix-film.workflow.js` and, on the new final file,
+    `templates/confirm-film.workflow.js` (method.md, section 11).
 13. Publish with `publish-course` after the owner's go-ahead; when asked, tidy with
     `python $K/tidy_units.py <course> u01…|--all-finished` (lists; `--apply` removes what `finish.sh` makes again).
     A course that is finished, accepted and published is shelved with `python $K/shelve_units.py <course> u01…|--all-finished

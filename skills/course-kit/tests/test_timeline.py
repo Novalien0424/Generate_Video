@@ -354,6 +354,24 @@ def test_build_writes_the_timing_layer():
             T.ROOT, T.VOCAB = old_root, old_vocab
 
 
+def test_a_vocab_name_of_several_words_is_never_split():
+    old_vocab = T.VOCAB
+    text = "八家裡面有 Eagle Eye Networks 也有 Cisco Meraki 兩家的文件都寫了版本怎麼換"
+    try:
+        T.VOCAB = []
+        at = text.find("Eagle Eye Networks")
+        inside = set(range(at + 1, at + len("Eagle Eye Networks")))
+        assert inside & set(T.break_positions(text)), "the spaces inside the name are break points without vocab"
+        T.VOCAB = ["Eagle Eye Networks", "Cisco Meraki", ""]
+        breaks = set(T.break_positions(text))
+        for name in ("Eagle Eye Networks", "Cisco Meraki"):
+            at = text.find(name)
+            assert not breaks & set(range(at + 1, at + len(name))), (name, sorted(breaks))
+        assert at in breaks or at + len(name) in breaks, "the name's own edges stay break points"
+    finally:
+        T.VOCAB = old_vocab
+
+
 def test_missing_cue_writes_nothing():
     old_root = T.ROOT
     with tempfile.TemporaryDirectory() as tmp:

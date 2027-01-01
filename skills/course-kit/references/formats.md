@@ -50,7 +50,7 @@ nested object is merged key by key. `templates/course/course.json` lists them al
 | `voice.model_id`, `language_code`, `output_format`, `stability`, `similarity_boost` | voice_batch | the request settings |
 | `open_mark` | voice.sh | a script holding this mark (default `待實測`) is not recorded |
 | `lint.hanzi_range` | lint_script | `{"<glob over unit names>": [min, max]}`, first match wins; a narration outside it is a WARN |
-| `captions.vocab` | timeline | words a caption line must not split (jieba's dictionary is simplified Chinese) |
+| `captions.vocab` | timeline | words a caption line must not split (jieba's dictionary is simplified Chinese); a name of several words (`Eagle Eye Networks`, `root cause`) goes here too, or its words can land on two captions |
 | `captions.tracks` | deliver, splice_tail, patch_groups | `[{lang, title}]` of the Chinese and English subtitle tracks |
 | `media.footage_dir`, `photos_dir` | hfkit | folders (relative to the course) of recordings and pictures |
 | `media.detections` | hfkit | a detector run's JSON (`{"pictures": {id: {"detections": [{box, label, score}]}}}`) |

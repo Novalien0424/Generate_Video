@@ -47,6 +47,9 @@ not get built, and what is vague gets built wrong.
 10. **What cannot be shown as written** (too much text, two things in one place): solve it in the storyboard and
     list it in the notes. Where the VISUAL and the NARRATION disagree, follow the NARRATION, show nothing that
     contradicts it, and report it.
+11. **A line that must stay beside a statement** (a source line, a mark such as "our inference", the frame of a
+    what-if): name it in every beat row where the statement stands, and the beat it leaves on. It arrives with its
+    statement and is pinned to the screen, not to the scene, so a camera push cannot carry it out of the frame.
 
 ## Output
 

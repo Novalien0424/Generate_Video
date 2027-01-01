@@ -50,7 +50,8 @@ $PY $K/hfgroup.py kit [DIR]       # rebuild the kit sheet (after a library chang
 Run them inside the course folder, or pass `--course PATH` (or set `COURSE_ROOT`). `check` runs
 `HYPERFRAMES_SKIP_SKILLS=1 npx -y <engine> check . --strict --at-transitions --frame-check --caption-zone
 "x0=0;y0=.833;x1=1;y1=1;severity=warning" --json`, the engine pinned in course.json (`engine`, default
-`hyperframes@0.10.21`). `review` writes `review-*.jpg` from `snapshot --review` plus `review-cues.jpg` (every cue of
+`hyperframes@0.10.21`). It then exits non-zero also when a `*.py` of the group (`build.py`, a scene file split off it), a `*.js` beside it or `src/*.js` has a call behind
+a mid-line `//` (method.md, step 7), whatever the engine's `ok` says. `review` writes `review-*.jpg` from `snapshot --review` plus `review-cues.jpg` (every cue of
 the group at its frame, labelled `S05-b03 f412`) and `review-cues-420.jpg` (the same at 420 px wide: the phone
 legibility test). Builders do not render; the director renders with `hfgroup.py render u01 B`. Never run
 `npm run …`, `skills update`, `upgrade`, a sign-in or a cloud render.
